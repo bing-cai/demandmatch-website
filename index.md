@@ -1,6 +1,6 @@
 # DemandMatch: Ermöglichen Sie exponentielles Wachstum bei Umsatz und Marge.
 
-> DemandMatch gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab. Software für Distributoren von Chemie, Kunststoffen und Industriebedarf ab 1 Mrd. € Umsatz: mehr Umsatz, bessere Marge, Ihr Vertrieb gibt nur noch frei.
+> Exponentielles Wachstum bei Umsatz und Marge: DemandMatch gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab. Software für Distributoren von Chemie, Kunststoffen und Industriebedarf ab 1 Mrd. € Umsatz.
 
 DemandMatch gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab.
 Für Chemie-, Kunststoff- und Industriedistributoren ab 1 Mrd. € Umsatz.

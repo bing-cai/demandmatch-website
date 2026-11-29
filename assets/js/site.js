@@ -8,7 +8,7 @@
 
   const T = {
     de: {
-      title: 'DemandMatch · Ihr Bestand findet seine Kunden',
+      title: 'DemandMatch · Exponentielles Wachstum bei Umsatz und Marge',
       skip: 'Zum Inhalt', nav_value: 'Nutzen', nav_faq: 'Fragen', nav_pricing: 'Preise', nav_roi: 'Business Case', nav_product: 'Produkt', nav_why: 'Warum', nav_how: 'So funktioniert es', nav_pilot: 'Pilot',
       cta: 'Fit-Check anfragen', cta_try: 'Produkt ausprobieren', mail_subject: 'DemandMatch: Fit-Check',
       fc_h: 'Fit-Check anfragen', fc_lead: 'Kostenlos, 30 Minuten. Ein paar Eckdaten vorab, damit wir nur sprechen, wo es passt. Dauert etwa eine Minute.',
@@ -119,7 +119,7 @@
         ['Wie fängt man an?', 'Mit einem kostenlosen Fit-Check: Sie schicken uns vorab ein paar Eckdaten (Branche, Umsatz, ERP, Größe des Vertriebsteams), damit wir nur sprechen, wo es passt. Dann eine Potenzialanalyse auf den Daten eines Bereichs und ein Pilot von 30 Tagen auf Ihren echten Daten, für eine Produktfamilie und ein Team, mit vorab schriftlich vereinbarten Erfolgskriterien. Woche 1: lesend verbinden. Woche 2: Ihre echten Anfragen gegen Ihren echten Bestand abgleichen, mit Ihren Regeln zu Marge und Kunden. Woche 3 und 4: Ihr Team arbeitet damit, und wir messen gemeinsam, was es bringt.'],
         ['Wer steht hinter DemandMatch?', 'DemandMatch wurde in Berlin von Bing Cai (CEO, Staff Forward Deployed Engineer) und Richard von Waldow (GTM, Enterprise Partnerships) gegründet. Kontakt: hello@demandmatch.io.']
       ],
-      meta_desc: 'DemandMatch gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab. Software für Distributoren von Chemie, Kunststoffen und Industriebedarf ab 1 Mrd. € Umsatz: mehr Umsatz, bessere Marge, Ihr Vertrieb gibt nur noch frei.',
+      meta_desc: 'Exponentielles Wachstum bei Umsatz und Marge: DemandMatch gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab. Software für Distributoren von Chemie, Kunststoffen und Industriebedarf ab 1 Mrd. € Umsatz.',
       roi_eyebrow: 'Business Case', roi_h: 'Rechnen Sie selbst.<br><span class="mute">Mit Ihren Zahlen, nicht mit unseren.</span>',
       roi_sub: 'Jede Annahme ist sichtbar und verstellbar. In den ROI geht nur Geld ein, das wirklich ankommt. Frei werdende Zeit zeigen wir daneben, gerechnet wird sie nur, wenn Sie es wollen.',
       roi_presets: ['Vorsichtig', 'Erwartet', 'Ihre Zahlen'], roi_presets_label: 'Annahmen',
@@ -284,7 +284,7 @@
       rail_label: "Abschnitte", roi_more: "Alle 13 Annahmen anpassen", roi_less: "Weniger Annahmen zeigen", s_show_all: "Alle {n} zeigen", rail_go: "Zu Karte {n}"
     },
     en: {
-      title: 'DemandMatch · Your stock finds its customers',
+      title: 'DemandMatch · Enable exponential sales and margin growth',
       skip: 'Skip to content', nav_value: 'Value', nav_faq: 'FAQ', nav_pricing: 'Pricing', nav_roi: 'Business case', nav_product: 'Product', nav_why: 'Why', nav_how: 'How it works', nav_pilot: 'Pilot',
       cta: 'Book a fit check', cta_try: 'Try the product', mail_subject: 'DemandMatch: fit check',
       fc_h: 'Book a fit check', fc_lead: 'Free, 30 minutes. A few key facts first, so we only talk where it fits. Takes about a minute.',
@@ -395,7 +395,9 @@
         ['How do we get started?', 'With a free fit check: you send us a few facts first (industry, revenue, ERP, size of your sales team), so we only talk where it fits. Then a value assessment on one division\'s data and a 30-day pilot on your real data, for one product family and one team, with success criteria agreed in writing upfront. Week 1: connect read-only. Week 2: match your real requests against your real stock, with your rules on margin and customers. Weeks 3 and 4: your team works with it, and together we measure what it brings.'],
         ['Who is behind DemandMatch?', 'DemandMatch was founded in Berlin by Bing Cai (CEO, Staff Forward Deployed Engineer) and Richard von Waldow (GTM, Enterprise Partnerships). Contact: hello@demandmatch.io.']
       ],
-      meta_desc: 'DemandMatch matches your inventory with your customers\' demand, automatically. Software for distributors of chemicals, plastics and industrial goods with $1bn+ in revenue: more sales, better margin, and your sales team only approves.',
+      meta_desc: 'Enable exponential sales and margin growth: DemandMatch matches your inventory with your customers\' demand, automatically. Software for distributors of chemicals, plastics and industrial goods with $1bn+ in revenue.',
+      // the preview when the home page is shared (WhatsApp, LinkedIn, iMessage): English on both language versions
+      og_title: 'Enable exponential sales and margin growth', og_desc: 'DemandMatch matches your inventory with your customers\' demand, automatically.',
       roi_eyebrow: 'Business case', roi_h: 'Run the numbers yourself.<br><span class="mute">With your figures, not ours.</span>',
       roi_sub: 'Every assumption is visible and adjustable. Only money that actually arrives goes into the ROI. Freed time is shown next to it and counted only if you choose to.',
       roi_presets: ['Conservative', 'Expected', 'Your numbers'], roi_presets_label: 'Assumptions',
