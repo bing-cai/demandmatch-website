@@ -526,17 +526,15 @@
   </section>
   </div>
 
-  <!-- INTRO: one minute from Bing (CEO): the proof, the problem and how DemandMatch solves it (intro.js). Filmed in English;
-       the German page plays the same film with German captions ({lang} in data-vtt picks intro.de.vtt or intro.en.vtt).
-       Source project: ~/bing_richard/13_DemandMatch_Intro_Video (Remotion). data-src-phone is the 4:5 cut for phones; intro.js also autoplays it once (muted) on the first visit.
-       Poster: assets/video/poster-{lang}(-4x5).webp, rendered from the same project (Poster.tsx); intro.js picks the language -->
+  <!-- INTRO: one minute per language (intro.js): Richard in German, Bing in English; the proof, the problem and how DemandMatch
+       solves it. {lang} in data-src / data-src-phone / data-vtt picks the film and captions of the page language. -->
   <section class="intro wrap" id="intro">
-    <div class="in-frame rv" data-src="assets/video/intro.en.v2.mp4" data-src-phone="assets/video/intro.en.4x5.v2.mp4" data-vtt="assets/video/intro.{lang}.vtt">
+    <div class="in-frame rv" data-src="assets/video/intro.{lang}.v2.mp4" data-src-phone="assets/video/intro.{lang}.4x5.v2.mp4" data-vtt="assets/video/intro.{lang}.vtt">
       <picture>
         <source media="(max-width: 720px)" srcset="assets/video/poster-de-4x5.webp" data-lang-src="assets/video/poster-{lang}-4x5.webp" width="864" height="1080">
         <img class="in-poster" src="assets/video/poster-de.webp" data-lang-src="assets/video/poster-{lang}.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
       </picture>
-      <span class="in-len">1:03</span>
+      <span class="in-len">1:11</span>
       <button class="in-play" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></i><span data-t="in_play">Video abspielen</span></button>
       <span class="in-soon" data-t="in_soon">Video folgt</span>
     </div>
@@ -778,7 +776,7 @@
 <script>window.SHARED_BASE = 'assets/';</script>
 <script src="assets/js/site.js?v=1d021f44"></script>
 <script src="assets/js/fitcheck.js?v=690865e3"></script>
-<script src="assets/js/intro.js?v=f3457f2e"></script><!-- the fit check request form behind every "Book a fit check" -->
+<script src="assets/js/intro.js?v=068db10f"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="assets/app/engine.js?v=8505b732"></script>
 <script src="assets/app/sample.js?v=45050d6c"></script>
 <script src="assets/app/gantt.js?v=104f4347"></script>

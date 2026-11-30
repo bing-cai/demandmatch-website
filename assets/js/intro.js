@@ -1,10 +1,11 @@
-/* #intro: Bing's one-minute film (English), with captions per page language. Source project: ~/bing_richard/13_DemandMatch_Intro_Video.
-   On .in-frame (src/index.html):
-     data-src="assets/video/intro.en.v2.mp4"             16:9, 1920x1080
-     data-src-phone="assets/video/intro.en.4x5.v2.mp4"   4:5, 1080x1350, for phones (the frame is 4:5 there)
+/* #intro: one film per page language: Bing in English (/en/), Richard in German (/). Captions in the film's language.
+   Source project: ~/bing_richard/13_DemandMatch_Intro_Video (compositions Intro-16x9 / Intro-4x5, Intro-de-16x9 / Intro-de-4x5).
+   On .in-frame (src/index.html), {lang} becomes de or en:
+     data-src="assets/video/intro.{lang}.v2.mp4"             16:9, 1920x1080
+     data-src-phone="assets/video/intro.{lang}.4x5.v2.mp4"   4:5, 1080x1350, for phones (the frame is 4:5 there)
+     data-vtt="assets/video/intro.{lang}.vtt"                captions
    When a film changes, give it a new name (v3 ...): the CDN caches 10 minutes, and an iPhone that gets byte ranges of
    two versions of one file refuses to play it. If the phone film fails, the player falls back to the 16:9 one.
-     data-vtt="assets/video/intro.{lang}.vtt"         captions; {lang} becomes de or en
    The poster is a title card per language (poster-{lang}.webp, -4x5 on phones). A tap anywhere on it plays with sound.
    AUTOPLAY ONCE: the first time a visitor scrolls the film into view it starts by itself, muted (the only way browsers allow
    it), with captions and a "Sound on" button that restarts it with sound. It counts as used only once it really plays
@@ -19,12 +20,16 @@
   const play = f.querySelector('.in-play');
   // the poster is a title card per language (poster-de / poster-en, 4:5 on phones)
   // (the headline lives in the image now, so the image carries it as alt text)
-  const ALT = { de: 'Video: So funktioniert DemandMatch. Bing Cai, CEO, in einer Minute über das Problem, die Lösung und die Ergebnisse.',
+  const ALT = { de: 'Video: So funktioniert DemandMatch. Richard von Waldow in einer Minute über das Problem, die Lösung und die Ergebnisse.',
                 en: 'Video: See how DemandMatch works. Bing Cai, CEO, in one minute on the problem, the fix and the results.' };
-  const poster = () => f.querySelectorAll('[data-lang-src]').forEach(el => {
-    el[el.tagName === 'SOURCE' ? 'srcset' : 'src'] = fill(el.dataset.langSrc);
-    if (el.tagName === 'IMG') el.alt = ALT[lang()];
-  });
+  const LEN = { de: '1:11', en: '1:04' }; // length of each film
+  const poster = () => {
+    f.querySelectorAll('[data-lang-src]').forEach(el => {
+      el[el.tagName === 'SOURCE' ? 'srcset' : 'src'] = fill(el.dataset.langSrc);
+      if (el.tagName === 'IMG') el.alt = ALT[lang()];
+    });
+    const len = f.querySelector('.in-len'); if (len) len.textContent = LEN[lang()];
+  };
   poster(); window.UI?.onLang?.(poster);
   if (!has) { play.disabled = true; return; }
 
@@ -38,8 +43,8 @@
   const make = muted => {
     stop();
     const vtt = fill(f.dataset.vtt);
-    // the film is in English: German captions on by default; muted, captions are on in both languages
-    const track = vtt ? `<track kind="captions" srclang="${lang()}" label="${lang() === 'de' ? 'Deutsch' : 'English'}" src="${vtt}"${lang() === 'de' || muted ? ' default' : ''}>` : '';
+    // captions in the film's own language: on while it plays muted, a tap away otherwise
+    const track = vtt ? `<track kind="captions" srclang="${lang()}" label="${lang() === 'de' ? 'Deutsch' : 'English'}" src="${vtt}"${muted ? ' default' : ''}>` : '';
     const phone = matchMedia('(max-width: 720px)').matches && f.dataset.srcPhone;
     f.insertAdjacentHTML('beforeend', `<video class="in-video" src="${fill(phone ? f.dataset.srcPhone : f.dataset.src)}" controls playsinline preload="auto"${muted ? ' muted autoplay' : ''}>${track}</video>`);
     f.classList.add('playing');
@@ -77,7 +82,7 @@
       try { localStorage.setItem(KEY, '1'); } catch (err) {}
       f.insertAdjacentHTML('beforeend', `<button class="in-unmute" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg></i><span>${SOUND[lang()]}</span></button>`);
       const btn = f.querySelector('.in-unmute');
-      const sound = () => { btn.remove(); endAuto(); const t = v.textTracks[0]; if (t && lang() !== 'de') t.mode = 'disabled'; };
+      const sound = () => { btn.remove(); endAuto(); const t = v.textTracks[0]; if (t) t.mode = 'disabled'; };
       btn.addEventListener('click', e => { e.stopPropagation(); v.muted = false; v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); sound(); });
       v.addEventListener('volumechange', () => { if (!v.muted && btn.isConnected) sound(); });
       // while it runs muted, it pauses when scrolled away (it does not start again by itself)
