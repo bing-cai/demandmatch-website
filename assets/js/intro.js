@@ -16,7 +16,7 @@
   if (!has) { play.disabled = true; return; }
   play.addEventListener('click', () => {
     const vtt = fill(f.dataset.vtt);
-    const track = vtt ? `<track kind="captions" srclang="${lang()}" label="${lang() === 'de' ? 'Deutsch' : 'English'}" src="${vtt}" default>` : '';
+    const track = vtt ? `<track kind="captions" srclang="${lang()}" label="${lang() === 'de' ? 'Deutsch' : 'English'}" src="${vtt}"${lang() === 'de' ? ' default' : ''}>` : ''; // the film is in English: German captions on by default, English ones a tap away
     f.querySelector('.in-video')?.remove();
     const phone = matchMedia('(max-width: 720px)').matches && f.dataset.srcPhone;
     f.insertAdjacentHTML('beforeend', `<video class="in-video" src="${fill(phone ? f.dataset.srcPhone : f.dataset.src)}" controls autoplay playsinline preload="auto">${track}</video>`);
