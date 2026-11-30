@@ -169,6 +169,16 @@ html .s-row { border-radius: 0; }
   html .rail a:hover::before { box-shadow: inset 0 0 0 2px var(--navy); }
   html .rail a.now:hover::before { box-shadow: 2px 2px 0 var(--bordeaux); }
   html .rail a:focus-visible { border-radius: 2px; }
+  /* quiet: pinned to the window's very edge, in a pale tint of the navy; pointing at it brings the full colour back */
+  html .rail { --rail-c: color-mix(in srgb, var(--navy) 40%, #fff); --rail-s: color-mix(in srgb, var(--bordeaux) 30%, #fff); left: 14px; }
+  html .rail::before { background: rgb(20 20 20 / .07); }
+  html .rail::after { background: var(--rail-c); }
+  html .rail a::before { box-shadow: inset 0 0 0 2px rgb(20 20 20 / .13); }
+  html .rail a.past::before { box-shadow: inset 0 0 0 2px var(--rail-c); }
+  html .rail a.now::before { background: var(--rail-c); box-shadow: 2px 2px 0 var(--rail-s); }
+  html .rail:hover { --rail-c: var(--navy); --rail-s: var(--bordeaux); }
+  html .rail:hover a:hover::before { box-shadow: inset 0 0 0 2px var(--navy); }
+  html .rail:hover a.now:hover::before { box-shadow: 2px 2px 0 var(--bordeaux); }
 }
 /* the header: a ruled line under it */
 html .top { border-bottom-color: color-mix(in srgb, var(--rule-ink) 16%, transparent); }
@@ -432,7 +442,7 @@ html.fc-open { overflow: hidden; }
    A 16:9 stage (white, ink edge, printed shadow) with a knife painting as the poster, a navy duration tab, a square
    racing-green play button and, until the film exists, a "coming soon" stamp. Beside it the heading, one line, the two
    faces and the fit check. Stacks on phones. */
-html .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(32px, 5vw, 72px);
+html .intro { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 72px);
   padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); }
 html .in-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: var(--edge); border-radius: 2px; box-shadow: var(--print); background: #fff; }
 html .in-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; mix-blend-mode: multiply; }
@@ -450,6 +460,21 @@ html .in-soon { position: absolute; right: 18px; bottom: 18px; padding: 8px 12px
 html .in-frame.has-video .in-soon { display: none; }
 html .in-video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
 html .in-frame.playing :is(.in-poster, .in-play, .in-len) { visibility: hidden; }
+/* the poster is a rendered title card (Bing in the label, the headline on the left); the play button is a labelled freight
+   button in the empty slot under the headline, and the whole frame plays on click */
+html .in-frame .in-poster { object-position: 50% 50%; mix-blend-mode: normal; transition: transform 600ms cubic-bezier(.16, 1, .3, 1); }
+html .in-frame.has-video:not(.playing) { cursor: pointer; }
+html .in-frame .in-play { left: 6.25%; top: 64%; transform: none; width: auto; aspect-ratio: auto; height: clamp(46px, 4.6vw, 60px); display: inline-flex; align-items: center;
+  gap: 0; padding: 0; background: #fff; color: var(--ink); font: 400 clamp(12px, 1.1vw, 15px)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+html .in-frame .in-play i { display: grid; place-items: center; height: 100%; aspect-ratio: 1; background: var(--racing); color: #fff; border-right: var(--edge); }
+html .in-frame .in-play svg { width: 40%; height: 40%; margin-left: 8%; }
+html .in-frame .in-play span { padding: 0 1.2em; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  html .in-frame.has-video:not(.playing):hover .in-poster { transform: scale(1.012); }
+  html .in-frame.has-video:not(.playing):hover .in-play { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+}
+html .in-frame .in-play:not(:disabled):active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
+@media (prefers-reduced-motion: reduce) { html .in-frame .in-poster { transition: none; } html .in-frame.has-video:not(.playing):hover .in-poster { transform: none; } }
 html .in-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; font: 400 12px/1 var(--mono); letter-spacing: .08em; color: var(--racing); }
 html .in-tag i { width: 9px; height: 9px; background: currentColor; }
 html .in-copy .h2 { margin: 0; max-width: none; font-size: clamp(34px, 3.5vw, 50px); }
@@ -467,8 +492,8 @@ html .in-who span { margin-left: 14px; }
   html .in-frame { order: 4; aspect-ratio: 4 / 5; }
   /* until the 4:5 cut exists the landscape film plays in a landscape frame, not letterboxed in the tall one */
   html .in-frame.playing[data-src-phone=""] { aspect-ratio: 16 / 9; }
-  html .in-poster { object-position: 18% 50%; }
   html .in-play { left: 70%; top: 30%; }
+  html .in-frame .in-play { left: 7.4%; top: 52%; height: 56px; } html .in-frame .in-play span { display: none; } html .in-frame .in-play i { border-right: 0; }
   html .in-who { order: 5; margin-top: 30px; } html .intro > .in-copy > .btn, html .in-copy .btn { order: 6; justify-self: start; }
 }
 

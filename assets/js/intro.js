@@ -13,6 +13,17 @@
   const has = !!f.dataset.src;
   f.classList.toggle('has-video', has);
   const play = f.querySelector('.in-play');
+  // the poster is a title card per language (poster-de / poster-en, 4:5 on phones)
+  // (the headline lives in the image now, so the image carries it as alt text)
+  const ALT = { de: 'Video: So funktioniert DemandMatch. Bing Cai, CEO, in einer Minute über das Problem, die Lösung und die Ergebnisse.',
+                en: 'Video: See how DemandMatch works. Bing Cai, CEO, in one minute on the problem, the fix and the results.' };
+  const poster = () => f.querySelectorAll('[data-lang-src]').forEach(el => {
+    el[el.tagName === 'SOURCE' ? 'srcset' : 'src'] = fill(el.dataset.langSrc);
+    if (el.tagName === 'IMG') el.alt = ALT[lang()];
+  });
+  poster(); window.UI?.onLang?.(poster);
+  // a click anywhere on the poster plays, not only on the button
+  f.addEventListener('click', e => { if (f.classList.contains('has-video') && !f.classList.contains('playing') && !e.target.closest('.in-play, video')) play.click(); });
   if (!has) { play.disabled = true; return; }
   play.addEventListener('click', () => {
     const vtt = fill(f.dataset.vtt);
