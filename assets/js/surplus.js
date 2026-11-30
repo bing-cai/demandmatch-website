@@ -30,16 +30,26 @@
   // data-art="none": the painting is not behind the board; the lot stands on its own and the lines leave the lot card
   const free = img.dataset.art === 'none';
   const sail = !!img.closest('.sail');
-  // sail: the container itself, in painting pixels (left top right bottom), framed as "your stock"
-  const BOX = (img.dataset.box || '').split(' ').map(Number);
+  // sail: the container itself, in painting pixels (left top right bottom), framed as "your stock". Phones and tablets show
+  // another painting (the warehouse, a <source> in the picture) with its own size and box: data-art-phone, data-box-phone
+  const nums = s => (s || '').split(' ').map(Number);
+  let BOX = nums(img.dataset.box);
   function placeMark() {
     const [x1, y1] = fromArt([BOX[0], BOX[1]]), [x2, y2] = fromArt([BOX[2], BOX[3]]), f = n => n.toFixed(1);
-    lot.style.transform = `translate3d(${f(x1)}px, ${f(y1)}px, 0)`;
+    // important: the reduced-motion rule in site.css sets transform: none !important on .sp-lot, which would drop the frame at 0 0
+    lot.style.setProperty('transform', `translate3d(${f(x1)}px, ${f(y1)}px, 0)`, 'important');
     lot.style.width = `${f(x2 - x1)}px`; lot.style.height = `${f(y2 - y1)}px`;
     board.classList.add('anchored');
   }
   const [aw, ah, ox, oy, tx0, ty0] = (free ? '1536 1024 472 648 452 692' : img.dataset.art || '1536 1024 472 648 452 692').split(' ').map(Number);
   const ART = { w: aw, h: ah, out: [ox, oy], tie: [tx0, ty0] };
+  const phoneArt = sail && img.dataset.artPhone ? nums(img.dataset.artPhone) : null;
+  function pickArt() {
+    if (!phoneArt) return;
+    const ph = !wide.matches;
+    [ART.w, ART.h] = ph ? phoneArt : [aw, ah];
+    BOX = nums(ph ? img.dataset.boxPhone : img.dataset.box);
+  }
   // map a painting pixel to board coordinates, from where the image really is (object-fit: cover, its object-position in %)
   function fromArt([ax, ay]) {
     const r = img.getBoundingClientRect(), b = board.getBoundingClientRect(), fit = getComputedStyle(img).objectFit === 'contain' ? Math.min : Math.max, k = fit(r.width / ART.w, r.height / ART.h);
@@ -59,33 +69,37 @@
     board.classList.add('anchored');
   }
 
-  // phones: the board sits under the ship, so the lines drop from the bottom of the container to the card's top left,
-  // run down the card's left edge side by side and turn into each customer's number tile; the containers ride them
+  // phones: the warehouse, the red pallet framed as "your stock", and the customers who fit as three labels side by side
+  // under it (hero.css). One line fans out from under the pallet to the top of each label, in the customer's colour (the
+  // maybe dashed), small containers riding it. The left out are not shown here; the count sits under the labels.
+  const LAND = 1500, STEP = 260; // phones: each line lands on its customer at LAND + k * STEP ms after play (hero.css agrees)
   function drawNarrow() {
     svg.setAttribute('viewBox', `0 0 ${board.clientWidth} ${board.clientHeight}`);
-    const f = n => n.toFixed(1), [b1x, , b2x, b2y] = [...fromArt([BOX[0], BOX[1]]), ...fromArt([BOX[2], BOX[3]])];
-    const x0 = (b1x + b2x) / 2 + 10, y0 = b2y + 4, [lx, ly] = pos(list), top = ly + 2;
-    let html = `<circle class="src-ring" cx="${f(x0)}" cy="${f(y0)}" r="5"/>`, c = 0;
-    const fits = [...list.querySelectorAll('.sp-row:not(.no)')];
-    // the first customer's line runs innermost, so each line turns off without crossing the others
-    fits.forEach(li => {
-      const i = +getComputedStyle(li).getPropertyValue('--i'), pin = li.querySelector('.sp-pin'), [px, py0] = pos(pin);
-      const sx = lx + 9 + (fits.length - 1 - c) * 4, py = py0 + pin.offsetHeight / 2, r = 7, col = getComputedStyle(li).getPropertyValue('--c');
-      const k = li.classList.contains('maybe') ? 'maybe' : 'fit', n = k === 'fit' ? 3 : 2;
-      const d = `M${f(x0)} ${f(y0)} C${f(x0)} ${f(y0 + (top - y0) * .7)} ${f(sx)} ${f(top - (top - y0) * .35)} ${f(sx)} ${f(top + 6)} L${f(sx)} ${f(py - r)} Q${f(sx)} ${f(py)} ${f(sx + r)} ${f(py)} L${f(px - 1)} ${f(py)}`;
-      html += `<path class="ln ${k}" d="${d}" pathLength="1" style="--i:${i}; stroke: ${col}"/>`;
-      if (!reduced) for (let j = 0; j < n; j++) html += `<rect class="pel box" x="-5" y="-3" width="10" height="6" rx="1" style="offset-path: path('${d}'); fill: ${col}; --j:${j}; --n:${n}; --i:${i}"/>`;
-      c++;
+    const f = n => n.toFixed(1), [b1x] = fromArt([BOX[0], BOX[1]]), [b2x, b2y] = fromArt([BOX[2], BOX[3]]);
+    const fits = [...list.querySelectorAll('.sp-row:not(.no)')], xc = (b1x + b2x) / 2, y0 = b2y + 7; // y0: just under the frame
+    let html = '';
+    fits.forEach((li, c) => {
+      const i = +getComputedStyle(li).getPropertyValue('--i'), col = getComputedStyle(li).getPropertyValue('--c'), k = li.classList.contains('maybe') ? 'maybe' : 'fit';
+      const [lx, ly] = pos(li), x0 = xc + (c - (fits.length - 1) / 2) * 7, x1 = lx + li.offsetWidth / 2, y1 = ly - 2, my = (y0 + y1) / 2;
+      const d = `M${f(x0)} ${f(y0)} C${f(x0)} ${f(my + 12)} ${f(x1)} ${f(my - 12)} ${f(x1)} ${f(y1)}`;
+      li.style.setProperty('--k', c); li.style.setProperty('--at', `${LAND + c * STEP}ms`); li.dataset.k = c;
+      html += `<path class="ln ${k}" data-k="${c}" d="${d}" pathLength="1" style="--i:${i}; --k:${c}; stroke: ${col}"/>`;
+      // the maybe reads dashed: white gaps laid over its line once it is drawn
+      if (k === 'maybe') html += `<path class="gaps" data-k="${c}" d="${d}" style="--k:${c}"/>`;
+      if (!reduced) for (let j = 0; j < (k === 'fit' ? 3 : 2); j++) html += `<rect class="pel box" data-k="${c}" x="-5" y="-3" width="10" height="6" rx="1" style="offset-path: path('${d}'); offset-rotate: 0deg; fill: ${col}; --j:${j}; --n:${k === 'fit' ? 3 : 2}; --i:${i}"/>`;
     });
     svg.innerHTML = html;
+    focus(board.dataset.focus ?? null);
     board.classList.add('anchored');
   }
 
   function draw() {
+    pickArt();
     lot.style.transform = '';
     if (sail) placeMark();
     if (!wide.matches) { if (sail) drawNarrow(); else { svg.innerHTML = ''; if (!sail) placeNarrow(); } return; }
     lot.style.marginTop = lot.style.marginLeft = '';
+    list.querySelectorAll('.sp-row').forEach(li => li.style.removeProperty('--at'));
     svg.setAttribute('viewBox', `0 0 ${board.clientWidth} ${board.clientHeight}`);
     const f = n => n.toFixed(1);
     let html = '', x0, y0;
@@ -129,29 +143,76 @@
   let tm, lastW = innerWidth; addEventListener('resize', () => { if (!wide.matches && innerWidth === lastW) return; lastW = innerWidth; clearTimeout(tm); tm = setTimeout(draw, 120); });
   wide.addEventListener('change', draw);
   document.fonts?.ready.then(draw);
-  if (!img.complete) img.addEventListener('load', draw, { once: true });
+  // also when the picture swaps painting (crossing the phone/desktop width loads the other one)
+  img.addEventListener('load', draw);
 
   // the ship sails in first (hero.css); the lines are measured and drawn once it has arrived
   const arrived = new Promise(res => {
     if (reduced || !img.closest('.sail')) return res();
-    const done = () => { draw(); res(); };
+    let fin = false; const done = () => { if (fin) return; fin = true; draw(); res(); };
     img.addEventListener('transitionend', e => { if (e.propertyName === 'transform') done(); }, { once: true });
+    // the sail may already be over before this listener exists (fast load): go as soon as nothing runs. Phones go when the
+    // ship is within 3px of its place (the ease has a long tail); the redraw at transitionend settles the last pixels
+    img.addEventListener('transitionend', e => { if (e.propertyName === 'transform' && fin) draw(); });
+    const poll = setInterval(() => { if (fin) return clearInterval(poll); if (img.closest('.ready') && img.complete && (!img.getAnimations().length || (!wide.matches && Math.abs(new DOMMatrix(getComputedStyle(img).transform).m41) < 3))) { clearInterval(poll); done(); } }, 150);
     setTimeout(done, 3200);
   });
+  // play: the lines draw, each customer is found as its line lands, the count goes up. Phones: the small containers start
+  // riding the lines once they are drawn (.flow)
+  let timers = [];
+  function play() {
+    if (board.classList.contains('play')) return;
+    board.classList.add('play');
+    if (!wide.matches) timers.push(setTimeout(() => board.classList.add('flow'), reduced ? 0 : LAND + 200));
+    const el = list.querySelector('[data-count]'); if (!el) return;
+    [...list.querySelectorAll('.sp-row:not(.no)')].forEach((li, n) => {
+      const i = +getComputedStyle(li).getPropertyValue('--i');
+      const at = parseFloat(li.style.getPropertyValue('--at'));
+      timers.push(setTimeout(() => { el.textContent = n + 1; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }, reduced ? 0 : Number.isNaN(at) ? 1150 + i * 170 : at));
+    });
+  }
+  // phones: tap the framed stock to play it again
+  function replay() {
+    timers.forEach(clearTimeout); timers = []; focus(null);
+    board.classList.remove('play', 'flow');
+    const el = list.querySelector('[data-count]'); if (el) el.textContent = 0;
+    void board.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(play));
+  }
   // play once when well in view; pellets run only while the board is visible
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) arrived.then(() => {
-      if (board.classList.contains('play')) return;
-      board.classList.add('play');
-      // the count goes up as each line reaches its customer
-      const el = list.querySelector('[data-count]'); if (!el) return;
-      [...list.querySelectorAll('.sp-row:not(.no)')].forEach((li, n) => {
-        const i = +getComputedStyle(li).getPropertyValue('--i');
-        setTimeout(() => { el.textContent = n + 1; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }, reduced ? 0 : 1150 + i * 170);
-      });
-    });
+    if (e.isIntersecting) arrived.then(play);
     board.classList.toggle('run', e.isIntersecting);
   }, { threshold: .2 }).observe(board);
+
+  // phones: tap a customer to follow its line (its line and containers to the front, the others step back); tap it again,
+  // or anywhere else, to let go
+  function focus(k) {
+    const on = k !== null && k !== undefined && k !== '';
+    board.classList.toggle('focus', on);
+    if (on) board.dataset.focus = k; else delete board.dataset.focus;
+    board.querySelectorAll('[data-k]').forEach(n => {
+      const me = on && n.dataset.k === String(k);
+      n.classList.toggle('on', me);
+      if (n.matches('.sp-row')) n.setAttribute('aria-pressed', me);
+    });
+  }
+  const de = () => document.documentElement.lang === 'de';
+  function wire() {
+    const ph = !wide.matches && sail;
+    list.querySelectorAll('.sp-row:not(.no)').forEach(li => {
+      if (ph) { li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-pressed', li.classList.contains('on')); }
+      else { li.removeAttribute('tabindex'); li.removeAttribute('role'); li.removeAttribute('aria-pressed'); }
+    });
+    if (ph) { lot.tabIndex = 0; lot.setAttribute('role', 'button'); lot.setAttribute('aria-label', de() ? 'Animation erneut abspielen' : 'Play the animation again'); list.dataset.hint = de() ? 'Kunden antippen' : 'Tap a customer'; }
+    else { lot.removeAttribute('tabindex'); lot.removeAttribute('role'); lot.removeAttribute('aria-label'); delete list.dataset.hint; if (board.classList.contains('focus')) focus(null); }
+  }
+  const pick = li => { if (wide.matches || !li) return; focus(board.dataset.focus === li.dataset.k ? null : li.dataset.k); };
+  list.addEventListener('click', e => pick(e.target.closest('.sp-row:not(.no)')));
+  list.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const li = e.target.closest('.sp-row:not(.no)'); if (li) { e.preventDefault(); pick(li); } } });
+  lot.addEventListener('click', () => { if (!wide.matches) replay(); });
+  lot.addEventListener('keydown', e => { if (!wide.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); replay(); } });
+  document.addEventListener('click', e => { if (board.classList.contains('focus') && !e.target.closest('.sp-row')) focus(null); });
+  new MutationObserver(wire).observe(list, { childList: true }); wire(); wide.addEventListener('change', wire);
 
   // "See it in the product": open the push screen with this very stock
   document.querySelector('[data-open-push]')?.addEventListener('click', e => {
