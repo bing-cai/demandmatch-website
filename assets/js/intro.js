@@ -1,10 +1,10 @@
 /* #intro: one film per page language: Bing in English (/en/), Richard in German (/). Captions in the film's language.
    Source project: ~/bing_richard/13_DemandMatch_Intro_Video (compositions Intro-16x9 / Intro-4x5, Intro-de-16x9 / Intro-de-4x5).
    On .in-frame (src/index.html), {lang} becomes de or en:
-     data-src="assets/video/intro.{lang}.v2.mp4"             16:9, 1920x1080
-     data-src-phone="assets/video/intro.{lang}.4x5.v2.mp4"   4:5, 1080x1350, for phones (the frame is 4:5 there)
+     data-src="assets/video/intro.{lang}.v4.mp4"             16:9, 1920x1080
+     data-src-phone="assets/video/intro.{lang}.4x5.v4.mp4"   4:5, 1080x1350, for phones (the frame is 4:5 there)
      data-vtt="assets/video/intro.{lang}.vtt"                captions
-   When a film changes, give it a new name (v3 ...): the CDN caches 10 minutes, and an iPhone that gets byte ranges of
+   When a film changes, give it a new name (v4 ...): the CDN caches 10 minutes, and an iPhone that gets byte ranges of
    two versions of one file refuses to play it. If the phone film fails, the player falls back to the 16:9 one.
    The poster is a title card per language (poster-{lang}.webp, -4x5 on phones). A tap anywhere on it plays with sound.
    AUTOPLAY ONCE: the first time a visitor scrolls the film into view it starts by itself, muted (the only way browsers allow
@@ -22,7 +22,7 @@
   // (the headline lives in the image now, so the image carries it as alt text)
   const ALT = { de: 'Video: So funktioniert DemandMatch. Richard von Waldow in einer Minute über das Problem, die Lösung und die Ergebnisse.',
                 en: 'Video: See how DemandMatch works. Bing Cai, CEO, in one minute on the problem, the fix and the results.' };
-  const LEN = { de: '1:11', en: '1:04' }; // length of each film
+  const LEN = { de: '1:19', en: '1:04' }; // length of each film
   const poster = () => {
     f.querySelectorAll('[data-lang-src]').forEach(el => {
       el[el.tagName === 'SOURCE' ? 'srcset' : 'src'] = fill(el.dataset.langSrc);
