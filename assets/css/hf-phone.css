@@ -110,12 +110,16 @@
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   html body #board .bd-done { position: relative; z-index: 1; margin: 12px 0 0; }
   /* the target: how far it is sits on the goal's own line, the bar under both */
-  /* (it moves under the goal, at the right, when the two do not fit one line, as in German) */
-  html body #board .bd-goal-c > div[aria-live] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
-  html body #board .bd-goal-c .bd-goal { flex: none; }
-  html body #board .bd-goal-c .bd-progl { display: block; margin: 0 0 0 auto; text-align: right; white-space: nowrap; }
+  /* (the goal on its own line; under it the bar, with how far it is at its right end) */
+  html body #board .bd-goal-c > div[aria-live] { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+  html body #board .bd-goal-c .bd-goal { flex: 1 0 100%; }
+  html body #board .bd-goal-c .bd-prog { flex: 1 1 0; min-width: 0; margin-top: 8px; }
+  html body #board .bd-goal-c .bd-progl { display: block; flex: none; margin: 8px 0 0; line-height: 1; white-space: nowrap; }
   html body #board .bd-goal-c .bd-progl span + span { display: none; }
-  html body #board .bd-goal-c .bd-prog { order: 3; flex: 1 0 100%; }
+  /* done today: a long total ("74.000 € weniger im Bestand gebunden") wraps in its own column, never over the label */
+  html body #board .bd-done { grid-template-columns: auto minmax(0, 1fr); }
+  html body #board .bd-done .bd-k { white-space: nowrap; }
+  html body #board .bd-done .bd-total { white-space: normal; text-wrap: balance; line-height: 1.15; }
   html body #board .bd-seg button { min-height: 40px; }
 
   /* the net: one SVG over the cascade, under the cards */
