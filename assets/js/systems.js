@@ -174,9 +174,12 @@
   // the heading becomes "One system for everything", and the one screen opens. Swipe up and it all comes apart again.
   // The chapter is two screens tall with its stage held (feed.css); the scroll is the clock, followed by a slow spring
   // so one swipe plays over about a second and a half; the merge on the screen is a short authored sequence in time.
-  // the main page runs it too on phones (Richard 2026-12-03: "like the sales page"): its #systems carries data-run
+  // the main page runs it too on phones (Richard 2026-12-03: "like the sales page"): its #systems carries data-run.
+  // Computers, sales page only (Richard 2026-12-03: "do it just like the phone version"): the same run where the page
+  // snaps screen by screen (desk-run.css); in between (tablets, short windows) the OFF / ON switch stays
   const RUNS = SALES || host.hasAttribute('data-run');
-  function RUN() { return RUNS && !reduced && matchMedia('(max-width: 760px)').matches; }
+  const DESK = '(min-width: 1100px) and (min-height: 620px)';
+  function RUN() { return RUNS && !reduced && (matchMedia('(max-width: 760px)').matches || (SALES && matchMedia(DESK).matches)); }
   // every system that feeds it: communication, documents, records
   const KEYS = ['outlook', 'whatsapp', 'teams', 'phone', 'mail', 'gmail', 'slack', 'zoom', 'excel', 'word', 'pdf', 'ppt', 'sap', 'salesforce', 'hubspot', 'dynamics', 'netsuite', 'oracle'];
   const EXTRA = { gmail: '#ea4335', slack: '#4a154b', zoom: '#2d8cff', hubspot: '#ff7a59' };
@@ -184,41 +187,70 @@
   const NK = KEYS.length;
   // where each system lands on the screen, in the screen's own 1280 × 800 units: a ring around the middle
   const SPOT = i => { const a = -Math.PI / 2 + (i / NK) * Math.PI * 2; return [640 + Math.cos(a) * 400, 400 + Math.sin(a) * 255]; };
+  // the names a computer shows when a system is pointed at
+  const NAMES = { outlook: 'Outlook', whatsapp: 'WhatsApp', teams: 'Teams', phone: L('Phone', 'Telefon'), mail: 'Mail', gmail: 'Gmail', slack: 'Slack', zoom: 'Zoom', excel: 'Excel', word: 'Word', pdf: 'PDF',
+    ppt: 'PowerPoint', sap: 'SAP', salesforce: 'Salesforce', hubspot: 'HubSpot', dynamics: 'Dynamics', netsuite: 'NetSuite', oracle: 'Oracle' };
+  // its paint, by kind: communication navy, work green, records Bordeaux (the main page's three groups)
+  const PAINT = i => (i < 8 ? 'navy' : i < 12 ? 'racing' : 'bordeaux');
+  // computers: more of today's interruptions pop up on the screen than on a phone
+  const MORE = () => [['sap', 'SAP', L('Stock below minimum: PA66', 'Bestand unter Minimum: PA66')], ['excel', 'Allokation_v3.xlsx', L('Changed by Sven Martens', 'Geändert von Sven Martens')],
+    ['mail', 'Katrin Vogt', L('Re: GWIT 775 °C?', 'AW: GWIT 775 °C?')]];
   let R = null;
   function mountRun() {
     if (!RUNS) return;
     const wrap = host.querySelector(':scope > .wrap'), title = host.querySelector('.sy-title'), canvas = host.querySelector('.sy-canvas'), lid = host.querySelector('.sy-lid');
     if (!wrap || !title || !canvas || !lid) return;
-    host.querySelectorAll('.sy-orbit, .sy-hl, .sy-one, .sy-count, .sy-out').forEach(n => n.remove());
-    // the heading of the run: today, then one system (the page's h2 stays for every other size)
-    title.insertAdjacentHTML('afterbegin', `<h2 class="h2 sy-hl"><span class="sy-hl-off">${L('Your sales team loses time between many systems.', 'Ihr Vertrieb verliert Zeit zwischen vielen Systemen.')}</span><span class="sy-hl-on">${L('One system for everything.', 'Ein System für alles.')}</span></h2>`);
+    host.querySelectorAll('.sy-orbit, .sy-hl, .sy-one, .sy-count, .sy-out, .sy-lines, .sy-ping.more').forEach(n => n.remove());
+    // the heading of the run: today, then one system (the page's h2 stays for every other size). Computers end on
+    // "One system for all." in both languages (Richard 2026-12-03: "auch auf Englisch in der deutschen Version")
+    title.insertAdjacentHTML('afterbegin', `<h2 class="h2 sy-hl"><span class="sy-hl-off">${L('Your sales team loses time between many systems.', 'Ihr Vertrieb verliert Zeit zwischen vielen Systemen.')}</span><span class="sy-hl-on">${SALES ? `<i class="sy-m">${L('One system for everything.', 'Ein System für alles.')}</i><i class="sy-d" lang="en">One system for all.</i>` : L('One system for everything.', 'Ein System für alles.')}</span></h2>`);
     // on the screen: the systems in a ring merge into DemandMatch
     canvas.insertAdjacentHTML('beforeend', `<div class="sy-one" aria-hidden="true">${KEYS.map((k, i) => { const [x, y] = SPOT(i); return `<span class="sy-mini" style="--x:${x}px;--y:${y}px;--i:${i}">${icon(k)}</span>`; }).join('')}
-      <div class="sy-one-c"><span class="sy-one-logo">${mask('demandmatch', 'var(--app)')}</span><b>${L('All systems in one.', 'Alle Systeme vereint.')}</b></div></div>`);
+      <div class="sy-one-c"><span class="sy-one-logo">${mask('demandmatch', 'var(--app)')}</span><b>${SALES ? `<i class="sy-m">${L('All systems in one.', 'Alle Systeme vereint.')}</i><i class="sy-d">DemandMatch</i>` : L('All systems in one.', 'Alle Systeme vereint.')}</b></div></div>`);
     lid.insertAdjacentHTML('beforeend', `<p class="sy-count" aria-hidden="true"><b>0</b> ${L('requests checked', 'Anfragen geprüft')}</p>`);
     // what came out of it, one after the other under the laptop (Richard: "3 offers sent, 4 price scales, 10 data sheets")
-    host.querySelector('.sy-out')?.remove();
     host.querySelector('.sy-lap').insertAdjacentHTML('beforeend', `<ul class="sy-out" aria-hidden="true">${[['3', L('offers sent', 'Angebote verschickt'), 'navy'], ['4', L('price scales sent', 'Preisstaffeln verschickt'), 'racing'], ['10', L('data sheets sent', 'Datenblätter verschickt'), 'bordeaux']]
       .map(([n, t, c], i) => `<li style="--c:var(--${c});--i:${i}"><b>${n}</b>${t}</li>`).join('')}</ul>`);
+    // computers: three more notifications, so the desktop keeps popping
+    if (SALES) host.querySelector('.sy-pings')?.insertAdjacentHTML('beforeend', MORE().map(([k, n, m], i) => `<div class="sy-ping more" style="--i:${i + 3}">${`<span class="sy-sic">${art(k)}</span>`}<span><b>${n}</b>${m}</span><time>${L('now', 'jetzt')}</time></div>`).join(''));
     const orbit = document.createElement('div'); orbit.className = 'sy-orbit'; orbit.setAttribute('aria-hidden', 'true');
-    orbit.innerHTML = KEYS.map(k => `<span class="sy-fly">${icon(k)}</span>`).join(''); wrap.append(orbit);
+    orbit.innerHTML = KEYS.map((k, i) => `<span class="sy-fly" data-n="${NAMES[k] || k}" style="--c:var(--${PAINT(i)})">${icon(k)}</span>`).join(''); wrap.append(orbit);
+    // computers: a line from every system into the laptop, under the laptop so it ends at its edge
+    const lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); lines.setAttribute('class', 'sy-lines'); lines.setAttribute('aria-hidden', 'true');
+    lines.innerHTML = KEYS.map((k, i) => `<path style="--c:var(--${PAINT(i)})"/>`).join(''); if (SALES) wrap.prepend(lines);
     if (!host.querySelector('.sy-run-snap')) host.insertAdjacentHTML('beforeend', '<i class="sy-run-snap" aria-hidden="true"></i>');
-    // one direction for all, so no two systems cross and each stays readable; the mess is in the wobble and tilt
-    const tiles = [...orbit.children].map((el, i) => ({ el, a0: (i / NK) * Math.PI * 2, r: i % 2 ? 1 : .8, wob: .05 + (i % 3) * .03, bob: 4 + (i % 4) * 2, ph: i * 1.7,
+    // one direction for all, so no two systems cross and each stays readable; the mess is in the wobble and tilt (phones)
+    const tiles = [...orbit.querySelectorAll('.sy-fly')].map((el, i) => ({ el, line: lines.children[i], a0: (i / NK) * Math.PI * 2, r: i % 2 ? 1 : .8, wob: .05 + (i % 3) * .03, bob: 4 + (i % 4) * 2, ph: i * 1.7,
       delay: ((i * 7) % NK) / NK }));
-    R = { orbit, tiles, cnt: lid.querySelector('.sy-count b'), badge: lid.querySelector('.sy-count'), ps: -1, v: 0, last: 0, raf: 0, geo: null, tOn: 0, n: -1 };
+    // computers: point at a system (or click it) and its line lights up, its name shows
+    const hot = (i, v) => { const o = tiles[i]; if (!o) return; o.el.classList.toggle('hot', v); o.line.classList.toggle('hot', v); };
+    tiles.forEach((o, i) => { o.el.addEventListener('pointerenter', () => hot(i, true)); o.el.addEventListener('pointerleave', () => { if (R.pin !== i) hot(i, false); });
+      o.el.addEventListener('click', () => { if (R.pin != null) hot(R.pin, false); R.pin = R.pin === i ? null : i; if (R.pin != null) hot(i, true); }); });
+    R = { orbit, tiles, lines, wins: [...canvas.querySelectorAll('.sy-desk .sy-w')], z: 10, wi: 0, tw0: 0, pin: null, cnt: lid.querySelector('.sy-count b'), badge: lid.querySelector('.sy-count'), ps: -1, v: 0, last: 0, raf: 0, geo: null, tOn: 0, n: -1 };
     host.classList.toggle('sy-run', RUN());
   }
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const inout = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const outc = x => 1 - Math.pow(1 - x, 3);
+  const sq = (c, k) => Math.sign(c) * Math.pow(Math.abs(c), k); // a squircle: the ring keeps clear of the laptop's corners
   function geometry() {
     const wrap = R.orbit.parentElement, w = wrap.getBoundingClientRect(), sc = host.querySelector('.sy-screen').getBoundingClientRect(), hd = host.querySelector('.sy-head2').getBoundingClientRect();
     const ld = host.querySelector('.sy-lid').getBoundingClientRect(), dk = host.querySelector('.sy-deck').getBoundingClientRect();
     const bar = parseFloat(getComputedStyle(wrap).paddingBottom) || 0;
-    R.geo = { W: w.width, cx: sc.left - w.left + sc.width / 2, cy: sc.top - w.top + sc.height / 2, sx: sc.left - w.left, sy: sc.top - w.top, k: sc.width / 1280, sh: sc.height,
-      top: hd.bottom - w.top, bottom: w.height - bar, L: Math.min(ld.left, dk.left) - w.left, R: Math.max(ld.right, dk.right) - w.left, T: ld.top - w.top, B: dk.bottom - w.top };
+    R.geo = { W: w.width, H: w.height, cx: sc.left - w.left + sc.width / 2, cy: sc.top - w.top + sc.height / 2, sx: sc.left - w.left, sy: sc.top - w.top, k: sc.width / 1280, sh: sc.height,
+      top: hd.bottom - w.top, bottom: w.height - bar, L: Math.min(ld.left, dk.left) - w.left, R: Math.max(ld.right, dk.right) - w.left, T: ld.top - w.top, B: dk.bottom - w.top,
+      tw: R.tiles[0]?.el.offsetWidth || 44, desk: SALES && matchMedia(DESK).matches };
+    R.lines.setAttribute('viewBox', `0 0 ${w.width} ${w.height}`);
+    // computers: the ring round the laptop, sampled at equal steps along its length so the systems keep equal gaps
+    const g = R.geo; if (!g.desk) return;
+    const tw = g.tw, lcx = (g.L + g.R) / 2, lcy = (g.T + g.B) / 2, rx = (g.R - g.L) / 2 + tw * .95 + 26, ry = Math.min((g.B - g.T) / 2 + tw * .8 + 18, lcy - g.top - tw * .55, g.bottom - lcy - tw * .55);
+    const raw = Array.from({ length: 721 }, (_, j) => { const a = -Math.PI / 2 + j / 720 * Math.PI * 2; return [lcx + sq(Math.cos(a), .55) * rx, lcy + sq(Math.sin(a), .55) * ry]; });
+    const acc = [0]; for (let j = 1; j < raw.length; j++) acc.push(acc[j - 1] + Math.hypot(raw[j][0] - raw[j - 1][0], raw[j][1] - raw[j - 1][1]));
+    const len = acc[acc.length - 1], ring = []; let j = 0;
+    for (let m = 0; m < 360; m++) { const d = m / 360 * len; while (acc[j + 1] < d) j++; const f = (d - acc[j]) / (acc[j + 1] - acc[j] || 1); ring.push([raw[j][0] + (raw[j + 1][0] - raw[j][0]) * f, raw[j][1] + (raw[j + 1][1] - raw[j][1]) * f]); }
+    g.ring = ring;
   }
+  const along = (ring, u) => { const n = ring.length, x = ((u % 1) + 1) % 1 * n, k = Math.floor(x), f = x - k, a = ring[k], b = ring[(k + 1) % n]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
   function frame(now) {
     R.raf = 0; if (!RUN() || !host.classList.contains('sy-vis')) { R.last = 0; return; }
     const dt = R.last ? Math.min(.05, (now - R.last) / 1000) : 1 / 60; R.last = now;
@@ -230,17 +262,28 @@
     // the count runs once the merge has made way for the screen
     const n = on ? Math.round(128 * outc(clamp((now - R.tOn - 2700) / 1100))) : 0;
     if (n !== R.n) { R.n = n; if (n) R.cnt.textContent = n; R.badge.classList.toggle('on', n > 0); }
-    const rx = g.W * .41, up = Math.max(40, g.cy - g.top - 34), down = Math.max(40, g.bottom - 34 - g.cy), ry = g.sh / 2 + 150, s0 = 84 * g.k / 44;
+    const desk = g.desk, tw = g.tw || 44, s0 = 84 * g.k / tw;
+    // computers, today: the windows on the screen take turns in front, as on a busy morning
+    if (desk && !on && R.wins.length && now - R.tw0 > 1500) { R.tw0 = now; const w = R.wins[R.wi++ % R.wins.length]; w.style.zIndex = ++R.z; w.classList.remove('sy-up'); void w.offsetWidth; w.classList.add('sy-up'); }
+    // phones: a wide, loose swirl. Computers: one calm, even ring round the laptop, no wobble, no tilt (Richard: "it looks cheap")
+    const rx = g.W * .41, up = Math.max(40, g.cy - g.top - tw * .78), down = Math.max(40, g.bottom - tw * .78 - g.cy), ry = g.sh / 2 + 150;
     NK && R.tiles.forEach((o, i) => {
-      const a = o.a0 + t * .2, sy = Math.sin(a), wob = 1 + Math.sin(t * .9 + o.ph) * o.wob;
-      const ox = g.cx + Math.cos(a) * rx * o.r * wob, oy = g.cy + sy * Math.min(ry, sy < 0 ? up : down) * o.r * wob + Math.sin(t * 1.3 + o.ph) * o.bob;
-      const e = inout(clamp((ps - .06 - o.delay * .25) / .28));
+      let ox, oy, e;
+      if (desk) {
+        [ox, oy] = along(g.ring, i / NK + t * .016); // once round in about a minute
+        e = inout(clamp((ps - .06 - i / NK * .3) / .3)); // one after the other, round the ring
+      } else {
+        const a = o.a0 + t * .2, sy = Math.sin(a), wob = 1 + Math.sin(t * .9 + o.ph) * o.wob;
+        ox = g.cx + Math.cos(a) * rx * o.r * wob; oy = g.cy + sy * Math.min(ry, sy < 0 ? up : down) * o.r * wob + Math.sin(t * 1.3 + o.ph) * o.bob;
+        e = inout(clamp((ps - .06 - o.delay * .25) / .28));
+      }
       const [px, py] = SPOT(i), tx = g.sx + px * g.k, ty = g.sy + py * g.k;
-      const mx = (ox + tx) / 2, my = Math.min(oy, g.T) - 70;
+      const mx = (ox + tx) / 2, my = desk ? (oy + ty) / 2 : Math.min(oy, g.T) - 70;
       const x = (1 - e) * (1 - e) * ox + 2 * (1 - e) * e * mx + e * e * tx, y = (1 - e) * (1 - e) * oy + 2 * (1 - e) * e * my + e * e * ty;
-      const s = 1 + (s0 - 1) * e, rot = Math.sin(t * .9 + o.ph) * 11 * (1 - e);
-      o.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+      const s = 1 + (s0 - 1) * e, rot = desk ? 0 : Math.sin(t * .9 + o.ph) * 11 * (1 - e);
+      o.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)})${rot ? ` rotate(${rot.toFixed(1)}deg)` : ''}`;
       o.el.style.opacity = on ? 0 : 1; // landed, the screen's own ring takes over in the same places
+      if (desk) { o.line.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}L${g.cx.toFixed(1)} ${g.cy.toFixed(1)}`); o.line.style.opacity = (1 - clamp(e * 2.5)).toFixed(3); }
     });
     R.raf = requestAnimationFrame(frame);
   }

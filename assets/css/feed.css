@@ -349,7 +349,7 @@
    the one screen. The heading tells today ("your sales team loses time between many systems"), every system swirls round
    the laptop over a full Outlook inbox; one swipe and they fly into a ring on the screen, merge into DemandMatch ("all
    systems in one"), the heading becomes "One system for everything" and the screen opens (systems.js drives it). */
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) { /* phones; computers too since 2026-12-03 (desk-run.css sizes it there) */
   html body.sales-page.sales-page main > section#systems.sy-run { position: relative; display: block; height: calc(2 * var(--scr)); min-height: 0; padding: 0 !important; overflow: visible; }
   html body.sales-page #systems.sy-run > .wrap { position: sticky; top: 64px; box-sizing: border-box; display: flex; flex-direction: column; height: var(--scr); padding-top: 14px; padding-bottom: var(--bar); overflow: clip; }
   html body.sales-page #systems.sy-run .sy-switch { display: none !important; }
@@ -373,17 +373,19 @@
   #systems :is(.sy-fly, .sy-mini) > .fm-ic-wrap { display: grid; place-items: center; width: 100%; height: 100%; }
   #systems :is(.sy-fly, .sy-mini) .fm-mask { display: block; width: 66%; height: 66%; }
 
-  /* today's desktop: the Outlook inbox fills the screen, the other windows lie on it */
-  #systems.sy-run .sy-files, #systems.sy-run .sy-sap { display: none; }
-  #systems.sy-run .sy-ol { left: 0; top: 0; width: 1280px; height: 800px; border-radius: 0; box-shadow: none; }
-  #systems.sy-run .sy-ol > .sy-tt { height: 52px; padding: 0 20px; font-size: 20px; }
-  #systems.sy-run .sy-olb { grid-template-columns: 230px 1fr; height: calc(100% - 52px); }
-  #systems.sy-run .sy-olb nav { gap: 20px; padding: 24px 20px; font-size: 20px; }
-  #systems.sy-run .sy-olb li { padding: 15px 24px; font-size: 21px; }
-  #systems.sy-run .sy-olb li time { font-size: 19px; }
-  #systems.sy-run .sy-pdf { left: 600px; top: 120px; width: 300px; height: 600px; }
-  #systems.sy-run .sy-xl { left: 880px; top: 70px; width: 370px; height: 340px; }
-  #systems.sy-run .sy-tm { left: 760px; top: 440px; width: 470px; height: 320px; }
+  /* today's desktop: the Outlook inbox fills the screen, the other windows lie on it (phones; computers keep the busy desktop of windows) */
+  @media (max-width: 760px) {
+    #systems.sy-run .sy-files, #systems.sy-run .sy-sap { display: none; }
+    #systems.sy-run .sy-ol { left: 0; top: 0; width: 1280px; height: 800px; border-radius: 0; box-shadow: none; }
+    #systems.sy-run .sy-ol > .sy-tt { height: 52px; padding: 0 20px; font-size: 20px; }
+    #systems.sy-run .sy-olb { grid-template-columns: 230px 1fr; height: calc(100% - 52px); }
+    #systems.sy-run .sy-olb nav { gap: 20px; padding: 24px 20px; font-size: 20px; }
+    #systems.sy-run .sy-olb li { padding: 15px 24px; font-size: 21px; }
+    #systems.sy-run .sy-olb li time { font-size: 19px; }
+    #systems.sy-run .sy-pdf { left: 600px; top: 120px; width: 300px; height: 600px; }
+    #systems.sy-run .sy-xl { left: 880px; top: 70px; width: 370px; height: 340px; }
+    #systems.sy-run .sy-tm { left: 760px; top: 440px; width: 470px; height: 320px; }
+  }
 
   /* on the screen: the systems in a ring merge into DemandMatch, then make way for it */
   html body.sales-page #systems.sy-run .sy-one { display: block; position: absolute; inset: 0; z-index: 6; pointer-events: none; }

@@ -234,3 +234,11 @@ html .win-host > .win-full { position: absolute; top: 14px; right: 20px; width: 
 .s-feed.end .s-fd-skip { display: none; }
 @media (prefers-reduced-motion: reduce) { .s-fd-hint { animation: none; } }
 @media (min-width: 721px) { .s-feed { display: none; } }
+
+/* ONE TYPEFACE IN THE DEMO (Richard 2026-12-03: "different fonts in the demo, make it all one, a bit Apple-like"). site.css
+   hands the app `--font: var(--font)`, which points at itself and so falls back to system-ui and ui-monospace; Chrome
+   has no ui-monospace and set every number (confidence, values, counts) in Times. Here the app gets Apple's system
+   face for everything, numbers included, with tabular figures so the columns still line up. */
+html body .win .bfa { --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; --mono: var(--font);
+  font-family: var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+html body .win .bfa :is(.bfa-tile b, .bfa-dh h3, .bfa-al .at > b) { letter-spacing: -.02em; }

@@ -29,16 +29,48 @@
     const phone = matchMedia('(max-width: 760px)');
     const marks = [document.querySelector('.s-hero > .hero'), document.querySelector('.s-desk-snap'), ...document.querySelectorAll('main > section:not(.s-desk-run)'), document.querySelector('.foot')].filter(Boolean);
     const secs = [...document.querySelectorAll('main > section:not(.s-desk-run)')];
-    const rail = document.createElement('div'); rail.className = 's-rail'; rail.setAttribute('aria-hidden', 'true');
-    rail.innerHTML = marks.map(() => '<i></i>').join(''); document.body.append(rail);
-    const ticks = [...rail.children];
+    // computers (Richard 2026-12-03: "make the side bar, and let it roll better"): the rail is a small navigation. Each
+    // tick is a button to its screen with the screen's name beside it on hover, and an ink thumb rolls along the ticks
+    // with the scroll itself instead of jumping from one to the next. On phones it stays a quiet indicator.
+    const KEY = { systems: 's_nav_before', product: 's_nav_product', video: 's_nav_video', day: 's_nav_day', requests: 's_nav_req', value: 's_nav_value', faq: 's_nav_faq' };
+    const de = () => (window.UI?.lang || document.documentElement.lang || 'de') === 'de';
+    const name = m => {
+      if (m.matches('.s-hero > .hero')) return 'Start';
+      if (m.matches('.s-desk-snap')) return de() ? 'Ihr Morgen' : 'Your morning';
+      if (m.matches('.foot')) return de() ? 'Ende' : 'End';
+      if (KEY[m.id] && window.UI?.t) return window.UI.t(KEY[m.id]);
+      if (m.id === 'contact') return 'Fit-Check';
+      if (m.id === 'trust') return de() ? 'Kontrolle' : 'Control';
+      const h = m.querySelector('h2'); return (h?.textContent || m.id).trim().replace(/\s+/g, ' ').slice(0, 34);
+    };
+    const rail = document.createElement('nav'); rail.className = 's-rail';
+    rail.innerHTML = marks.map(() => '<button type="button" class="s-rail-b"><i></i><span></span></button>').join('') + '<b class="s-rail-k" aria-hidden="true"></b>';
+    document.body.append(rail);
+    const btns = [...rail.querySelectorAll('.s-rail-b')], thumb = rail.querySelector('.s-rail-k');
+    const label = () => { rail.setAttribute('aria-label', de() ? 'Abschnitte' : 'Sections');
+      btns.forEach((b, k) => { const n = name(marks[k]); b.querySelector('span').textContent = n; b.setAttribute('aria-label', n); }); };
+    label(); window.UI?.onLang?.(label);
+    btns.forEach((b, k) => b.addEventListener('click', () => {
+      const y = marks[k].getBoundingClientRect().top + scrollY - 64;
+      scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+    const ticks = btns;
+    // the thumb: where between two ticks the page is, from the tops of the screens
+    const roll = () => {
+      const tops = marks.map(m => m.getBoundingClientRect().top - 64); let f = 0;
+      for (let k = 0; k < tops.length; k++) { if (tops[k] <= 1) { const nx = tops[k + 1]; f = k + (nx != null && nx > 1 ? Math.min(1, -tops[k] / Math.max(1, nx - tops[k])) : 0); } }
+      const a = btns[Math.floor(f)], b2 = btns[Math.min(btns.length - 1, Math.floor(f) + 1)]; if (!a) return;
+      const ya = a.offsetTop + a.offsetHeight / 2, yb = b2.offsetTop + b2.offsetHeight / 2, y = ya + (yb - ya) * (f - Math.floor(f));
+      thumb.style.transform = `translate3d(0, ${(y - thumb.offsetHeight / 2).toFixed(1)}px, 0)`;
+    };
     let q = 0, cur = -1;
     const set = () => { q = 0;
       document.documentElement.classList.toggle('feed-on', phone.matches);
+      roll();
       const line = 64 + innerHeight * .45;
       let i = 0; marks.forEach((m, k) => { if (m.getBoundingClientRect().top <= line) i = k; });
       if (i === cur) return; cur = i;
-      ticks.forEach((t, k) => t.classList.toggle('on', k === i)); // the rail: on phones and computers (Richard 2026-12-03)
+      ticks.forEach((t, k) => { t.classList.toggle('on', k === i); t.firstChild.classList.toggle('on', k === i); if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); }); // the rail: on phones and computers (Richard 2026-12-03)
       if (!phone.matches) return;
       secs.forEach(s => s.classList.toggle('here', s === marks[i]));
       document.documentElement.classList.toggle('feed-end', i >= marks.length - 2); // the close and the footer: no thumb bar
