@@ -204,10 +204,8 @@
    graphic should switch by itself with a bigger screen and without the three boxes, no pictures between chapters, the
    offer screen bigger, the roles designed better, and a big fit-check call to action at the end. */
 @media (max-width: 760px) {
-  /* hero: the ship painting framed on its left part instead of the empty middle; the film on a white screen
-     with an ink edge, so the camera's close-ups read as a screen, not as a cut-out */
   /* phones: the ship in red, white and navy (hero-ship), whole and across the width at the top of the card; white below,
-     behind the film */
+     behind the film (Richard 2026-12-03: the ship again, not the warehouse) */
   html body.sales-page .s-desk-bg { background: #fff; }
   html body.sales-page .s-desk-bg img { position: absolute; top: 4%; left: -2%; width: 125%; max-width: none; height: auto; object-fit: fill; }
   html body.sales-page .s-desk .s-film .fm-stage { background: #fff; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); }
