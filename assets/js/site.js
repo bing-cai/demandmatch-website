@@ -513,7 +513,7 @@
     root.lang = lang; document.title = t[root.dataset.title || 'title'];
     qa('[data-t]').forEach(el => { el.textContent = t[el.dataset.t] ?? ''; });
     qa('[data-th]').forEach(el => { el.innerHTML = t[el.dataset.th] ?? ''; });
-    qa('[data-ta]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.ta] ?? ''); el.title = t[el.dataset.ta] ?? ''; });
+    qa('[data-ta]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.ta] ?? ''); if (el.getAttribute('role') !== 'img') el.title = t[el.dataset.ta] ?? ''; }); // no tooltip over a picture (it covered the sales film)
     qa('[data-split]').forEach(split);
     qa('[data-mail]').forEach(a => { a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(t[root.dataset.subject || 'mail_subject'])}`; });
     qa('[data-email]').forEach(el => { el.textContent = EMAIL; });

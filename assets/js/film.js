@@ -34,6 +34,7 @@
     word: tile('#fff', `<rect x="18" y="10" width="22" height="28" rx="3" fill="#41a5ee"/><rect x="18" y="19" width="22" height="10" fill="#2b7cd3"/><rect x="18" y="29" width="22" height="9" rx="0" fill="#185abd"/><rect x="7" y="14" width="20" height="20" rx="3" fill="#185abd"/>${letter('W', 17, 14).replace('y="31.5"', 'y="29"')}`),
     whatsapp: `<span class="fm-ic-wrap" style="background:#fff">${mask('whatsapp', '#25d366')}</span>`,
     phone: tile('#34c759', `<path d="M17 13c1.5-1 3-.5 3.6.9l1.6 3.5c.4 1-.1 2-.9 2.6l-1.4 1c1 2.6 3 4.7 5.6 5.7l1-1.4c.6-.8 1.7-1.2 2.6-.8l3.5 1.6c1.4.6 1.9 2.1.9 3.6l-1 1.4c-1.5 2-4.5 2.5-6.9 1.2-4.6-2.4-8.4-6.2-10.8-10.8-1.3-2.4-.8-5.4 1.2-6.9z" fill="FG"/>`),
+    pdf: tile('#fff', `<path d="M15 8h14l9 9v23a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#f3f4f6" stroke="#d6d8dc"/><path d="M29 8v7a2 2 0 0 0 2 2h7" fill="#e5e7eb"/><path d="M19 27c3-9 5-12 6-10s-4 9-9 12 3-3 10-3 6 3 2 2-6-6-6-6" fill="none" stroke="#e5322d" stroke-width="1.8" stroke-linecap="round"/><rect x="11" y="31" width="26" height="9" rx="2" fill="#e5322d"/><text x="24" y="38.4" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="7.6" fill="#fff">PDF</text>`),
     sap: `<span class="fm-ic-wrap" style="background:#fff">${mask('sap', '#0a6ed1')}</span>`,
     crm: `<span class="fm-ic-wrap" style="background:#fff">${mask('hubspot', '#ff7a59')}</span>`,
     pilot: tile('#12a150', `<path d="M24 11l2.8 7.7L34.5 21l-7.7 2.8L24 31.5l-2.8-7.7L13.5 21l7.7-2.3z" fill="FG"/><path d="M34 29l1.2 3.3 3.3 1.2-3.3 1.2L34 38l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="FG"/>`),
@@ -79,7 +80,7 @@
         ${win('fm-ol', 0, 'outlook', `Outlook · ${L('Inbox', 'Posteingang')}`, `<ul>${OUTLOOK().map(([w, s, t, u]) => `<li class="${u ? 'u' : ''}"><b>${w}</b><span>${s}</span><time>${t}</time></li>`).join('')}</ul>`, 47)}
         ${win('fm-tm', 1, 'teams', `Teams · ${L('Sales polyolefins', 'Vertrieb Polyolefine')}`, `<div class="fm-chat">${CHAT().map(([a, n, m]) => `<p><i>${a}</i><span><b>${n}</b>${m}</span></p>`).join('')}<div class="fm-input">${L('Type a message', 'Nachricht eingeben')}</div></div>`, 12)}
         ${win('fm-sap', 2, 'sap', `SAP Easy Access · ${L('Stock overview (MMBE)', 'Bestandsübersicht (MMBE)')}`, `<table><thead><tr><th>Material</th><th>${L('Plant', 'Werk')}</th><th>${L('Free', 'Frei')}</th><th>${L('Inbound', 'Zulauf')}</th></tr></thead><tbody>${SAP().map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`)}
-        ${win('fm-pdf', 3, 'word', 'TDS_PA66-GF25.pdf', `<div class="fm-page"><b>${L('TECHNICAL DATA SHEET', 'TECHNISCHES DATENBLATT')}</b><small>PA66-GF25 · ${L('heat stabilised', 'wärmestabilisiert')}</small><table>${TDS().map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>${Array.from({ length: 7 }, (_, i) => `<i style="width:${[96, 88, 92, 70, 95, 84, 60][i]}%"></i>`).join('')}</div>`)}
+        ${win('fm-pdf', 3, 'pdf', 'TDS_PA66-GF25.pdf', `<div class="fm-page"><b>${L('TECHNICAL DATA SHEET', 'TECHNISCHES DATENBLATT')}</b><small>PA66-GF25 · ${L('heat stabilised', 'wärmestabilisiert')}</small><table>${TDS().map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>${Array.from({ length: 7 }, (_, i) => `<i style="width:${[96, 88, 92, 70, 95, 84, 60][i]}%"></i>`).join('')}</div>`)}
         ${win('fm-xl', 4, 'excel', 'Allokation_PET_Q4_final_v3.xlsx', `<div class="fm-grid">${Array.from({ length: 48 }, (_, i) => `<span class="${[9, 14, 22, 27, 33].includes(i) ? 'y' : ''}${i % 6 === 0 ? ' h' : ''}">${i % 6 === 0 ? ['Weser', 'Hanse', 'Rheinform', 'Medplast', 'Elbtal', 'Harzer', 'Lippe', 'Emsland'][i / 6] : i % 6 === 1 ? `${(i * 7) % 40 + 5} t` : ''}</span>`).join('')}</div>`)}
         ${win('fm-crm', 5, 'crm', 'CRM · Hanse Closures', `<dl><dt>${L('Last call-off', 'Letzter Abruf')}</dt><dd>${L('3 weeks ago', 'vor 3 Wochen')}</dd><dt>${L('Rhythm', 'Rhythmus')}</dt><dd>${L('every 3 weeks', 'alle 3 Wochen')}</dd><dt>${L('Open', 'Offen')}</dt><dd>${L('call-off due?', 'Abruf fällig?')}</dd></dl>`)}
         <div class="fm-pings">${PINGS().map(banner).join('')}</div>
@@ -221,7 +222,7 @@
       // banners slide in from the right edge at the top; each new one pushes the others down, like macOS
       const due = el.pings.map((_, i) => T.ping + i * T.pingStep);
       el.pings.forEach((n, i) => {
-        const p = seg(t, due[i], due[i] + .55, E.out), y = el.pings.reduce((sum, m, j) => sum + (j > i ? seg(t, due[j], due[j] + .45, E.io) * ((at.ping[j] || 80) + 10) : 0), 0);
+        const p = seg(t, due[i], due[i] + .55, E.out), y = el.pings.reduce((sum, m, j) => sum + (j > i ? seg(t, due[j], due[j] + .45, E.io) * ((m.offsetHeight || at.ping[j] || 80) + 10) : 0), 0);
         set(n, `translate(${lerp(400, 0, p) + 400 * out}px, ${y}px)`, seg(t, due[i], due[i] + .2, E.lin) * (1 - out));
       });
       el.badges.forEach((b, i) => { const a = T.badge + i * T.badgeStep, p = seg(t, a, a + .4, E.back); set(b, `scale(${lerp(.3, 1, p)})`, seg(t, a, a + .15, E.lin)); });

@@ -37,7 +37,7 @@
 .fm-bar { position: absolute; top: 0; left: 0; right: 0; height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: rgb(255 255 255 / .55); font-size: 13px; color: #3a3d42; z-index: 6; }
 .fm-bar-r { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
 .fm-files { position: absolute; top: 44px; right: 22px; display: grid; grid-template-columns: repeat(2, 92px); gap: 16px 8px; }
-.fm-files span { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11.5px; color: #fff; text-align: center; text-shadow: 0 1px 2px rgb(0 0 0 / .45); line-height: 1.15; }
+.fm-files span { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11.5px; color: #1d2733; font-weight: 500; text-align: center; text-shadow: 0 1px 0 rgb(255 255 255 / .7); line-height: 1.15; } /* dark on the light wallpaper (white was unreadable) */
 .fm-files i { position: relative; width: 40px; height: 50px; border-radius: 3px; background: #fff; box-shadow: 0 2px 5px rgb(0 0 0 / .25); }
 .fm-files i::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: 6px; height: 9px; border-radius: 2px; background: #2b7cd3; }
 .fm-files i.x::after { background: #107c41; } .fm-files i.p::after { background: #e5322d; } .fm-files i.g::after { background: #8a95a0; }
