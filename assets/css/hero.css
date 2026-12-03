@@ -56,6 +56,8 @@ html .sail .sp-lot::after { content: ''; position: absolute; inset: -22px; --m: 
 .sail .sp-label span { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bordeaux); }
 .sail .sp-label span::before { content: ''; width: 8px; height: 8px; background: var(--bordeaux); }
 .sail .sp-board.play .sp-label { opacity: 1; transform: none; }
+/* phones: framed and labelled as soon as the peek shows it (surplus.js .framed); the lines and customers wait for the swipe */
+@media (max-width: 1000px) { .sail .sp-board.framed .sp-lot::before { opacity: 1; transform: none; } .sail .sp-board.framed .sp-lot::after, .sail .sp-board.framed .sp-label { opacity: 1; transform: none; } }
 
 /* where the lines leave the container */
 .sail .sp-flow .src-ring { fill: none; stroke: var(--navy); stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; }
@@ -235,27 +237,27 @@ html .sail .sp-board { row-gap: 34px; }
   .sail .sp-who p { display: none; }
 }
 
-/* phones: the moving part. On play (surplus.js; LAND 1500ms, STEP 260ms per customer, --k = the customer's order):
+/* phones: the moving part. On play (surplus.js; LAND 1200ms, STEP 260ms per customer, --k = the customer's order):
    the frame closes on the pallet and the label drops (shared rules above), each line draws down to its customer, the
    customer's label lands as its line arrives and its tile and status fill, the count ticks; then the small containers
    start riding the lines (.flow). Tap a customer to follow its line; tap the framed stock to play it all again */
 @media (max-width: 1000px) {
   html .sail .sp-flow .ln { stroke-dasharray: 1 1; transition: stroke-dashoffset 900ms var(--ease-io), opacity 250ms ease, stroke-width 250ms ease;
-    transition-delay: calc(600ms + var(--k, 0) * 260ms), calc(600ms + var(--k, 0) * 260ms), 0ms; }
+    transition-delay: calc(300ms + var(--k, 0) * 260ms), calc(300ms + var(--k, 0) * 260ms), 0ms; }
   /* hidden until drawn: the round caps of an undrawn line would show as dots */
   html .sail .sp-board:not(.play) .sp-flow .ln { stroke-dashoffset: 1; opacity: 0; transition-delay: 0ms; transition-duration: 0ms; }
-  .sail .sp-flow .gaps { transition-delay: calc(1500ms + var(--k, 0) * 260ms); }
+  .sail .sp-flow .gaps { transition-delay: calc(1200ms + var(--k, 0) * 260ms); }
   .sail .sp-board:not(.play) .sp-flow .gaps { transition-delay: 0ms; }
   html .sail .sp-board:not(.flow) .sp-flow .pel { visibility: hidden; }
   html .sail .sp-board:not(.run) .sp-flow .pel { animation-play-state: paused; }
 
   /* each label lands as its line arrives */
   html .sail .sp-list .sp-row:not(.no) { transition: opacity 320ms ease, transform 560ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease;
-    transition-delay: calc(1380ms + var(--k, 0) * 260ms), calc(1380ms + var(--k, 0) * 260ms), 0ms; }
+    transition-delay: calc(1080ms + var(--k, 0) * 260ms), calc(1080ms + var(--k, 0) * 260ms), 0ms; }
   html .sail .sp-board.anchored:not(.play) .sp-list .sp-row:not(.no) { opacity: 0; transform: translateY(16px) scale(.96); transition-delay: 0ms; transition-duration: 0ms; }
-  html .sail .sp-pin { transition-delay: calc(1500ms + var(--k, 0) * 260ms); }
-  html .sail .sp-board.play .sp-row:not(.no) .sp-pin { animation-delay: calc(1500ms + var(--k, 0) * 260ms); }
-  .sail .sp-out em { transition-delay: calc(1600ms + var(--k, 0) * 260ms); }
+  html .sail .sp-pin { transition-delay: calc(1200ms + var(--k, 0) * 260ms); }
+  html .sail .sp-board.play .sp-row:not(.no) .sp-pin { animation-delay: calc(1200ms + var(--k, 0) * 260ms); }
+  .sail .sp-out em { transition-delay: calc(1300ms + var(--k, 0) * 260ms); }
   html .sail .sp-board:not(.play) .sp-pin, .sail .sp-board:not(.play) .sp-out em { transition-delay: 0ms; transition-duration: 0ms; }
 
   /* tap a customer: its line thickens, its containers hurry, its label lifts onto a shadow in its colour; the others step back */

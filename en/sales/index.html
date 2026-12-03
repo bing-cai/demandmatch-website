@@ -132,7 +132,7 @@
 <link rel="stylesheet" href="../../assets/css/sales.css?v=21c1ef78">
 <link rel="stylesheet" href="../../assets/css/freight.css?v=5d3fda1b">
 <link rel="stylesheet" href="../../assets/css/product.css?v=ff1e2c99">
-<link rel="stylesheet" href="../../assets/css/feed.css?v=ecfe07e4"><!-- phones: the snap feed (loaded last) -->
+<link rel="stylesheet" href="../../assets/css/feed.css?v=e4b34a19"><!-- phones: the snap feed (loaded last) -->
 <link rel="stylesheet" href="../../assets/css/desk-run.css?v=2a89b2a2"><!-- computers: the systems run (02) -->
 </head>
 <body class="sales-page">
@@ -209,6 +209,8 @@
       <picture class="s-desk-bg" aria-hidden="true"><source media="(max-width: 760px)" srcset="../../assets/art/hero-ship-1024.webp 1024w, ../../assets/art/hero-ship-1752.webp 1752w" sizes="200vw"><img src="../../assets/art/desk-2048.webp" srcset="../../assets/art/desk-1280.webp 1280w, ../../assets/art/desk-2048.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" fetchpriority="high" decoding="async"></picture>
       <span class="s-desk-edge" aria-hidden="true"></span>
       <span class="s-desk-mark" aria-hidden="true"><span class="brand-mark" data-logo="mark"></span></span>
+      <!-- phones: a freight label on the peeking painting, like the main page's "Your stock, not sold yet" (feed.css) -->
+      <span class="s-desk-tag" aria-hidden="true"><b data-t="s_tag_b">Your requests</b><span data-t="s_tag_s">Not answered yet</span></span>
     <div class="wrap s-desk-in">
       <figure class="s-film in-hero" style="--d:9">
         <div class="film" id="film" role="img" data-ta="s_film_label" aria-label="Film: a morning in sales, first by hand, then with DemandMatch"></div>
@@ -397,7 +399,7 @@
 </div>
 
 <script>window.SHARED_BASE = '../../assets/';</script>
-<script src="../../assets/js/site.js?v=4ab1c0ca"></script>
+<script src="../../assets/js/site.js?v=c63b62a6"></script>
 <script src="../../assets/js/fitcheck.js?v=690865e3"></script><!-- the fit check request form behind every "Book a fit check" -->
 <!-- the real app (assets/app, about 430 KB) is not loaded with the page: product.js fetches it when the demo window comes near
      on a computer, stage.js when someone opens it; phones see films instead (audit 2026-12-02) -->

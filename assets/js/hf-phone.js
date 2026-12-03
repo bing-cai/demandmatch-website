@@ -1,9 +1,7 @@
 /* home feed, phones only (hf-phone.css explains the moments).
    - #why: each line's words get their own window (.pw > span, --l the line, --i the word); the revenue word of the third line
      (Umsatz / sales) is the one struck through. site.js rewrites the lines on a language switch, so they are split again then.
-   - The matching screen: with the painting peeking into the first screen the board can start playing while the visitor is
-     still on the promise; if it did, it plays again when its screen arrives (a tap on the stock does the same, surplus.js),
-     so the customers are found in view. */
+   - The matching screen starts playing only as the visitor swipes to it (surplus.js), so it plays once, in view. */
 (() => {
   const phone = matchMedia('(max-width: 760px)');
   if (!phone.matches) return;
@@ -58,16 +56,5 @@
     check();
   }
 
-  // ------------------------------------------------------------------ the matching screen plays in view
-  const match = document.getElementById('match'), board = document.getElementById('sp-board'), lot = board && board.querySelector('.sp-lot');
-  if (match && board && lot) {
-    let early = false, done = false;
-    const seen = new MutationObserver(() => {
-      if (done) return seen.disconnect();
-      if (board.classList.contains('play') && !match.classList.contains('here')) early = true;
-      if (match.classList.contains('here')) { done = true; seen.disconnect(); if (early) lot.click(); }
-    });
-    seen.observe(board, { attributes: true, attributeFilter: ['class'] });
-    seen.observe(match, { attributes: true, attributeFilter: ['class'] });
-  }
+  // the matching screen: surplus.js starts its play only once the visitor swipes to it, so it plays once, in view
 })();

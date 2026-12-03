@@ -41,7 +41,22 @@
   html .s-desk .s-desk-in { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; height: 100%; padding-block: 0;
     transform: translateY(calc((1 - var(--p)) * 30svh)) scale(calc(.9 + var(--p) * .1)); opacity: calc((var(--p) - .2) * 2.2); }
   .s-desk-snap { display: block; position: absolute; left: 0; bottom: 0; width: 1px; height: calc(100svh - 64px); scroll-snap-align: start; pointer-events: none; }
+
+  /* the first screen like the main page's (Richard 2026-12-03, "that tension and split"): the promise centred in the upper part,
+     the painting rising into the lower part with no card around it, across the full width down to the fold, and a freight
+     label on it as the teaser to swipe; opening, it grows into the desk as before */
+  .s-desk-run { --peek: clamp(150px, 34svh, 300px); --side: 0px; --rest: calc(100svh - 64px - var(--peek)); }
+  html .s-hero > .hero { justify-content: center; padding: 0 var(--gut, 20px) calc(clamp(150px, 34svh, 300px) + 8px); }
+  html .sales-page .s-desk-edge, html .sales-page .s-desk-mark { display: none; }
+  html .sales-page .s-desk-tag { position: absolute; z-index: 1; left: 50%; top: calc(var(--peek) * .3); display: grid; gap: 6px; margin: 0;
+    padding: 11px 16px 12px 14px; border: 2px solid var(--ink); border-radius: 2px; background: #fff; box-shadow: 4px 4px 0 var(--ink); white-space: nowrap;
+    opacity: calc(1 - var(--p) * 2.6); transform: translate3d(-50%, calc(var(--p) * -24px), 0); pointer-events: none; }
+  .s-desk-tag::before { content: ''; position: absolute; left: 22px; top: calc(100% + 2px); width: 2px; height: 22px; background: var(--ink); }
+  .s-desk-tag b { font: 600 21px/1 var(--font); letter-spacing: -.025em; color: var(--ink); }
+  .s-desk-tag span { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bordeaux); }
+  .s-desk-tag span::before { content: ''; width: 8px; height: 8px; background: var(--bordeaux); }
 }
+.s-desk-tag { display: none; }
 /* reduced motion: the desk simply stands under the first screen, opened */
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
   html .sales-page .s-desk-run { margin: 0 !important; scroll-snap-align: start; }

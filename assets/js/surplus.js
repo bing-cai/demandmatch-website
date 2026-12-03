@@ -75,7 +75,7 @@
   // phones: the warehouse, the red pallet framed as "your stock", and the customers who fit as three labels side by side
   // under it (hero.css). One line fans out from under the pallet to the top of each label, in the customer's colour (the
   // maybe dashed), small containers riding it. The left out are not shown here; the count sits under the labels.
-  const LAND = 1500, STEP = 260; // phones: each line lands on its customer at LAND + k * STEP ms after play (hero.css agrees)
+  const LAND = 1200, STEP = 260; // phones: each line lands on its customer at LAND + k * STEP ms after play (hero.css agrees)
   function drawNarrow() {
     svg.setAttribute('viewBox', `0 0 ${board.clientWidth} ${board.clientHeight}`);
     const f = n => n.toFixed(1), [b1x] = fromArt([BOX[0], BOX[1]]), [b2x, b2y] = fromArt([BOX[2], BOX[3]]);
@@ -234,9 +234,15 @@
   }
   // play once when well in view; pellets run only while the board is visible
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) arrived.then(play);
+    if (e.isIntersecting && (wide.matches || !sail)) arrived.then(play);
+    // phones: the framed stock and its label already show in the peek on the first screen, a teaser to swipe (Richard 2026-12-03)
+    if (e.isIntersecting && sail && !wide.matches) arrived.then(() => board.classList.add('framed'));
     board.classList.toggle('run', e.isIntersecting);
   }, { threshold: .2 }).observe(board);
+  // phones and tablets: the painting peeks into the first screen (hf-phone.css), so the play waits until the board's top is
+  // above 62% of the screen, i.e. the visitor is swiping to it; it then plays once, in view, never twice
+  // (Richard 2026-12-03: the customers showed, vanished on arrival and came again after an empty pause)
+  if (sail) new IntersectionObserver(([e]) => { if (e.isIntersecting && !wide.matches) arrived.then(play); }, { rootMargin: '0px 0px -38% 0px' }).observe(board);
 
   // phones: tap a customer to follow its line (its line and containers to the front, the others step back); tap it again,
   // or anywhere else, to let go
