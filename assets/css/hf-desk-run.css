@@ -1,0 +1,147 @@
+/* THE SYSTEMS RUN ON THE MAIN PAGE, computers (Richard 2026-12-03, on the main page's "Three systems. One list.": "make it
+   like the sales version"). The sales page's own rules for the run, opened to the main page: the shared run (feed.css
+   there, without its phone-only part) and its computer sizes (desk-run.css there). systems.js runs it where #systems
+   carries data-run. Copied, not shared, so the sales page's files stay as they are; keep the two in step when one changes.
+   Tablets and short windows keep the OFF / ON switch; reduced motion too. */
+
+/* the shared run, on computers that snap */
+@media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  html body main > section#systems.sy-run { position: relative; display: block; height: calc(2 * var(--scr)); min-height: 0; padding: 0 !important; overflow: visible; }
+  html body #systems.sy-run > .wrap { position: sticky; top: 64px; box-sizing: border-box; display: flex; flex-direction: column; height: var(--scr); padding-top: 14px; padding-bottom: var(--bar); overflow: clip; }
+  html body #systems.sy-run .sy-switch { display: none !important; }
+  html body #systems.sy-run .sy-stage { position: relative; z-index: 1; }
+  .sy-run-snap { display: none; }
+  html body #systems.sy-run .sy-run-snap { display: block; position: absolute; left: 0; bottom: 0; width: 1px; height: var(--scr); scroll-snap-align: start; pointer-events: none; }
+
+  /* the heading: today, then the one system; the same place, the same big size */
+  html body #systems.sy-run .sy-title > .h2:not(.sy-hl) { display: none; }
+  html body #systems.sy-run .sy-hl { display: grid; margin: 0; font-size: clamp(34px, 10.4vw, 44px); line-height: 1.02; letter-spacing: -.025em; text-align: center; text-wrap: balance; }
+  #systems .sy-hl span { grid-area: 1 / 1; align-self: center; transition: opacity 260ms ease, transform 420ms cubic-bezier(.16, 1, .3, 1); }
+  #systems .sy-hl .sy-hl-on { opacity: 0; transform: translateY(18px); }
+  #systems.is-on .sy-hl .sy-hl-off { opacity: 0; transform: translateY(-14px); }
+  #systems.is-on .sy-hl .sy-hl-on { opacity: 1; transform: none; transition: opacity 500ms ease 450ms, transform 800ms cubic-bezier(.16, 1, .3, 1) 450ms; }
+
+  /* the systems: the page's own app tiles, moved only by transform */
+  html body #systems.sy-run .sy-orbit { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  #systems .sy-orbit .sy-fly { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 11px; overflow: hidden; background: #fff;
+    box-shadow: 0 8px 16px -8px rgb(20 20 20 / .5), 0 0 0 1px rgb(20 20 20 / .08); will-change: transform, opacity; backface-visibility: hidden; }
+  #systems :is(.sy-fly, .sy-mini) > svg { display: block; width: 100%; height: 100%; }
+  #systems :is(.sy-fly, .sy-mini) > .fm-ic-wrap { display: grid; place-items: center; width: 100%; height: 100%; }
+  #systems :is(.sy-fly, .sy-mini) .fm-mask { display: block; width: 66%; height: 66%; }
+
+  /* today's desktop: the Outlook inbox fills the screen, the other windows lie on it (phones; computers keep the busy desktop of windows) */
+
+  /* on the screen: the systems in a ring merge into DemandMatch, then make way for it */
+  html body #systems.sy-run .sy-one { display: block; position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  #systems .sy-one { visibility: hidden; }
+  #systems .sy-one::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #systems .sy-mini { position: absolute; left: 0; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 21px; overflow: hidden; background: #fff;
+    box-shadow: 0 16px 32px -16px rgb(20 20 20 / .5), 0 0 0 2px rgb(20 20 20 / .08); transform: translate(var(--x), var(--y)); }
+  #systems .sy-one-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+  #systems .sy-one-logo { display: block; width: 170px; height: 170px; opacity: 0; transform: scale(.55); }
+  #systems .sy-one-logo .fm-mask { display: block; width: 100%; height: 100%; }
+  #systems .sy-one-c b { font: 700 116px/1 var(--font); letter-spacing: -.03em; color: var(--ink); opacity: 0; transform: translateY(40px); }
+  #systems.sy-run.is-on .sy-one { visibility: visible; animation: sy-one-out 500ms ease 2500ms forwards; }
+  #systems.sy-run.is-on .sy-one::before { animation: sy-fade 400ms ease forwards; }
+  #systems.sy-run.is-on .sy-mini { animation: sy-merge 900ms cubic-bezier(.65, 0, .35, 1) calc(250ms + var(--i) * 22ms) both; }
+  #systems.sy-run.is-on .sy-one-logo { animation: sy-pop 700ms cubic-bezier(.16, 1, .3, 1) 950ms forwards; }
+  #systems.sy-run.is-on .sy-one-c b { animation: sy-rise 700ms cubic-bezier(.16, 1, .3, 1) 1200ms forwards; }
+  @keyframes sy-fade { to { opacity: 1; } }
+  @keyframes sy-merge { to { transform: translate(640px, 400px) scale(.2); opacity: 0; } }
+  @keyframes sy-pop { to { opacity: 1; transform: none; } }
+  @keyframes sy-rise { to { opacity: 1; transform: none; } }
+  @keyframes sy-one-out { to { opacity: 0; } }
+
+  /* the one screen opens under it: no movement of its own, the rows come in once the merge is done */
+  #systems.sy-run :is(.sy-desk, .sy-app) { transform: none; }
+  #systems.sy-run .sy-desk { transition: opacity 160ms linear 200ms; }
+  #systems.sy-run .sy-app { transition: opacity 300ms cubic-bezier(.16, 1, .3, 1); }
+  #systems.sy-run.is-on .sy-desk { transition-delay: 220ms; }
+  #systems.sy-run:not(.is-on) .sy-desk { transition-delay: 0ms; }
+  #systems.sy-run:not(.is-on) .sy-app { transition: opacity 220ms ease 60ms; }
+  #systems.sy-run.is-on .sy-app { transition-delay: 0ms; }
+  #systems.sy-run.is-on .sy-tbl tbody tr { transition-delay: calc(2650ms + var(--i) * 70ms); }
+  #systems.sy-run:not(.is-on) .sy-tbl tbody tr { transition-delay: 0ms; transition-duration: 150ms; }
+
+  /* the count of checked requests, on the screen's corner */
+  html body #systems.sy-run .sy-count { display: flex; position: absolute; right: 10px; bottom: 16px; z-index: 3; align-items: center; gap: 6px; margin: 0; padding: 5px 8px 4px;
+    background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 2px 2px 0 var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    opacity: 0; transform: translateY(8px); transition: opacity 200ms ease, transform 400ms cubic-bezier(.16, 1, .3, 1); }
+  html body #systems.sy-run .sy-count b { min-width: 3ch; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  html body #systems.sy-run .sy-count::before { content: ""; width: 7px; height: 7px; background: var(--racing); }
+  html body #systems.sy-run .sy-count.on { opacity: 1; transform: none; }
+  /* the results, once the count is done: three labels under the laptop, one after the other, in the three paints */
+  html body #systems.sy-run .sy-lap { position: relative; }
+  html body #systems.sy-run .sy-out { display: flex; position: relative; margin-top: clamp(18px, 3.2svh, 30px); flex-direction: column; align-items: center; gap: clamp(6px, 1.2svh, 10px); margin-bottom: 0; padding: 0; list-style: none; }
+  #systems .sy-out li { display: flex; align-items: center; gap: 9px; padding: 7px 12px 6px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 var(--ink);
+    font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translateY(12px) scale(.96); transition: opacity 160ms ease, transform 160ms ease; }
+  #systems .sy-out li::before { content: ""; width: 8px; height: 8px; background: var(--c); }
+  #systems .sy-out li b { font: 700 17px/1 var(--font); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  #systems.sy-run.is-on .sy-out li { opacity: 1; transform: none; transition: opacity 300ms ease, transform 600ms cubic-bezier(.16, 1, .3, 1); transition-delay: calc(3700ms + var(--i) * 320ms); }
+  @media (max-height: 700px) { #systems .sy-out li { padding: 5px 9px 4px; font-size: 11px; } #systems .sy-out li b { font-size: 15px; } }
+  #systems.sy-run.is-on.sy-vis .sy-tbl tbody tr { animation: sy-pass 8.4s linear infinite; animation-delay: calc(var(--i) * 1.2s + 3.6s); }
+  @keyframes sy-pass { 0%, 1% { background: transparent; } 3%, 11% { background: color-mix(in srgb, var(--racing) 9%, transparent); } 15%, 100% { background: transparent; } }
+}
+
+/* its computer sizes */
+@media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  html body #systems.sy-run { --scr: calc(100svh - 64px); --bar: 0px; }
+  html body #systems.sy-run > .wrap { padding-top: clamp(20px, 4svh, 48px); padding-bottom: clamp(18px, 3svh, 36px); width: min(1640px, 94vw); max-width: none; margin-inline: auto; }
+  html body #systems.sy-run .sy-scene { display: flex; flex: 1; flex-direction: column; min-height: 0; margin: 0; padding: 0; }
+  html body #systems.sy-run .sy-head2 { gap: 0; }
+
+  /* the heading: the page's big size, one or two lines, both states in the same place; the end in English */
+  html body #systems.sy-run .sy-hl { max-width: 20ch; margin-inline: auto; font-size: clamp(40px, 4.6vw, 72px); line-height: 1.02; }
+  #systems.sy-run :is(.sy-hl, .sy-one-c) i { font-style: normal; }
+  #systems.sy-run :is(.sy-hl, .sy-one-c) .sy-m { display: none; }
+
+  /* the laptop alone, centred, with room round it for the ring */
+  html body #systems.sy-run :is(.sy-groups, .sy-wires) { display: none !important; }
+  html body #systems.sy-run .sy-stage { display: flex; flex: 1; flex-direction: column; justify-content: center; min-height: 0; max-width: none; margin: clamp(14px, 3svh, 36px) 0 0; padding: 0; overflow: visible; }
+  html body #systems.sy-run .sy-lap { width: min(50%, calc((100svh - 64px - 400px) * 1.5)); margin: 0 auto; }
+
+  /* the systems: bigger tiles for the bigger stage, steady (no tilt); pointed at, a tile lifts and shows its name */
+  html body #systems.sy-run .sy-orbit .sy-fly { width: clamp(52px, 4.2vw, 68px); height: clamp(52px, 4.2vw, 68px); margin: calc(clamp(52px, 4.2vw, 68px) / -2) 0 0 calc(clamp(52px, 4.2vw, 68px) / -2);
+    border-radius: 22%; overflow: visible; pointer-events: auto; cursor: pointer; box-shadow: 0 12px 22px -10px rgb(20 30 40 / .4), 0 0 0 1px rgb(20 20 20 / .08); transition: box-shadow 200ms ease; }
+  html body #systems.sy-run .sy-orbit .sy-fly > * { border-radius: inherit; overflow: hidden; }
+  html body #systems.sy-run.is-on .sy-orbit .sy-fly { pointer-events: none; }
+  #systems.sy-run .sy-fly::after { content: attr(data-n); position: absolute; left: 50%; top: calc(100% + 8px); padding: 5px 8px 4px; background: var(--c); color: #fff; font: 500 11.5px/1 var(--mono);
+    letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translate(-50%, -4px); transition: opacity 160ms ease, transform 220ms cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
+  #systems.sy-run .sy-fly.hot { box-shadow: 0 0 0 2px var(--c), 0 16px 26px -12px rgb(20 30 40 / .5); }
+  #systems.sy-run .sy-fly.hot::after { opacity: 1; transform: translate(-50%, 0); }
+
+  /* the lines: from every system into the laptop, under it, so each ends at its edge; data runs along them */
+  html body #systems.sy-run .sy-lines { display: block; position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  #systems.sy-run .sy-lines path { fill: none; stroke: var(--c); stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; stroke-opacity: .55; animation: sy-flow 900ms linear infinite; transition: stroke-width 160ms ease, stroke-opacity 160ms ease; }
+  #systems.sy-run .sy-lines path.hot { stroke-width: 2.5; stroke-dasharray: none; stroke-opacity: 1; }
+  @keyframes sy-flow { to { stroke-dashoffset: -9; } }
+
+  /* the screen, today: all its windows; the one in front changes every moment, more notifications pop up */
+  html body #systems.sy-run .sy-ping.more { display: flex; }
+  #systems.sy-run .sy-w.sy-up { animation: sy-up 420ms cubic-bezier(.16, 1, .3, 1); }
+  @keyframes sy-up { from { transform: translateY(10px) scale(.985); box-shadow: 0 6px 14px -8px rgb(20 35 50 / .4), 0 0 0 1px rgb(0 0 0 / .08); } }
+  #systems.sy-run .sy-pings { gap: 6px; z-index: 100000; }
+  /* the file names on the desktop: a solid label, so they read on the wallpaper (AA) */
+  #systems.sy-run .sy-files b { background: #142332; color: #fff; }
+
+  /* the count: on the screen's corner, a little larger */
+  html body #systems.sy-run .sy-count { right: 14px; bottom: 20px; padding: 6px 10px 5px; font-size: 12px; }
+
+  /* the results: one row under the laptop */
+  html body #systems.sy-run .sy-out { flex-direction: row; justify-content: center; gap: 14px; margin-top: clamp(16px, 3svh, 30px); }
+  #systems.sy-run .sy-out li { padding: 9px 14px 8px; font-size: 13px; }
+  #systems.sy-run .sy-out li b { font-size: 19px; }
+}
+@media not ((min-width: 1100px) and (min-height: 620px)) { #systems :is(.sy-hl, .sy-one-c) .sy-d { display: none; } #systems :is(.sy-hl, .sy-one-c) i { font-style: normal; } }
+@media (prefers-reduced-motion: reduce) { #systems :is(.sy-hl, .sy-one-c) .sy-d { display: none; } }
+.sy-lines, .sy-ping.more { display: none; }
+
+/* the main page's additions on computers, as on its phones (hf-run.css): the run stands on the plain band like the sales
+   page (no painting, no label box round the heading, no frame round the stage, no switch, no buttons), the heading centred */
+@media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  html body:not(.sales-page) #systems.sy-run .sy-bg { display: none; }
+  html body:not(.sales-page) #systems.sy-run .sy-title { width: auto; max-width: none; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; text-align: center; }
+  html body:not(.sales-page) #systems.sy-run .sy-title .sub { display: none; }
+  html body:not(.sales-page) #systems.sy-run :is(.sy-scene, .sy-stage) { background: none; border: 0; box-shadow: none; }
+  html body:not(.sales-page) #systems.sy-run :is(.sy-head2 .sy-switch, .sy-try) { display: none !important; }
+}

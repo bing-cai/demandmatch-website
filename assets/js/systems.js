@@ -175,11 +175,12 @@
   // The chapter is two screens tall with its stage held (feed.css); the scroll is the clock, followed by a slow spring
   // so one swipe plays over about a second and a half; the merge on the screen is a short authored sequence in time.
   // the main page runs it too on phones (Richard 2026-12-03: "like the sales page"): its #systems carries data-run.
-  // Computers, sales page only (Richard 2026-12-03: "do it just like the phone version"): the same run where the page
+  // Computers, the sales page and since 2026-12-03 the main page too (Richard: "do it just like the phone version", then on
+  // the main page "make it like the sales version"): the same run where the page
   // snaps screen by screen (desk-run.css); in between (tablets, short windows) the OFF / ON switch stays
   const RUNS = SALES || host.hasAttribute('data-run');
   const DESK = '(min-width: 1100px) and (min-height: 620px)';
-  function RUN() { return RUNS && !reduced && (matchMedia('(max-width: 760px)').matches || (SALES && matchMedia(DESK).matches)); }
+  function RUN() { return RUNS && !reduced && (matchMedia('(max-width: 760px)').matches || matchMedia(DESK).matches); }
   // every system that feeds it: communication, documents, records
   const KEYS = ['outlook', 'whatsapp', 'teams', 'phone', 'mail', 'gmail', 'slack', 'zoom', 'excel', 'word', 'pdf', 'ppt', 'sap', 'salesforce', 'hubspot', 'dynamics', 'netsuite', 'oracle'];
   const EXTRA = { gmail: '#ea4335', slack: '#4a154b', zoom: '#2d8cff', hubspot: '#ff7a59' };
@@ -203,21 +204,21 @@
     host.querySelectorAll('.sy-orbit, .sy-hl, .sy-one, .sy-count, .sy-out, .sy-lines, .sy-ping.more').forEach(n => n.remove());
     // the heading of the run: today, then one system (the page's h2 stays for every other size). Computers end on
     // "One system for all." in both languages (Richard 2026-12-03: "auch auf Englisch in der deutschen Version")
-    title.insertAdjacentHTML('afterbegin', `<h2 class="h2 sy-hl"><span class="sy-hl-off">${L('Your sales team loses time between many systems.', 'Ihr Vertrieb verliert Zeit zwischen vielen Systemen.')}</span><span class="sy-hl-on">${SALES ? `<i class="sy-m">${L('One system for everything.', 'Ein System für alles.')}</i><i class="sy-d" lang="en">One system for all.</i>` : L('One system for everything.', 'Ein System für alles.')}</span></h2>`);
+    title.insertAdjacentHTML('afterbegin', `<h2 class="h2 sy-hl"><span class="sy-hl-off">${L('Your sales team loses time between many systems.', 'Ihr Vertrieb verliert Zeit zwischen vielen Systemen.')}</span><span class="sy-hl-on">${RUNS ? `<i class="sy-m">${L('One system for everything.', 'Ein System für alles.')}</i><i class="sy-d" lang="en">One system for all.</i>` : L('One system for everything.', 'Ein System für alles.')}</span></h2>`);
     // on the screen: the systems in a ring merge into DemandMatch
     canvas.insertAdjacentHTML('beforeend', `<div class="sy-one" aria-hidden="true">${KEYS.map((k, i) => { const [x, y] = SPOT(i); return `<span class="sy-mini" style="--x:${x}px;--y:${y}px;--i:${i}">${icon(k)}</span>`; }).join('')}
-      <div class="sy-one-c"><span class="sy-one-logo">${mask('demandmatch', 'var(--app)')}</span><b>${SALES ? `<i class="sy-m">${L('All systems in one.', 'Alle Systeme vereint.')}</i><i class="sy-d">DemandMatch</i>` : L('All systems in one.', 'Alle Systeme vereint.')}</b></div></div>`);
+      <div class="sy-one-c"><span class="sy-one-logo">${mask('demandmatch', 'var(--app)')}</span><b>${RUNS ? `<i class="sy-m">${L('All systems in one.', 'Alle Systeme vereint.')}</i><i class="sy-d">DemandMatch</i>` : L('All systems in one.', 'Alle Systeme vereint.')}</b></div></div>`);
     lid.insertAdjacentHTML('beforeend', `<p class="sy-count" aria-hidden="true"><b>0</b> ${L('requests checked', 'Anfragen geprüft')}</p>`);
     // what came out of it, one after the other under the laptop (Richard: "3 offers sent, 4 price scales, 10 data sheets")
     host.querySelector('.sy-lap').insertAdjacentHTML('beforeend', `<ul class="sy-out" aria-hidden="true">${[['3', L('offers sent', 'Angebote verschickt'), 'navy'], ['4', L('price scales sent', 'Preisstaffeln verschickt'), 'racing'], ['10', L('data sheets sent', 'Datenblätter verschickt'), 'bordeaux']]
       .map(([n, t, c], i) => `<li style="--c:var(--${c});--i:${i}"><b>${n}</b>${t}</li>`).join('')}</ul>`);
     // computers: three more notifications, so the desktop keeps popping
-    if (SALES) host.querySelector('.sy-pings')?.insertAdjacentHTML('beforeend', MORE().map(([k, n, m], i) => `<div class="sy-ping more" style="--i:${i + 3}">${`<span class="sy-sic">${art(k)}</span>`}<span><b>${n}</b>${m}</span><time>${L('now', 'jetzt')}</time></div>`).join(''));
+    if (RUNS) host.querySelector('.sy-pings')?.insertAdjacentHTML('beforeend', MORE().map(([k, n, m], i) => `<div class="sy-ping more" style="--i:${i + 3}">${`<span class="sy-sic">${art(k)}</span>`}<span><b>${n}</b>${m}</span><time>${L('now', 'jetzt')}</time></div>`).join(''));
     const orbit = document.createElement('div'); orbit.className = 'sy-orbit'; orbit.setAttribute('aria-hidden', 'true');
     orbit.innerHTML = KEYS.map((k, i) => `<span class="sy-fly" data-n="${NAMES[k] || k}" style="--c:var(--${PAINT(i)})">${icon(k)}</span>`).join(''); wrap.append(orbit);
     // computers: a line from every system into the laptop, under the laptop so it ends at its edge
     const lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); lines.setAttribute('class', 'sy-lines'); lines.setAttribute('aria-hidden', 'true');
-    lines.innerHTML = KEYS.map((k, i) => `<path style="--c:var(--${PAINT(i)})"/>`).join(''); if (SALES) wrap.prepend(lines);
+    lines.innerHTML = KEYS.map((k, i) => `<path style="--c:var(--${PAINT(i)})"/>`).join(''); wrap.prepend(lines);
     if (!host.querySelector('.sy-run-snap')) host.insertAdjacentHTML('beforeend', '<i class="sy-run-snap" aria-hidden="true"></i>');
     // one direction for all, so no two systems cross and each stays readable; the mess is in the wobble and tilt (phones)
     const tiles = [...orbit.querySelectorAll('.sy-fly')].map((el, i) => ({ el, line: lines.children[i], a0: (i / NK) * Math.PI * 2, r: i % 2 ? 1 : .8, wob: .05 + (i % 3) * .03, bob: 4 + (i % 4) * 2, ph: i * 1.7,
@@ -239,7 +240,7 @@
     const bar = parseFloat(getComputedStyle(wrap).paddingBottom) || 0;
     R.geo = { W: w.width, H: w.height, cx: sc.left - w.left + sc.width / 2, cy: sc.top - w.top + sc.height / 2, sx: sc.left - w.left, sy: sc.top - w.top, k: sc.width / 1280, sh: sc.height,
       top: hd.bottom - w.top, bottom: w.height - bar, L: Math.min(ld.left, dk.left) - w.left, R: Math.max(ld.right, dk.right) - w.left, T: ld.top - w.top, B: dk.bottom - w.top,
-      tw: R.tiles[0]?.el.offsetWidth || 44, desk: SALES && matchMedia(DESK).matches };
+      tw: R.tiles[0]?.el.offsetWidth || 44, desk: matchMedia(DESK).matches };
     R.lines.setAttribute('viewBox', `0 0 ${w.width} ${w.height}`);
     // computers: the ring round the laptop, sampled at equal steps along its length so the systems keep equal gaps
     const g = R.geo; if (!g.desk) return;
