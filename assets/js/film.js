@@ -133,18 +133,19 @@
   const seg = (t, a, b, e = E.io) => e(clamp((t - a) / (b - a)));
 
   // ------------------------------------------------------------------ the script (seconds)
-  const D = 22.6;
+  const D = 20.7;
   const T = {
-    lidA: 1.1, lidB: 5.3, camA: 0.9, camB: 5.6, screenA: 2.3, screenB: 3.6,
-    win: 5.5, winStep: .46, ping: 5.9, pingStep: .58, badge: 5.7, badgeStep: .32, clear: 8.7,
-    toSw: 9.3, swCurIn: 9.6, swCurA: 9.9, swCurB: 10.7, swClick: 10.85, toApp: 11.8,
-    panelA: 11.8, panelB: 13.2, apCurIn: 12.7, apCurA: 13.0, apCurB: 13.75, apClick: 13.9, actA: 14.2, actB: 15.2,
-    rowsA: 15.3, rowsB: 16.7, flip: 16.35, flipStep: .22, rows2A: 16.8, rows2B: 18.0, overA: 18.0, overB: 19.4, doneA: 19.6,
+    // the lid opens at once and quicker (Richard 2026-12-03: "der Laptop öffnet zu spät"); everything after it moved 1.9 s earlier
+    lidA: .2, lidB: 3.4, camA: .1, camB: 3.7, screenA: 1.2, screenB: 2.4,
+    win: 3.6, winStep: .46, ping: 4.0, pingStep: .58, badge: 3.8, badgeStep: .32, clear: 6.8,
+    toSw: 7.4, swCurIn: 7.7, swCurA: 8.0, swCurB: 8.8, swClick: 8.95, toApp: 9.9,
+    panelA: 9.9, panelB: 11.3, apCurIn: 10.8, apCurA: 11.1, apCurB: 11.85, apClick: 12.0, actA: 12.3, actB: 13.3,
+    rowsA: 13.4, rowsB: 14.8, flip: 14.45, flipStep: .22, rows2A: 14.9, rows2B: 16.1, overA: 16.1, overB: 17.5, doneA: 17.7,
   };
 
   // phones on the sales page: the card opening is already the laptop opening, so the film starts with the lid almost up
   // and the windows coming (Richard 2026-12-03: the first seconds were an empty grey screen)
-  const FROM = document.body.classList.contains('sales-page') && matchMedia('(max-width: 760px)').matches ? 4.7 : 0;
+  const FROM = document.body.classList.contains('sales-page') && matchMedia('(max-width: 760px)').matches ? 2.8 : 0;
   let el = {}, at = {}, t = FROM, raf = 0, last = 0, visible = false, held = false;
 
   function render() {
@@ -269,8 +270,9 @@
   // a second camera frames what matters at each moment: the lid, the windows piling up, the banners, the switch, the
   // app's own close-ups, and the whole app for the finish. Keys: [time, focus x, focus y, zoom as a share of fit-height,
   // or 'lap' / 'pill' / 'app' for fitting that width]. Between keys it eases.
-  const PHONE = [[0, 960, 560, 'lap'], [3.2, 960, 560, 'lap'], [5.2, 960, 450, 1], [6.0, 780, 400, 1], [6.9, 780, 400, 1], [7.7, 1200, 330, 1], [8.5, 1200, 330, 1],
-    [9.2, 960, 470, 'lap'], [9.3, 960, 450, 'pill'], [11.8, 960, 450, 'pill'], [12.2, 960, 450, .62], [18.0, 960, 450, .62], [19.2, 960, 450, 'app'], [22.6, 960, 450, 'app']];
+  // (times moved 1.9 s earlier with the script, 2026-12-03)
+  const PHONE = [[0, 960, 560, 'lap'], [1.3, 960, 560, 'lap'], [3.3, 960, 450, 1], [4.1, 780, 400, 1], [5, 780, 400, 1], [5.8, 1200, 330, 1], [6.6, 1200, 330, 1],
+    [7.3, 960, 470, 'lap'], [7.4, 960, 450, 'pill'], [9.9, 960, 450, 'pill'], [10.3, 960, 450, .62], [16.1, 960, 450, .62], [17.3, 960, 450, 'app'], [20.7, 960, 450, 'app']];
   function phoneCam() {
     const W = el.stage.clientWidth, H = el.stage.clientHeight, kH = H / 900;
     const kOf = z => (z === 'lap' ? W / 1340 : z === 'pill' ? Math.min(kH * 1.1, W / ((at.pill || 900) * 1.06 + 160)) : z === 'app' ? W / 1560 : kH * z);
