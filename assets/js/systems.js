@@ -20,6 +20,10 @@
   const mask = (n, c) => `<span class="fm-mask" style="--m:url('${src(n)}');--c:${c}"></span>`;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on = false, touched = false, timer = 0, size = '';
+  // THE SALES PAGE (vertrieb/, en/sales/) shows this as "before and after": its heading sits on the painting, the switch
+  // reads "DemandMatch  OFF / ON" instead of "Autopilot", and the persona is the account executive (Richard, 2026-12-01)
+  const SALES = document.body.classList.contains('sales-page');
+  const AP = () => 'DemandMatch';
 
   // ------------------------------------------------------------------ the three kinds of systems
   const tile = (bg, inner) => `<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="${bg}"/>${inner}</svg>`;
@@ -116,38 +120,50 @@
         <p>${ph('tray-arrow-down')}Inbound</p><span class="on">${L('Requests', 'Anfragen')}</span><span>${L('Offers', 'Angebote')}</span><span>${L('Follow-ups', 'Nachfassen')}</span>
         <p>${ph('paper-plane-tilt')}Outbound</p><span>Demand Match</span><span>${L('Pipeline planning', 'Pipeline-Planung')}</span>
         <p>${ph('chart-line')}${L('Analytics', 'Analyse')}</p><span>KPIs</span><span>Insights</span>
-        <div class="sy-me"><i>KA</i><span><b>Key Account Manager</b><small>Polyolefine · Nord</small></span></div></aside>
-      <main>
+        <div class="sy-me"><i>KA</i><span><b>Account Executive</b><small>Polyolefine · Nord</small></span></div></aside>
+      <div class="fm-main">
         <div class="sy-crumb">${ph('tray-arrow-down')}${L('Requests', 'Anfragen')}</div>
         <div class="sy-tabs"><b>${L('All customers', 'Alle Kunden')}</b><span>${L('All lines', 'Alle Positionen')}</span><span>${L('All emails', 'Alle E-Mails')}</span></div>
         <div class="sy-kpis">${[['128', '€ 4,2 Mio', L('All requests', 'Alle Anfragen')], ['74', '€ 2,6 Mio', L('Answered', 'Beantwortet')], ['31', '€ 1,2 Mio', L('Draft ready', 'Entwurf bereit')], ['23', '€ 0,4 Mio', L('Need you', 'Rückfrage nötig')]].map(([n, v, k], i) => `<div style="--i:${i}"><b>${n}</b><em>${v}</em><small>${k}</small></div>`).join('')}</div>
         <div class="sy-tools"><span class="sy-search">${ph('magnifying-glass')}${L('Search…', 'Suchen…')}</span><span>${ph('buildings')}${L('Customer', 'Kunde')}</span><span>${ph('tag')}${L('Request type', 'Art der Anfrage')}</span><span>${ph('sliders-horizontal')}${L('More filters', 'Weitere Filter')}</span>
-          <span class="r">${ph('download-simple')}Download</span><span class="sy-ap">Autopilot<i class="sy-tg"><i></i></i></span></div>
-        <table class="sy-tbl"><thead><tr class="g"><th colspan="4">${L('EMAIL', 'E-MAIL')}</th><th colspan="4">${L('CHECKED BY THE AUTOPILOT', 'VOM AUTOPILOT GEPRÜFT')}</th><th></th></tr>
+          <span class="r">${ph('download-simple')}Download</span><span class="sy-ap">${AP()}<i class="sy-tg"><i></i></i></span></div>
+        <table class="sy-tbl"><thead><tr class="g"><th colspan="4">${L('EMAIL', 'E-MAIL')}</th><th colspan="4">${L('CHECKED BY DEMANDMATCH', 'VON DEMANDMATCH GEPRÜFT')}</th><th></th></tr>
           <tr><th>${L('Customer', 'Kunde')}</th><th>${L('Subject', 'Betreff')}</th><th>${L('Date', 'Datum')}</th><th>${L('Type', 'Art')}</th><th>${L('Qty', 'Menge')}</th><th>${L('Stock', 'Bestand')}</th><th>${L('Value', 'Wert')}</th><th>Status</th><th>${L('Next step', 'Nächster Schritt')}</th></tr></thead>
           <tbody>${REQS().map(([c, s, d, t, q, a, v, [st, sl]], i) => `<tr style="--i:${i}"><td>${c}</td><td>${s}</td><td>${d}</td><td><span class="sy-cat">${t}${ph('caret-down')}</span></td><td>${q}</td><td>${avail(a)}</td><td>${v}</td><td><span class="sy-st ${st}">${sl}</span></td><td><span class="sy-btn">${L('View', 'Ansehen')}</span></td></tr>`).join('')}</tbody></table>
         <div class="sy-foot"><span>${L('Rows per page', 'Zeilen pro Seite')} <b>25</b></span><span class="r">‹ ${L('Previous', 'Zurück')} <b>1</b> 2 3 … ${L('Next', 'Weiter')} ›</span></div>
-      </main>
+      </div>
     </div>`;
 
 
   // ------------------------------------------------------------------ page
   function render() {
+    const t = window.UI.t;
+    // THE HEAD, on the painting: the heading as a white label on the left, the switch on the right as one big rocker:
+    // "DemandMatch" on its edge, AUS / AN as two halves, each saying what that state means; a filled block slides
+    // between them. Heading, switch, stage and the try button fit one screen (Richard, 2026-12-01)
+    const head = `<div class="sy-head sy-head2">
+        <div class="sy-title rv"><h2 class="h2">${t(SALES ? 's_sy_h' : 'sy_h')}</h2>${SALES ? `<p class="sub">${t('s_sy_sub')}</p>` : ''}</div>
+        <button class="sy-switch sy-rocker rv" type="button" role="switch" aria-checked="false" aria-label="DemandMatch">
+          <span class="sy-rk-tag" aria-hidden="true">DemandMatch</span><span class="sy-rk-fill" aria-hidden="true"></span>
+          <span class="sy-rk sy-rk-off"><b><i></i>${L('OFF', 'AUS')}</b><small>${t('s_sy_off')}</small></span>
+          <span class="sy-rk sy-rk-on"><b><i></i>${L('ON', 'AN')}</b><small>${t('s_sy_on')}</small></span>
+        </button>
+      </div>`;
+    // the heading sits on the painting (Richard, 2026-12-01: not on a grey band above a hard edge), on both pages
+    const bar = host.querySelector('.s-ch'); // the sales page's chapter bar "00 The problem" survives the redraw
     host.innerHTML = `<div class="wrap">
-      <div class="sy-head">
-        <h2 class="h2 rv">${window.UI.t('sy_h')}</h2>
-        <button class="sy-switch rv" type="button" role="switch" aria-checked="false"><span class="sy-spark">${sparkle()}</span><span class="sy-sw-t">Autopilot</span><i class="sy-tg big"><i></i></i></button>
-      </div>
-      <div class="sy-scene"><div class="sy-bg" aria-hidden="true"></div>
+      <div class="sy-scene"><div class="sy-bg" aria-hidden="true"></div>${head}
       <div class="sy-stage rv">
         <svg class="sy-wires" aria-hidden="true"></svg>
         <div class="sy-groups">${GROUPS().map(([label, big, small], g) => `<div class="sy-group" style="--g:${g}"><span class="sy-label">${label}</span>
           ${big.map(k => `<span class="sy-ic">${art(k)}</span>`).join('')}<span class="sy-ic sy-folder">${small.map(s => `<span>${s}</span>`).join('')}</span></div>`).join('')}</div>
         <div class="sy-lap"><div class="sy-lid"><div class="sy-screen"><span class="sy-notch"></span><div class="sy-fit"><div class="sy-canvas">${desktop()}${app()}</div></div></div></div><div class="sy-deck"><span></span></div></div>
       </div></div>
-      <div class="sy-try rv"><button class="sy-try-b" type="button" data-open-app><i class="ph-light ph-cursor-click" aria-hidden="true"></i><span>${window.UI.t('try')}</span></button>
-        <a class="btn btn-soft sy-sales" href="${window.UI.t('s_link')}"><span>${window.UI.t('s_try_sales')}</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-right"></i></span></a></div>
+      <div class="sy-try rv"><button class="sy-try-b" type="button" data-open-app><i class="ph-light ph-cursor-click" aria-hidden="true"></i><span>${t('try')}</span></button>
+        ${SALES ? (host.dataset.product ? `<a class="btn btn-soft sy-sales" href="${host.dataset.product}"><span>${t('s_to_product')}</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-right"></i></span></a>` : '')
+          : `<a class="btn btn-soft sy-sales" href="${t('s_link')}"><span>${t('s_try_sales')}</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-right"></i></span></a>`}</div>
     </div>`;
+    if (bar) host.querySelector('.wrap').prepend(bar);
     host.querySelectorAll('.rv').forEach(el => (reduced || host.dataset.seen ? el.classList.add('in') : io.observe(el)));
     set(on); fit(); requestAnimationFrame(wires);
   }

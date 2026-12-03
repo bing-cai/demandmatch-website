@@ -1,13 +1,26 @@
 /* The sales page: three small pieces of the product to touch.
    0. The laptop film (hero): a pause button for film.js.
-   1. The list for today: Approve turns a row into "Draft in Outlook" and the open count goes down.
+   4. The request rack (#requests): pick a tag; the label beside the rack shows what DemandMatch prepares.
+   1. The day (#day): a short film of a full wholesale day on a laptop; DemandMatch prepares 16 of 20, 4 stay with you.
    2. The offer screen (#trust): "Change a number in the draft" swaps the price in our reply for one the offer does not
       contain; the check fails and approval locks, as in the product. Pressed again, it is undone.
-   3. The two roles (#roles): a tab viewer like the Germany one; hover (fine pointer, short intent delay) or click,
-      arrow keys / Home / End move between them; the painting pans to a new place for each role.
    All text comes from site.js (s_*), so the page stays in one language per file. */
 (() => {
   const t = k => window.UI.t(k);
+
+  // ---------------------------------------------------------------- the desk under the promise (fifth round, after vesence.com):
+  // between the first screen and the desk's own snap point, --p runs from 0 to 1 and the desktop grows to the full width
+  const run = document.querySelector('.s-desk-run'), snapEl = run?.querySelector('.s-desk-snap');
+  if (run && snapEl) {
+    const big = matchMedia('(min-width: 1100px) and (min-height: 620px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    let q = 0;
+    const set = () => { q = 0;
+      if (!big.matches || still.matches) { run.style.setProperty('--p', 1); return; }
+      const end = snapEl.getBoundingClientRect().top + scrollY - 64;
+      run.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / Math.max(1, end))).toFixed(4)); };
+    addEventListener('scroll', () => { q ||= requestAnimationFrame(set); }, { passive: true });
+    addEventListener('resize', set); big.addEventListener?.('change', set); set();
+  }
 
   // ---------------------------------------------------------------- 0. the laptop film (film.js plays it by itself and stops it
   // off screen): a pause button, since it runs longer than five seconds; with reduced motion it starts as a still frame
@@ -24,24 +37,110 @@
     sync();
   }
 
-  // ---------------------------------------------------------------- 1. the list for today
-  const board = document.querySelector('[data-board]');
-  if (board) {
-    const open = board.querySelector('[data-open]');
-    const count = () => {
-      const n = board.querySelectorAll('.s-row:not(.done)').length;
-      open.textContent = t('s_open').replace('{n}', n);
-      open.classList.toggle('zero', n === 0);
+  // a folded chapter opens again when a link, the menu or a button leads into it (audit: folded chapters swallowed CTAs)
+  const unfold = sec => { if (!sec?.classList.contains('shut')) return; sec.classList.remove('shut'); sec.querySelector('.s-ch-x')?.setAttribute('aria-expanded', 'true'); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"], [data-play-intro]'); if (!a) return;
+    const id = a.hasAttribute('data-play-intro') ? 'video' : (a.getAttribute('href').split('#')[1] || '');
+    if (id) unfold(document.getElementById(id)?.closest('section'));
+  }, true);
+  addEventListener('hashchange', () => unfold(document.getElementById(location.hash.slice(1))?.closest('section')));
+  if (location.hash) unfold(document.getElementById(location.hash.slice(1))?.closest('section'));
+
+  // ---------------------------------------------------------------- 0b. "Watch the video" (hero button, first path card): scroll to
+  // the film and start it with sound. The play happens inside the click itself, so the browser counts it as the visitor's own
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-play-intro]'); if (!a) return;
+    const sec = document.getElementById('video'), frame = sec?.querySelector('.in-frame'); if (!frame) return;
+    e.preventDefault();
+    sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    if (!frame.classList.contains('playing')) frame.querySelector('.in-play')?.click();
+  });
+
+  // ---------------------------------------------------------------- 1. the day: a short film of a full wholesale day on a laptop
+  // (Remotion, 13_DemandMatch_Intro_Video/src/day). {lang} in data-src becomes de or en; phones (<= 720px) get the 4:5 cut
+  // (day.<lang>.4x5.mp4) and its poster. It loads when it comes near, plays muted and looped only while in view and pauses
+  // off screen; with reduced motion it stays on the poster (the end frame) until the button is pressed.
+  const dayv = document.querySelector('[data-dayv]');
+  if (dayv) {
+    const v = dayv.querySelector('video'), btn = dayv.querySelector('[data-dayv-toggle]'), sum = dayv.querySelector('[data-dayv-sum]');
+    const phone = matchMedia('(max-width: 720px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    const lang = () => (window.UI?.lang || document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
+    const ALT = { de: 'Film: Ein Tag im Vertrieb füllt sich mit 20 Aufgaben. DemandMatch bereitet 16 davon vor, 4 bleiben bei Ihnen.',
+                  en: 'Film: a day in sales fills up with 20 tasks. DemandMatch prepares 16 of them, 4 stay with you.' };
+    let wanted = !still.matches, near = false, inView = false;
+    const files = () => {
+      const l = lang(), mp4 = dayv.dataset.src.replace('{lang}', l), dir = mp4.slice(0, mp4.lastIndexOf('/') + 1);
+      return phone.matches ? { mp4: mp4.replace(/\.mp4$/, '.4x5.mp4'), poster: `${dir}day-${l}-4x5.webp`, w: 1080, h: 1350 }
+                           : { mp4, poster: `${dir}day-${l}.webp`, w: 1920, h: 1080 };
     };
-    board.addEventListener('click', e => {
-      const b = e.target.closest('[data-ok]'); if (!b || b.classList.contains('done')) return;
-      b.classList.add('done'); b.closest('.s-row').classList.add('done');
-      b.innerHTML = `<i class="ph-light ph-check" aria-hidden="true"></i><span>${t('s_ok_done')}</span>`;
-      count();
+    const show = () => {
+      const f = files();
+      dayv.classList.toggle('tall', phone.matches);
+      v.width = f.w; v.height = f.h; if (near) v.poster = f.poster; // the poster too waits until the film comes near
+      v.setAttribute('aria-label', ALT[lang()]);
+      // the summary under the film, counted from the day itself: "20 tasks in one day. DemandMatch prepares 16. 4 stay with you."
+      const all = (t('s_busy') || []).flatMap(([, l]) => l), dm = all.filter(x => x[3]).length;
+      sum.textContent = (t('s_busy_sum') || '').replace('{a}', all.length).replace('{b}', dm).replace('{c}', all.length - dm);
+      if (near && v.getAttribute('src') !== f.mp4) { v.src = f.mp4; v.load(); }
+      sync();
+    };
+    const label = () => {
+      const on = !v.paused;
+      btn.innerHTML = `<i class="ph-light ph-${on ? 'pause' : 'play'}" aria-hidden="true"></i>`;
+      btn.setAttribute('aria-label', t(on ? 's_film_pause' : 's_film_play')); btn.title = btn.getAttribute('aria-label');
+    };
+    function sync() {
+      if (wanted && inView && v.getAttribute('src')) { const pr = v.play(); if (pr) pr.catch(() => label()); } else v.pause();
+      label();
+    }
+    v.addEventListener('play', label); v.addEventListener('pause', label);
+    // a phone film that fails falls back to the 16:9 one
+    v.addEventListener('error', () => { if (/\.4x5\.mp4$/.test(v.getAttribute('src') || '')) { v.src = v.getAttribute('src').replace(/\.4x5\.mp4$/, '.mp4'); v.load(); sync(); } });
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      wanted = v.paused;
+      if (wanted && !v.getAttribute('src')) { near = true; show(); }
+      inView = inView || wanted; sync();
     });
-    // phones show the first three rows (mobile.css); the button shows the rest and goes away
-    const more = board.querySelector('[data-more]');
-    more?.addEventListener('click', () => { board.classList.add('all'); more.remove(); board.querySelector('.s-row:nth-child(4) [data-ok]')?.focus(); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !near) { near = true; show(); } }, { rootMargin: '600px 0px' }).observe(dayv);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: .35 }).observe(v);
+    phone.addEventListener('change', show);
+    still.addEventListener('change', () => { wanted = !still.matches; sync(); });
+    window.UI?.onLang?.(show);
+    show();
+  }
+
+  // ---------------------------------------------------------------- the section bars: fold a section down to its tag
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.s-ch-x'); if (!b) return;
+    const sec = b.closest('section'), open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open)); sec.classList.toggle('shut', open);
+    if (open) sec.querySelectorAll('video').forEach(v => v.pause());
+  });
+
+  // ---------------------------------------------------------------- 4. the request rack: pick a tag, the label shows
+  // what DemandMatch prepares for it (texts sit on the tag's data attributes, written by the build)
+  const rack = document.querySelector('[data-rack]');
+  if (rack) {
+    const d = rack.querySelector('.s-rd'), tags = [...rack.querySelectorAll('.s-tag2')];
+    const pick = b => {
+      tags.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      d.style.setProperty('--c', `var(--${b.dataset.c})`);
+      d.querySelector('[data-rd-h]').textContent = b.dataset.h;
+      d.querySelector('[data-rd-p]').textContent = b.dataset.p;
+      d.querySelector('[data-rd-a]').textContent = b.dataset.a;
+      d.querySelector('.s-rd-att i').className = `ph-light ${/\.pdf$/.test(b.dataset.a) ? 'ph-file-pdf' : 'ph-database'}`;
+      d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap');
+      place(b);
+      if (phone.matches) d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    // phones: the label opens right under the row of the tag picked; wider screens keep it beside the rack
+    const phone = matchMedia('(max-width: 1000px)');
+    const place = b => { if (phone.matches) b.closest('.s-rr').after(d); else if (d.parentNode !== rack) rack.append(d); };
+    place(rack.querySelector('.s-tag2[aria-pressed="true"]'));
+    phone.addEventListener('change', () => place(rack.querySelector('.s-tag2[aria-pressed="true"]')));
+    rack.addEventListener('click', e => { const b = e.target.closest('.s-tag2'); if (b) pick(b); });
   }
 
   // ---------------------------------------------------------------- 2. the checker
@@ -66,34 +165,4 @@
     });
   }
 
-  // ---------------------------------------------------------------- 3. the roles
-  const roles = document.querySelector('[data-roles]');
-  if (roles) {
-    const tabs = [...roles.querySelectorAll('.s-role-tab')], panels = [...roles.querySelectorAll('.s-role-p')], art = roles.querySelector('.s-role-art');
-    // where the painting looks for each role: across the river works, left to right
-    const PAN = [['15% 35%', 1.22], ['55% 30%', 1.3]];
-    let cur = 0, hoverT;
-    const pan = i => { art.style.setProperty('--pan', PAN[i][0]); art.style.setProperty('--zoom', PAN[i][1]); };
-    function show(i, focus) {
-      if (i === cur && !focus) return;
-      cur = i;
-      tabs.forEach((b, k) => { const on = k === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-      panels.forEach((p, k) => p.classList.toggle('on', k === i));
-      pan(i);
-      if (focus) tabs[i].focus();
-    }
-    const fine = matchMedia('(hover: hover) and (pointer: fine)');
-    tabs.forEach((b, i) => {
-      b.addEventListener('click', () => show(i));
-      b.addEventListener('pointerenter', () => { if (!fine.matches) return; clearTimeout(hoverT); hoverT = setTimeout(() => show(i), 120); });
-      b.addEventListener('pointerleave', () => clearTimeout(hoverT));
-      b.addEventListener('keydown', e => {
-        const n = tabs.length, k = { ArrowDown: cur + 1, ArrowRight: cur + 1, ArrowUp: cur - 1, ArrowLeft: cur - 1, Home: 0, End: n - 1 }[e.key];
-        if (k === undefined) return;
-        e.preventDefault(); show((k + n) % n, true);
-      });
-    });
-    pan(0);
-    roles.classList.add('js');
-  }
 })();

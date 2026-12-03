@@ -1,9 +1,9 @@
-# DemandMatch: Beat your quota sooner. The busywork runs on autopilot.
+# DemandMatch: A sales team that sells instead of searching. More sales, better margin.
 
 > For heads of sales and account executives in B2B distribution: DemandMatch reads every request, finds the material, warehouse and price and prepares the offer. You approve and sell.
 
-DemandMatch reads every request, finds the material, warehouse and price, and prepares the offer. You read it, approve it, and spend your time with customers instead of SAP, Excel and price lists.
-For heads of sales and account executives.
+DemandMatch brings requests and stock together. The offer is prepared, you only approve it.
+For heads of sales and sales reps in B2B wholesale.
 
 Page: https://demandmatch.io/en/sales/ · Main page: https://demandmatch.io/en/ · Contact: hello@demandmatch.io
 
@@ -24,47 +24,42 @@ Each one means SAP, Excel, the price list, the freight table.
 Follow-ups slip. Stock ages in the warehouse.
 And Friday is month end.
 
-## A day with DemandMatch. Less typing, more selling.
+## A day in wholesale is full. And only a little of it is prices.
 
-### 07:30 Your list is ready.
+### 07:30
 
-Before you open your laptop, DemandMatch has read every request, recognised the customer and the material, checked stock and inbound and prepared an answer. Your list for today, sorted by deadline and value.
+- PRICE: Price request PA6 GF30, 5 t. Prepared by DemandMatch: Price scale worked out.
+- COA: Certificate of analysis for delivery 4471. Prepared by DemandMatch: Certificate attached.
+- SDS: Safety data sheet requested. Prepared by DemandMatch: Current version attached.
+- ORDER: Purchase order as a PDF. Prepared by DemandMatch: Order pre-entered in SAP.
 
-### 08:15 Read. Approve. Next.
+### 09:00
 
-The customer’s email on the left, the offer and your reply in the middle, margin, warehouse and the checks on the right. Every number is checked. Once you approve, the draft sits in Outlook and you send it.
+- DATE: When does the material arrive?. Prepared by DemandMatch: Date from SAP and the carrier.
+- CALL-OFF: Framework call-off 20 t PP. Prepared by DemandMatch: Call-off created.
+- CRM: Notes after the call. Prepared by DemandMatch: Written to the CRM.
+- ALTERNATIVE: Grade not available. Prepared by DemandMatch: Equivalent grade found.
 
-### 10:00 Stock finds its customers.
+### 11:00
 
-Push offers lists lots that have sat long, expire soon or are free on an inbound order, with the customers who buy exactly that: who orders again when, and how much. Tick them, let the offers be prepared, approve them in one pass.
+- SAMPLE: 25 kg sample for a trial. Prepared by DemandMatch: Sample and delivery note ready.
+- PRODUCER: Price increase +€80/t. Prepared by DemandMatch: Open offers repriced.
+- STOCK: HDPE in stock for 9 weeks. Prepared by DemandMatch: 3 fitting customers found.
+- NEGOTIATION: Framework contract 2027. Stays with you.
 
-### 13:30 Nothing slips.
+### 13:30
 
-When a hold is about to run out, the follow-up moves to the top of your list with a draft ready. Anything unclear goes to “Needs a look” with the reason in words, instead of a wrong calculation.
+- HOLD: Hold runs out tomorrow. Prepared by DemandMatch: Follow-up drafted.
+- CUSTOMS: Certificate of origin for export. Prepared by DemandMatch: Document attached.
+- CREDIT: Credit limit almost reached. Prepared by DemandMatch: Accounts informed.
+- COMPLAINT: Damp material, unhappy customer. Stays with you.
 
-### 15:00 Out to see customers.
+### 15:00
 
-The afternoon belongs to the conversations that win orders: visits, negotiations, new accounts. The busywork is done.
-
-## The autopilot does the routine. The customer stays yours.
-
-### On autopilot
-
-- Reading requests from email, attachments and the CRM
-- Recognising the customer, delivery address and grade
-- Checking stock and inbound, holding the material
-- Price from band, scale or framework contract, with freight
-- Writing the reply, in German or English, with the right salutation
-- Checking every number against the offer
-- Reminding you to follow up
-
-### Stays with you
-
-- The relationship with the customer
-- The approval: nothing goes out without you
-- Clicking send, in your own Outlook
-- Negotiation, complaints, the phone call
-- Winning new accounts
+- VISIT: Customer visit, Lake Constance. Stays with you.
+- FOLLOW-UP: Offer from Monday. Prepared by DemandMatch: Draft waiting in Outlook.
+- REPORT: Weekly report in the CRM. Prepared by DemandMatch: Filled in automatically.
+- NEW ACCOUNT: Win a new customer. Stays with you.
 
 ## No wrong price. Not to your best customer.
 
@@ -79,10 +74,9 @@ The afternoon belongs to the conversations that win orders: visits, negotiations
 - No request is left waiting: each one sits on a list with its deadline and value.
 - Your pricing rules hold for everyone: bands, scales, the floor, approval levels.
 - Scarce material is shared by call-offs, margin and arrival, as a proposal the product manager approves.
-- New people get up to speed faster: which grade is equivalent and who orders when is in the system.
 - Every step is logged. One switch stops everything.
 
-### Account executive: More offers out. Fewer evenings in Excel.
+### Sales rep: More offers out. Fewer evenings in Excel.
 
 - Every morning a finished list: prepared answers and follow-ups, by deadline and value.
 - Price-only requests come back with the scale ready.

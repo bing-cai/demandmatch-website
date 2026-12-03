@@ -64,7 +64,7 @@ All data in the example is sample data.
 
 Three systems. One list.
 
-Today your sales team pulls context from Outlook, Excel, SAP and the CRM and reconciles it in their heads. The autopilot reads from all of them and brings it together, from the first request to the order in SAP. Nothing is replaced.
+Today your sales team pulls context from Outlook, Excel, SAP and the CRM and reconciles it in their heads. DemandMatch reads from all of them and brings it together, from the first request to the order in SAP. Nothing is replaced.
 
 Reads from the systems you already run: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail, Outlook, WhatsApp, Slack.
 

@@ -35,6 +35,8 @@ All prices net (excl. VAT in Europe, excl. sales tax in the US). Every paid step
 - [German page as Markdown](https://demandmatch.io/index.md): the same content as plain Markdown
 - [For sales teams (English)](https://demandmatch.io/en/sales/): what DemandMatch does for heads of sales and account executives
 - [Für den Vertrieb (Deutsch)](https://demandmatch.io/vertrieb/): the same page in German
+- [The product (English)](https://demandmatch.io/en/sales/product/): the real interface with sample data, to click through
+- [Das Produkt (Deutsch)](https://demandmatch.io/vertrieb/produkt/): the same in German
 
 ## Optional
 

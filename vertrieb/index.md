@@ -1,9 +1,9 @@
-# DemandMatch: Das Monatsziel früher knacken. Die Routine läuft auf Autopilot.
+# DemandMatch: Ihr Vertrieb verkauft, statt zu suchen. Mehr Umsatz, bessere Marge.
 
 > Für Vertriebsleitung und Account Executives im B2B-Handel: DemandMatch liest jede Anfrage, findet Material, Lager und Preis und bereitet das Angebot vor. Sie geben frei und verkaufen.
 
-DemandMatch liest jede Anfrage, findet Material, Lager und Preis und bereitet das Angebot vor. Sie lesen, geben frei und verbringen Ihre Zeit mit Kunden statt mit SAP, Excel und Preislisten.
-Für Vertriebsleitung und Account Executives.
+DemandMatch bringt Anfragen und Bestand zusammen. Das Angebot ist vorbereitet, Sie geben nur frei.
+Für Head of Sales und Vertriebsmitarbeiter im B2B-Großhandel.
 
 Seite: https://demandmatch.io/vertrieb/ · Hauptseite: https://demandmatch.io/ · Kontakt: hello@demandmatch.io
 
@@ -24,47 +24,42 @@ Jede heißt SAP, Excel, Preisliste, Frachttabelle.
 Das Nachfassen rutscht. Die Ware altert im Lager.
 Und Freitag ist Monatsende.
 
-## Ein Tag mit DemandMatch. Weniger tippen, mehr verkaufen.
+## Ein Tag im Großhandel ist voll. Und nur wenig davon sind Preise.
 
-### 07:30 Die Liste steht.
+### 07:30
 
-Bevor Sie den Laptop aufklappen, hat DemandMatch jede Anfrage gelesen, Kunde und Material erkannt, Bestand und Zulauf geprüft und eine Antwort vorbereitet. Ihre Liste für heute, nach Frist und Wert sortiert.
+- PREIS: Preisanfrage PA6 GF30, 5 t. Bereitet DemandMatch vor: Staffel gerechnet.
+- COA: Analysenzertifikat zu Lieferung 4471. Bereitet DemandMatch vor: Zertifikat angehängt.
+- SDB: Sicherheitsdatenblatt angefragt. Bereitet DemandMatch vor: Aktuelle Fassung beigelegt.
+- AUFTRAG: Bestellung als PDF. Bereitet DemandMatch vor: Auftrag in SAP vorerfasst.
 
-### 08:15 Lesen. Freigeben. Weiter.
+### 09:00
 
-Links die Mail des Kunden, in der Mitte das Angebot und Ihre Antwort, rechts Marge, Lager und die Prüfung. Jede Zahl ist geprüft. Nach der Freigabe liegt der Entwurf in Outlook, und Sie schicken ihn ab.
+- TERMIN: Wann kommt die Ware?. Bereitet DemandMatch vor: Termin aus SAP und Spedition.
+- ABRUF: Rahmenabruf 20 t PP. Bereitet DemandMatch vor: Abruf angelegt.
+- CRM: Notiz nach dem Anruf. Bereitet DemandMatch vor: Ins CRM geschrieben.
+- ALTERNATIVE: Type nicht lieferbar. Bereitet DemandMatch vor: Gleichwertige Type gefunden.
 
-### 10:00 Ware findet ihre Kunden.
+### 11:00
 
-Unter Push-Angebote stehen Partien, die lange liegen, bald ablaufen oder im Zulauf frei sind, mit den Kunden, die genau das kaufen: wer wann wieder bestellt und in welcher Menge. Haken setzen, Angebote vorbereiten lassen, in einem Durchgang freigeben.
+- MUSTER: Muster 25 kg für Versuch. Bereitet DemandMatch vor: Muster und Lieferschein bereit.
+- HERSTELLER: Preiserhöhung +80 €/t. Bereitet DemandMatch vor: Offene Angebote neu bepreist.
+- LAGER: HDPE liegt seit 9 Wochen. Bereitet DemandMatch vor: 3 passende Kunden gefunden.
+- VERHANDLUNG: Rahmenvertrag 2027. Bleibt bei Ihnen.
 
-### 13:30 Nichts rutscht durch.
+### 13:30
 
-Läuft eine Reservierung ab, steht das Nachfassen oben auf Ihrer Liste, mit fertigem Entwurf. Was unklar ist, landet unter „Braucht einen Blick“, mit dem Grund in Worten, statt dass falsch gerechnet wird.
+- RESERVIERUNG: Reservierung läuft morgen ab. Bereitet DemandMatch vor: Nachfassen entworfen.
+- ZOLL: Ursprungszeugnis für Export. Bereitet DemandMatch vor: Dokument angehängt.
+- KREDIT: Kreditlimit fast erreicht. Bereitet DemandMatch vor: Buchhaltung informiert.
+- REKLAMATION: Feuchte Ware, Kunde verärgert. Bleibt bei Ihnen.
 
-### 15:00 Raus zum Kunden.
+### 15:00
 
-Der Nachmittag gehört den Gesprächen, die Aufträge bringen: Besuche, Verhandlungen, neue Kunden. Die Fleißarbeit ist erledigt.
-
-## Die Routine macht der Autopilot. Der Kunde bleibt bei Ihnen.
-
-### Läuft auf Autopilot
-
-- Anfragen lesen, aus E-Mail, Anhang und CRM
-- Kunde, Lieferadresse und Type erkennen
-- Bestand und Zulauf prüfen, die Ware reservieren
-- Preis aus Band, Staffel oder Rahmenvertrag, mit Fracht
-- Die Antwort schreiben, auf Deutsch oder Englisch, mit der richtigen Anrede
-- Jede Zahl gegen das Angebot prüfen
-- Ans Nachfassen erinnern
-
-### Bleibt bei Ihnen
-
-- Die Beziehung zum Kunden
-- Die Freigabe: ohne Sie geht nichts raus
-- Der Klick auf Senden, in Ihrem Outlook
-- Verhandlung, Reklamation, das Telefonat
-- Neue Kunden gewinnen
+- BESUCH: Kundenbesuch Bodensee. Bleibt bei Ihnen.
+- NACHFASSEN: Angebot von Montag. Bereitet DemandMatch vor: Entwurf liegt in Outlook.
+- BERICHT: Wochenbericht im CRM. Bereitet DemandMatch vor: Automatisch gefüllt.
+- NEUKUNDE: Neuen Kunden gewinnen. Bleibt bei Ihnen.
 
 ## Kein falscher Preis. Nicht beim wichtigsten Kunden.
 
@@ -74,15 +69,14 @@ Der Nachmittag gehört den Gesprächen, die Aufträge bringen: Besuche, Verhandl
 
 ## Was Sie davon haben. Je nach Rolle.
 
-### Vertriebsleitung: Das Team trifft die Zahl, ohne dass Sie jeder Anfrage hinterherlaufen.
+### Head of Sales: Das Team trifft die Zahl, ohne dass Sie jeder Anfrage hinterherlaufen.
 
 - Keine Anfrage bleibt liegen: Jede steht mit Frist und Wert auf einer Liste.
 - Ihre Preisregeln gelten für alle: Band, Staffel, Untergrenze, Freigabestufen.
 - Knappe Ware wird nach Abrufen, Marge und Ankunft verteilt, als Vorschlag, den das Produktmanagement freigibt.
-- Neue im Team finden sich schneller zurecht: Welche Type gleichwertig ist und wer wann bestellt, steht im System.
 - Jeder Schritt wird protokolliert. Ein Schalter hält alles an.
 
-### Account Executive: Mehr Angebote raus. Weniger Abende in Excel.
+### Vertriebsmitarbeiter: Mehr Angebote raus. Weniger Abende in Excel.
 
 - Jeden Morgen eine fertige Liste: vorbereitete Antworten und Nachfassen, nach Frist und Wert.
 - Reine Preisanfragen kommen mit fertiger Staffel zurück.

@@ -3,7 +3,7 @@
    Other sections open a screen of it through the dm:open event: a tab id ('offer') or a screen ({ page, push, case }).
    The app is mounted on the first open, so the page loads without it. Esc, the close button or a click beside the window closes it. */
 (() => {
-  const dlg = document.getElementById('app-dlg'); if (!dlg || !window.BFApp) return;
+  const dlg = document.getElementById('app-dlg'); if (!dlg || !(window.BFApp || window.DMLoadApp)) return; // DMLoadApp: the sales page loads the app on demand
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const win = dlg.querySelector('.win'), el = win.querySelector('.win-app');
   const SCREENS = { today: { page: 'today' }, inbox: { page: 'inbox' }, offer: { case: 'C-113' }, opps: { page: 'opps' }, gpt: { page: 'gpt' } };
@@ -12,6 +12,7 @@
   function open(screen) {
     if (!dlg.open) dlg.showModal();
     win.classList.add('live');
+    if (!app && !window.BFApp) { window.DMLoadApp().then(() => open(screen)); return; } // first open on the sales page: fetch the app, then go on
     if (!app) app = window.BFApp.mount(el);
     const wait = reduced ? 0 : 320;
     if (screen) {

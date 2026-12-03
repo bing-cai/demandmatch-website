@@ -6,7 +6,9 @@
 (() => {
   const E = window.Engine, S = window.SAMPLE, BASE = window.SHARED_BASE || '../shared/';
   const lang = () => window.UI?.lang || document.documentElement.lang || 'de';
-  const L = (en, de) => (lang() === 'de' ? de : en);
+  // the switch is called DemandMatch, not AutoPilot, on both pages (Richard, 2026-12-01)
+  const AP = 'DemandMatch';
+  const L = (en, de) => { const v = lang() === 'de' ? de : en; return typeof v === 'string' ? v.replace(/AutoPilot/g, AP) : v; };
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ph = (n, c = '') => `<i class="ph-light ph-${n} ${c}" aria-hidden="true"></i>`;
   const loc = () => (lang() === 'de' ? 'de-DE' : 'en-GB');
@@ -162,12 +164,16 @@
   function createApp(root, opts = {}) {
     const st = { page: window.BFAE ? 'today' : 'cockpit', cust: null, case: null, chat: null, tab: 'customers', q: '', fCust: '', fStatus: new Set(['new', 'review', 'ready']), fSource: new Set(), fSeg: '', sort: ['date', -1],
       menu: null, drawer: null, drawerTab: 'msg', fresh: false, offer: null, push: null, compose: null, bulk: null, oTab: 'details', modal: null, tour: -1, toasts: [], collapsed: new Set(window.BFAE ? ['it'] : []), memo: null, backtest: 0, inboxTab: 'all', newForm: null };
-    root.classList.add('bfa'); if (opts.mini) root.classList.add('bfa-mini');
+    root.classList.add('bfa'); if (opts.mini) root.classList.add('bfa-mini'); if (opts.lite) root.classList.add('bfa-lite');
     const go = (page, extra = {}) => { Object.assign(st, { page, menu: null, offer: null, drawer: null, chat: null, push: null, compose: null, bulk: null }, extra); render(true); };
     let AE = null; // the account manager's workday layer (ae.js), created once all helpers below exist
 
     // ---------------- shell
-    const NAV = () => [
+    // lite (the sales page's demo, Richard 2026-12-02 after generalmind.com: "4, 5 Sachen pro Seite, weniger crowded"):
+    // only the five pages a first visitor needs; app.css hides the rest of the clutter under .bfa-lite
+    const LITE = ['today', 'inbox', 'pq-create', 'push', 'customers', 'gpt']; // gpt: "Ask the AI", the tour's last step
+    const NAV = () => opts.lite ? NAV_ALL().map(([id, l, ic, items]) => [id, l, ic, items.filter(([p]) => LITE.includes(p))]).filter(g => g[3].length) : NAV_ALL();
+    const NAV_ALL = () => [
       // with the AE layer the app is organised around the account manager: Demand and Matching fold into the workday
       // (Calls and Demand lines are Inbox tabs, Offers and the Match cockpit open from Pipeline and Inbox), and Supply is product management's, shown in that role
       ...(AE ? [...AE.nav(), ...(AE.canAllocate() ? [['supply', L('Supply · product mgmt.', 'Angebot · Produktmgmt.'), 'package', [['stock', L('Stock', 'Lagerbestand')], ['inbound', L('Inbound', 'Zulauf')], ['allot', L('Allocation', 'Allokation')], ['prices', L('Price changes', 'Preisänderungen')], ['alloc', L('Producer allocations', 'Herstellerkontingente')]]]] : [])] : [
@@ -256,11 +262,11 @@
           <div class="bfa-tabs" data-tour="tabs">${tabs.map(([k, l, n]) => `<button class="${st.tab === k ? 'on' : ''}" data-act="tab" data-id="${k}">${l}<em>${n}</em></button>`).join('')}</div>
           <div class="bfa-tabs-r">
             ${ready ? `<button class="bfa-btn ghost sm" data-act="sendready">${ph('paper-plane-tilt')}${L(`Review & send ${ready}`, `${ready} prüfen & senden`)}</button>` : ''}
-            <label class="bfa-ap" data-tour="autopilot">${ph('sparkle')}<span>AutoPilot</span><button class="bfa-switch ${model.autopilot ? 'on' : ''}" role="switch" aria-checked="${model.autopilot}" data-act="autopilot"><i></i></button></label>
+            <label class="bfa-ap" data-tour="autopilot">${window.DM_MARK ? `<i class="ph-light bfa-dm">${window.DM_MARK}</i>` : ph('sparkle')}<span>${AP}</span><button class="bfa-switch ${model.autopilot ? 'on' : ''}" role="switch" aria-checked="${model.autopilot}" data-act="autopilot"><i></i></button></label>
             <button class="bfa-btn primary" data-act="newoffer" data-tour="new">${ph('plus')}${L('New offer', 'Neues Angebot')}</button>
           </div>
         </div>
-        ${model.autopilot ? `<div class="bfa-banner">${ph('sparkle')}<span>${L('AutoPilot is reading every message, matching stock and drafting offers. You approve what goes out.', 'AutoPilot liest jede Nachricht, gleicht den Bestand ab und entwirft Angebote. Was rausgeht, geben Sie frei.')}</span></div>` : ''}
+        ${model.autopilot ? `<div class="bfa-banner">${window.DM_MARK ? `<i class="ph-light bfa-dm">${window.DM_MARK}</i>` : ph('sparkle')}<span>${L('AutoPilot is reading every message, matching stock and drafting offers. You approve what goes out.', 'AutoPilot liest jede Nachricht, gleicht den Bestand ab und entwirft Angebote. Was rausgeht, geben Sie frei.')}</span></div>` : ''}
         ${tiles([[D.customers.length, L('Customers', 'Kunden')], [offers.filter(o => o.status !== 'new').length, L('Offers drafted', 'Angebote entworfen')], [review, L('Offers pending review', 'Angebote zur Prüfung')], [sent, L('Offers sent to customer', 'An Kunden gesendet')]])}
         ${filters(L('Search by customer, grade, demand ref', 'Suche nach Kunde, Type, Bedarfsreferenz'))}
         ${body}`;
@@ -349,7 +355,7 @@
       const tabs = [['all', L('Messages', 'Nachrichten'), D.msgs.length], ['open', L('Unread', 'Ungelesen'), D.msgs.filter(m => !model.seen.has(m.id)).length], ['done', L('Read', 'Gelesen'), D.msgs.filter(m => model.seen.has(m.id)).length], ['drafts', L('Drafts', 'Entwürfe'), 0],
         ...(AE ? [['calls', L('Calls', 'Anrufe'), D.msgs.filter(m => m.channel === 'calls' || m.channel === 'call').length], ['lines', L('Demand lines', 'Bedarfe'), D.R.demand.length]] : [])];
       const bar = `<div class="bfa-tabsbar"><div class="bfa-tabs">${tabs.map(([k, l, n]) => `<button class="${st.inboxTab === k ? 'on' : ''}" data-act="itab" data-id="${k}">${l}<em>${n}</em></button>`).join('')}</div>
-        <div class="bfa-tabs-r">${AE ? `<button class="bfa-btn sm accent" data-act="nav" data-id="cockpit">${ph('arrows-merge')}${L('Match cockpit', 'Match-Cockpit')}</button>` : ''}<label class="bfa-ap">${ph('sparkle')}<span>AutoPilot</span><button class="bfa-switch ${model.autopilot ? 'on' : ''}" role="switch" aria-checked="${model.autopilot}" data-act="autopilot"><i></i></button></label></div></div>`;
+        <div class="bfa-tabs-r">${AE ? `<button class="bfa-btn sm accent" data-act="nav" data-id="cockpit">${ph('arrows-merge')}${L('Match cockpit', 'Match-Cockpit')}</button>` : ''}<label class="bfa-ap">${window.DM_MARK ? `<i class="ph-light bfa-dm">${window.DM_MARK}</i>` : ph('sparkle')}<span>${AP}</span><button class="bfa-switch ${model.autopilot ? 'on' : ''}" role="switch" aria-checked="${model.autopilot}" data-act="autopilot"><i></i></button></label></div></div>`;
       if (st.inboxTab === 'calls') return bar + calls();
       if (st.inboxTab === 'lines') return bar + demandLines();
       return `${bar}
@@ -754,7 +760,7 @@
     const TOURS = () => ({ cockpit: TOUR(), ...(AE ? AE.tour() : {}) });
     const TOUR = () => [
       ['tabs', L('Three ways to work', 'Drei Arbeitsweisen'), L('Switch between customers, single match lines and the messages behind them, all for the same offers.', 'Wechseln Sie zwischen Kunden, einzelnen Match-Positionen und den Nachrichten dahinter, alles für dieselben Angebote.')],
-      ['autopilot', 'AutoPilot', L('Turn it on and the AI reads every message, matches stock and drafts the offer. Nothing goes out without your click.', 'Einschalten: Die KI liest jede Nachricht, gleicht den Bestand ab und entwirft das Angebot. Ohne Ihren Klick geht nichts raus.')],
+      ['autopilot', AP, L('Turn it on and the AI reads every message, matches stock and drafts the offer. Nothing goes out without your click.', 'Einschalten: Die KI liest jede Nachricht, gleicht den Bestand ab und entwirft das Angebot. Ohne Ihren Klick geht nichts raus.')],
       ['new', L('Create an offer', 'Angebot erstellen'), L('Start from a demand line, a customer or a blank offer. The AI fills in everything it can.', 'Starten Sie mit einem Bedarf, einem Kunden oder einem leeren Angebot. Die KI füllt aus, was sie kann.')],
       ['tiles', L('Live status at a glance', 'Live-Status auf einen Blick'), L('How many offers are drafted, waiting for you and already with the customer.', 'Wie viele Angebote entworfen sind, auf Sie warten und schon beim Kunden liegen.')],
       ['filters', L('Find anything fast', 'Alles schnell finden'), L('Search by customer, grade or demand reference, and narrow by status and source.', 'Suchen Sie nach Kunde, Type oder Bedarfsreferenz und filtern Sie nach Status und Quelle.')],

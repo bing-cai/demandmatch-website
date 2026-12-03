@@ -126,7 +126,7 @@
 .fm-lt { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 12px; background: var(--app); } .fm-lt .fm-mask { width: 30px; height: 30px; }
 .fm-panel aside > span:not(.fm-lt) { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #8a9099; font-size: 22px; }
 .fm-panel aside small { font-size: 11px; } .fm-panel aside .on { color: var(--app); }
-.fm-panel main { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 22px 30px; }
+.fm-panel .fm-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 22px 30px; }
 .fm-top { display: flex; align-items: center; justify-content: space-between; }
 .fm-top h4 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
 .fm-icons { display: flex; align-items: center; gap: 14px; color: #9aa0a8; font-size: 22px; }
@@ -170,3 +170,10 @@
 /* layers promoted only while the film plays (film.js sets .is-playing on start and clears it on stop) */
 .is-playing :is(.fm-cam, .fm-lid, .fm-swcam, .fm-acam) { will-change: transform; }
 .is-playing .fm-cursor { will-change: transform, opacity; }
+
+/* the big switch in the film names its state: AN / AUS (ON / OFF), crossfading with the knob */
+.fm-tg > s { position: absolute; top: 50%; transform: translateY(-50%); font: 600 30px/1 "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: .04em; text-decoration: none; color: #fff; }
+.fm-tg > .fm-w-on { left: 24px; opacity: var(--p); }
+.fm-tg > .fm-w-off { right: 20px; opacity: calc(1 - var(--p)); color: rgb(255 255 255 / .9); }
+.fm-tg.big { width: 236px; }
+.fm-tg.big > i { transform: translateX(calc(var(--p) * 134px)); }

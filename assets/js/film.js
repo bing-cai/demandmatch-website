@@ -1,11 +1,11 @@
 /* Ported from 09_DemandMatch_io for the atelier site: the stage is an oil painting (film.css), and the closing line
    names no number ("Alle Anfragen bearbeitet"), because the opening of the page states no figures.
-   DemandMatch film: the working day of an account manager at a distributor, before and after the autopilot.
+   DemandMatch film: the working day of an account manager at a distributor, before and after DemandMatch.
    Three scenes on one blue-grey stage:
    1. the laptop: shut and filmed close, the lid opens slowly while the camera pulls back; the desktop fills up with
       Outlook, Teams, SAP, a data sheet, the allocation sheet, the CRM, pings and a call, badges in the dock;
-   2. the switch: one glass "DemandMatch Autopilot" switch in the middle, the cursor flips it;
-   3. the app: close on its top right corner, the Autopilot goes on, "Autopilot aktiviert"; close on the rows as they
+   2. the switch: one glass "DemandMatch  OFF / ON" switch in the middle, the cursor flips it;
+   3. the app: close on its top right corner, DemandMatch goes on, "DemandMatch ist an"; close on the rows as they
       turn to done; back to the whole screen and "Alle Anfragen bearbeitet". Then it loops.
    It runs on one clock: every frame is drawn from the time t alone (frame(t)), with no CSS transitions, so nothing
    can drift or stack up. It pauses off screen and keeps its place. Everything sits in a 1920 × 900 world scaled to
@@ -19,8 +19,10 @@
   const src = n => new URL(`${base}logos/${n}.svg`, document.baseURI).href;
   const mask = (n, c) => `<span class="fm-mask" style="--m:url('${src(n)}');--c:${c}"></span>`;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const spark = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.6L17.5 10.5l-5.6 1.9L10 18l-1.9-5.6L2.5 10.5l5.6-1.9z" fill="currentColor"/><path d="M18.5 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/></svg>`;
-  const toggle = cls => `<i class="fm-tg ${cls}"><b></b><i></i></i>`;
+  // the DemandMatch logo (site.js shares it), wherever DemandMatch is named: the tab, the toasts (was the AI stars; Richard 2026-12-01)
+  const spark = window.DM_MARK || '';
+  // the switch says what it does: DemandMatch OFF / ON (Richard, 2026-12-01: no 'Autopilot' on the sales page)
+  const toggle = (cls, words) => `<i class="fm-tg ${cls}"><b></b>${words ? `<s class="fm-w-on">${L('ON', 'AN')}</s><s class="fm-w-off">${L('OFF', 'AUS')}</s>` : ''}<i></i></i>`;
 
   // ------------------------------------------------------------------ app icons in the style of the real ones
   const tile = (bg, inner, fg = '#fff') => `<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="${bg}"/>${inner.replaceAll('FG', fg)}</svg>`;
@@ -101,15 +103,15 @@
   function app() {
     return `<div class="fm-panel">
       <aside><span class="fm-lt">${mask('demandmatch', '#fff')}</span>${[['house', L('Home', 'Start')], ['chart-bar', L('Analytics', 'Analyse')], ['users', L('Customers', 'Kunden')], ['receipt', L('Billing', 'Abrechnung')]].map(([i, t], n) => `<span class="${n ? '' : 'on'}">${ph(i)}<small>${t}</small></span>`).join('')}</aside>
-      <main>
-        <div class="fm-top"><h4>${L('Request autopilot', 'Anfragen-Autopilot')}</h4><span class="fm-icons">${ph('clock-counter-clockwise')}<u></u>${ph('megaphone')}<u></u><span class="fm-bell">${ph('bell')}</span><i class="fm-av">KA</i></span></div>
-        <div class="fm-tabs"><span class="on">${L('Overview', 'Übersicht')}</span><span>${L('Autopilot rules', 'Autopilot-Regeln')}</span><span class="fm-ap">${spark}Autopilot${toggle('ap')}</span></div>
+      <div class="fm-main">
+        <div class="fm-top"><h4>${L('Requests', 'Anfragen')}</h4><span class="fm-icons">${ph('clock-counter-clockwise')}<u></u>${ph('megaphone')}<u></u><span class="fm-bell">${ph('bell')}</span><i class="fm-av">KA</i></span></div>
+        <div class="fm-tabs"><span class="on">${L('Overview', 'Übersicht')}</span><span>${L('Rules', 'Regeln')}</span><span class="fm-ap">${spark}DemandMatch${toggle('ap')}</span></div>
         <div class="fm-tools"><span class="fm-search">${ph('magnifying-glass')}${L('Search…', 'Suchen…')}</span><span>${ph('circle-half')}Status</span><span>${ph('funnel-simple')}${L('More filters', 'Weitere Filter')}</span><span class="fm-dl">${L('Download', 'Download')}</span></div>
         <div class="fm-kpis"><span>${L('Requests', 'Anfragen')} <b>47</b><em>€ 1,2 Mio</em></span><span>${L('Ready to send', 'Bereit zum Senden')} <b>31</b><em>€ 0,8 Mio</em></span><span>${L('With mismatch', 'Mit Abweichung')} <b>6</b><em>€ 0,2 Mio</em></span></div>
         <table class="fm-tbl"><thead><tr><th></th><th>${L('Customer', 'Kunde')} ⇅</th><th>${L('Cust. no.', 'Kd.-Nr.')} ⇅</th><th>${L('Request', 'Anfrage')} ⇅</th><th>Status ⇅</th><th>${L('Value', 'Wert')} ⇅</th><th>Material ⇅</th><th>${L('Plant', 'Werk')}</th><th>${L('Received', 'Eingang')} ⇅</th><th>${L('Delivery', 'Liefertermin')} ⇅</th></tr></thead>
           <tbody>${ROWS().map(([c, n, r, [b0, t0], [b1, t1], v, g, w, e, d], i) => `<tr style="--i:${i}"><td><i class="fm-cb"></i></td><td>${c}</td><td>${n}</td><td>${r}</td><td><span class="fm-st"><span class="s0 ${b0}">${t0}</span><span class="s1 ${b1}">${t1}</span></span></td><td>${v}</td><td>${g}</td><td>${w}</td><td>${e}</td><td>${d}</td></tr>`).join('')}</tbody></table>
         <div class="fm-pg"><span>${L('Rows per page', 'Zeilen pro Seite')} <b>8</b></span><span>‹ 1 / 6 ›</span></div>
-      </main>
+      </div>
     </div>`;
   }
   const toast = (cls, text, check) => `<div class="fm-toast ${cls}"><span class="fm-tile">${spark}${check ? `<i>${ph('check')}</i>` : ''}</span><b>${text}</b></div>`;
@@ -147,9 +149,9 @@
           <div class="fm-lid"><div class="fm-back">${mask('demandmatch', 'rgb(255 255 255 / .12)')}</div><div class="fm-screen"><span class="fm-notch"></span><div class="fm-fit">${desktop()}</div><span class="fm-dark"></span></div></div>
           <div class="fm-deck"><span class="fm-lip"></span></div>
         </div></div></div>
-        <div class="fm-sc sc-sw"><div class="fm-swcam"><div class="fm-pill">${mask('demandmatch', '#fff')}<b>DemandMatch Autopilot</b>${toggle('big')}</div></div></div>
+        <div class="fm-sc sc-sw"><div class="fm-swcam"><div class="fm-pill">${mask('demandmatch', '#fff')}<b>DemandMatch</b>${toggle('big', true)}</div></div></div>
         <div class="fm-sc sc-app"><div class="fm-acam">${app()}</div>
-          ${toast('t-act', L('Autopilot activated', 'Autopilot aktiviert'))}${toast('t-done', L('Every request handled', 'Alle Anfragen bearbeitet'), true)}</div>
+          ${toast('t-act', L('DemandMatch is on', 'DemandMatch ist an'))}${toast('t-done', L('Every request handled', 'Alle Anfragen bearbeitet'), true)}</div>
         <span class="fm-ripple"></span>${cursorSvg}
       </div></div>`;
     const q = s => host.querySelector(s), qa = s => [...host.querySelectorAll(s)];

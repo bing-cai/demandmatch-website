@@ -332,9 +332,55 @@ p, li { text-wrap: pretty; }
    The box itself stays white; the painting runs the full page width behind it, from just above the box to under
    the two buttons, multiplied so its white canvas takes the band's grey. */
 html .sy-scene { position: relative; isolation: isolate; }
-html .sy-bg { position: absolute; z-index: -1; left: 50%; width: 100vw; margin-left: -50vw; top: clamp(-120px, -8vw, -48px); bottom: clamp(-150px, -10vw, -90px);
-  background: url("../art/sys-bg-1536.webp") 50% 50% / cover no-repeat; mix-blend-mode: multiply; pointer-events: none; }
-@media (max-width: 720px) { html .sy-bg { top: -20px; bottom: -110px; background-image: url("../art/sys-bg-1024.webp"); } }
+html .sy-bg { position: absolute; z-index: -1; left: 50%; width: 100vw; margin-left: -50vw; top: clamp(-120px, -8vw, -48px); bottom: calc(-.8 * var(--sec-y, 120px));
+  background: url("../art/sys-bg-1536.webp") 50% 50% / cover no-repeat; mix-blend-mode: multiply; pointer-events: none;
+  /* the painting runs out softly at the top and the bottom, inside the section, instead of stopping at a hard edge (Richard, 2026-12-01) */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 72%, transparent 100%); }
+@media (max-width: 720px) { html .sy-bg { top: -20px; bottom: calc(-.8 * var(--sec-y, 80px)); background-image: url("../art/sys-bg-1024.webp"); } }
+
+/* THE HEAD ON THE PAINTING (Richard, 2026-12-01): heading left, the DemandMatch switch right, one row, so heading,
+   switch, stage and the try button fit one screen. The heading is a white label (ink edge, printed shadow).
+   The switch is one big rocker: "DemandMatch" on its top edge, AUS | AN as two halves with what each state means;
+   a filled block slides under the active half (Bordeaux when off, racing green when on). */
+html #systems .sy-scene { padding-top: clamp(20px, 2.4vw, 36px); }
+html #systems .sy-head2 { display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 28px; text-align: left; }
+html #systems .sy-title { max-width: 640px; padding: 14px 22px 14px; background: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+html #systems .sy-title .h2 { max-width: none; margin: 0; font-size: clamp(28px, 2.8vw, 40px); }
+html #systems .sy-title .sub { max-width: 60ch; margin: 8px 0 0; color: var(--ink-2); font-size: clamp(14px, 1.05vw, 15.5px); line-height: 1.5; }
+html #systems .sy-rocker { position: relative; display: grid; grid-template-columns: 1fr 1fr; flex: none; width: min(560px, 46%); margin: 0; padding: 0; gap: 0; isolation: isolate;
+  background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); font: inherit; text-align: left; cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) { html #systems .sy-rocker:hover { background: #fff; transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--ink); } }
+html #systems .sy-rocker:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+html #systems .sy-rocker:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+html #systems .sy-rk-tag { position: absolute; left: -2px; top: -30px; padding: 8px 12px 7px; background: var(--ink); color: #fff; font: 500 13px/1 var(--mono); letter-spacing: .06em; }
+html #systems .sy-rk-fill { position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; width: 50%; background: var(--bordeaux);
+  transition: transform 420ms cubic-bezier(.65, 0, .35, 1), background-color 420ms ease; }
+html #systems.is-on .sy-rk-fill { transform: translateX(100%); background: var(--racing); }
+html #systems .sy-rk { display: grid; align-content: start; gap: 8px; min-height: 92px; padding: 14px 18px 14px; transition: color 300ms ease; }
+html #systems .sy-rk + .sy-rk { border-left: 2px solid var(--ink); }
+html #systems .sy-rk b { display: flex; align-items: center; gap: 10px; font: 500 clamp(24px, 2.2vw, 30px)/1 var(--mono); letter-spacing: .04em; }
+html #systems .sy-rk b i { width: 12px; height: 12px; border: 2px solid currentColor; transition: background-color 300ms ease; }
+html #systems .sy-rk small { font-size: 13.5px; line-height: 1.35; }
+html #systems:not(.is-on) .sy-rk-off, html #systems.is-on .sy-rk-on { color: #fff; }
+html #systems:not(.is-on) .sy-rk-off b i, html #systems.is-on .sy-rk-on b i { background: currentColor; }
+html #systems:not(.is-on) .sy-rk-on, html #systems.is-on .sy-rk-off { color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { html #systems .sy-rk-fill { transition: none; } }
+/* the stage comes up closer, and the try button hangs on its bottom edge */
+html #systems .sy-stage { margin-top: clamp(20px, 2.2vw, 30px); padding-top: clamp(1.2rem, 2.6vw, 2.4rem); padding-bottom: clamp(1.6rem, 3vw, 2.8rem); }
+html #systems .sy-try { position: relative; z-index: 2; margin-top: -30px; }
+/* on short laptop screens the stage shrinks with the height, so heading, switch, stage and button still fit one screen */
+@media (min-width: 901px) { html #systems .sy-stage { max-width: max(760px, calc((100svh - 360px) * 2.2)); margin-inline: auto; } }
+@media (max-width: 900px) {
+  html #systems .sy-head2 { flex-direction: column; align-items: stretch; gap: 44px; }
+  html #systems .sy-rocker { width: 100%; }
+}
+@media (max-width: 720px) {
+  html #systems .sy-title { padding: 14px 16px 12px; box-shadow: 4px 4px 0 var(--ink); }
+  html #systems .sy-rocker { box-shadow: 4px 4px 0 var(--ink); }
+  html #systems .sy-rk { min-height: 92px; padding: 12px 12px 12px; }
+  html #systems .sy-rk small { font-size: 12.5px; }
+}
 
 /* the Autopilot switch stays on top of the painted port */
 html #systems .sy-head { position: relative; z-index: 1; }

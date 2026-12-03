@@ -1,0 +1,190 @@
+/* THE PRODUCT PAGE (vertrieb/produkt/, en/sales/product/), Richard 2026-12-01: simple. One big centred heading, the
+   real app below it in a window (ink edge, printed shadow, freight-label language of the site), "Click to try it"
+   on it until the first click, a fullscreen button in its corner. */
+.p-play { padding: clamp(36px, 5vw, 72px) 0 clamp(64px, 8vw, 120px); background: var(--band, #f6f6f4); }
+.p-h { margin: 0 auto clamp(24px, 3vw, 44px); text-align: center; font-size: clamp(36px, 4.6vw, 68px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.p-play .win.p-app { opacity: 1; transform: none; height: clamp(520px, calc(100svh - 250px), 780px); border-radius: 0; background: #fafaf8;
+  border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.p-play .win-try span { border-radius: 2px; box-shadow: 4px 4px 0 var(--bordeaux); }
+.p-play .win-full { position: absolute; width: 38px; height: 38px; background: rgb(255 255 255 / .92); color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; font-size: 18px; }
+.p-play .win:fullscreen { border: 0; box-shadow: none; height: 100dvh; }
+.p-end-p { max-width: 56ch; margin: 14px auto 0; color: var(--ink-2); font-size: 17px; line-height: 1.5; }
+.nav .p-back { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 720px) { .p-play .win.p-app { height: 78svh; box-shadow: 5px 5px 0 var(--ink); } }
+.p-play .win-try b { font-weight: 500; }
+
+/* the calm demo (sales page, app mounted with {lite:true}, Richard 2026-12-02 after generalmind.com: "weniger crowded,
+   pro Seite nur 4, 5 Sachen"): five pages in the sidebar (app.js), and on each page only the few things a first look needs */
+.bfa-lite .ae-mix, .bfa-lite .ae-prog, .bfa-lite .ae-why, .bfa-lite .ae-srct, .bfa-lite .ae-donelist,
+.bfa-lite .ae-tact .bfa-ic, .bfa-lite .ae-band.b-mid, .bfa-lite .ae-band.b-lo,
+.bfa-lite .ae-band .ae-task:nth-of-type(n+5), .bfa-lite .bfa-top-r .bfa-ic, .bfa-lite .bfa-top-r [data-act="tour"], .bfa-lite .bfa-top > .bfa-ic,
+.bfa-lite .bfa-table tbody tr:nth-child(n+6), .bfa-lite .ae-hello p { display: none !important; }
+.bfa-lite .ae-hello h2 { margin-bottom: 14px; }
+.bfa-lite .ae-task { padding-block: 16px; }
+.bfa-lite .ae-tt b { font-size: 15px; }
+.bfa-lite .ae-fab { visibility: hidden; pointer-events: none; } /* the assistant opens where a path needs it (Follow-ups, step 3); kept in place, the chat window is placed beside it */
+.bfa-lite .bfa-top-r [data-id="lang"] { display: none !important; } /* the page has its own DE / EN */
+
+/* the screens the guided paths visit (product.js), each down to the few things the step talks about.
+   Tiles stay only on the pipeline (Head of sales, step 1); tables keep four or five columns. */
+.bfa-lite .bfa-tiles:not(.ae-oview ~ .bfa-tiles), .bfa-lite .bfa-filters, .bfa-lite .bfa-pager, .bfa-lite .bfa-dsbar, .bfa-lite .bfa-fn,
+.bfa-lite .bfa-tabsbar:not(.ae-pqbar) .bfa-tabs-r, .bfa-lite .ae-pqbar .bfa-ap, .bfa-lite .bfa-search.solo, .bfa-lite .ae-pmode,
+.bfa-lite .bfa-tabs [data-act="itab"]:is([data-id="done"], [data-id="drafts"], [data-id="lines"]), .bfa-lite .bfa-ptabs [data-id="log"],
+.bfa-lite .bfa-dh:has(.ae-h3) > .bfa-chip, .bfa-lite .ae-grid2 > .ae-col + .ae-col > .ae-block,
+.bfa-lite .bfa-content > .ae-block:has(.ae-hlink) ~ .ae-block,
+.bfa-lite .bfa-content:has(> .ae-oview) > :is(.bfa-tabsbar, .ae-bar, .ae-pnote), .bfa-lite .gx-legend { display: none !important; }
+/* inbox: message, customer, time, intent, status */
+.bfa-lite .bfa-table:not(.ae-pqt, .ae-ctable) :is(th, td):nth-child(n+6) { display: none; }
+/* offers to create: customer, source, value, check, open */
+.bfa-lite .bfa-content:has(> .ae-pqbar) .ae-pqt :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(6)) { display: none; }
+/* info requests: customer, topic, status, answer */
+.bfa-lite .ae-block:has(.ae-hlink) .ae-pqt :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) { display: none; }
+/* check-ins: customer, contact, last contact, opener, reach out */
+.bfa-lite .bfa-content:has(> .ae-lead .ph-handshake) .ae-pqt :is(th, td):is(:nth-child(2), :nth-child(5)) { display: none; }
+.bfa-lite .bfa-content:has(> .ae-oview) .bfa-tiles { margin-top: 4px; }
+
+/* the narrower window beside the path tabs: a slimmer sidebar */
+.bfa-lite { grid-template-columns: 176px minmax(0, 1fr); }
+.bfa-lite .bfa-item em { display: none; }
+/* push detail: name, fit, reason, quantity (the call and mail icons go; the message is drafted in the next step) */
+.bfa-lite .ae-prow:not(.ae-cprow) { grid-template-columns: 22px minmax(120px, 170px) 100px minmax(0, 1fr) 44px; }
+.bfa-lite .ae-prow:not(.ae-cprow) > .a { display: none; }
+/* offer detail: the document narrower, the checks wider */
+.bfa-lite .bfa-split { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+
+/* ================================================================ THE TOUR (sales page, product.js; Richard 2026-12-02,
+   second round: "a big window where you just click through the demo, one by one ... 5 or 6 steps ... ask the AI").
+   Computer: the heading with a mono note beside it; one frame holding six numbered tabs on top (the app's menu points),
+   the live app, and a strip under it (step number tile, title, one or two sentences, Back / Next). A ring with the
+   step's number marks the part of the app the step talks about. Phone: one 4:5 film with six chapters. */
+.pt { position: relative; }
+.pt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin: 0 0 clamp(14px, 2.2svh, 24px); }
+html .s-play .pt .p-h { margin: 0; text-align: left; font-size: clamp(32px, 3.4vw, 54px); line-height: 1.02; }
+.pt-note { flex: none; margin: 0; font: 400 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.pt-frame { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: var(--print, 8px 8px 0 var(--ink)); }
+.pt-frame:fullscreen { display: flex; flex-direction: column; border: 0; box-shadow: none; }
+.pt-frame:fullscreen .win.p-app { flex: 1; height: auto !important; }
+
+/* the program's title bar (third round: "that it is a program on the computer"): window lights, the name, the clock */
+.pt-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 38px; padding: 0 14px; background: color-mix(in srgb, var(--ink) 4%, #fff); border-bottom: 1.5px solid var(--ink); user-select: none; }
+.pt-lights { display: flex; gap: 8px; }
+.pt-lights i { width: 12px; height: 12px; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; }
+.pt-lights i:nth-child(1) { background: var(--bordeaux); } .pt-lights i:nth-child(2) { background: color-mix(in srgb, var(--bordeaux) 30%, #f2c94c); } .pt-lights i:nth-child(3) { background: var(--racing); }
+.pt-name { display: inline-flex; align-items: center; gap: 8px; font: 600 14px/1 var(--font); color: var(--ink); }
+.pt-name .brand-mark { display: inline-grid; width: 16px; height: 16px; } .pt-name .brand-mark svg { width: 100%; height: 100%; }
+.pt-clock { justify-self: end; font: 400 12px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* the window: no frame of its own, the tour's frame holds it */
+html .s-play .pt .win.p-app { height: clamp(320px, calc(100svh - 64px - 250px), 900px); border: 0; box-shadow: none; background: #fff; }
+/* white, not warm paper (Richard, fourth round: "the demo's colours white, not so cream yellow") */
+.pt .win .bfa { --a-bg: #ffffff; --a-side: #f7f8f9; --a-card: #ffffff; --a-card-2: #f6f7f8; --a-th: #f6f7f8; --a-docbg: #eef0f2; --a-btn-hover: #f0f1f3; --a-hover: rgb(20 24 30 / .04); }
+.pt .bfa-lite { grid-template-columns: 200px minmax(0, 1fr); } /* the big window has room for the full sidebar */
+.pt .win-full { top: 10px; right: 10px; }
+
+/* the step's pop-up inside the program (fourth round): a white card with the ink edge and a print shadow in the step's
+   colour, beside the ring; number and step count on top, title, one or two sentences, the controls under them */
+.pt-pop { position: absolute; z-index: 70; left: 0; top: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; width: min(400px, calc(100% - 28px)); padding: 16px 16px 14px;
+  background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 5px 5px 0 var(--c, var(--ink));
+  transition: left 420ms var(--ease-out), top 420ms var(--ease-out), box-shadow 240ms ease; }
+.pt-pop.mid { width: min(420px, calc(100% - 28px)); }
+.pt-say { min-width: 0; }
+.pt-k { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font: 400 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.pt-n { flex: none; display: grid; place-items: center; min-width: 30px; height: 24px; padding: 0 6px; box-sizing: border-box; background: var(--c, var(--ink)); color: #fff; font: 500 12.5px/1 var(--mono); letter-spacing: .02em; }
+.pt-t { margin: 0; font: 600 19px/1.2 var(--font); letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+.pt-p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+.pt-act { display: flex; align-items: center; gap: 8px; }
+.pt-pop.mid .pt-segs { display: none; }
+.pt-act .pt-next, .pt-act .pt-mail { margin-left: auto; }
+.pt-back, .pt-next { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 40px; border: 2px solid var(--ink); border-radius: 2px; font: 600 15px/1 var(--font); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: transform 160ms ease, box-shadow 160ms ease; }
+.pt-back { width: 40px; padding: 0; background: #fff; color: var(--ink); font-size: 18px; }
+.pt-back[hidden] { display: none; }
+.pt-next { padding: 0 14px 0 18px; background: var(--ink); color: #fff; box-shadow: 3px 3px 0 var(--bordeaux); white-space: nowrap; }
+.pt-next i { font-size: 17px; }
+@media (hover: hover) and (pointer: fine) { .pt-next:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--bordeaux); } .pt-back:hover { background: color-mix(in srgb, var(--ink) 6%, #fff); } }
+.pt-next:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--bordeaux); }
+.pt :is(.pt-back, .pt-next):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.pt-mail[hidden] { display: none !important; }
+.pt-mail { height: 44px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* the ring around what the step talks about, with the step's number on its corner */
+.pd-spot { position: absolute; z-index: 60; left: 0; top: 0; width: 0; height: 0; border: 2px solid var(--c, var(--ink)); border-radius: 2px; opacity: 0; pointer-events: none;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / .9), 0 0 0 200vmax rgb(20 20 20 / .035);
+  transition: opacity 240ms ease, left 420ms var(--ease-out), top 420ms var(--ease-out), width 420ms var(--ease-out), height 420ms var(--ease-out); }
+.pd-spot.on { opacity: 1; }
+.pd-spot b { position: absolute; left: -2px; top: -2px; transform: translateY(-100%); padding: 5px 7px; background: var(--c, var(--ink)); color: #fff; font: 500 12px/1 var(--mono); letter-spacing: .04em; }
+.pd-quiet .bfa-toasts { visibility: hidden; }
+
+/* narrow computers and tablets: the tabs show only their numbers and the open one's word */
+
+@media (min-width: 721px) { .pd-phone { display: none; } }
+
+/* phones: their own composition. One film at 4:5 with six chapter bars, the steps as a numbered list under it */
+@media (max-width: 720px) {
+  .pt-head { display: block; }
+  html .s-play .pt .p-h { margin-bottom: 14px; font-size: clamp(34px, 10vw, 42px); }
+  .pt-frame, .pt-note { display: none; }
+  .pd-phone { display: block; margin-top: 6px; }
+  .pd-film { position: relative; margin: 0; overflow: hidden; background: #fafaf8; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); }
+  .pd-film :is(video, img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top left; }
+  .pd-play { position: absolute; left: 50%; top: 45%; display: grid; place-items: center; width: 72px; height: 72px; margin: -36px 0 0 -36px; z-index: 1; padding: 0; background: var(--ink); color: #fff;
+    border: 2px solid #fff; border-radius: 2px; box-shadow: 4px 4px 0 var(--bordeaux); cursor: pointer; transition: opacity 200ms ease; }
+  .pd-film.playing .pd-play { opacity: 0; }
+  .pd-film.playing .pd-play:focus-visible { opacity: 1; }
+  .pd-bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border-top: 2px solid var(--ink); }
+  .pd-prog { flex: 1; display: flex; gap: 5px; }
+  .pd-prog i { flex: 1; height: 6px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; }
+  .pd-prog b { display: block; height: 100%; background: var(--c); transform-origin: left; transform: scaleX(var(--f, 0)); transition: transform 250ms linear; }
+  .pd-time { font: 400 13px/1 var(--mono); letter-spacing: .04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .pd-list { margin: 20px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .pd-list li + li { border-top: 1.5px dashed var(--rule, color-mix(in srgb, var(--ink) 30%, transparent)); }
+  .pd-list button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 8px 0; background: none; border: 0; color: var(--ink); text-align: left; font: 400 16px/1.3 var(--font); cursor: pointer; }
+  .pd-n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--ink); font: 400 13px/1 var(--mono); }
+  .pd-list li.on .pd-lt { font-weight: 600; }
+  .pd-list li.on .pd-n { background: var(--c); border-color: var(--c); color: #fff; }
+  .pd-mnote { margin: 14px 0 0; font: 400 11.5px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+}
+@media (prefers-reduced-motion: reduce) { .pd-spot, .pt-next, .pd-prog b, .pt-toast { transition: none !important; } }
+
+/* the strip's six progress segments (the step that plays fills over its time), and the pause button */
+.pt-segs { display: flex; gap: 3px; margin-right: 2px; }
+.pt-seg { display: grid; place-items: center; width: 20px; height: 40px; padding: 0; background: none; border: 0; cursor: pointer; }
+.pt-seg b { position: relative; display: block; width: 100%; height: 5px; overflow: hidden; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.pt-seg b::after { content: ""; position: absolute; inset: 0; background: var(--c); transform-origin: left; transform: scaleX(0); }
+.pt-seg.done b::after, .pt-seg.on b::after { transform: scaleX(1); }
+.pt.running .pt-seg.on b::after { animation: pt-fill var(--run, 7.5s) linear both; }
+@keyframes pt-fill { from { transform: scaleX(var(--from, 0)); } to { transform: scaleX(1); } }
+.pt-seg:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pt-auto { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; cursor: pointer; }
+.pt-auto[hidden] { display: none; }
+.pt-auto:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .pt-auto:hover { background: color-mix(in srgb, var(--ink) 6%, #fff); } }
+
+/* requests dropping in while the tour plays: notifications on the window's lower right, taken into DemandMatch */
+.pt-toasts { position: absolute; right: 16px; bottom: 16px; z-index: 70; display: flex; flex-direction: column; gap: 10px; width: min(390px, 46%); pointer-events: none; }
+.pt-toast { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink);
+  opacity: 0; transform: translateY(10px); transition: opacity 260ms ease, transform 360ms var(--ease-out); }
+.pt-toast.in { opacity: 1; transform: none; }
+.pt-toast > i { display: grid; place-items: center; width: 34px; height: 34px; background: var(--c); color: #fff; font-size: 19px; }
+.pt-toast b { display: block; font: 600 13.5px/1.25 var(--font); color: var(--ink); }
+.pt-toast span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
+.pt-toast em { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font: 400 11px/1 var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--racing); white-space: nowrap; }
+.pt-toast em::before { content: ""; width: 7px; height: 7px; background: var(--racing); }
+.pt-toast time { font: 400 11px/1 var(--mono); color: var(--ink-3); white-space: nowrap; }
+@media (min-width: 1600px) and (min-height: 1000px) { html .s-play .pt .win.p-app { height: calc(100svh - 64px - 276px); } }
+
+/* the full program as it is live (sixth round): a large rounded window with a soft shadow, the program's own tour inside */
+html .s-play .s-try .win.s-app { height: clamp(420px, calc(100svh - 64px - 220px), 920px); border: 0; border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgb(20 30 40 / .08), 0 40px 80px -40px rgb(20 35 50 / .5); }
+.s-try .win .bfa { --a-bg: #ffffff; --a-side: #f7f8f9; --a-card: #ffffff; --a-card-2: #f6f7f8; --a-th: #f6f7f8; --a-docbg: #eef0f2; --a-btn-hover: #f0f1f3; --a-hover: rgb(20 24 30 / .04); }
+.s-app-film { margin: 0; }
+.s-app-film video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 14px; background: #f6f7f8; box-shadow: 0 0 0 1px rgb(20 30 40 / .08), 0 24px 48px -28px rgb(20 35 50 / .45); }
+@media (max-width: 720px) { .s-try .win.s-app { display: none; } }
+@media (min-width: 721px) { .s-app-film { display: none; } }
+
+/* AUDIT 2026-12-02 (sales page only; product.css is not on the main page): the full app on the sales page meets AA.
+   The muted app grey and the "ok" green are darkened, and the 10.5px labels go to the 11px floor */
+html .s-try .win .bfa, html .s-try .win .bfa * { --a-ink-3: #696a72; --gx-ink-3: #696a72; --a-ok: #2f6a44; }
+.s-try .win :is(.bfa-tile em, .bfa-table th, .bfa-dh .srcs small, .bfa-val .vrow b, .bfa-price .pt em i, .gx-weeks span, .gx-group, .gx-val u, .gx-mk.k-order em, .ae-rolemenu > small) { font-size: 11px; }
+html .s-try .win :is(.ae-dir, .ae-srct) { font-size: 12px; }
