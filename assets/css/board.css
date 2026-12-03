@@ -9,7 +9,23 @@
 .bd-pts li:last-child { border-bottom: 1px solid var(--line); }
 .bd-pts b { font-weight: 500; }
 .bd-pts span { color: var(--ink-2); }
-.bd-ex { margin: 20px 0 0; max-width: 56ch; font-size: 14px; line-height: 1.55; color: var(--ink-3); }
+.bd-ex { margin: 22px 0 0; max-width: 52ch; }
+.bd-ex p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+/* the notes on the picture: a numbered dot on the engine, the lists and the day's total. Hover or focus shows the note,
+   a tap pins it. The touch target reaches 44px around the 26px dot */
+.bd-note { position: absolute; left: -14px; top: -14px; z-index: 2; }
+.bd-note button { position: relative; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink);
+  font: 500 12px/1 var(--mono); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bd-note button::after { content: ""; position: absolute; inset: -11px; }
+.bd-note button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.bd-note button[aria-expanded="true"], .bd-note:hover button { background: var(--ink); color: #fff; }
+.bd-eng .bd-note button { box-shadow: 0 0 0 2px #fff; }
+.bd-tip { position: absolute; left: 0; top: calc(100% + 8px); display: none; width: min(260px, 62vw); padding: 11px 13px 12px; background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--bordeaux);
+  font: 400 13.5px/1.45 var(--font); letter-spacing: 0; text-transform: none; text-align: left; }
+.bd-tip b { display: block; margin-bottom: 2px; font-weight: 600; }
+.bd-note:hover .bd-tip, .bd-note:focus-within .bd-tip, .bd-note button[aria-expanded="true"] + .bd-tip { display: block; }
+:is(.bd-s, .bd-people li):has(.bd-note:hover, .bd-note:focus-within, .bd-note [aria-expanded="true"]) { z-index: 5; }
 
 /* the stage and its labels */
 .bd-flow { --gap: 34px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--gap) 0; min-width: 0; padding: clamp(16px, 2vw, 28px); padding-right: clamp(46px, 4.4vw, 62px);
@@ -49,8 +65,8 @@
 /* the dashed drop from each list to the day's total */
 .bd-people li::after { content: ""; position: absolute; left: 50%; top: calc(100% + 6px); width: 0; height: calc(var(--gap) - 8px); border-left: 2px dashed var(--ink-3); }
 .bd-people .bd-k { font-size: 11px; color: var(--ink-3); letter-spacing: .04em; }
-.bd-people b { margin-top: 7px; font-size: 16px; font-weight: 600; }
-.bd-people span { margin-top: 3px; font-size: 13.5px; line-height: 1.38; color: var(--ink-2); hyphens: auto; overflow-wrap: break-word; }
+.bd-people li > b { margin-top: 7px; font-size: 16px; font-weight: 600; }
+.bd-people li > span:not(.bd-note) { margin-top: 3px; font-size: 13.5px; line-height: 1.38; color: var(--ink-2); hyphens: auto; overflow-wrap: break-word; }
 .bd-people em { margin-top: auto; padding-top: 9px; font: 500 12px/1 var(--mono); font-style: normal; color: var(--racing); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* 4 done today */
@@ -91,8 +107,8 @@
   .bd-people li::after { display: none; }
   .bd-people li:last-child::after { display: block; height: calc(var(--gap) - 6px); top: calc(100% + 6px); border-left: 2px dashed var(--ink-3); }
   .bd-people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; }
-  .bd-people .bd-k, .bd-people span { grid-column: 1 / -1; }
+  .bd-people .bd-k, .bd-people li > span:not(.bd-note) { grid-column: 1 / -1; }
   .bd-people em { align-self: center; padding: 0; margin: 7px 0 0; }
-  .bd-people b { grid-row: 2; }
+  .bd-people li > b { grid-row: 2; }
   .bd-ret span { display: none; }
 }

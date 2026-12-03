@@ -18,13 +18,13 @@ Beispiel: Drei Anfragen warten im Postfach, drei Posten warten im Lager. DemandM
 
 ## Die Geschäftsführung gibt die Zahl vor. Jedes Angebot folgt ihr.
 
-Rohertrag, Rohertrag pro Person im Vertrieb, im Bestand gebundene Liquidität: Die Geschäftsführung legt die Zahl für das Jahr fest. DemandMatch operationalisiert sie. Jede Nacht rechnet die Matching-Engine aus, wen Sie anrufen, was Sie anbieten und zu welchem Preis. Jeden Morgen hat jede Person im Vertrieb ihre Liste, und jeder Abschluss wird auf das Ziel angerechnet.
+DemandMatch operationalisiert das Ziel: Jeden Morgen weiß jede Person im Vertrieb, wen sie anruft, was sie anbietet und zu welchem Preis.
 
 - **Operationalisiert**: Das Ziel steckt in jedem Vorschlag, nicht in einer Präsentation.
 - **Das ganze Team**: Alle im Vertrieb arbeiten am selben Tag auf dieselbe Zahl hin.
 - **Wie ein CFO**: Ihr Vertrieb handelt, wie Finance es würde, ohne Finanzhintergrund.
 
-Beispiel: Die Polymerpreise fallen. Der Umsatz fällt mit, aber bei gleichen Euro pro Tonne bleibt der Rohertrag stabil. Wer nach Umsatz steuert, schickt das Team in die falsche Richtung. Das kann niemand von Hand für jeden Kunden nachrechnen; die Engine tut es jede Nacht.
+Die Polymerpreise fallen. Der Umsatz fällt mit, aber bei gleichen Euro pro Tonne bleibt der Rohertrag stabil. Wer nach Umsatz steuert, schickt das Team in die falsche Richtung. Das kann niemand von Hand für jeden Kunden nachrechnen; die Engine tut es jede Nacht.
 
 Rohertrag (Beispieldaten): 180 Mio. € → 200 Mio. €. 07:00: Lena: Hanse Closures anrufen: 24 t PP zu 1.480 €/t (+3.500 €); Jonas: Medplast 6 t PA66 aus dem Lager Hamburg anbieten (+3.100 €); Aylin: Staffelpreis bei Nordpack um 25 €/t anheben (+1.900 €); Marc: 18 t HDPE Überbestand an Weser verkaufen (+1.400 €). Heute erledigt: +9.900 € Rohertrag, 4 von 4 von einem Menschen freigegeben und versendet. Wird auf das Ziel angerechnet.
 

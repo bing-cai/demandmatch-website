@@ -18,13 +18,13 @@ Example: three requests wait in the inbox and three lots wait in the warehouse. 
 
 ## The board sets the number. Every offer follows it.
 
-Gross profit, gross profit per person in sales, cash tied up in stock: the board picks the number for the year. DemandMatch operationalizes it. Every night its matching engine works out who to call, what to offer and at what price. Every morning each person in sales has their list, and what they close is counted back against the target.
+DemandMatch operationalizes the target: every morning each person in sales knows who to call, what to offer and at what price.
 
 - **Operationalized**: The target is in every suggestion, not in a slide deck.
 - **The whole team**: Everyone in sales works towards the same number on the same day.
 - **Like a CFO**: Account executives act as finance would, without the finance background.
 
-Example: polymer prices fall. Revenue falls with them, but at the same euros per tonne gross profit holds. Steering by revenue would send the team the wrong way. Nobody can rework that for every customer by hand; the engine does it every night.
+Polymer prices fall. Revenue falls with them, but at the same euros per tonne gross profit holds. Steering by revenue would send the team the wrong way. Nobody can rework that for every customer by hand; the engine does it every night.
 
 Gross profit (Sample data): €180m → €200m. 07:00: Lena: Call Hanse Closures: 24 t PP at €1,480/t (+€3,500); Jonas: Offer Medplast 6 t PA66 from Hamburg stock (+€3,100); Aylin: Raise the tier price at Nordpack by €25/t (+€1,900); Marc: Move 18 t HDPE overstock to Weser (+€1,400). Done today: +€9,900 gross profit, 4 of 4 approved by a person and sent. Counted back against the target.
 

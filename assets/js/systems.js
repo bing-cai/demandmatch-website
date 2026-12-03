@@ -142,7 +142,7 @@
     // "DemandMatch" on its edge, AUS / AN as two halves, each saying what that state means; a filled block slides
     // between them. Heading, switch, stage and the try button fit one screen (Richard, 2026-12-01)
     const head = `<div class="sy-head sy-head2">
-        <div class="sy-title rv"><h2 class="h2">${t(SALES ? 's_sy_h' : 'sy_h')}</h2>${SALES ? `<p class="sub">${t('s_sy_sub')}</p>` : ''}</div>
+        <div class="sy-title rv"><h2 class="h2">${t(SALES ? 's_sy_h' : 'sy_h')}</h2>${SALES ? `<p class="sub">${t('s_sy_sub')}</p>` : `<p class="sub sy-auto">${t('o3_p')}</p>`}</div>
         <button class="sy-switch sy-rocker rv" type="button" role="switch" aria-checked="false" aria-label="DemandMatch">
           <span class="sy-rk-tag" aria-hidden="true">DemandMatch</span><span class="sy-rk-fill" aria-hidden="true"></span>
           <span class="sy-rk sy-rk-off"><b><i></i>${L('OFF', 'AUS')}</b><small>${t('s_sy_off')}</small></span>

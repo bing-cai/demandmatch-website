@@ -338,8 +338,9 @@
 </script>
 <link rel="stylesheet" href="../assets/css/systems.css?v=47b8a5e6">
 <link rel="stylesheet" href="../assets/css/roi.css?v=863ba3da">
+<link rel="stylesheet" href="../assets/css/flow.css?v=cc6d1bc1">
 <link rel="stylesheet" href="../assets/css/gap.css?v=c147359b">
-<link rel="stylesheet" href="../assets/css/board.css?v=914c894f">
+<link rel="stylesheet" href="../assets/css/board.css?v=def0fd23">
 <link rel="stylesheet" href="../assets/icons/style.css?v=2a36dc2a">
 <link rel="stylesheet" href="../assets/app/app.css?v=220b75d8">
 <link rel="stylesheet" href="../assets/app/ae.css?v=fb449f9a">
@@ -362,9 +363,9 @@
       <span class="brand-word">DemandMatch</span>
     </a>
     <nav class="nav" aria-label="Seiten">
-      <a href="#value" data-t="nav_value">Value</a>
-      <a href="#systems" data-t="nav_how">How it works</a>
+      <a href="#why" data-t="nav_why">Why</a>
       <a href="#roi" data-t="nav_roi">Your value</a>
+      <a href="#systems" data-t="nav_how">How it works</a>
       <a href="#pilot" data-t="nav_pilot">Pilot</a>
       <a href="#faq" data-t="nav_faq">FAQ</a>
       <a href="../en/sales/" data-t="s_nav">For sales teams</a>
@@ -378,9 +379,9 @@
   <!-- the phone menu (mobile.css, site.js): the page's sections, the language and the two actions -->
   <div class="menu" id="menu" data-menu hidden>
     <nav class="menu-l" data-ta="menu_label" aria-label="Menu">
-      <a href="#value"><span data-t="nav_value">Value</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
-      <a href="#systems"><span data-t="nav_how">How it works</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
+      <a href="#why"><span data-t="nav_why">Why</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
       <a href="#roi"><span data-t="nav_roi">Your value</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
+      <a href="#systems"><span data-t="nav_how">How it works</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
       <a href="#pilot"><span data-t="nav_pilot">Pilot</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
       <a href="#faq"><span data-t="nav_faq">FAQ</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
       <a href="../en/sales/"><span data-t="s_nav">For sales teams</span><i class="ph-light ph-arrow-up-right" aria-hidden="true"></i></a>
@@ -432,7 +433,7 @@
 
   <!-- INTRO: one minute per language (intro.js): Richard in German, Bing in English; the proof, the problem and how DemandMatch
        solves it. {lang} in data-src / data-src-phone / data-vtt picks the film and captions of the page language. -->
-  <section class="intro wrap" id="intro">
+  <section class="intro wrap in-compact" id="intro">
     <div class="in-frame rv" data-src="../assets/video/intro.{lang}.v6.mp4" data-src-phone="../assets/video/intro.{lang}.4x5.v6.mp4" data-vtt="../assets/video/intro.{lang}.vtt">
       <picture>
         <source media="(max-width: 720px)" srcset="../assets/video/poster-de-4x5-v6.webp" data-lang-src="../assets/video/poster-{lang}-4x5-v6.webp" width="864" height="1080">
@@ -476,122 +477,19 @@
   <section class="board wrap" id="board">
     <div class="bd-txt">
       <h2 class="h2 rv" data-th="bd_h">The board sets the number.<br><span class="mute">Every offer follows it.</span></h2>
-      <p class="bd-p rv" data-t="bd_p">Gross profit, gross profit per person in sales, cash tied up in stock: the board picks the number for the year. DemandMatch operationalizes it. Every night its matching engine works out who to call, what to offer and at what price. Every morning each person in sales has their list, and what they close is counted back against the target.</p>
-      <ul class="bd-pts rv"><li><b>Operationalized</b><span>The target is in every suggestion, not in a slide deck.</span></li><li><b>The whole team</b><span>Everyone in sales works towards the same number on the same day.</span></li><li><b>Like a CFO</b><span>Account executives act as finance would, without the finance background.</span></li></ul>
-      <p class="bd-ex rv" data-t="bd_ex">Example: polymer prices fall. Revenue falls with them, but at the same euros per tonne gross profit holds. Steering by revenue would send the team the wrong way. Nobody can rework that for every customer by hand; the engine does it every night.</p>
+      <p class="bd-p rv" data-t="bd_p">DemandMatch operationalizes the target: every morning each person in sales knows who to call, what to offer and at what price.</p>
+      <details class="bd-ex more rv"><summary data-t="bd_ex_s">An example: polymer prices fall</summary><p data-t="bd_ex">Polymer prices fall. Revenue falls with them, but at the same euros per tonne gross profit holds. Steering by revenue would send the team the wrong way. Nobody can rework that for every customer by hand; the engine does it every night.</p></details>
     </div>
     <div class="bd-flow rv" data-board><div class="bd-s bd-goal-c"><p class="bd-k" id="bd-k"><i aria-hidden="true"></i>Board target · once a year<em>Sample data</em></p>
         <div class="bd-seg" role="radiogroup" aria-labelledby="bd-k"><button type="button" role="radio" aria-checked="true" tabindex="0" data-target="0">Gross profit</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-target="1">Gross profit per person</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-target="2">Cash tied up in stock</button></div>
         <div aria-live="polite"><p class="bd-goal">€180m → €200m</p>
         <div class="bd-prog" aria-hidden="true"><i style="width:17%"></i></div><p class="bd-progl"><span>€183.4m so far</span><span>€200m</span></p></div></div>
-      <div class="bd-s bd-eng"><p class="bd-k"><i aria-hidden="true"></i>DemandMatch · every night</p><p class="bd-eng-t">Matching engine</p><p class="bd-eng-s">stock · demand · prices · margin</p></div>
-      <ol class="bd-people"><li style="--i:0"><p class="bd-k">07:00 · Inside sales</p><b>Lena</b><span>Call Hanse Closures: 24 t PP at €1,480/t</span><em>+€3,500</em></li><li style="--i:1"><p class="bd-k">07:00 · Account executive</p><b>Jonas</b><span>Offer Medplast 6 t PA66 from Hamburg stock</span><em>+€3,100</em></li><li style="--i:2"><p class="bd-k">07:00 · Field sales</p><b>Aylin</b><span>Raise the tier price at Nordpack by €25/t</span><em>+€1,900</em></li><li style="--i:3"><p class="bd-k">07:00 · Inside sales</p><b>Marc</b><span>Move 18 t HDPE overstock to Weser</span><em>+€1,400</em></li></ol>
-      <div class="bd-s bd-done"><div><p class="bd-k"><i aria-hidden="true"></i>Done today</p><p class="bd-done-s">4 of 4 approved by a person and sent</p></div><p class="bd-total">+€9,900 gross profit</p></div>
+      <div class="bd-s bd-eng"><span class="bd-note"><button type="button" aria-expanded="false" aria-controls="bd-n1" aria-label="Note 1: Operationalized">1</button><span class="bd-tip" id="bd-n1" role="note"><b>Operationalized</b>The target is in every suggestion, not in a slide deck.</span></span><p class="bd-k"><i aria-hidden="true"></i>DemandMatch · every night</p><p class="bd-eng-t">Matching engine</p><p class="bd-eng-s">stock · demand · prices · margin</p></div>
+      <ol class="bd-people"><li style="--i:0"><span class="bd-note"><button type="button" aria-expanded="false" aria-controls="bd-n2" aria-label="Note 2: The whole team">2</button><span class="bd-tip" id="bd-n2" role="note"><b>The whole team</b>Everyone in sales works towards the same number on the same day.</span></span><p class="bd-k">07:00 · Inside sales</p><b>Lena</b><span>Call Hanse Closures: 24 t PP at €1,480/t</span><em>+€3,500</em></li><li style="--i:1"><p class="bd-k">07:00 · Account executive</p><b>Jonas</b><span>Offer Medplast 6 t PA66 from Hamburg stock</span><em>+€3,100</em></li><li style="--i:2"><p class="bd-k">07:00 · Field sales</p><b>Aylin</b><span>Raise the tier price at Nordpack by €25/t</span><em>+€1,900</em></li><li style="--i:3"><p class="bd-k">07:00 · Inside sales</p><b>Marc</b><span>Move 18 t HDPE overstock to Weser</span><em>+€1,400</em></li></ol>
+      <div class="bd-s bd-done"><span class="bd-note"><button type="button" aria-expanded="false" aria-controls="bd-n3" aria-label="Note 3: Like a CFO">3</button><span class="bd-tip" id="bd-n3" role="note"><b>Like a CFO</b>Account executives act as finance would, without the finance background.</span></span><div><p class="bd-k"><i aria-hidden="true"></i>Done today</p><p class="bd-done-s">4 of 4 approved by a person and sent</p></div><p class="bd-total">+€9,900 gross profit</p></div>
       <div class="bd-ret" aria-hidden="true"><span>Counted back against the target</span></div></div>
   </section>
 
-  <!-- BOTH WAYS: demand finds stock, stock finds demand. Two painted cards with one small piece of the product each -->
-  <section class="both wrap band" id="both">
-    <div class="sec-h">
-      <h2 class="h2 rv" data-th="both_h">Demand finds stock.<br><span class="mute">Stock finds demand.</span></h2>
-    </div>
-    <div class="bento">
-      <article class="card card-c card-half rv" data-play>
-        <div class="card-core">
-          <header class="card-h"><h3 data-t="b1_h">The request finds the right stock.</h3><p data-t="b1_p">From every email and call: which material, from which warehouse, at what margin. In minutes, not hours.</p></header>
-          <div class="card-art"><img src="../assets/art/cargo-sea-1536.webp" srcset="../assets/art/cargo-sea-640.webp 640w, ../assets/art/cargo-sea-1024.webp 1024w, ../assets/art/cargo-sea-1536.webp 1536w" sizes="(max-width: 1000px) 100vw, 640px" alt="" loading="lazy" decoding="async">
-            <div class="ui ui-match" aria-hidden="true">
-              <div class="ui-match-h"><span>PP 7032E3</span><em data-t="c3_need">Need 3 t</em></div>
-              <div class="mrow"><div><b data-t="c3_w1">Hamburg warehouse</b><small data-t="c3_w1s">4.2 t free · now</small></div><span class="bar"><i style="--w:1"></i></span><em class="ok" data-t="c3_fit">Fits</em></div>
-              <div class="mrow"><div><b data-t="c3_w2">Inbound week 18</b><small data-t="c3_w2s">20 t · Rotterdam</small></div><span class="bar"><i style="--w:.55"></i></span><em data-t="c3_alt">Backup</em></div>
-              <div class="ui-match-f"><span data-t="c3_margin">Margin after freight</span><b>11,4 %</b></div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="card card-half card-w rv" style="--d:1" data-play>
-        <div class="card-core">
-          <header class="card-h"><h3 data-t="b2_h">The stock finds its customers.</h3><p data-t="b2_p">Overstock and inbound goods go to the customers who buy exactly that, before they age or get written off.</p></header>
-          <div class="card-art"><img src="../assets/art/warehouse-1536.webp" srcset="../assets/art/warehouse-640.webp 640w, ../assets/art/warehouse-1024.webp 1024w, ../assets/art/warehouse-1536.webp 1536w" sizes="(max-width: 1000px) 100vw, 640px" alt="" loading="lazy" decoding="async">
-            <div class="ui ui-match" aria-hidden="true">
-              <div class="ui-match-h"><span data-t="b2_lot">HDPE food grade</span><em data-t="b2_free">40 t free</em></div>
-              <div class="mrow"><div><b>Hanse Closures</b><small data-t="b2_r1">Buys HDPE every 3 weeks</small></div><span class="bar"><i style="--w:1"></i></span><em class="ok">24 t</em></div>
-              <div class="mrow"><div><b>Weser Getränketechnik</b><small data-t="b2_r2">Same grade last spring</small></div><span class="bar"><i style="--w:.6"></i></span><em class="ok">12 t</em></div>
-              <div class="ui-match-f"><span data-t="b2_foot">Two messages waiting for approval</span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- VALUE: what it does for the business. Three outcomes, each on a painting with one small piece of the product -->
-  <section class="value wrap" id="value">
-    <div class="sec-h">
-      <h2 class="h2 rv" data-th="v_h">More sales, better margin.<br><span class="mute">And a sales team that sells instead of searching.</span></h2>
-    </div>
-    <div class="bento bento-3">
-      <article class="card card-d rv" data-play>
-        <div class="card-core">
-          <header class="card-h"><h3 data-t="o1_h">More sales</h3><p data-t="o1_p">No request is left waiting, no customer forgotten. Every opportunity arrives as a finished offer.</p></header>
-          <div class="card-art"><img src="../assets/art/river-dusk-1536.webp" srcset="../assets/art/river-dusk-640.webp 640w, ../assets/art/river-dusk-1024.webp 1024w, ../assets/art/river-dusk-1536.webp 1536w" sizes="(max-width: 1000px) 100vw, 720px" alt="" loading="lazy" decoding="async">
-            <div class="ui ui-asks">
-              <div class="ask" style="--i:0">
-                <div class="ask-h"><i></i><span data-t="c4_t1">Offer</span><em data-t="c4_now">Now</em></div>
-                <p data-t="c4_m1">Novaform: 3 t PP 7032E3 from Hamburg, 11.4 % margin. Ready to send.</p>
-                <div class="ask-b"><button type="button" class="b-ink" data-approve><span data-t="c4_ok">Approve</span></button><button type="button" class="b-soft" data-open-offer data-t="c4_view">View</button></div>
-              </div>
-              <div class="ask" style="--i:1">
-                <div class="ask-h"><i class="blue"></i><span data-t="c4_t2">Follow-up</span><em>09:02</em></div>
-                <p data-t="c4_m2">Harzer Kunststoff has not replied for 9 days. A draft is ready.</p>
-                <div class="ask-b"><button type="button" class="b-ink" data-approve><span data-t="c4_ok2">Send</span></button><button type="button" class="b-soft" data-open-offer data-t="c4_view">View</button></div>
-              </div>
-              <div class="ask" style="--i:2">
-                <div class="ask-h"><i class="sand"></i><span data-t="c4_t3">Price scale</span><em>08:47</em></div>
-                <p data-t="c4_m3">Medplast only asks for a price: a scale for 1, 3 and 5 t is prepared.</p>
-                <div class="ask-b"><button type="button" class="b-ink" data-approve><span data-t="c4_ok3">Approve</span></button><button type="button" class="b-soft" data-open-offer data-t="c4_view">View</button></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="card card-b rv" style="--d:1" data-play>
-        <div class="card-core">
-          <header class="card-h"><h3 data-t="o2_h">Better margin</h3><p data-t="o2_p">Every offer accounts for freight, storage and your pricing rules. And stock that sits gets sold instead of written off.</p></header>
-          <div class="card-art"><img src="../assets/art/granulate-1536.webp" srcset="../assets/art/granulate-640.webp 640w, ../assets/art/granulate-1024.webp 1024w, ../assets/art/granulate-1536.webp 1536w" sizes="(max-width: 1000px) 100vw, 720px" alt="" loading="lazy" decoding="async">
-            <div class="ui ui-src ui-plain" aria-hidden="true">
-              <div class="ui-src-h"><span data-t="o2_ui">Offer checked</span><em>PP 7032E3</em></div>
-              <ul>
-                <li style="--i:0"><b data-t="o2_r1">Price rule</b><span data-t="o2_v1">Customer tier</span><i></i></li>
-                <li style="--i:1"><b data-t="o2_r2">Freight</b><span data-t="o2_v2">Hamburg to Bremen</span><i></i></li>
-                <li style="--i:2"><b data-t="o2_r3">Stock</b><span data-t="o2_v3">Oldest first</span><i></i></li>
-                <li style="--i:3"><b data-t="o2_r4">Margin</b><span data-t="o2_v4">Above target</span><i></i></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="card card-a rv" style="--d:2" data-play>
-        <div class="card-core">
-          <header class="card-h"><h3 data-t="o3_h">Automated</h3><p data-t="o3_p">Reading, matching, writing the offer: it runs by itself, on the systems you already have. Your team only approves.</p></header>
-          <div class="card-art"><img src="../assets/art/chem-store-1536.webp" srcset="../assets/art/chem-store-640.webp 640w, ../assets/art/chem-store-1024.webp 1024w, ../assets/art/chem-store-1536.webp 1536w" sizes="(max-width: 1000px) 100vw, 720px" alt="" loading="lazy" decoding="async">
-            <div class="ui ui-src" aria-hidden="true">
-              <div class="ui-src-h"><span data-t="c1_ui">Connected sources</span><em>07:00</em></div>
-              <ul>
-                <li style="--i:0"><img src="../assets/logos/sap.svg" alt=""><b>SAP S/4</b><span data-t="c1_r1">Stock, prices</span><i></i></li>
-                <li style="--i:1"><img src="../assets/logos/hubspot.svg" alt=""><b>HubSpot</b><span data-t="c1_r2">Customers, history</span><i></i></li>
-                <li style="--i:2"><img src="../assets/logos/gmail.svg" alt=""><b data-t="c1_mail">Inbox</b><span data-t="c1_r3">Requests</span><i></i></li>
-                <li style="--i:3"><img src="../assets/logos/whatsapp.svg" alt=""><b>WhatsApp</b><span data-t="c1_r4">Messages</span><i></i></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS: the systems graphic (systems.js); under it "Click to try it" opens the real app in a window over the page (stage.js) -->
-  <section class="sec-systems band" id="systems"><div class="wrap"><h2 class="h2">Three systems.<br><span class="mute">One list.</span></h2><p><a href="sales/">For sales teams: your day with DemandMatch</a></p></div></section>
   <!-- VALUE CALCULATOR (roi.js): what is at stake for the visitor, with no price of ours in it. Five figures about the
        company, the effect written as what has to be true in the sales team's own terms, then the value case to print or
        share. Under it: what each person in the approval round asks. The example and the formulas are written out for
@@ -610,16 +508,18 @@
       <ol class="roi-film-steps" id="roi-film-steps"><li>Enter five figures about your company.</li><li>Read your value per year, counted conservatively.</li><li>Cash from stock comes once. It is never added in.</li><li>Check what has to be true, and ask your head of sales.</li><li>Switch to Expected to see the upside.</li><li>Or open every assumption and move it yourself.</li><li>Send the link or print the PDF without giving an email address.</li></ol>
     </div>
     <div id="roi-app"><p class="roi-static" data-t="roi_static">Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales and an average order of €10,000. Conservative: €2.4m a year, plus €5.0m of cash released from stock, once. That assumes 1.5 extra orders per person in sales per year (0.5% more revenue), €10 more margin on an average order (0.1 points) and 3.5% of stock finding a buyer earlier. Expected (1% revenue, 0.3 points, 10.5% of stock): €6.4m a year and €15.1m of cash released, once. Freed sales time of 10 to 20%, 40 to 80 full-time people, is shown separately.</p></div>
-    <div class="roi-asks rv">
-      <h3 data-t="roi_asks_h">What each person at the table will ask.</h3>
+    <details class="roi-asks more">
+      <summary data-t="roi_asks_h">What each person at the table will ask.</summary>
       <dl><div class="roi-ask"><dt><small>Finance</small>Is the money real?</dt><dd>Only gross profit, margin and holding cost count. Freed time is shown separately, and the cash released from stock is a one-time figure. The value assessment replaces every estimate with a number measured on your data.</dd></div><div class="roi-ask"><dt><small>Management</small>What is the risk?</dt><dd>Each step ends with your decision. The fit check is free, the value assessment has a fixed price, and the pilot has its success criteria in writing before it starts.</dd></div><div class="roi-ask"><dt><small>Sales</small>Does it change how my team works?</dt><dd>DemandMatch reads, matches and prepares. Your people review and approve, and the customer stays with them. No offer goes out before they have seen it.</dd></div><div class="roi-ask"><dt><small>IT</small>What does it touch?</dt><dd>It reads from ERP, CRM and inbox and changes nothing there. No migration and no new master data. Accounts and rights are set with your IT.</dd></div><div class="roi-ask"><dt><small>Works council and data protection</small>Who sees what?</dt><dd>You get an information pack for the works council and a data processing agreement under Art. 28 GDPR, both before the pilot.</dd></div></dl>
-    </div>
-    <details class="roi-how"><summary data-t="roi_how">How we calculate</summary><ol><li>Gross profit from captured requests = revenue × extra revenue % × gross margin.</li><li>Extra orders per person = revenue × extra revenue % ÷ average order value ÷ people in sales.</li><li>Margin uplift = revenue × margin points. Per order = average order value × margin points.</li><li>Lower holding cost = revenue × stock % × share sold earlier × holding cost per year.</li><li>Cash released from stock = revenue × stock % × share sold earlier. It comes once and is not added to the yearly value.</li><li>Value per year = (gross profit from captured requests + margin uplift + lower holding cost) × share of the business run through DemandMatch.</li><li>Cost of waiting per month = value per year ÷ 12.</li><li>Freed capacity = people × time freed × cost per person. It is shown separately. If you count it, 25% of it goes into the value.</li><li>Year 1 brings 50% of the value (ramp-up), years 2 and 3 bring 100% each.</li><li>Conservative: 0.5% more revenue, 0.1 margin points, 3.5% of stock sold earlier, 10% of sales time. Expected: 1%, 0.3 points, 10.5% and 20%.</li><li>Not counted: avoided write-downs and customers kept through faster answers.</li></ol></details>
+    </details>
+    <details class="roi-how more"><summary data-t="roi_how">How we calculate</summary><ol><li>Gross profit from captured requests = revenue × extra revenue % × gross margin.</li><li>Extra orders per person = revenue × extra revenue % ÷ average order value ÷ people in sales.</li><li>Margin uplift = revenue × margin points. Per order = average order value × margin points.</li><li>Lower holding cost = revenue × stock % × share sold earlier × holding cost per year.</li><li>Cash released from stock = revenue × stock % × share sold earlier. It comes once and is not added to the yearly value.</li><li>Value per year = (gross profit from captured requests + margin uplift + lower holding cost) × share of the business run through DemandMatch.</li><li>Cost of waiting per month = value per year ÷ 12.</li><li>Freed capacity = people × time freed × cost per person. It is shown separately. If you count it, 25% of it goes into the value.</li><li>Year 1 brings 50% of the value (ramp-up), years 2 and 3 bring 100% each.</li><li>Conservative: 0.5% more revenue, 0.1 margin points, 3.5% of stock sold earlier, 10% of sales time. Expected: 1%, 0.3 points, 10.5% and 20%.</li><li>Not counted: avoided write-downs and customers kept through faster answers.</li></ol></details>
   </section>
 
+  <!-- HOW IT WORKS: the systems graphic (systems.js); under it "Click to try it" opens the real app in a window over the page (stage.js) -->
+  <section class="sec-systems band" id="systems"><div class="wrap"><h2 class="h2">Three systems.<br><span class="mute">One list.</span></h2><p><a href="sales/">For sales teams: your day with DemandMatch</a></p></div></section>
   <!-- PILOT: every step from the fit check to expansion, each ending with the customer's decision. Only the value
        assessment names a price (rendered by the build from T.st_rows) -->
-  <section class="pilot wrap band" id="pilot">
+  <section class="pilot wrap" id="pilot">
     <div class="pl-art" aria-hidden="true"><img src="../assets/art/pipeline-1536.webp" srcset="../assets/art/pipeline-1024.webp 1024w, ../assets/art/pipeline-1536.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
     <div class="pilot-h">
       <h2 class="h2 rv" data-th="st_h">Every step ends with your decision.</h2>
@@ -627,18 +527,23 @@
     <div class="pl-path rv">
       <div class="pl-grp"><p class="pl-ph">Getting started</p>
         <ol class="pl-st" data-rail>
-          <li style="--i:0"><div class="pl-top"><span class="pl-n" aria-hidden="true">1</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>1 to 2 weeks</p></div><small class="pl-k">Step 1</small><h3>Fit check</h3><p class="pl-what">A call about your key facts: industry, revenue, ERP and sales team. Then a proposal with the scope.</p><p class="pl-pr"><b>Free</b><small>no obligation</small></p></li>
-          <li style="--i:1"><div class="pl-top"><span class="pl-n" aria-hidden="true">2</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>3 weeks</p></div><small class="pl-k">Step 2</small><h3>Value assessment</h3><p class="pl-what">From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case.</p><p class="pl-pr"><b>€20,000</b><small>fixed price, credited in full to the pilot</small></p></li>
-          <li style="--i:2"><div class="pl-top"><span class="pl-n" aria-hidden="true">3</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>30 days</p></div><small class="pl-k">Step 3</small><h3>Pilot</h3><p class="pl-what">One product family, one team, one country. Success criteria in writing upfront, then you decide.</p><p class="pl-pr"><b>Fixed offer</b><small>by scope, agreed before the start</small></p></li>
-          <li style="--i:3"><div class="pl-top"><span class="pl-n" aria-hidden="true">4</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>2 to 3 months</p></div><small class="pl-k">Step 4</small><h3>Implementation</h3><p class="pl-what">Full connection to ERP, CRM and inbox in the first country, every product family, training for your team.</p><p class="pl-pr"><b>In your offer</b><small>one-time</small></p></li>
+          <li style="--i:0"><div class="pl-top"><span class="pl-n" aria-hidden="true">1</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>1 to 2 weeks</p></div><small class="pl-k">Step 1</small><h3>Fit check</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">A call about your key facts: industry, revenue, ERP and sales team. Then a proposal with the scope.</p></details><p class="pl-pr"><b>Free</b><small>no obligation</small></p></li>
+          <li style="--i:1"><div class="pl-top"><span class="pl-n" aria-hidden="true">2</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>3 weeks</p></div><small class="pl-k">Step 2</small><h3>Value assessment</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case.</p></details><p class="pl-pr"><b>€20,000</b><small>fixed price, credited in full to the pilot</small></p></li>
+          <li style="--i:2"><div class="pl-top"><span class="pl-n" aria-hidden="true">3</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>30 days</p></div><small class="pl-k">Step 3</small><h3>Pilot</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">One product family, one team, one country. Success criteria in writing upfront, then you decide.</p></details><p class="pl-pr"><b>Fixed offer</b><small>by scope, agreed before the start</small></p></li>
+          <li style="--i:3"><div class="pl-top"><span class="pl-n" aria-hidden="true">4</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>2 to 3 months</p></div><small class="pl-k">Step 4</small><h3>Implementation</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">Full connection to ERP, CRM and inbox in the first country, every product family, training for your team.</p></details><p class="pl-pr"><b>In your offer</b><small>one-time</small></p></li>
         </ol></div>
       <div class="pl-grp"><p class="pl-ph">Running</p>
         <ol class="pl-st" start="5" data-rail>
-          <li style="--i:4"><div class="pl-top"><span class="pl-n" aria-hidden="true">5</span><p class="pl-dur"><i class="ph-light ph-arrows-clockwise" aria-hidden="true"></i>yearly</p></div><small class="pl-k">Step 5</small><h3>License</h3><p class="pl-what">Running, support and updates. At every renewal we measure the value again.</p><p class="pl-pr"><b>Follows the value</b><small>set on measured numbers, fixed for a year</small></p></li>
-          <li style="--i:5"><div class="pl-top"><span class="pl-n" aria-hidden="true">6</span><p class="pl-dur"><i class="ph-light ph-globe-simple" aria-hidden="true"></i>per country</p></div><small class="pl-k">Step 6</small><h3>Expansion</h3><p class="pl-what">Each further country or company with its own ERP.</p><p class="pl-pr"><b>Same method</b><small>one country at a time</small></p></li>
+          <li style="--i:4"><div class="pl-top"><span class="pl-n" aria-hidden="true">5</span><p class="pl-dur"><i class="ph-light ph-arrows-clockwise" aria-hidden="true"></i>yearly</p></div><small class="pl-k">Step 5</small><h3>License</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">Running, support and updates. At every renewal we measure the value again.</p></details><p class="pl-pr"><b>Follows the value</b><small>set on measured numbers, fixed for a year</small></p></li>
+          <li style="--i:5"><div class="pl-top"><span class="pl-n" aria-hidden="true">6</span><p class="pl-dur"><i class="ph-light ph-globe-simple" aria-hidden="true"></i>per country</p></div><small class="pl-k">Step 6</small><h3>Expansion</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">Each further country or company with its own ERP.</p></details><p class="pl-pr"><b>Same method</b><small>one country at a time</small></p></li>
         </ol></div>
       <p class="pl-note">Prices net, excl. VAT. In the US the value assessment costs $22,000, excl. sales tax. There is no price list for the license: we set it on the value we measure together on your data, so it is always a small part of that value.</p>
     </div>
+  </section>
+
+  <!-- WHO: the two founders, in their own short band (they sat at the foot of the path before) -->
+  <section class="who wrap band" id="team">
+    <h2 class="h2 rv" data-th="team_h">Who you work with.</h2>
     <div class="team rv">
       <p data-t="team">Founded in Berlin by</p>
       <div class="team-l">
@@ -718,7 +623,7 @@
       <p data-t="foot_tag">Stock and demand, matched automatically. For B2B distribution.</p>
       <a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20fit%20check" class="btn btn-ink btn-sm" data-mail><span data-t="cta">Book a fit check</span></a>
     </div>
-    <div class="foot-c"><h3 data-t="f_product">Product</h3><a href="#value" data-t="nav_value">Value</a><a href="#systems" data-t="nav_how">How it works</a><a href="#roi" data-t="nav_roi">Your value</a><a href="#pilot" data-t="nav_pilot">Pilot</a><a href="#faq" data-t="nav_faq">FAQ</a><a href="../en/sales/" data-t="s_nav">For sales teams</a></div>
+    <div class="foot-c"><h3 data-t="f_product">Product</h3><a href="#why" data-t="nav_why">Why</a><a href="#roi" data-t="nav_roi">Your value</a><a href="#systems" data-t="nav_how">How it works</a><a href="#pilot" data-t="nav_pilot">Pilot</a><a href="#faq" data-t="nav_faq">FAQ</a><a href="../en/sales/" data-t="s_nav">For sales teams</a></div>
     <div class="foot-c"><h3 data-t="f_company">Company</h3><a href="https://www.linkedin.com/in/bingcai/" target="_blank" rel="noopener">Bing Cai</a><a href="https://www.linkedin.com/in/richard-von-waldow/" target="_blank" rel="noopener">Richard von Waldow</a><a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20fit%20check" data-mail data-email>hello@demandmatch.io</a></div>
   </div>
   <div class="wrap foot-base"><span>© 2026 DemandMatch</span><span data-t="foot_note">All data in the demo is sample data.</span><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div></div>
@@ -731,20 +636,20 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=8cba0621"></script>
+<script src="../assets/js/site.js?v=1fde1421"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
-<script src="../assets/js/intro.js?v=df90e2c6"></script><!-- the fit check request form behind every "Book a fit check" -->
+<script src="../assets/js/intro.js?v=ee3099f6"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/app/engine.js?v=8505b732"></script>
 <script src="../assets/app/sample.js?v=45050d6c"></script>
 <script src="../assets/app/gantt.js?v=104f4347"></script>
 <script src="../assets/app/ae.js?v=189ad591"></script>
 <script src="../assets/app/app.js?v=7c31c1ad"></script>
-<script src="../assets/js/systems.js?v=3f15ff41"></script>
+<script src="../assets/js/systems.js?v=4308f927"></script>
 <script src="../assets/js/stage.js?v=d3193b24"></script>
 <script src="../assets/js/surplus.js?v=1cbdd5d4"></script>
 <script src="../assets/js/gap.js?v=2cd8b071"></script>
-<script src="../assets/js/board.js?v=52b2e6fd"></script>
-<script src="../assets/js/roi.js?v=cd107b7c"></script>
+<script src="../assets/js/board.js?v=74c8d4cf"></script>
+<script src="../assets/js/roi.js?v=e937a241"></script>
 <script src="../assets/js/monet.js?v=ccdce081"></script>
 </body>
 </html>

@@ -51,8 +51,8 @@
     { k: 'rev', g: 1, min: 0, max: 1000, step: 1, v: 1.2e9, log: true, f: v => eur(v) },
     { k: 'gm', g: 1, min: 5, max: 30, step: .5, v: 12, f: p1 },
     { k: 'stock', g: 1, min: 5, max: 25, step: .5, v: 12, f: p1, hint: s => `≈ ${eur(s.rev * s.stock / 100)}` },
-    { k: 'people', g: 1, min: 20, max: 1000, step: 10, v: 400, f: v => `${nf(v)} ${t('roi_people_u')}` },
-    { k: 'order', g: 1, min: 1000, max: 100000, step: 500, v: 10000, f: v => plain(v), hint: s => fill(t('roi_order_h'), { n: nf(Math.round(s.rev / s.order / 100) * 100) }) },
+    { k: 'people', g: 1, x: 1, min: 20, max: 1000, step: 10, v: 400, f: v => `${nf(v)} ${t('roi_people_u')}` },
+    { k: 'order', g: 1, x: 1, min: 1000, max: 100000, step: 500, v: 10000, f: v => plain(v), hint: s => fill(t('roi_order_h'), { n: nf(Math.round(s.rev / s.order / 100) * 100) }) },
     { k: 'scope', g: 1, x: 1, min: 10, max: 100, step: 5, v: 100, f: v => pct(v), hint: () => t('roi_scope_h') },
     { k: 'hold', g: 1, x: 1, min: 5, max: 30, step: .5, v: 9, f: p1, hint: () => t('roi_hold_h') },
     { k: 'pcost', g: 1, x: 1, min: 50000, max: 150000, step: 1000, v: 84000, f: v => eur(v) },
@@ -112,7 +112,8 @@
           ${t('roi_presets').map((n, i) => `<button type="button" role="radio" data-preset="${i}">${esc(n)}</button>`).join('')}
         </div>
         <div class="roi-mini" aria-hidden="true"><span></span><span></span></div>
-        ${group(1, t('roi_g1'))}${group(2, t('roi_g2'), t('roi_g2_s'))}
+        ${group(1, t('roi_g1'))}
+        <details class="more roi-fold roi-fold-fx"><summary>${esc(t('roi_g2'))}</summary>${group(2, t('roi_g2'), t('roi_g2_s'))}</details>
         <button class="roi-more" type="button" aria-expanded="false" data-roi-more><span>${esc(t('roi_more'))}</span><i class="ph-light ph-caret-down" aria-hidden="true"></i></button>
       </div>
       <div class="roi-side"><aside class="roi-out">
@@ -121,6 +122,7 @@
         <p class="roi-memo-h"><span>${esc(t('roi_memo'))}</span><span class="roi-memo-c"></span></p>
         <p class="roi-verdict" aria-live="polite"></p>
         <dl class="roi-facts">${fact('val', t('roi_value'))}${fact('cash', t('roi_cash'))}</dl>
+        <details class="more roi-fold roi-fold-src"><summary>${esc(t('roi_levers'))}</summary>
         <div class="roi-blk roi-from">
           <p class="roi-h">${esc(t('roi_levers'))}</p>
           <div class="roi-bar roi-src" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -141,6 +143,7 @@
           </tbody>
         </table>
         <p class="roi-costl">${esc(t('roi_out'))}</p>
+        </details>
         <div class="roi-act">
           <button type="button" data-roi-link><i class="ph-light ph-link-simple" aria-hidden="true"></i><span>${esc(t('roi_link'))}</span></button>
           <button type="button" data-roi-print><i class="ph-light ph-printer" aria-hidden="true"></i><span>${esc(t('roi_print'))}</span></button>
@@ -197,6 +200,7 @@
   // all assumptions: the effect sliders and three more company figures
   function open(all, scroll) {
     box.classList.toggle('all', all); more.setAttribute('aria-expanded', String(all));
+    if (all) q('.roi-fold-fx').open = true; // the effect sliders live in the folded "what has to be true"
     more.querySelector('span').textContent = t(all ? 'roi_less' : 'roi_more');
     if (!all && scroll) box.scrollIntoView({ block: 'start' });
   }
@@ -235,6 +239,10 @@
     lb.querySelector('span').textContent = t('roi_copied');
     setTimeout(() => { lb.querySelector('span').textContent = t('roi_link'); }, 1800);
   });
+  const folds = () => [...document.querySelectorAll('#roi details')];
+  let wasOpen = null;
+  addEventListener('beforeprint', () => { wasOpen = folds().map(d => d.open); folds().forEach(d => { d.open = true; }); });
+  addEventListener('afterprint', () => { if (wasOpen) folds().forEach((d, i) => { d.open = wasOpen[i]; }); wasOpen = null; });
   q('[data-roi-print]').addEventListener('click', () => window.print());
 
   const shared = new URLSearchParams(location.search).get('roi');

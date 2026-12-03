@@ -37,7 +37,7 @@
   const KEY = 'dm-intro-autoplay';
   let auto = null; // the pending or running autoplay: { timer, io }
   const endAuto = () => { if (!auto) return; clearTimeout(auto.timer); auto.io?.disconnect(); auto = null; };
-  const stop = () => { endAuto(); f.querySelector('.in-video')?.remove(); f.querySelector('.in-unmute')?.remove(); f.classList.remove('playing'); };
+  const stop = () => { endAuto(); f.querySelector('.in-video')?.remove(); f.querySelector('.in-unmute')?.remove(); f.classList.remove('playing', 'big'); };
 
   // the player; muted + autoplay as attributes from the start, which is what iOS needs to allow a muted start
   const make = muted => {
@@ -64,6 +64,7 @@
   // the visitor pressed play: a fresh player with sound, started inside the tap
   const startByHand = () => {
     const v = make(false);
+    f.classList.add('big'); // started by hand: the compact frame on the homepage takes the full width
     const p = v.play(); if (p) p.catch(() => {}); // if it is refused, the native controls stay to tap
     v.focus({ preventScroll: true });
   };
@@ -83,7 +84,7 @@
       f.insertAdjacentHTML('beforeend', `<button class="in-unmute" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg></i><span>${SOUND[lang()]}</span></button>`);
       const btn = f.querySelector('.in-unmute');
       const sound = () => { btn.remove(); endAuto(); const t = v.textTracks[0]; if (t) t.mode = 'disabled'; };
-      btn.addEventListener('click', e => { e.stopPropagation(); v.muted = false; v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); sound(); });
+      btn.addEventListener('click', e => { e.stopPropagation(); f.classList.add('big'); v.muted = false; v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); sound(); });
       v.addEventListener('volumechange', () => { if (!v.muted && btn.isConnected) sound(); });
       // while it runs muted, it pauses when scrolled away (it does not start again by itself)
       a.io = new IntersectionObserver(([e]) => { if (!e.isIntersecting && v.muted && !v.paused) v.pause(); }, { threshold: 0 });

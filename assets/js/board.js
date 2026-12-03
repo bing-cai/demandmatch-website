@@ -33,6 +33,13 @@
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return;
     e.preventDefault(); set((on + step + 3) % 3, true);
   });
+  // the notes: a tap pins one open (and closes the others); Escape or a tap elsewhere closes it. Hover and focus show
+  // it without script (board.css)
+  const notes = [...flow.querySelectorAll('.bd-note button')];
+  const pin = b => notes.forEach(n => n.setAttribute('aria-expanded', String(n === b && n.getAttribute('aria-expanded') !== 'true')));
+  notes.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); pin(b); }));
+  document.addEventListener('click', () => pin(null));
+  flow.addEventListener('keydown', e => { if (e.key === 'Escape') pin(null); });
   place(); addEventListener('resize', place); new ResizeObserver(place).observe(flow);
   document.fonts?.ready.then(place);
   // the first run, when the cascade scrolls into view
