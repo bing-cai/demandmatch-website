@@ -91,7 +91,12 @@
   html body.sales-page #systems .sy-stage { margin-block: auto; }
 
   /* 03 the one-minute film: as large as the screen allows, 4 : 5 */
-  .s-video .in-frame { width: min(100%, calc((var(--scr) - var(--bar) - 70px) * .8)); margin: auto !important; }
+  .s-video .in-frame { width: min(100%, calc((var(--scr) - var(--bar) - 220px) * .8)); margin: 14px auto 0 !important; }
+  /* under the film: the sound button, then the captions as plain text (they no longer cover the film's own words) */
+  .s-video .in-under { order: 5; display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(100%, calc((var(--scr) - var(--bar) - 220px) * .8)); min-height: 96px; margin: 14px auto 0; }
+  .s-video .in-under .in-unmute { position: static; }
+  .s-video .in-cap { margin: 0; min-height: 2.8em; font-size: 15px; line-height: 1.4; color: var(--ink); text-align: center; text-wrap: balance; }
+  @media (max-height: 700px) { .s-video .in-under { min-height: 84px; gap: 8px; } .s-video .in-cap { font-size: 14px; } }
 
   /* 04 the day: the 4 : 5 film fits under the heading, one line under it */
   .s-day-sec .s-dayv { width: min(100%, calc((var(--scr) - var(--bar) - 215px) * .8)); margin: 16px auto 0 !important; }
@@ -163,7 +168,7 @@
   .sales-page .s-of-dec dl { margin-bottom: 8px; }
   .sales-page .s-of-dec dl div { padding: 3px 0; }
   .sales-page .s-rd .s-rd-k { display: none; }
-  .sales-page .s-offer .s-of { max-height: 230px; overflow-y: auto; }
+  .sales-page .s-offer .s-of { max-height: none; overflow-y: visible; }
 }
 
 /* ---------------------------------------------------------------------------------------------------------------- round 2
@@ -189,6 +194,20 @@
 
   /* 06: the offer screen takes the rest of the screen, its words larger */
   .s-trust-sec .s-trust { display: flex; flex: 1; flex-direction: column; }
+  /* the three rules: no second slider (one swipe row per screen is enough), one label with three lines, each behind
+     its paint; the offer below stays the one thing to swipe */
+  html body.sales-page #trust .s-trust-l { display: block; margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  html body.sales-page #trust .s-trust-l + .s-dots { display: none; }
+  html body.sales-page #trust .s-trust-l li { display: flex; align-items: center; gap: 10px; min-height: 0; padding: 9px 12px; border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 28%, transparent); background: none; box-shadow: none; }
+  html body.sales-page #trust .s-trust-l li:first-child { border-top: 0; }
+  html body.sales-page #trust .s-trust-l li::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--navy); }
+  html body.sales-page #trust .s-trust-l li:nth-child(2)::before { background: var(--racing); }
+  html body.sales-page #trust .s-trust-l li:nth-child(3)::before { background: var(--bordeaux); }
+  html body.sales-page #trust .s-trust-l h3 { font-size: 15.5px; line-height: 1.25; }
+  html body.sales-page #trust .s-trust-l:focus-visible { outline: none; }
+  html body.sales-page #trust .s-offer-wrap { flex: none; margin-top: 16px; }
+  html body.sales-page #trust .s-offer { flex: none; } /* the cards as tall as the fullest one, not the whole screen */
+  @media (max-height: 700px) { html body.sales-page #trust .s-trust-l { display: none; } html body.sales-page #trust .s-offer-wrap { margin-top: 4px; } } /* short phones: the decision card shows the rules at work */
   .s-trust-sec .s-offer-wrap { display: flex; flex: 1; flex-direction: column; width: 100%; min-width: 0; min-height: 0; }
   .s-trust-sec .s-offer { flex: 1 1 0; min-height: 0; }
   .s-trust-sec .s-of { overflow-y: auto; }

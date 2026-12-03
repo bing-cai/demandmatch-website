@@ -188,6 +188,10 @@ html .s-play .s-try .win.s-app { height: clamp(420px, calc(100svh - 64px - 220px
 html .s-try .win .bfa, html .s-try .win .bfa * { --a-ink-3: #696a72; --gx-ink-3: #696a72; --a-ok: #2f6a44; }
 .s-try .win :is(.bfa-tile em, .bfa-table th, .bfa-dh .srcs small, .bfa-val .vrow b, .bfa-price .pt em i, .gx-weeks span, .gx-group, .gx-val u, .gx-mk.k-order em, .ae-rolemenu > small) { font-size: 11px; }
 html .s-try .win :is(.ae-dir, .ae-srct) { font-size: 12px; }
+/* the product page (/vertrieb/produkt/) shows the same app in .p-app: the same AA contrast and 11px floor */
+html .p-app .bfa, html .p-app .bfa * { --a-ink-3: #696a72; --gx-ink-3: #696a72; --a-ok: #2f6a44; }
+.p-app :is(.bfa-tile em, .bfa-table th, .bfa-dh .srcs small, .bfa-val .vrow b, .bfa-price .pt em i, .gx-weeks span, .gx-group, .gx-val u, .gx-mk.k-order em, .ae-rolemenu > small) { font-size: 11px; }
+html .p-app :is(.ae-dir, .ae-srct) { font-size: 12px; }
 
 /* 2026-12-03: "Click to try it" grows the window to the screen (product.js grow/shrink); Escape, the corner button or a click
    beside it takes it back. The window sits in a fixed layer over the page while it is big. */

@@ -131,8 +131,8 @@
 <link rel="stylesheet" href="../assets/css/film.css?v=473f5a10">
 <link rel="stylesheet" href="../assets/css/sales.css?v=a273d955">
 <link rel="stylesheet" href="../assets/css/freight.css?v=5d3fda1b">
-<link rel="stylesheet" href="../assets/css/product.css?v=bce84de5">
-<link rel="stylesheet" href="../assets/css/feed.css?v=1f97a94c"><!-- phones: the snap feed (loaded last) -->
+<link rel="stylesheet" href="../assets/css/product.css?v=e42a3b54">
+<link rel="stylesheet" href="../assets/css/feed.css?v=15af0969"><!-- phones: the snap feed (loaded last) -->
 </head>
 <body class="sales-page">
 <a class="skip" href="#main" data-t="skip">Zum Inhalt</a>
@@ -249,7 +249,10 @@
 
   <!-- 02 THE ONE-MINUTE FILM, as on the main page (intro.js): Richard in German, Bing in English -->
   <section class="intro s-video wrap" id="video">
-    
+    <div class="sec-h">
+      
+      <h2 class="h2 rv" data-th="s_vid_h">Von den Gründern erklärt.</h2>
+    </div>
     <div class="in-frame rv" data-src="../assets/video/intro.{lang}.v7.mp4" data-src-phone="../assets/video/intro.{lang}.4x5.v7.mp4" data-vtt="../assets/video/intro.{lang}.vtt">
       <picture>
         <source media="(max-width: 720px)" srcset="../assets/video/poster-de-4x5-v7.webp" data-lang-src="../assets/video/poster-{lang}-4x5-v7.webp" width="864" height="1080">
@@ -303,7 +306,7 @@
       <h2 class="h2 rv" data-th="s_trust_h">Kein falscher Preis.<br><span class="mute">Nicht beim wichtigsten Kunden.</span></h2>
     </div>
     <div class="s-trust">
-      <ol class="s-trust-l" data-slide><li class="rv" style="--d:0"><h3>Die KI schreibt Worte, keine Zahlen.</h3><p>Preise, Mengen, Lager und Wochen rechnet der Code aus Ihren Regeln. Die KI formuliert nur den Text drumherum.</p></li><li class="rv" style="--d:1"><h3>Freigabe gesperrt, solange etwas nicht stimmt.</h3><p>Steht im Entwurf eine Zahl, die nicht im Angebot steht, oder ein Versprechen, das es nicht gibt, lässt er sich nicht freigeben. Der Grund steht daneben.</p></li><li class="rv" style="--d:2"><h3>Marge unter dem Band? Dann entscheidet die Teamleitung.</h3><p>Unter dem Band geht die Freigabe an die Teamleitung, unter der Untergrenze an das Produktmanagement. Sie sehen sofort, wer freigeben muss.</p></li></ol>
+      <ol class="s-trust-l"><li class="rv" style="--d:0"><h3>Die KI schreibt Worte, keine Zahlen.</h3><p>Preise, Mengen, Lager und Wochen rechnet der Code aus Ihren Regeln. Die KI formuliert nur den Text drumherum.</p></li><li class="rv" style="--d:1"><h3>Freigabe gesperrt, solange etwas nicht stimmt.</h3><p>Steht im Entwurf eine Zahl, die nicht im Angebot steht, oder ein Versprechen, das es nicht gibt, lässt er sich nicht freigeben. Der Grund steht daneben.</p></li><li class="rv" style="--d:2"><h3>Marge unter dem Band? Dann entscheidet die Teamleitung.</h3><p>Unter dem Band geht die Freigabe an die Teamleitung, unter der Untergrenze an das Produktmanagement. Sie sehen sofort, wer freigeben muss.</p></li></ol>
       <div class="s-offer-wrap rv" data-offer>
         <div class="s-offer" data-slide>
           <div class="s-of s-of-msg"><p class="s-of-k">Nachricht</p><b>Sandra Brandt, Novaform GmbH</b><p>Guten Morgen Herr Weber, wir bräuchten 3 t PP 7032E3 bis KW 4 nach Lüdenscheid. Geht das? Viele Grüße, Sandra Brandt</p></div>
@@ -393,7 +396,7 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=68d3c2d7"></script>
+<script src="../assets/js/site.js?v=7abd62a7"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script><!-- the fit check request form behind every "Book a fit check" -->
 <!-- the real app (assets/app, about 430 KB) is not loaded with the page: product.js fetches it when the demo window comes near
      on a computer, stage.js when someone opens it; phones see films instead (audit 2026-12-02) -->
@@ -402,8 +405,8 @@
   return () => p || (p = Promise.all([css('app'), css('ae')]).then(() => ['engine', 'sample', 'gantt', 'ae', 'app'].reduce((q, n) => q.then(() => one(n)), Promise.resolve()))); })();</script>
 <script src="../assets/js/systems.js?v=877a5230"></script>
 <script src="../assets/js/stage.js?v=d3193b24"></script>
-<script src="../assets/js/film.js?v=102660b6"></script>
-<script src="../assets/js/intro.js?v=f3353c4b"></script>
+<script src="../assets/js/film.js?v=d1e7f5a8"></script>
+<script src="../assets/js/intro.js?v=9ad3775f"></script>
 <script src="../assets/js/sales.js?v=6e562cea"></script>
 <script src="../assets/js/product.js?v=16db3ab0"></script><!-- 01: the app in the page -->
 </body>

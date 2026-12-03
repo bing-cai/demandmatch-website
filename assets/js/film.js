@@ -141,7 +141,10 @@
     rowsA: 15.3, rowsB: 16.7, flip: 16.35, flipStep: .22, rows2A: 16.8, rows2B: 18.0, overA: 18.0, overB: 19.4, doneA: 19.6,
   };
 
-  let el = {}, at = {}, t = 0, raf = 0, last = 0, visible = false, held = false;
+  // phones on the sales page: the card opening is already the laptop opening, so the film starts with the lid almost up
+  // and the windows coming (Richard 2026-12-03: the first seconds were an empty grey screen)
+  const FROM = document.body.classList.contains('sales-page') && matchMedia('(max-width: 760px)').matches ? 4.7 : 0;
+  let el = {}, at = {}, t = FROM, raf = 0, last = 0, visible = false, held = false;
 
   function render() {
     host.innerHTML = `<div class="fm-stage"><div class="fm-world">
@@ -292,7 +295,7 @@
   // ------------------------------------------------------------------ the clock
   function tick(now) {
     const dt = Math.min(.1, (now - last) / 1000); last = now;
-    frame((t + dt) % D);
+    const n = t + dt; frame(n >= D ? FROM : n);
     raf = requestAnimationFrame(tick);
   }
   // .is-playing carries will-change (film.css), so the moving layers are promoted only while the clock runs

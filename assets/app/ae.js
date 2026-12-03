@@ -385,9 +385,9 @@
       return call ? tel + mail : mail + tel;
     }
     const docOf = c => { if (!c) return null; if (c.intents?.includes('calloff')) return (D().orders || []).find(o => o.customer === c.cust) || null; const o = c.offer && D().offers.find(x => x.id === c.offer); return o && (c.goal === 'offer' || o.priceOnly) ? o : null; };
-    const openBtn = (o, strong) => `<button class="bfa-btn sm ${strong ? 'primary' : 'accent'}" data-act="offer" data-id="${o.id}">${ph('eye')}${'View'}</button>`;
+    const openBtn = (o, strong) => `<button class="bfa-btn sm ${strong ? 'primary' : 'accent'}" data-act="offer" data-id="${o.id}">${ph('eye')}${L('View', 'Ansehen')}</button>`;
     // the list is an overview: every row has one button, View; calling or writing happens inside the case
-    const primary = (t, i) => `<button class="bfa-btn sm ${i === 0 ? 'primary' : 'accent'}" data-act="ae-task" data-id="${t.id}">${ph('eye')}View</button>`;
+    const primary = (t, i) => `<button class="bfa-btn sm ${i === 0 ? 'primary' : 'accent'}" data-act="ae-task" data-id="${t.id}">${ph('eye')}${L('View', 'Ansehen')}</button>`;
     // inside a case or a customer: the document if there is one, otherwise call or email
     function actionBtns(t) {
       const doc = t.c && isOpenCase(t.c) && W.role !== 'pm' && docOf(t.c);
@@ -467,7 +467,7 @@
           <td class="nowrap">${L(`every ${f.a.rhythm} wk`, `alle ${f.a.rhythm} Wo.`)} · ${weeksAgo(f.a.order)}${f.overdue ? chip('c-warn', L('Overdue', 'Überfällig')) : ''}</td>
           <td class="nowrap"><span class="ae-cnt" title="${esc(L('Requests · Opportunities · Tasks', 'Anfragen · Opportunities · Aufgaben'))}"><b>${f.reqs}</b>R<b>${f.opps}</b>O<b>${f.tasks}</b>T</span></td>
           <td class="ae-nbacell"><b>${esc(n.text)}</b><small>${esc(n.why)}</small></td>
-          <td><button class="bfa-btn sm" data-act="ae-cust" data-id="${esc(c)}">${'View'}</button></td></tr>`; }).join('')}</tbody></table></div>`;
+          <td><button class="bfa-btn sm" data-act="ae-cust" data-id="${esc(c)}">${L('View', 'Ansehen')}</button></td></tr>`; }).join('')}</tbody></table></div>`;
     }
 
     function rhythm(a) {
@@ -565,7 +565,7 @@
               ${actBtn ? `<div class="ae-nba-a">${actBtn}</div>` : ''}</div>
             ${srcSec(srcOf(c))}
             ${offerGoal ? sec(L('Offer, drafted from the request', 'Angebot, aus der Anfrage entworfen'), offerCard(o)) : ''}
-            ${sentOffer ? sec(L('The offer that was sent', 'Das gesendete Angebot'), `<div class="ae-docmini">${ctx.offerDoc(o)}</div><div class="ae-mp-a"><button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${ph('file-text')}View</button></div>`, W.followups[o.id] ? `<em>${L('sent', 'gesendet')} ${short(W.followups[o.id].sent)}</em>` : '') : ''}
+            ${sentOffer ? sec(L('The offer that was sent', 'Das gesendete Angebot'), `<div class="ae-docmini">${ctx.offerDoc(o)}</div><div class="ae-mp-a"><button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${ph('file-text')}${L('View', 'Ansehen')}</button></div>`, W.followups[o.id] ? `<em>${L('sent', 'gesendet')} ${short(W.followups[o.id].sent)}</em>` : '') : ''}
             ${sentOffer ? (() => { const om = ctx.offerMail(o), fu = W.followups[o.id]; return `<details class="bfa-card ae-block ae-sentmail"><summary><h5>${ph('paper-plane-tilt')}${L('The email that went out', 'Die gesendete E-Mail')}${fu ? `<em>${short(fu.sent)}</em>` : ''}</h5><span class="ae-mut">${esc(om.subj)}</span>${ph('caret-down')}</summary>
               <div class="bfa-mail"><div class="mh"><span>${L('To', 'An')}</span><b>${esc(mailTo(c.cust))}</b></div><div class="mh"><span>${L('Subject', 'Betreff')}</span><b>${esc(om.subj)}</b></div><div class="mb">${esc(om.body).replace(/\n/g, '<br>')}</div><div class="ae-atts"><span class="ma">${ph('file-pdf')}${o.id}.pdf</span></div></div></details>`; })() : ''}
             ${qual.length ? sec(L('Qualification', 'Qualifizierung'), `<div class="ae-qual">${qual.map(([k, q]) => `<div class="ae-q q${q[0]}">${ph(q[0] === 1 ? 'check-circle' : q[0] === 2 ? 'circle-half' : 'question')}<span class="k">${QD()[k]}</span><span class="v"><b>${esc(T(q[1]))}</b>${q[2] ? `<small>${ph(k === 'spec' ? 'user-switch' : 'chat-centered-text')}${k === 'spec' ? esc(T(q[2])) : L(`Ask: "${esc(T(q[2]))}"`, `Fragen: „${esc(T(q[2]))}“`)}</small>` : ''}</span>${q[2] && k !== 'spec' ? `<button class="bfa-btn sm ghost" data-act="ae-q">${ph('plus')}${L('To call notes', 'In Notizen')}</button>` : ''}</div>`).join('')}</div>`, `<em>${qual.filter(([, q]) => q[0] === 1).length}/${qual.length} ${L('known', 'bekannt')}</em>`) : ''}
@@ -742,7 +742,7 @@
         if (isDue(o)) return `${chip('c-warn', L('Due today', 'Heute fällig'), ph('bell-ringing'))}<span class="ae-mut">${esc(c?.status === 'negotiation' ? L('price objection', 'Preiseinwand') : fu ? L(`sent ${short(fu.sent)}`, `gesendet ${short(fu.sent)}`) : '')}</span>`;
         return `<span class="ae-mut">${fu ? L(`sent ${short(fu.sent)} · follow-up ${short(fu.due)}`, `gesendet ${short(fu.sent)} · nachfassen ${short(fu.due)}`) : ''}</span>`;
       };
-      const btnOf = () => [ph('eye'), 'View'];
+      const btnOf = () => [ph('eye'), L('View', 'Ansehen')];
       const tl = {
         spec: () => [[all.length, L('Requests with open points', 'Anfragen mit offenen Punkten')], [all.reduce((a, o) => a + SPEC[o.customer].length, 0), L('Open points', 'Offene Punkte')], [all.filter(o => W.asked2.has(o.customer)).length, L('Asked already', 'Schon nachgefragt')], [eurK(all.reduce((a, o) => a + o.value, 0)), L('Value in play', 'Wert im Spiel')]],
         create: () => [[all.length, L('Offers drafted by AutoPilot', 'Von AutoPilot entworfen')], [all.filter(o => !o.warn).length, L('Ready to send', 'Versandbereit')], [all.filter(o => o.warn).length, L('With points to check', 'Mit Prüfpunkten')], [eurK(all.reduce((a, o) => a + o.value, 0)), L('Offer value', 'Angebotswert')]],
@@ -876,7 +876,7 @@
             <td><button class="lnk" data-act="ae-cust" data-id="${esc(r.cust)}"><b class="cname">${esc(nm(r.cust))}</b></button></td><td>${segChip(meta(r.cust).seg)}</td><td class="ae-ot">${esc(r.title)}</td>
             <td>${chip(KIND2()[r.kind][1], KIND2()[r.kind][0])}</td><td>${r.kind === 'recurring' ? chip(r.late ? 'c-warn' : 'c-cat', r.late ? L('Overdue', 'Überfällig') : L('Expected', 'Erwartet')) : statChip(r.status)}</td>
             <td class="num">${r.value ? eurK(r.value) : '–'}</td><td class="num"><span class="ae-prob"><i style="width:${r.prob}%"></i></span>${r.prob} %</td>
-            <td><button class="bfa-btn sm" data-act="${r.open[0]}" data-id="${esc(r.open[1])}">${'View'}</button></td></tr>`).join('')}</tbody></table></div>
+            <td><button class="bfa-btn sm" data-act="${r.open[0]}" data-id="${esc(r.open[1])}">${L('View', 'Ansehen')}</button></td></tr>`).join('')}</tbody></table></div>
         <p class="bfa-fn">${L('Recurring opportunities come from each customer\'s buying rhythm in SAP: the next order is expected one rhythm after the last one.', 'Wiederkehrende Opportunities kommen aus dem Kaufrhythmus jedes Kunden in SAP: Die nächste Bestellung wird einen Rhythmus nach der letzten erwartet.')}</p>`;
     }
 
@@ -1062,7 +1062,7 @@
       return `${tiles([[reqs.filter(isOpenCase).length, L('Customers waiting for an answer', 'Kunden warten auf Antwort')], [2, L('Delivery changes detected', 'Erkannte Lieferänderungen')], [elb.status === 'waiting' ? 1 : elb.cur < 4 ? 1 : 0, L('Questions for experts', 'Fragen an Experten')], [docsReady, L('Document answers ready', 'Dokumentantworten bereit')]])}
         ${sec(L('Info requests: data sheets, delivery, technical and price questions', 'Info-Anfragen: Datenblätter, Lieferung, Technik und Preise'), `<div class="bfa-tablewrap"><table class="bfa-table ae-pqt"><thead><tr><th>${L('CUSTOMER', 'KUNDE')}</th><th>${L('TYPE', 'TYP')}</th><th>${L('SOURCE', 'QUELLE')}</th><th>${L('DATE', 'DATUM')}</th><th>${L('TOPIC', 'THEMA')}</th><th>STATUS</th><th></th></tr></thead>
           <tbody>${reqs.map((c, i) => { const s0 = srcOf(c)[0]; return `<tr style="--i:${i}" class="${isOpenCase(c) ? '' : 'ae-dim'}"><td><button class="lnk" data-act="ae-cust" data-id="${esc(c.cust)}"><b class="cname">${esc(nm(c.cust))}</b></button><small class="code">${esc(T(c.title))}</small></td><td>${segChip(meta(c.cust).seg)}</td><td>${s0 ? srcTag(s0) : ''}</td><td class="nowrap">${when(new Date(+NOW - c.at * 3600e3))}</td><td>${intentChips(c.intents)}</td><td>${statChip(c.status)}</td>
-            <td><span class="ae-acts">${isOpenCase(c) ? iconBtns(`case:${c.id}`) : ''}<button class="bfa-btn sm" data-act="ae-case" data-id="${c.id}">${'View'}</button></span></td></tr>`; }).join('')}</tbody></table></div>`, `<button class="lnk ae-hlink" data-act="nav" data-id="docs">${L(`Document requests (${docs.length})`, `Dokumentanfragen (${docs.length})`)} ${ph('arrow-right')}</button>`)}
+            <td><span class="ae-acts">${isOpenCase(c) ? iconBtns(`case:${c.id}`) : ''}<button class="bfa-btn sm" data-act="ae-case" data-id="${c.id}">${L('View', 'Ansehen')}</button></span></td></tr>`; }).join('')}</tbody></table></div>`, `<button class="lnk ae-hlink" data-act="nav" data-id="docs">${L(`Document requests (${docs.length})`, `Dokumentanfragen (${docs.length})`)} ${ph('arrow-right')}</button>`)}
         ${sec(L('Delivery changes', 'Lieferänderungen'), `<div class="ae-events">
           <div class="ae-ev late"><div class="et">${ph('clock-countdown')}<b>${L('Later', 'Später')}: PP 7032E3 · ExxonMobil</b><span>ETA <s>${short(e.old)}</s> → <b>${short(e.now)}</b></span></div>
             <ul>${aff.map(c => { const done = c === 'Hanse Closures GmbH' ? !isOpenCase(caseById('C-104')) : W.informed.has(c); return `<li><span><button class="lnk" data-act="ae-cust" data-id="${esc(c)}"><b>${esc(nm(c))}</b></button><small>${tons(ms(c, m => m.s.grade === 'PP 7032E3').reduce((a, m) => a + m.qty, 0))} · ${prefChip(acc(c).pref)}</small></span>${done ? chip('c-ok', L('Informed', 'Informiert'), ph('check')) : c === 'Hanse Closures GmbH' ? `<button class="bfa-btn sm accent" data-act="ae-case" data-id="C-104">${L('Review update', 'Info prüfen')}</button>` : `<button class="bfa-btn sm accent" data-act="ae-inform" data-id="${esc(c)}">${ph('paper-plane-tilt')}${L('Approve & send update', 'Info freigeben & senden')}</button>`}</li>`; }).join('')}</ul></div>
@@ -1078,7 +1078,7 @@
     function inboxRows(q) {
       return cases().filter(c => c.channel && c.type === 'req' && c.id !== 'C-111' && ctx.search(q, c.cust, T(c.title))).map(c => `<tr class="${isOpenCase(c) ? 'unread' : ''}"><td class="msgcell">${ch(c.channel).icon()}<span><b>${esc(T(c.title))}</b><small>${esc(T(c.msg || c.title).slice(0, 96))}…</small></span></td>
         <td>${esc(nm(c.cust))}</td><td class="nowrap">${when(new Date(+NOW - c.at * 3600e3))}</td><td>${intentChips(c.intents)}</td><td>${statChip(c.status)}</td><td>${ctx.conf(c.intents.includes('tech') ? 88 : 95)}</td>
-        <td><button class="bfa-btn sm" data-act="ae-case" data-id="${c.id}">${'View'}</button></td></tr>`).join('');
+        <td><button class="bfa-btn sm" data-act="ae-case" data-id="${c.id}">${L('View', 'Ansehen')}</button></td></tr>`).join('');
     }
     const noOfferCount = () => cases().filter(c => c.channel && c.type === 'req' && c.id !== 'C-111').length;
 

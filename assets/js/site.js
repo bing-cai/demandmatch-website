@@ -182,6 +182,7 @@
       s_why2: "Jede heißt SAP, Excel, Preisliste, Frachttabelle.",
       s_why3: "Das Nachfassen rutscht. Die Ware altert im Lager.",
       s_why4: "Und Freitag ist Monatsende.",
+      s_vid_h: "Von den Gründern erklärt.",
       s_day_h: "Ein Tag im Großhandel ist voll.<br><span class=\"mute\">Und nur wenig davon sind Preise.</span>",
       s_day: [["07:30", "Die Liste steht.", "Jede Anfrage ist gelesen, der Bestand geprüft, die Antwort vorbereitet. Nach Frist und Wert sortiert."], ["08:15", "Lesen. Freigeben. Weiter.", "Mail, Angebot und Prüfung auf einem Bildschirm. Nach der Freigabe liegt der Entwurf in Outlook."], ["10:00", "Ware findet ihre Kunden.", "Partien, die lange liegen, mit den Kunden, die genau das kaufen. Haken setzen, freigeben."], ["13:30", "Nichts rutscht durch.", "Das Nachfassen steht oben, mit fertigem Entwurf. Was unklar ist, kommt mit dem Grund auf die Liste."], ["15:00", "Raus zum Kunden.", "Der Nachmittag gehört den Gesprächen, die Aufträge bringen."]],
       // 03 the day (Richard 2026-12-02: "the day is busy, nicht nur Preise, auch COA, CRM ... Großhandelsthemen"): a full
@@ -425,6 +426,7 @@
       s_why2: "Each one means SAP, Excel, the price list, the freight table.",
       s_why3: "Follow-ups slip. Stock ages in the warehouse.",
       s_why4: "And Friday is month end.",
+      s_vid_h: "Explained by the founders.",
       s_day_h: "A day in wholesale is full.<br><span class=\"mute\">And only a little of it is prices.</span>",
       s_day: [["07:30", "Your list is ready.", "Every request is read, stock checked, the reply prepared. Sorted by deadline and value."], ["08:15", "Read. Approve. Next.", "Email, offer and checks on one screen. Once you approve, the draft sits in Outlook."], ["10:00", "Stock finds its customers.", "Lots that have sat too long, with the customers who buy exactly that. Tick them, approve."], ["13:30", "Nothing slips.", "Follow-ups move to the top with a draft ready. Anything unclear comes with the reason."], ["15:00", "Out to see customers.", "The afternoon belongs to the conversations that win orders."]],
       s_busy: [["07:30", [["currency-eur", "PRICE", "Price request PA6 GF30, 5 t", "Price scale worked out"], ["certificate", "COA", "Certificate of analysis for delivery 4471", "Certificate attached"], ["shield-check", "SDS", "Safety data sheet requested", "Current version attached"], ["receipt", "ORDER", "Purchase order as a PDF", "Order pre-entered in SAP"]]],

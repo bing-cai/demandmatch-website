@@ -37,7 +37,12 @@
   const KEY = 'dm-intro-autoplay';
   let auto = null; // the pending or running autoplay: { timer, io }
   const endAuto = () => { if (!auto) return; clearTimeout(auto.timer); auto.io?.disconnect(); auto = null; };
-  const stop = () => { endAuto(); f.querySelector('.in-video')?.remove(); f.querySelector('.in-unmute')?.remove(); f.classList.remove('playing', 'big'); };
+  // phones on the sales page: the sound button and the captions sit UNDER the film, so they cover neither its logo nor its text
+  const UNDER = document.body.classList.contains('sales-page') && matchMedia('(max-width: 760px)').matches;
+  let under = null;
+  if (UNDER) { under = document.createElement('div'); under.className = 'in-under'; under.innerHTML = '<p class="in-cap" aria-hidden="true"></p>'; f.after(under); }
+  const cap = txt => { if (under) under.querySelector('.in-cap').textContent = txt; };
+  const stop = () => { endAuto(); f.querySelector('.in-video')?.remove(); (under || f).querySelector('.in-unmute')?.remove(); cap(''); f.classList.remove('playing', 'big'); };
 
   // the player; muted + autoplay as attributes from the start, which is what iOS needs to allow a muted start
   const make = muted => {
@@ -50,6 +55,7 @@
     f.classList.add('playing');
     const v = f.querySelector('video');
     v.muted = muted;
+    if (UNDER && muted) { const t = v.textTracks[0]; if (t) { t.mode = 'hidden'; t.addEventListener('cuechange', () => cap(t.mode === 'hidden' ? [...(t.activeCues || [])].map(c => c.text).join(' ') : '')); } }
     // the phone film fails: try the 16:9 one at the same point; that fails too: back to the poster, not a black box
     v.addEventListener('error', () => {
       if (phone && !v.dataset.fallback) {
@@ -81,9 +87,9 @@
       if (ok || auto !== a) return;
       ok = true; clearTimeout(a.timer);
       try { localStorage.setItem(KEY, '1'); } catch (err) {}
-      f.insertAdjacentHTML('beforeend', `<button class="in-unmute" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg></i><span>${SOUND[lang()]}</span></button>`);
-      const btn = f.querySelector('.in-unmute');
-      const sound = () => { btn.remove(); endAuto(); const t = v.textTracks[0]; if (t) t.mode = 'disabled'; };
+      (under || f).insertAdjacentHTML(under ? 'afterbegin' : 'beforeend', `<button class="in-unmute" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg></i><span>${SOUND[lang()]}</span></button>`);
+      const btn = (under || f).querySelector('.in-unmute');
+      const sound = () => { btn.remove(); endAuto(); const t = v.textTracks[0]; if (t) t.mode = 'disabled'; cap(''); };
       btn.addEventListener('click', e => { e.stopPropagation(); f.classList.add('big'); v.muted = false; v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); sound(); });
       v.addEventListener('volumechange', () => { if (!v.muted && btn.isConnected) sound(); });
       // while it runs muted, it pauses when scrolled away (it does not start again by itself)

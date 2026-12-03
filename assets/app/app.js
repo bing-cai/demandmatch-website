@@ -288,8 +288,8 @@
           const o = c.offer, m = c.latest, pend = o && ['review', 'ready', 'new'].includes(o.status) ? o.ms.length : 0, sent = o && o.status === 'sent' ? o.ms.length : 0;
           const act = !o ? `<button class="bfa-btn sm" data-act="nav" data-id="actions">${L('Source gap', 'Inventar zu beschaffen')}</button>`
             : o.status === 'new' ? `<button class="bfa-btn sm accent" data-act="draft" data-id="${o.id}">${ph('sparkle')}${L('Draft offer', 'Angebot entwerfen')}</button>`
-            : o.status === 'sent' ? `<button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${ph('check')}${'View'}</button>`
-            : `<button class="bfa-btn sm" data-act="lines" data-id="${esc(c.name)}">${'View'}</button>`;
+            : o.status === 'sent' ? `<button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${ph('check')}${L('View', 'Ansehen')}</button>`
+            : `<button class="bfa-btn sm" data-act="lines" data-id="${esc(c.name)}">${L('View', 'Ansehen')}</button>`;
           return `<tr style="--i:${i}" class="${o && model.autopilot && o.status === 'new' ? 'ap-busy' : ''}">
             <td><b class="cname">${esc(c.name)}</b><small class="code">${c.code}<a data-act="lines" data-id="${esc(c.name)}">${L('Open items', 'Offene Posten')}</a></small></td>
             <td>${segChip(c.seg)}</td>
@@ -318,7 +318,7 @@
           <td><b>${esc(m.s.grade)}</b></td><td>${esc(m.s.producer)}</td><td class="mono sm">${esc(m.s.material)}</td>
           <td class="num">${tons(m.qty)}</td><td class="num">${nf(m.s.price, 2)}\u202f€</td><td class="num">${eur(m.value)}</td><td class="num mg">${eur(m.margin)}</td>
           <td class="nowrap">${wk(m.d.week)}</td><td class="nowrap">${m.s.week ? `ETA ${wk(m.s.week)}` : L('Stock HH', 'Lager HH')}</td><td>${chTag(m.d.channel)}</td>
-          <td><button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${'View'}</button></td></tr>`; }).join('')}</tbody></table></div>${pager(rows.length)}`;
+          <td><button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${L('View', 'Ansehen')}</button></td></tr>`; }).join('')}</tbody></table></div>${pager(rows.length)}`;
     }
     const offerOf = m => D.offers.find(o => o.customer === m.d.customer);
 
@@ -353,7 +353,7 @@
           <td class="msgcell">${ch(m.channel).icon()}<span><b>${esc(subject(m))}</b><small>${esc(preview(m))}</small></span></td>
           <td>${esc(m.customer.replace(/ GmbH.*/, ''))}</td><td class="nowrap">${when(m.at)}</td><td>${AE ? AE.intents(m) : chip('c-cat', CAT()[m.cat])}</td>
           <td>${o ? statusChip(o.status) : chip('c-warn', L('Gap', 'Lücke'))}</td><td>${conf(m.conf)}</td>
-          <td><button class="bfa-btn sm" data-act="msg" data-id="${m.id}">${'View'}</button></td></tr>`; }).join('')}</tbody></table></div>${pager(rows.length)}`;
+          <td><button class="bfa-btn sm" data-act="msg" data-id="${m.id}">${L('View', 'Ansehen')}</button></td></tr>`; }).join('')}</tbody></table></div>${pager(rows.length)}`;
     }
 
     function inbox() {
@@ -399,14 +399,14 @@
         <div class="bfa-card bfa-tablewrap"><table class="bfa-table"><thead><tr>${th('id', L('OFFER', 'ANGEBOT'), false)}${th('name', L('CUSTOMER', 'KUNDE'))}${th('st', 'STATUS', false)}${th('conf', L('AI CONFIDENCE', 'KI-KONFIDENZ'))}${th('chk', L('PRE-SEND CHECKS', 'PRÜFUNGEN'), false)}${th('lines', L('LINES', 'POS.'), false)}${th('value', L('VALUE', 'WERT'))}${th('mg', L('MARGIN', 'MARGE'), false)}<th></th></tr></thead>
         <tbody>${rows.map((o, i) => `<tr style="--i:${i}"><td class="mono">${o.id}</td><td><b class="cname">${esc(o.customer.replace(/ GmbH.*/, ''))}</b></td><td>${statusChip(o.status)}</td><td>${conf(o.conf)}</td>
           <td><span class="bfa-checks"><b class="p">${o.checks.length - o.warn} ${L('pass', 'ok')}</b><b class="w">${o.warn} ${L('warn', 'Warnung')}</b></span></td><td class="num">${o.ms.length}</td><td class="num">${eur(o.value)}</td><td class="num mg">${eur(o.margin)}</td>
-          <td><button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${'View'}</button></td></tr>`).join('')}</tbody></table></div>${pager(rows.length)}`;
+          <td><button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${L('View', 'Ansehen')}</button></td></tr>`).join('')}</tbody></table></div>${pager(rows.length)}`;
     }
 
     function followups() {
       const sent = D.offers.filter(o => o.status === 'sent');
       return `${tiles([[sent.length, L('Offers sent', 'Gesendete Angebote')], [sent.length, L('Awaiting reply', 'Warten auf Antwort')], ['0', L('Overdue', 'Überfällig')], ['2', L('Days until first reminder', 'Tage bis zur ersten Erinnerung')]])}
         ${sent.length ? `<div class="bfa-card bfa-tablewrap"><table class="bfa-table"><thead><tr><th>${L('OFFER', 'ANGEBOT')}</th><th>${L('CUSTOMER', 'KUNDE')}</th><th>${L('SENT', 'GESENDET')}</th><th>${L('NEXT STEP', 'NÄCHSTER SCHRITT')}</th><th></th></tr></thead><tbody>
-          ${sent.map((o, i) => `<tr style="--i:${i}"><td class="mono">${o.id}</td><td><b class="cname">${esc(o.customer)}</b></td><td>${L('today', 'heute')}</td><td>${L('AI drafts a reminder in 2 days if there is no reply', 'Die KI entwirft nach 2 Tagen eine Erinnerung, falls keine Antwort kommt')}</td><td><button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${'View'}</button></td></tr>`).join('')}</tbody></table></div>`
+          ${sent.map((o, i) => `<tr style="--i:${i}"><td class="mono">${o.id}</td><td><b class="cname">${esc(o.customer)}</b></td><td>${L('today', 'heute')}</td><td>${L('AI drafts a reminder in 2 days if there is no reply', 'Die KI entwirft nach 2 Tagen eine Erinnerung, falls keine Antwort kommt')}</td><td><button class="bfa-btn sm" data-act="offer" data-id="${o.id}">${L('View', 'Ansehen')}</button></td></tr>`).join('')}</tbody></table></div>`
           : `<div class="bfa-card">${empty('paper-plane-tilt', L('No offers sent yet', 'Noch keine Angebote gesendet'), L('Approve an offer in the Match cockpit and it shows up here.', 'Geben Sie im Match-Cockpit ein Angebot frei, dann erscheint es hier.'))}<div class="bfa-empty-act"><button class="bfa-btn" data-act="nav" data-id="cockpit">${L('Go to Match cockpit', 'Zum Match-Cockpit')}</button></div></div>`}`;
     }
 
@@ -451,7 +451,7 @@
       const a = openActions(), groups = [['draft', L('Ready to draft', 'Bereit zum Entwurf')], ['warn', L('Pre-send warnings', 'Warnungen vor Versand')], ['conf', L('Low-confidence extractions', 'Unsichere Extraktionen')], ['gap', L('Gaps to source', 'Lücken beschaffen')]];
       return `${tiles(groups.map(([k, l]) => [a.filter(x => x.k === k).length, l]))}
         <div class="bfa-actions">${groups.map(([k, l]) => { const list = a.filter(x => x.k === k); return list.length ? `<div class="bfa-card bfa-agrp"><h5>${l}<em>${list.length}</em></h5>${list.slice(0, 8).map((x, i) => `<div class="bfa-arow" style="--i:${i}">${ph(x.icon, 'ai-' + k)}<span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>
-            ${x.nav ? `<button class="bfa-btn sm" data-act="nav" data-id="${x.nav}">${'View'}</button>` : x.o ? `<button class="bfa-btn sm" data-act="${k === 'draft' ? 'draft' : 'offer'}" data-id="${x.o.id}">${k === 'draft' ? L('Draft', 'Entwerfen') : L('Open offer', 'Angebot öffnen')}</button>` : x.m ? `<button class="bfa-btn sm" data-act="msg" data-id="${x.m.id}">${L('Check', 'Prüfen')}</button>` : `<button class="bfa-btn sm" data-act="toast" data-msg="${esc(L('RFQ to producers drafted, waiting for your approval.', 'Anfrage an die Hersteller entworfen, wartet auf Ihre Freigabe.'))}">${L('Ask producers', 'Hersteller anfragen')}</button>`}</div>`).join('')}</div>` : ''; }).join('')}</div>`;
+            ${x.nav ? `<button class="bfa-btn sm" data-act="nav" data-id="${x.nav}">${L('View', 'Ansehen')}</button>` : x.o ? `<button class="bfa-btn sm" data-act="${k === 'draft' ? 'draft' : 'offer'}" data-id="${x.o.id}">${k === 'draft' ? L('Draft', 'Entwerfen') : L('Open offer', 'Angebot öffnen')}</button>` : x.m ? `<button class="bfa-btn sm" data-act="msg" data-id="${x.m.id}">${L('Check', 'Prüfen')}</button>` : `<button class="bfa-btn sm" data-act="toast" data-msg="${esc(L('RFQ to producers drafted, waiting for your approval.', 'Anfrage an die Hersteller entworfen, wartet auf Ihre Freigabe.'))}">${L('Ask producers', 'Hersteller anfragen')}</button>`}</div>`).join('')}</div>` : ''; }).join('')}</div>`;
     }
 
     const MEMORY = () => [
