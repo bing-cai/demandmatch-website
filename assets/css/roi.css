@@ -1,7 +1,7 @@
-/* #roi: the business case (roi.js), in the language of the pricing section. The inputs sit on a flat tile; the result is a
-   short memo for a CFO, lying on an oil painting (roi-silos) that stays in view while the inputs scroll. The memo opens with
-   one sentence, the verdict, and only then the detail: value per year, license in proportion, where the value comes from,
-   freed capacity, the three years, the cost line. Sentence-case labels throughout, no section numbers, no metric tiles.
+/* #roi: the value calculator (roi.js). The inputs sit on a flat tile; the result is a short memo for the approval round,
+   lying on an oil painting (roi-silos) that stays in view while the inputs scroll. The memo opens with one sentence, the
+   verdict, and only then the detail: value per year and the cash released from stock, where the value comes from in both
+   directions of the match, freed capacity, the three years. No price of ours anywhere. Sentence-case labels throughout.
    The serif is kept for the verdict and the larger figures; inputs read in the text face with tabular figures. */
 
 .roi .sec-h .sub { max-width: 60ch; }
@@ -61,7 +61,6 @@
 .roi-yrs tbody th { padding-left: 0; text-align: left; font-weight: 400; color: var(--ink-3); }
 .roi-yrs td { color: var(--ink-2); }
 .roi-yrs .roi-cum td { font-weight: 500; color: var(--ink); }
-.roi-yrs td.neg { color: #8a5a3c; }
 .roi-costl { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
 
 /* actions: two quiet text buttons with a drawn icon, not two more pills */
@@ -105,6 +104,39 @@
 .roi-r input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
 .roi-r input[type="range"]:focus-visible { outline: none; }
 
+/* "what has to be true": the four effects read as statements (label, figure, the percentage behind it). Their sliders
+   and three more company figures stay folded away until "Adjust all assumptions" or "Your numbers" opens them */
+.roi-in:not(.all) .roi-x, .roi-in:not(.all) .roi-fx input { display: none; }
+.roi-g-s { margin: 0 0 10px; max-width: 48ch; font-size: 13.5px; line-height: 1.45; color: var(--ink-3); }
+.roi-fx label { color: var(--ink); }
+.roi-fx output { font-size: 15.5px; }
+.roi-in:not(.all) .roi-fx small { margin-top: 3px; }
+.roi-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; margin-top: 28px;
+  font: 500 15px/1 var(--font); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 140ms var(--ease-out); }
+.roi-more:active { transform: scale(.985); }
+.roi-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.roi-more i { transition: transform 300ms var(--ease-out); }
+.roi-more[aria-expanded="true"] i { transform: rotate(180deg); }
+
+/* the two directions of the match, each with its sum, over the levers that belong to it */
+.roi-dir { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 14px 0 0; font-size: 13.5px; font-weight: 500; }
+.roi-dir b { font-weight: 500; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.roi-dir + .roi-leg { margin-top: 6px; }
+/* the cash released is named with its direction but is no part of the bar: an outlined square, lighter figure */
+.roi-leg .c3 { background: none; box-shadow: inset 0 0 0 1.5px var(--brass); }
+.roi-leg li:has(.c3) b { font-weight: 400; color: var(--ink-2); }
+.roi-free { flex-basis: 100%; margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+
+/* what each person in the approval round asks: the role and the question on the left, the short answer beside it */
+.roi-asks { margin-top: clamp(48px, 6vw, 80px); max-width: 1040px; }
+.roi-asks h3 { margin: 0 0 18px; font: 400 clamp(22px, 2vw, 28px)/1.2 var(--serif); letter-spacing: -.015em; }
+.roi-asks dl { margin: 0; }
+.roi-ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 6px 32px; padding: 16px 0; border-top: 1px solid var(--line); }
+.roi-ask dt { font-size: 16px; font-weight: 500; line-height: 1.35; }
+.roi-ask dt small { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.roi-ask dd { margin: 0; max-width: 64ch; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+@media (max-width: 720px) { .roi-ask { grid-template-columns: minmax(0, 1fr); } }
+
 /* how we calculate */
 .roi-how { margin-top: 22px; }
 .roi-how summary { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); cursor: pointer; list-style: none; }
@@ -115,7 +147,7 @@
 .roi-how ol { margin: 16px 0 0; padding-left: 20px; max-width: 86ch; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
 .roi-how li + li { margin-top: 6px; }
 
-/* phones and tablets: one column; a small bar with payback and ROI stays in view while the sliders scroll */
+/* phones and tablets: one column; a small bar with the value and the cash released stays in view while the sliders scroll */
 .roi-mini { display: none; }
 @media (max-width: 1000px) {
   .roi-sheet { grid-template-columns: minmax(0, 1fr); }
@@ -125,7 +157,7 @@
   .roi-out { position: relative; top: auto; padding-top: 180px; }
   .roi-art { object-position: 10% 45%; }
   .roi-mini { position: sticky; top: 64px; z-index: 2; display: flex; justify-content: space-between; gap: 12px; margin: 16px 0 0; padding: 10px 14px;
-    border-radius: 10px; background: rgb(255 255 255 / .95); box-shadow: 0 0 0 1px var(--line), 0 10px 24px -14px rgb(20 35 50 / .35); font-size: 13px;
+    border-radius: 2px; background: #fff; border: 2px solid var(--ink); font-size: 13px;
     font-variant-numeric: lining-nums tabular-nums; }
 }
 @media (max-width: 520px) {
@@ -134,9 +166,23 @@
   .roi-capb { flex-direction: column; }
   .roi-yrs th, .roi-yrs td { padding-left: 8px; font-size: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .roi-art { transform: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .roi-art { transform: none !important; transition: none !important; }
+  .roi-bar i, .roi-more, .roi-more i, .roi-seg button, .roi-act button { transition: none; }
+}
 
-/* print: only the business case, both columns, all values, no painting */
+/* controls a finger can hit: the sliders, the three cases and the switch get a full 44px row on touch screens,
+   and never less than 28px with a mouse */
+.roi-r input[type="range"] { height: 28px; }
+.roi-sw { min-height: 28px; }
+@media (pointer: coarse) {
+  .roi-r input[type="range"] { height: 44px; margin: 0; }
+  .roi-seg button { min-height: 44px; }
+  .roi-sw { min-height: 44px; }
+  .roi-act button { min-height: 44px; }
+}
+
+/* print: only the value case, both columns, every assumption, the approval questions, no painting */
 @media print {
   .top, .skip, footer, main > *:not(#roi) { display: none !important; }
   .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
@@ -145,9 +191,11 @@
   .roi-out { position: static; padding: 0; background: none; }
   .roi-art { display: none; }
   .roi-memo { box-shadow: 0 0 0 1px var(--line); }
-  .roi-presets, .roi-mini, .roi-act, .roi-r input { display: none !important; }
-  .roi-how ol { display: block; }
-  .roi-how summary::after { content: none; }
+  .roi-presets, .roi-mini, .roi-act, .roi-more, .roi-r input { display: none !important; }
+  .roi-in .roi-x { display: grid !important; }
+  .roi-asks { break-inside: avoid; }
+  .roi-how, .roi-sw { display: none !important; }
+  #roi::after { content: "demandmatch.io · hello@demandmatch.io"; display: block; margin-top: 28px; font-size: 12px; color: var(--ink-3); }
 }
 
 /* lining figures in the serif (the font shorthands above reset font-variant): proportional in the sentence, tabular in the figures */

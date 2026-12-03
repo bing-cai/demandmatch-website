@@ -68,7 +68,7 @@
 .roi-src i:nth-child(3), .roi-leg .c2 { background: var(--brass); }
 .roi-leg i { width: 10px; height: 10px; border-radius: 3px; }
 .roi-leg li { grid-template-columns: 10px 1fr auto; }
-.roi-sw input:checked + span { background: #34c759; }
+.roi-sw input:checked + span { background: var(--racing); }
 
 .roi-in .roi-seg { background: rgb(0 0 0 / .06); }
 .roi-r input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--navy) var(--p), rgb(0 0 0 / .1) var(--p)); }

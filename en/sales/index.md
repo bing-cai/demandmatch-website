@@ -109,6 +109,6 @@ Yes. Prices come from your rules: price band, scale, framework contract, plus fr
 
 With a free fit check. Then a value assessment and a 30-day pilot on your real data, for one product family and one team. In weeks 3 and 4 your team works with it.
 
-For finance: the business case: https://demandmatch.io/en/#roi
+For finance: the value calculator: https://demandmatch.io/en/#roi
 
 Contact: hello@demandmatch.io

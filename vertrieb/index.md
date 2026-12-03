@@ -109,6 +109,6 @@ Ja. Die Preise kommen aus Ihren Regeln: Preisband, Staffel, Rahmenvertrag, dazu 
 
 Mit einem kostenlosen Fit-Check. Danach folgen eine Potenzialanalyse und ein Pilot von 30 Tagen auf Ihren echten Daten, für eine Produktfamilie und ein Team. In Woche 3 und 4 arbeitet Ihr Team damit.
 
-Für die Geschäftsführung: der Business Case: https://demandmatch.io/#roi
+Für die Geschäftsführung: der Potenzialrechner: https://demandmatch.io/#roi
 
 Kontakt: hello@demandmatch.io

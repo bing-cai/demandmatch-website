@@ -68,37 +68,46 @@ Today your sales team pulls context from Outlook, Excel, SAP and the CRM and rec
 
 Reads from the systems you already run: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail, Outlook, WhatsApp, Slack.
 
-## Business case: Run the numbers yourself. With your figures, not ours.
+## Value calculator: What it is worth to you. Your figures, counted conservatively.
 
-Every assumption is visible and adjustable. Only money that actually arrives goes into the ROI. Freed time is shown next to it and counted only if you choose to.
+Five figures about your company are enough. Every assumption is visible and adjustable, and each one is put in terms your head of sales can judge. No email needed.
 
-Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue and 400 people in sales. Conservative (0.5% revenue, 0.1 points, 3.5% of stock): €2.4m a year. The license is priced on that: €90,000 base plus 15% of €2.4m, about €446,000 a year from year two and about €268,000 in year one. With setup (€60,000) and own effort (€32,000), year one costs about €360,000. Payback after about 3.6 months, 3-year ROI about 370%. Expected (1% revenue, 0.3 points, 10.5% of stock): €6.4m a year with the same license, payback after about 1.3 months, 3-year ROI about 1,180%. You keep 81 to 93% of the value. On top, 10 to 20% of sales time freed, 40 to 80 full-time people, not counted.
+Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales and an average order of €10,000. Conservative: €2.4m a year, plus €5.0m of cash released from stock, once. That assumes 1.5 extra orders per person in sales per year (0.5% more revenue), €10 more margin on an average order (0.1 points) and 3.5% of stock finding a buyer earlier. Expected (1% revenue, 0.3 points, 10.5% of stock): €6.4m a year and €15.1m of cash released, once. Freed sales time of 10 to 20%, 40 to 80 full-time people, is shown separately.
+
+### What each person at the table will ask.
+
+- **Finance: Is the money real?** Only gross profit, margin and holding cost count. Freed time is shown separately, and the cash released from stock is a one-time figure. The value assessment replaces every estimate with a number measured on your data.
+- **Management: What is the risk?** Each step ends with your decision. The fit check is free, the value assessment has a fixed price, and the pilot has its success criteria in writing before it starts.
+- **Sales: Does it change how my team works?** DemandMatch reads, matches and prepares. Your people review and approve, and the customer stays with them. No offer goes out before they have seen it.
+- **IT: What does it touch?** It reads from ERP, CRM and inbox and changes nothing there. No migration and no new master data. Accounts and rights are set with your IT.
+- **Works council and data protection: Who sees what?** You get an information pack for the works council and a data processing agreement under Art. 28 GDPR, both before the pilot.
 
 ### How we calculate
 
 - Gross profit from captured requests = revenue × extra revenue % × gross margin.
-- Margin uplift = revenue × margin points.
-- Lower holding cost = revenue × stock % × share sold earlier × holding cost. The capital released and avoided write-downs are not counted.
+- Extra orders per person = revenue × extra revenue % ÷ average order value ÷ people in sales.
+- Margin uplift = revenue × margin points. Per order = average order value × margin points.
+- Lower holding cost = revenue × stock % × share sold earlier × holding cost per year.
+- Cash released from stock = revenue × stock % × share sold earlier. It comes once and is not added to the yearly value.
 - Value per year = (gross profit from captured requests + margin uplift + lower holding cost) × share of the business run through DemandMatch.
-- Freed capacity = people × time freed × cost per person. It only counts if you include it.
+- Cost of waiting per month = value per year ÷ 12.
+- Freed capacity = people × time freed × cost per person. It is shown separately. If you count it, 25% of it goes into the value.
 - Year 1 brings 50% of the value (ramp-up), years 2 and 3 bring 100% each.
-- License per year = base (€90,000 for the first company, €30,000 for each further one) + 15% of the conservative value, at most a third of that value. If your own assumptions are below the conservative case, yours apply. Freed capacity never counts.
-- In year one the license counts half the value, as the ramp-up does. Setup €60,000 one-time, €20,000 for each further company.
-- Cost in year 1 = year-one license + setup + own effort (days × €800). Years 2 and 3 = license. The pilot is credited to year 1.
-- 3-year ROI = (3-year value − 3-year cost) ÷ 3-year cost. Payback = the month in which cumulative value exceeds cumulative cost.
+- Conservative: 0.5% more revenue, 0.1 margin points, 3.5% of stock sold earlier, 10% of sales time. Expected: 1%, 0.3 points, 10.5% and 20%.
+- Not counted: avoided write-downs and customers kept through faster answers.
 
-## Every step, every price.
+## Every step ends with your decision.
 
 | Step | What happens | Duration | Price |
 | --- | --- | --- | --- |
-| Step 1: Fit check | A call about your key facts: industry, revenue, ERP and sales team. Then a proposal with the scope. | 1 to 2 weeks | Free |
-| Step 2: Value assessment | From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case. | 3 weeks | €20,000 (credited in full to the pilot) |
-| Step 3: Pilot | One product family, one team, one country. Success criteria in writing upfront, then you decide. | 30 days | from €60,000 (credited 100% to year one) |
-| Step 4: Implementation | Full connection to ERP, CRM and inbox in the first country, every product family, training for your team. | 2 to 3 months | €60,000 (one-time) |
-| Step 5: License | Running, support and updates. At every renewal we measure the value again. | yearly | €90,000 + 15% (base plus a share of the measured value) |
-| Step 6: Expansion | Each further country or company with its own ERP. | per country | + €30,000 a year (plus €20,000 one-time) |
+| Step 1: Fit check | A call about your key facts: industry, revenue, ERP and sales team. Then a proposal with the scope. | 1 to 2 weeks | Free (no obligation) |
+| Step 2: Value assessment | From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case. | 3 weeks | €20,000 (fixed price, credited in full to the pilot) |
+| Step 3: Pilot | One product family, one team, one country. Success criteria in writing upfront, then you decide. | 30 days | Fixed offer (by scope, agreed before the start) |
+| Step 4: Implementation | Full connection to ERP, CRM and inbox in the first country, every product family, training for your team. | 2 to 3 months | In your offer (one-time) |
+| Step 5: License | Running, support and updates. At every renewal we measure the value again. | yearly | Follows the value (set on measured numbers, fixed for a year) |
+| Step 6: Expansion | Each further country or company with its own ERP. | per country | Same method (one country at a time) |
 
-All prices net, excl. VAT. In the US the same prices apply in dollars × 1.1, excl. sales tax. Work out your value and your license in the business case above.
+Prices net, excl. VAT. In the US the value assessment costs $22,000, excl. sales tax. There is no price list for the license: we set it on the value we measure together on your data, so it is always a small part of that value.
 
 ## Questions and answers
 
@@ -114,17 +123,17 @@ For distributors and wholesalers of chemicals, plastics and industrial goods wit
 
 More sales, because no request is left waiting and no customer is forgotten. Better margin, because every offer accounts for freight, storage and your pricing rules, and stock that sits gets sold instead of written off. And less manual work: reading, matching and writing the offer run automatically.
 
-### Why is the price fair?
+### How is the price set?
 
-Because it follows the value we measure together. Before the pilot both sides write down how things run today and how we calculate. Only the conservative case counts, freed time never does. The price is fixed for a year, and year one counts half the value, because the ramp-up takes time. At every renewal we measure again: if the value rises, the share rises with it; if it falls, your license falls too, never below the base. And the license is never more than a third of the value, so you always keep at least three times what you pay.
+On the value we measure together, not from a price list. Distributors differ too much in size, systems and scope for one price to be fair to all. In the value assessment both sides write down how things run today and how we calculate, on your data. The license is then set on that measured value, so it is always a small part of it, and it is fixed for a year. At every renewal we measure again.
 
-### What ROI can a distributor with €1bn revenue expect?
+### What value can a distributor with €1bn revenue expect?
 
-At €1.2bn revenue and 12% gross margin we expect €2.4m (conservative) to €6.4m (expected) a year from more sales, better margin and stock sold earlier. The license is priced on the conservative case only: about €446,000 a year from year two. With setup and own effort, year one costs about €360,000 and pays back in about 1.3 to 3.6 months. Freed sales time comes on top. The calculator on this page lets you adjust every assumption. Only money that actually arrives goes into the ROI; freed time is shown next to it and counted only if you choose to.
+At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.4m (expected) a year from more sales, better margin and stock sold earlier. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: at an average order of €10,000, about 1.5 extra orders per person in sales per year, €10 more margin per order, and 3.5% of stock finding a buyer earlier. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption.
 
 ### How much does DemandMatch cost?
 
-The fit check is free. The value assessment costs €20,000 and the 30-day pilot from €60,000, depending on scope. Every paid step is credited to the next one: the value assessment in full to the pilot, the pilot 100% to year one of the license if you sign within 30 days of the review. The license follows an open formula: a base of €90,000 a year for the first company with its ERP (€30,000 for each further one) plus 15% of the annual value we measure together on your data in the value assessment and the pilot, in the conservative case only. It is never more than a third of that value, so you always keep at least three times what you pay. Setup is €60,000 one-time (€20,000 for each further company). All prices net, excl. VAT. In the US: $22,000, from $66,000, base $99,000 ($33,000 for each further company), setup $66,000 ($22,000), excl. sales tax.
+The fit check is free. The value assessment has a fixed price of €20,000 net (in the US $22,000) and is credited in full to the pilot. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.
 
 ### Which systems does DemandMatch work with?
 
@@ -275,7 +284,7 @@ Yes. Prices come from your rules: price band, scale, framework contract, plus fr
 
 With a free fit check. Then a value assessment and a 30-day pilot on your real data, for one product family and one team. In weeks 3 and 4 your team works with it.
 
-For finance: the business case: https://demandmatch.io/en/#roi
+For finance: the value calculator: https://demandmatch.io/en/#roi
 
 Contact: hello@demandmatch.io
 
@@ -352,37 +361,46 @@ Heute holt Ihr Vertrieb den Kontext aus Outlook, Excel, SAP und dem CRM und glei
 
 Liest aus Ihren bestehenden Systemen: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail, Outlook, WhatsApp, Slack.
 
-## Business Case: Rechnen Sie selbst. Mit Ihren Zahlen, nicht mit unseren.
+## Potenzialrechner: Ihr Potenzial in Euro. Mit Ihren Zahlen, vorsichtig gerechnet.
 
-Jede Annahme ist sichtbar und verstellbar. In den ROI geht nur Geld ein, das wirklich ankommt. Frei werdende Zeit zeigen wir daneben, gerechnet wird sie nur, wenn Sie es wollen.
+Fünf Zahlen zu Ihrem Unternehmen genügen. Jede Annahme ist sichtbar und verstellbar, und jede steht so da, dass Ihre Vertriebsleitung sie beurteilen kann. Ohne E-Mail-Adresse.
 
-Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % Lagerbestand und 400 Personen im Vertrieb. Vorsichtig (0,5 % Umsatz, 0,1 Prozentpunkte, 3,5 % des Bestands): 2,4 Mio. € pro Jahr. Darauf rechnet die Lizenz: 90.000 € Basis plus 15 % von 2,4 Mio. €, rund 446.000 € pro Jahr ab dem zweiten Jahr, im ersten Jahr rund 268.000 €. Mit Einrichtung (60.000 €) und Eigenaufwand (32.000 €) kostet das erste Jahr rund 360.000 €. Amortisation nach etwa 3,6 Monaten, ROI über 3 Jahre etwa 370 %. Erwartet (1 % Umsatz, 0,3 Prozentpunkte, 10,5 % des Bestands): 6,4 Mio. € pro Jahr bei derselben Lizenz, Amortisation nach etwa 1,3 Monaten, ROI über 3 Jahre etwa 1.180 %. Sie behalten 81 bis 93 % des Werts. Dazu frei werdende Zeit von 10 bis 20 %, das sind 40 bis 80 Vollzeitstellen, nicht eingerechnet.
+Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % Lagerbestand, 400 Personen im Vertrieb und einem durchschnittlichen Auftrag von 10.000 €. Vorsichtig: 2,4 Mio. € pro Jahr, dazu einmalig 5,0 Mio. € frei werdende Liquidität aus Bestand. Das setzt voraus: 1,5 zusätzliche Aufträge pro Person im Vertrieb und Jahr (0,5 % mehr Umsatz), 10 € mehr Marge auf einen durchschnittlichen Auftrag (0,1 Prozentpunkte) und 3,5 % des Bestands, die früher einen Käufer finden. Erwartet (1 % Umsatz, 0,3 Prozentpunkte, 10,5 % des Bestands): 6,4 Mio. € pro Jahr und einmalig 15,1 Mio. € Liquidität. Frei werdende Vertriebszeit von 10 bis 20 %, das sind 40 bis 80 Vollzeitstellen, weisen wir getrennt aus.
+
+### Was jeder am Tisch fragen wird.
+
+- **Finanzen: Ist das Geld echt?** Es zählen nur Rohertrag, Marge und Lagerkosten. Frei werdende Zeit steht getrennt daneben, und die Liquidität aus Bestand ist ein einmaliger Betrag. Die Potenzialanalyse ersetzt jede Schätzung durch eine Zahl, die mit Ihren Daten gemessen ist.
+- **Geschäftsführung: Wo liegt das Risiko?** Nach jedem Schritt entscheiden Sie. Der Fit-Check ist kostenlos, die Potenzialanalyse hat einen Festpreis, und die Erfolgskriterien für den Pilot stehen schriftlich fest, bevor er beginnt.
+- **Vertrieb: Ändert das die Arbeit meines Teams?** DemandMatch liest, gleicht ab und bereitet vor. Ihre Leute prüfen und geben frei, und der Kunde bleibt bei ihnen. Kein Angebot geht raus, bevor sie es gesehen haben.
+- **IT: Worauf greift es zu?** Es liest aus ERP, CRM und Postfach und ändert dort nichts. Keine Migration, keine neuen Stammdaten. Zugänge und Rechte legen wir mit Ihrer IT fest.
+- **Betriebsrat und Datenschutz: Wer sieht was?** Sie bekommen ein Informationspaket für den Betriebsrat und einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO, beides vor dem Pilot.
 
 ### So rechnen wir
 
 - Rohertrag aus gewonnenen Anfragen = Umsatz × zusätzlicher Umsatz in % × Bruttomarge.
-- Margenplus = Umsatz × Prozentpunkte Margenplus.
-- Geringere Lagerkosten = Umsatz × Lagerbestand in % × früher verkaufter Anteil × Lagerhaltungskosten. Das dabei frei werdende Kapital und vermiedene Abschreibungen rechnen wir nicht mit.
+- Zusätzliche Aufträge pro Person = Umsatz × zusätzlicher Umsatz in % ÷ durchschnittlicher Auftragswert ÷ Mitarbeitende im Vertrieb.
+- Margenplus = Umsatz × Prozentpunkte Margenplus. Pro Auftrag = durchschnittlicher Auftragswert × Prozentpunkte.
+- Geringere Lagerkosten = Umsatz × Lagerbestand in % × früher verkaufter Anteil × Lagerhaltungskosten pro Jahr.
+- Frei werdende Liquidität aus Bestand = Umsatz × Lagerbestand in % × früher verkaufter Anteil. Sie fällt einmal an und steht nicht im Jahreswert.
 - Wert pro Jahr = (Rohertrag aus gewonnenen Anfragen + Margenplus + geringere Lagerkosten) × Anteil des Geschäfts mit DemandMatch.
-- Frei werdende Kapazität = Mitarbeitende × frei werdende Zeit × Kosten pro Person. Sie zählt nur mit, wenn Sie sie einrechnen.
+- Kosten des Wartens pro Monat = Wert pro Jahr ÷ 12.
+- Frei werdende Kapazität = Mitarbeitende × frei werdende Zeit × Kosten pro Person. Sie steht getrennt daneben. Wenn Sie sie einrechnen, gehen 25 % davon in den Wert ein.
 - Jahr 1 bringt 50 % des Werts (Anlauf), Jahr 2 und 3 je 100 %.
-- Lizenz pro Jahr = Basis (90.000 € für die erste Gesellschaft, 30.000 € je weitere) + 15 % des vorsichtigen Werts, höchstens ein Drittel dieses Werts. Liegen Ihre eigenen Annahmen unter dem vorsichtigen Fall, gelten Ihre. Frei werdende Kapazität zählt nie.
-- Im ersten Jahr zählt für die Lizenz der halbe Wert, wie beim Anlauf. Einrichtung einmalig 60.000 €, 20.000 € je weitere Gesellschaft.
-- Kosten Jahr 1 = Lizenz Jahr 1 + Einrichtung + Eigenaufwand (Personentage × 800 €). Jahr 2 und 3 = Lizenz. Der Pilot wird auf Jahr 1 angerechnet.
-- ROI über 3 Jahre = (Wert über 3 Jahre − Kosten über 3 Jahre) ÷ Kosten über 3 Jahre. Amortisation = der Monat, in dem der kumulierte Wert die kumulierten Kosten übersteigt.
+- Vorsichtig: 0,5 % mehr Umsatz, 0,1 Prozentpunkte Marge, 3,5 % des Bestands früher verkauft, 10 % der Vertriebszeit. Erwartet: 1 %, 0,3 Prozentpunkte, 10,5 % und 20 %.
+- Nicht eingerechnet: vermiedene Abschreibungen und Kunden, die wegen schneller Antworten bleiben.
 
-## Jeder Schritt, jeder Preis.
+## Nach jedem Schritt entscheiden Sie.
 
 | Schritt | Was passiert | Dauer | Preis |
 | --- | --- | --- | --- |
-| Schritt 1: Fit-Check | Ein Gespräch über Ihre Eckdaten: Branche, Umsatz, ERP und Vertrieb. Danach ein Vorschlag mit Umfang. | 1 bis 2 Wochen | Kostenlos |
-| Schritt 2: Potenzialanalyse | Aus einem lesenden Datenauszug rechnen wir in Euro, was heute verloren geht. Ergebnis: Ausgangslage und Business Case. | 3 Wochen | 20.000 € (voll angerechnet auf den Pilot) |
-| Schritt 3: Pilot | Eine Produktfamilie, ein Team, ein Land. Erfolgskriterien vorher schriftlich, danach entscheiden Sie. | 30 Tage | ab 60.000 € (zu 100 % angerechnet auf Jahr 1) |
-| Schritt 4: Einführung | Volle Anbindung an ERP, CRM und Postfach im ersten Land, alle Produktfamilien, Schulung Ihres Teams. | 2 bis 3 Monate | 60.000 € (einmalig) |
-| Schritt 5: Lizenz | Betrieb, Support und Updates. Bei jeder Verlängerung messen wir den Wert neu. | jährlich | 90.000 € + 15 % (Basis plus Anteil am gemessenen Wert) |
-| Schritt 6: Erweiterung | Jedes weitere Land oder jede weitere Gesellschaft mit eigenem ERP. | je Land | + 30.000 € pro Jahr (dazu 20.000 € einmalig) |
+| Schritt 1: Fit-Check | Ein Gespräch über Ihre Eckdaten: Branche, Umsatz, ERP und Vertrieb. Danach ein Vorschlag mit Umfang. | 1 bis 2 Wochen | Kostenlos (unverbindlich) |
+| Schritt 2: Potenzialanalyse | Aus einem lesenden Datenauszug rechnen wir in Euro, was heute verloren geht. Ergebnis: Ausgangslage und Business Case. | 3 Wochen | 20.000 € (Festpreis, voll angerechnet auf den Pilot) |
+| Schritt 3: Pilot | Eine Produktfamilie, ein Team, ein Land. Erfolgskriterien vorher schriftlich, danach entscheiden Sie. | 30 Tage | Festes Angebot (nach Umfang, vor dem Start vereinbart) |
+| Schritt 4: Einführung | Volle Anbindung an ERP, CRM und Postfach im ersten Land, alle Produktfamilien, Schulung Ihres Teams. | 2 bis 3 Monate | Teil Ihres Angebots (einmalig) |
+| Schritt 5: Lizenz | Betrieb, Support und Updates. Bei jeder Verlängerung messen wir den Wert neu. | jährlich | Folgt dem Wert (auf gemessenen Zahlen, fest für ein Jahr) |
+| Schritt 6: Erweiterung | Jedes weitere Land oder jede weitere Gesellschaft mit eigenem ERP. | je Land | Gleiche Methode (ein Land nach dem anderen) |
 
-Alle Preise netto zzgl. MwSt. Ihren Wert und Ihre Lizenz rechnen Sie im Business Case oben.
+Preise netto zzgl. MwSt. Für die Lizenz gibt es keine Preisliste: Wir legen sie auf dem Wert fest, den wir gemeinsam mit Ihren Daten messen. Sie ist deshalb immer nur ein kleiner Teil dieses Werts.
 
 ## Fragen und Antworten
 
@@ -398,17 +416,17 @@ Für Distributoren und Großhändler von Chemie, Kunststoffen und Industriebedar
 
 Mehr Umsatz, weil keine Anfrage liegen bleibt und kein Kunde vergessen wird. Bessere Marge, weil jedes Angebot mit Fracht, Lager und Ihren Preisregeln rechnet und liegende Ware verkauft statt abgeschrieben wird. Und weniger Handarbeit: Lesen, Abgleichen und Angebot schreiben laufen automatisch.
 
-### Warum ist der Preis fair?
+### Wie entsteht der Preis?
 
-Weil er dem Wert folgt, den wir gemeinsam messen. Vor dem Pilot halten beide Seiten schriftlich fest, wie es heute läuft und wie wir rechnen. Es zählt nur der vorsichtige Fall, frei werdende Zeit nie. Der Preis steht für ein Jahr fest, im ersten Jahr zählt der halbe Wert, weil der Anlauf Zeit braucht. Bei jeder Verlängerung messen wir neu: steigt der Wert, steigt der Anteil mit, sinkt er, sinkt Ihre Lizenz, nie unter die Basis. Und die Lizenz ist nie höher als ein Drittel des Werts, Sie behalten also immer mindestens das Dreifache.
+Aus dem Wert, den wir gemeinsam messen, nicht aus einer Preisliste. Distributoren unterscheiden sich zu stark in Größe, Systemen und Umfang, als dass ein Preis für alle fair wäre. In der Potenzialanalyse halten beide Seiten schriftlich fest, wie es heute läuft und wie wir rechnen, mit Ihren Daten. Auf diesem gemessenen Wert legen wir die Lizenz fest. Sie ist deshalb immer nur ein kleiner Teil davon und steht für ein Jahr fest. Bei jeder Verlängerung messen wir neu.
 
-### Welchen ROI kann ein Distributor mit 1 Mrd. € Umsatz erwarten?
+### Welchen Wert kann ein Distributor mit 1 Mrd. € Umsatz erwarten?
 
-Bei 1,2 Mrd. € Umsatz und 12 % Bruttomarge rechnen wir mit 2,4 Mio. € (vorsichtig) bis 6,4 Mio. € (erwartet) pro Jahr aus mehr Umsatz, besserer Marge und früher verkauftem Bestand. Die Lizenz rechnet nur mit dem vorsichtigen Fall: rund 446.000 € pro Jahr ab dem zweiten Jahr. Mit Einrichtung und Eigenaufwand kostet das erste Jahr rund 360.000 € und amortisiert sich nach etwa 1,3 bis 3,6 Monaten. Frei werdende Vertriebszeit kommt dazu. Mit dem Rechner auf dieser Seite lassen sich alle Annahmen anpassen. In den ROI geht nur Geld ein, das wirklich ankommt; frei werdende Zeit zeigen wir daneben und rechnen sie nur, wenn Sie das wollen.
+Bei 1,2 Mrd. € Umsatz, 12 % Bruttomarge und 12 % Lagerbestand rechnen wir mit 2,4 Mio. € (vorsichtig) bis 6,4 Mio. € (erwartet) pro Jahr aus mehr Umsatz, besserer Marge und früher verkauftem Bestand. Dazu kommen einmalig 5 bis 15 Mio. € frei werdende Liquidität aus Bestand. Der vorsichtige Fall setzt wenig voraus: bei einem durchschnittlichen Auftrag von 10.000 € etwa 1,5 zusätzliche Aufträge pro Person im Vertrieb und Jahr, 10 € mehr Marge pro Auftrag und 3,5 % des Bestands, die früher einen Käufer finden. Frei werdende Vertriebszeit weisen wir getrennt aus. Mit dem Rechner auf dieser Seite lassen sich alle Annahmen anpassen.
 
 ### Was kostet DemandMatch?
 
-Der Fit-Check ist kostenlos. Die Potenzialanalyse kostet 20.000 €, der Pilot über 30 Tage ab 60.000 €, je nach Umfang. Jeder bezahlte Schritt wird auf den nächsten angerechnet: die Potenzialanalyse voll auf den Pilot, der Pilot zu 100 % auf das erste Lizenzjahr, wenn Sie innerhalb von 30 Tagen nach der Auswertung unterschreiben. Die Lizenz folgt einer offenen Formel: eine Basis von 90.000 € pro Jahr für die erste Gesellschaft mit ihrem ERP (30.000 € für jede weitere) plus 15 % des Werts pro Jahr, den wir in Potenzialanalyse und Pilot gemeinsam mit Ihren Daten messen, und zwar nur im vorsichtigen Fall. Sie ist nie höher als ein Drittel dieses Werts, Sie behalten also immer mindestens das Dreifache. Dazu einmalig 60.000 € für die Einrichtung (20.000 € je weitere Gesellschaft). Alle Preise netto zzgl. MwSt. In den USA: 22.000 $, ab 66.000 $, Basis 99.000 $ (33.000 $ je weitere Gesellschaft), Einrichtung 66.000 $ (22.000 $), zzgl. Sales Tax.
+Der Fit-Check ist kostenlos. Die Potenzialanalyse hat einen Festpreis von 20.000 € netto (in den USA 22.000 $) und wird voll auf den Pilot angerechnet. Für den Pilot über 30 Tage bekommen Sie ein festes Angebot, das vom Umfang abhängt. Die Lizenz legen wir fest, nachdem wir den Wert mit Ihren Daten gemessen haben. Sie entscheiden also auf Zahlen, nicht auf einer Preisliste.
 
 ### Mit welchen Systemen arbeitet DemandMatch?
 
@@ -559,6 +577,6 @@ Ja. Die Preise kommen aus Ihren Regeln: Preisband, Staffel, Rahmenvertrag, dazu 
 
 Mit einem kostenlosen Fit-Check. Danach folgen eine Potenzialanalyse und ein Pilot von 30 Tagen auf Ihren echten Daten, für eine Produktfamilie und ein Team. In Woche 3 und 4 arbeitet Ihr Team damit.
 
-Für die Geschäftsführung: der Business Case: https://demandmatch.io/#roi
+Für die Geschäftsführung: der Potenzialrechner: https://demandmatch.io/#roi
 
 Kontakt: hello@demandmatch.io

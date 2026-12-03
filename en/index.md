@@ -68,37 +68,46 @@ Today your sales team pulls context from Outlook, Excel, SAP and the CRM and rec
 
 Reads from the systems you already run: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail, Outlook, WhatsApp, Slack.
 
-## Business case: Run the numbers yourself. With your figures, not ours.
+## Value calculator: What it is worth to you. Your figures, counted conservatively.
 
-Every assumption is visible and adjustable. Only money that actually arrives goes into the ROI. Freed time is shown next to it and counted only if you choose to.
+Five figures about your company are enough. Every assumption is visible and adjustable, and each one is put in terms your head of sales can judge. No email needed.
 
-Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue and 400 people in sales. Conservative (0.5% revenue, 0.1 points, 3.5% of stock): €2.4m a year. The license is priced on that: €90,000 base plus 15% of €2.4m, about €446,000 a year from year two and about €268,000 in year one. With setup (€60,000) and own effort (€32,000), year one costs about €360,000. Payback after about 3.6 months, 3-year ROI about 370%. Expected (1% revenue, 0.3 points, 10.5% of stock): €6.4m a year with the same license, payback after about 1.3 months, 3-year ROI about 1,180%. You keep 81 to 93% of the value. On top, 10 to 20% of sales time freed, 40 to 80 full-time people, not counted.
+Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales and an average order of €10,000. Conservative: €2.4m a year, plus €5.0m of cash released from stock, once. That assumes 1.5 extra orders per person in sales per year (0.5% more revenue), €10 more margin on an average order (0.1 points) and 3.5% of stock finding a buyer earlier. Expected (1% revenue, 0.3 points, 10.5% of stock): €6.4m a year and €15.1m of cash released, once. Freed sales time of 10 to 20%, 40 to 80 full-time people, is shown separately.
+
+### What each person at the table will ask.
+
+- **Finance: Is the money real?** Only gross profit, margin and holding cost count. Freed time is shown separately, and the cash released from stock is a one-time figure. The value assessment replaces every estimate with a number measured on your data.
+- **Management: What is the risk?** Each step ends with your decision. The fit check is free, the value assessment has a fixed price, and the pilot has its success criteria in writing before it starts.
+- **Sales: Does it change how my team works?** DemandMatch reads, matches and prepares. Your people review and approve, and the customer stays with them. No offer goes out before they have seen it.
+- **IT: What does it touch?** It reads from ERP, CRM and inbox and changes nothing there. No migration and no new master data. Accounts and rights are set with your IT.
+- **Works council and data protection: Who sees what?** You get an information pack for the works council and a data processing agreement under Art. 28 GDPR, both before the pilot.
 
 ### How we calculate
 
 - Gross profit from captured requests = revenue × extra revenue % × gross margin.
-- Margin uplift = revenue × margin points.
-- Lower holding cost = revenue × stock % × share sold earlier × holding cost. The capital released and avoided write-downs are not counted.
+- Extra orders per person = revenue × extra revenue % ÷ average order value ÷ people in sales.
+- Margin uplift = revenue × margin points. Per order = average order value × margin points.
+- Lower holding cost = revenue × stock % × share sold earlier × holding cost per year.
+- Cash released from stock = revenue × stock % × share sold earlier. It comes once and is not added to the yearly value.
 - Value per year = (gross profit from captured requests + margin uplift + lower holding cost) × share of the business run through DemandMatch.
-- Freed capacity = people × time freed × cost per person. It only counts if you include it.
+- Cost of waiting per month = value per year ÷ 12.
+- Freed capacity = people × time freed × cost per person. It is shown separately. If you count it, 25% of it goes into the value.
 - Year 1 brings 50% of the value (ramp-up), years 2 and 3 bring 100% each.
-- License per year = base (€90,000 for the first company, €30,000 for each further one) + 15% of the conservative value, at most a third of that value. If your own assumptions are below the conservative case, yours apply. Freed capacity never counts.
-- In year one the license counts half the value, as the ramp-up does. Setup €60,000 one-time, €20,000 for each further company.
-- Cost in year 1 = year-one license + setup + own effort (days × €800). Years 2 and 3 = license. The pilot is credited to year 1.
-- 3-year ROI = (3-year value − 3-year cost) ÷ 3-year cost. Payback = the month in which cumulative value exceeds cumulative cost.
+- Conservative: 0.5% more revenue, 0.1 margin points, 3.5% of stock sold earlier, 10% of sales time. Expected: 1%, 0.3 points, 10.5% and 20%.
+- Not counted: avoided write-downs and customers kept through faster answers.
 
-## Every step, every price.
+## Every step ends with your decision.
 
 | Step | What happens | Duration | Price |
 | --- | --- | --- | --- |
-| Step 1: Fit check | A call about your key facts: industry, revenue, ERP and sales team. Then a proposal with the scope. | 1 to 2 weeks | Free |
-| Step 2: Value assessment | From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case. | 3 weeks | €20,000 (credited in full to the pilot) |
-| Step 3: Pilot | One product family, one team, one country. Success criteria in writing upfront, then you decide. | 30 days | from €60,000 (credited 100% to year one) |
-| Step 4: Implementation | Full connection to ERP, CRM and inbox in the first country, every product family, training for your team. | 2 to 3 months | €60,000 (one-time) |
-| Step 5: License | Running, support and updates. At every renewal we measure the value again. | yearly | €90,000 + 15% (base plus a share of the measured value) |
-| Step 6: Expansion | Each further country or company with its own ERP. | per country | + €30,000 a year (plus €20,000 one-time) |
+| Step 1: Fit check | A call about your key facts: industry, revenue, ERP and sales team. Then a proposal with the scope. | 1 to 2 weeks | Free (no obligation) |
+| Step 2: Value assessment | From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case. | 3 weeks | €20,000 (fixed price, credited in full to the pilot) |
+| Step 3: Pilot | One product family, one team, one country. Success criteria in writing upfront, then you decide. | 30 days | Fixed offer (by scope, agreed before the start) |
+| Step 4: Implementation | Full connection to ERP, CRM and inbox in the first country, every product family, training for your team. | 2 to 3 months | In your offer (one-time) |
+| Step 5: License | Running, support and updates. At every renewal we measure the value again. | yearly | Follows the value (set on measured numbers, fixed for a year) |
+| Step 6: Expansion | Each further country or company with its own ERP. | per country | Same method (one country at a time) |
 
-All prices net, excl. VAT. In the US the same prices apply in dollars × 1.1, excl. sales tax. Work out your value and your license in the business case above.
+Prices net, excl. VAT. In the US the value assessment costs $22,000, excl. sales tax. There is no price list for the license: we set it on the value we measure together on your data, so it is always a small part of that value.
 
 ## Questions and answers
 
@@ -114,17 +123,17 @@ For distributors and wholesalers of chemicals, plastics and industrial goods wit
 
 More sales, because no request is left waiting and no customer is forgotten. Better margin, because every offer accounts for freight, storage and your pricing rules, and stock that sits gets sold instead of written off. And less manual work: reading, matching and writing the offer run automatically.
 
-### Why is the price fair?
+### How is the price set?
 
-Because it follows the value we measure together. Before the pilot both sides write down how things run today and how we calculate. Only the conservative case counts, freed time never does. The price is fixed for a year, and year one counts half the value, because the ramp-up takes time. At every renewal we measure again: if the value rises, the share rises with it; if it falls, your license falls too, never below the base. And the license is never more than a third of the value, so you always keep at least three times what you pay.
+On the value we measure together, not from a price list. Distributors differ too much in size, systems and scope for one price to be fair to all. In the value assessment both sides write down how things run today and how we calculate, on your data. The license is then set on that measured value, so it is always a small part of it, and it is fixed for a year. At every renewal we measure again.
 
-### What ROI can a distributor with €1bn revenue expect?
+### What value can a distributor with €1bn revenue expect?
 
-At €1.2bn revenue and 12% gross margin we expect €2.4m (conservative) to €6.4m (expected) a year from more sales, better margin and stock sold earlier. The license is priced on the conservative case only: about €446,000 a year from year two. With setup and own effort, year one costs about €360,000 and pays back in about 1.3 to 3.6 months. Freed sales time comes on top. The calculator on this page lets you adjust every assumption. Only money that actually arrives goes into the ROI; freed time is shown next to it and counted only if you choose to.
+At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.4m (expected) a year from more sales, better margin and stock sold earlier. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: at an average order of €10,000, about 1.5 extra orders per person in sales per year, €10 more margin per order, and 3.5% of stock finding a buyer earlier. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption.
 
 ### How much does DemandMatch cost?
 
-The fit check is free. The value assessment costs €20,000 and the 30-day pilot from €60,000, depending on scope. Every paid step is credited to the next one: the value assessment in full to the pilot, the pilot 100% to year one of the license if you sign within 30 days of the review. The license follows an open formula: a base of €90,000 a year for the first company with its ERP (€30,000 for each further one) plus 15% of the annual value we measure together on your data in the value assessment and the pilot, in the conservative case only. It is never more than a third of that value, so you always keep at least three times what you pay. Setup is €60,000 one-time (€20,000 for each further company). All prices net, excl. VAT. In the US: $22,000, from $66,000, base $99,000 ($33,000 for each further company), setup $66,000 ($22,000), excl. sales tax.
+The fit check is free. The value assessment has a fixed price of €20,000 net (in the US $22,000) and is credited in full to the pilot. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.
 
 ### Which systems does DemandMatch work with?
 
