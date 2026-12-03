@@ -14,6 +14,22 @@ Stock waits in the warehouse.
 In between, sales are lost.
 DemandMatch brings them together.
 
+## The board sets the number. Every offer follows it.
+
+Gross profit, gross profit per person in sales, cash tied up in stock: the board picks the number for the year. DemandMatch operationalizes it. Every night its matching engine works out who to call, what to offer and at what price. Every morning each person in sales has their list, and what they close is counted back against the target.
+
+- **Operationalized**: The target is in every suggestion, not in a slide deck.
+- **The whole team**: Everyone in sales works towards the same number on the same day.
+- **Like a CFO**: Account executives act as finance would, without the finance background.
+
+Example: polymer prices fall. Revenue falls with them, but at the same euros per tonne gross profit holds. Steering by revenue would send the team the wrong way. Nobody can rework that for every customer by hand; the engine does it every night.
+
+Gross profit (Sample data): €180m → €200m. 07:00: Lena: Call Hanse Closures: 24 t PP at €1,480/t (+€3,500); Jonas: Offer Medplast 6 t PA66 from Hamburg stock (+€3,100); Aylin: Raise the tier price at Nordpack by €25/t (+€1,900); Marc: Move 18 t HDPE overstock to Weser (+€1,400). Done today: +€9,900 gross profit, 4 of 4 approved by a person and sent. Counted back against the target.
+
+Gross profit per person (Sample data): €450,000 → €500,000. 07:00: Lena: Approve three prepared offers before 09:00 (+€4,800); Jonas: Call Hanse Closures: 24 t PP at €1,480/t (+€3,500); Aylin: Send Nordpack the prepared price list instead of a visit (+€1,900); Marc: Answer six document requests with one approval (2 h saved). Done today: +€10,200 gross profit, with the same team, 5 hours of searching saved. Counted back against the target.
+
+Cash tied up in stock (Sample data): €150m → €130m. 07:00: Lena: Offer Hanse Closures 12 t PP from aged stock first (−€17,800); Jonas: Place the inbound PA66 with Medplast before it lands (−€20,400); Aylin: Clear 9 t ABS, 240 days in stock, at Nordpack (−€13,300); Marc: Move 18 t HDPE overstock to Weser (−€22,500). Done today: €74,000 less tied up in stock, 4 of 4 approved by a person and sent. Counted back against the target.
+
 ## Demand finds stock. Stock finds demand.
 
 ### The request finds the right stock.
@@ -70,9 +86,19 @@ Reads from the systems you already run: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail
 
 ## Value calculator: What it is worth to you. Your figures, counted conservatively.
 
-Five figures about your company are enough. Every assumption is visible and adjustable, and each one is put in terms your head of sales can judge. No email needed.
+Five figures about your company are enough. Every assumption is visible and adjustable, and each one is put in terms your head of sales can judge, with no email address asked for.
 
 Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales and an average order of €10,000. Conservative: €2.4m a year, plus €5.0m of cash released from stock, once. That assumes 1.5 extra orders per person in sales per year (0.5% more revenue), €10 more margin on an average order (0.1 points) and 3.5% of stock finding a buyer earlier. Expected (1% revenue, 0.3 points, 10.5% of stock): €6.4m a year and €15.1m of cash released, once. Freed sales time of 10 to 20%, 40 to 80 full-time people, is shown separately.
+
+### How to read the calculator
+
+1. Enter five figures about your company.
+2. Read your value per year, counted conservatively.
+3. Cash from stock comes once. It is never added in.
+4. Check what has to be true, and ask your head of sales.
+5. Switch to Expected to see the upside.
+6. Or open every assumption and move it yourself.
+7. Send the link or print the PDF without giving an email address.
 
 ### What each person at the table will ask.
 

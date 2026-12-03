@@ -1,0 +1,98 @@
+/* #board: what DemandMatch means for finance, drawn as a process. Text on the left; on the right the cascade on a surface
+   stage: the board's target with its switch and progress bar, the engine, four people with one action each, the day's
+   total, and a green line that carries the total back up to the target. Freight-label look: square white labels, ink
+   edge, hard offset shadow, mono caps for the label lines, the three paints only as lines and small signals. */
+.board { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: clamp(32px, 4vw, 72px); padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
+.bd-p { margin: clamp(20px, 2.2vw, 30px) 0 0; max-width: 52ch; font-size: clamp(17px, 1.3vw, 18.5px); line-height: 1.5; color: var(--ink-2); }
+.bd-pts { display: grid; gap: 0; margin: clamp(24px, 2.6vw, 34px) 0 0; padding: 0; list-style: none; max-width: 56ch; }
+.bd-pts li { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
+.bd-pts li:last-child { border-bottom: 1px solid var(--line); }
+.bd-pts b { font-weight: 500; }
+.bd-pts span { color: var(--ink-2); }
+.bd-ex { margin: 20px 0 0; max-width: 56ch; font-size: 14px; line-height: 1.55; color: var(--ink-3); }
+
+/* the stage and its labels */
+.bd-flow { --gap: 34px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--gap) 0; min-width: 0; padding: clamp(16px, 2vw, 28px); padding-right: clamp(46px, 4.4vw, 62px);
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); }
+.bd-s, .bd-people li { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); }
+.bd-s { justify-self: stretch; padding: 16px 18px; }
+.bd-k { display: flex; align-items: center; gap: 9px; margin: 0; font: 500 11.5px/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.bd-k i { flex: none; width: 9px; height: 9px; background: var(--bordeaux); }
+.bd-k em { margin-left: auto; padding-left: 12px; font-style: normal; font-weight: 400; color: var(--ink-3); white-space: nowrap; }
+
+/* 1 the target */
+.bd-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; border: 2px solid var(--ink); border-radius: 2px; }
+.bd-seg button { min-height: 46px; padding: 8px 8px; border: 0; border-left: 2px solid var(--ink); background: #fff; color: var(--ink); font: 500 14px/1.2 var(--font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bd-seg button:first-child { border-left: 0; }
+.bd-seg button[aria-checked="true"] { background: var(--ink); color: #fff; }
+.bd-seg button:focus-visible { position: relative; outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .bd-seg button:not([aria-checked="true"]):hover { background: var(--surface); } }
+.bd-goal { margin: 16px 0 0; font: 600 clamp(24px, 2.3vw, 32px)/1.1 var(--font); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+.bd-prog { height: 12px; margin-top: 14px; background: var(--line); }
+.bd-prog i { display: block; height: 100%; background: var(--racing); transition: width 600ms var(--ease-out); }
+.bd-progl { display: flex; justify-content: space-between; gap: 12px; margin: 7px 0 0; font: 400 12px/1.2 var(--mono); color: var(--ink-2); }
+
+/* 2 the engine, hanging from the target by one ink line */
+.bd-eng { justify-self: center; width: min(100%, 320px); background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--bordeaux); }
+.bd-eng::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 2px); width: 2px; height: var(--gap); margin-left: -1px; background: var(--ink); }
+.bd-eng .bd-k { color: #fff; }
+.bd-eng-t { margin: 9px 0 0; font: 600 22px/1.15 var(--font); letter-spacing: -.015em; }
+.bd-eng-s { margin: 5px 0 0; font-size: 13.5px; color: #d2d0c9; }
+
+/* 3 the people: a rail under the engine with one coloured drop to each list */
+.bd-people { position: relative; justify-self: stretch; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.bd-people::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + var(--gap) / 2); width: 2px; height: calc(var(--gap) / 2); margin-left: -1px; background: var(--ink); }
+.bd-people::after { content: ""; position: absolute; left: 12.5%; right: 12.5%; bottom: calc(100% + var(--gap) / 2 - 2px); height: 2px; background: var(--ink); }
+.bd-people li { display: flex; flex-direction: column; padding: 11px 12px 12px; min-width: 0; }
+.bd-people li::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 2px); width: 3px; height: calc(var(--gap) / 2 - 2px); margin-left: -1.5px; background: var(--c, var(--navy)); }
+.bd-people li:nth-child(2) { --c: var(--bordeaux); } .bd-people li:nth-child(3) { --c: var(--racing); }
+/* the dashed drop from each list to the day's total */
+.bd-people li::after { content: ""; position: absolute; left: 50%; top: calc(100% + 6px); width: 0; height: calc(var(--gap) - 8px); border-left: 2px dashed var(--ink-3); }
+.bd-people .bd-k { font-size: 11px; color: var(--ink-3); letter-spacing: .04em; }
+.bd-people b { margin-top: 7px; font-size: 16px; font-weight: 600; }
+.bd-people span { margin-top: 3px; font-size: 13.5px; line-height: 1.38; color: var(--ink-2); hyphens: auto; overflow-wrap: break-word; }
+.bd-people em { margin-top: auto; padding-top: 9px; font: 500 12px/1 var(--mono); font-style: normal; color: var(--racing); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 4 done today */
+.bd-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.bd-done .bd-k i { background: var(--racing); }
+.bd-done-s { margin: 7px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.bd-total { margin: 0; font: 600 clamp(19px, 1.7vw, 24px)/1.15 var(--font); letter-spacing: -.015em; font-variant-numeric: lining-nums tabular-nums; }
+
+/* the return line: from "done today" up the right edge into the progress bar, with its label set along it */
+.bd-ret { position: absolute; top: 190px; bottom: 56px; right: clamp(14px, 1.4vw, 20px); width: clamp(26px, 2.6vw, 36px); border: 3px solid var(--racing); border-left: 0; pointer-events: none; }
+.bd-ret::before { content: ""; position: absolute; left: -2px; top: -9.5px; border: 8px solid transparent; border-left: 0; border-right: 11px solid var(--racing); }
+.bd-ret span { position: absolute; right: -9px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; padding: 10px 0; background: var(--surface); font: 500 11px/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--racing); white-space: nowrap; }
+
+/* the run: when the cascade comes into view, and again after each switch, the stages arrive from the top down and the
+   line draws last. Without scripts, or with reduced motion, everything simply stands */
+@media (prefers-reduced-motion: no-preference) {
+  .bd-flow.run .bd-eng { animation: bd-in 420ms var(--ease-out) 80ms both; }
+  .bd-flow.run .bd-people li { animation: bd-in 420ms var(--ease-out) calc(280ms + var(--i) * 90ms) both; }
+  .bd-flow.run .bd-done { animation: bd-in 420ms var(--ease-out) 760ms both; }
+  .bd-flow.run .bd-ret { animation: bd-draw 700ms var(--ease-out) 1050ms both; }
+  .bd-flow.swap :is(.bd-people li, .bd-done, .bd-goal, .bd-progl) { opacity: .25; transition: opacity 160ms ease; }
+  .bd-flow.swap .bd-ret { opacity: 0; }
+}
+@keyframes bd-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes bd-draw { from { clip-path: inset(100% -24px 0 -4px); } to { clip-path: inset(-12px -24px 0 -4px); } }
+
+@media (max-width: 1100px) { .board { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .bd-flow { --gap: 26px; box-shadow: 4px 4px 0 var(--ink); padding-right: 44px; }
+  .bd-seg button { font-size: 12.5px; padding: 8px 4px; hyphens: auto; overflow-wrap: break-word; }
+  .bd-pts li { grid-template-columns: minmax(0, 1fr); }
+  /* the lists stack; one ink line runs down behind them from the engine to the total */
+  .bd-people { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .bd-people::after { display: none; }
+  .bd-people::before { height: var(--gap); bottom: 100%; }
+  .bd-people li::before { height: 14px; bottom: calc(100% + 2px); background: var(--ink); width: 2px; margin-left: -1px; }
+  .bd-people li:first-child::before { display: none; }
+  .bd-people li::after { display: none; }
+  .bd-people li:last-child::after { display: block; height: calc(var(--gap) - 6px); top: calc(100% + 6px); border-left: 2px dashed var(--ink-3); }
+  .bd-people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; }
+  .bd-people .bd-k, .bd-people span { grid-column: 1 / -1; }
+  .bd-people em { align-self: center; padding: 0; margin: 7px 0 0; }
+  .bd-people b { grid-row: 2; }
+  .bd-ret span { display: none; }
+}

@@ -104,6 +104,29 @@
 .roi-r input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
 .roi-r input[type="range"]:focus-visible { outline: none; }
 
+/* the explainer film above the calculator: the poster in a label frame with the play button on it, its seven steps as a
+   numbered list beside it (under it on narrow screens). Playing swaps the poster for the film in the same frame */
+.roi-film { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 3.4vw, 56px); margin-top: clamp(32px, 4vw, 52px); }
+.roi-film-b, .roi-film video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); background: #fff; }
+.roi-film-b { position: relative; padding: 0; overflow: hidden; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.roi-film-b img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.roi-film-p { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 18px;
+  background: var(--ink); color: #fff; border-radius: 2px; box-shadow: 4px 4px 0 var(--bordeaux); font: 500 16px/1 var(--font); white-space: nowrap; transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out); }
+.roi-film-p i { font-size: 20px; }
+.roi-film-p small { font: 400 12px/1 var(--mono); letter-spacing: .06em; color: #d8d6d0; }
+@media (hover: hover) and (pointer: fine) { .roi-film-b:hover .roi-film-p { transform: translate(calc(-50% + 2px), calc(-50% + 2px)); box-shadow: 2px 2px 0 var(--bordeaux); } }
+.roi-film-b:active .roi-film-p { transform: translate(calc(-50% + 4px), calc(-50% + 4px)); box-shadow: 0 0 0 var(--bordeaux); }
+.roi-film-b:focus-visible, .roi-film video:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.roi-film video { object-fit: contain; }
+.roi-film-steps { margin: 0; padding: 0; list-style: none; counter-reset: st; }
+.roi-film-steps li { counter-increment: st; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 8px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; color: var(--ink-2); }
+.roi-film-steps li:last-child { border-bottom: 1px solid var(--line); }
+.roi-film-steps li::before { content: counter(st); font: 500 12px/1.7 var(--mono); color: var(--bordeaux); }
+@media (max-width: 1000px) { .roi-film { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .roi-film-b, .roi-film video { aspect-ratio: 4 / 5; box-shadow: 4px 4px 0 var(--ink); } .roi-film-p { top: 38%; } }
+/* phones: the captions in the film say the same, so the list stays for screen readers only and the calculator stays close */
+@media (max-width: 720px) { .roi-film-steps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+
 /* "what has to be true": the four effects read as statements (label, figure, the percentage behind it). Their sliders
    and three more company figures stay folded away until "Adjust all assumptions" or "Your numbers" opens them */
 .roi-in:not(.all) .roi-x, .roi-in:not(.all) .roi-fx input { display: none; }
@@ -168,7 +191,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .roi-art { transform: none !important; transition: none !important; }
-  .roi-bar i, .roi-more, .roi-more i, .roi-seg button, .roi-act button { transition: none; }
+  .roi-bar i, .roi-more, .roi-more i, .roi-seg button, .roi-act button, .roi-film-p { transition: none; }
 }
 
 /* controls a finger can hit: the sliders, the three cases and the switch get a full 44px row on touch screens,
@@ -194,7 +217,7 @@
   .roi-presets, .roi-mini, .roi-act, .roi-more, .roi-r input { display: none !important; }
   .roi-in .roi-x { display: grid !important; }
   .roi-asks { break-inside: avoid; }
-  .roi-how, .roi-sw { display: none !important; }
+  .roi-how, .roi-sw, .roi-film { display: none !important; }
   #roi::after { content: "demandmatch.io · hello@demandmatch.io"; display: block; margin-top: 28px; font-size: 12px; color: var(--ink-3); }
 }
 

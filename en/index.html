@@ -337,7 +337,8 @@
 }
 </script>
 <link rel="stylesheet" href="../assets/css/systems.css?v=47b8a5e6">
-<link rel="stylesheet" href="../assets/css/roi.css?v=969c86ef">
+<link rel="stylesheet" href="../assets/css/roi.css?v=863ba3da">
+<link rel="stylesheet" href="../assets/css/board.css?v=914c894f">
 <link rel="stylesheet" href="../assets/icons/style.css?v=2a36dc2a">
 <link rel="stylesheet" href="../assets/app/app.css?v=220b75d8">
 <link rel="stylesheet" href="../assets/app/ae.css?v=fb449f9a">
@@ -452,6 +453,27 @@
     </h2>
   </section>
 
+  <!-- BOARD: the value for finance, drawn as a process. The board names the number for the year (gross profit, gross profit
+       per person, cash tied up in stock); every night the matching engine turns it into each person's list for the morning;
+       what they close is counted back against the target (the green line). The target switch rewrites the whole cascade
+       (board.js; sample data; without scripts it stands on gross profit) -->
+  <section class="board wrap" id="board">
+    <div class="bd-txt">
+      <h2 class="h2 rv" data-th="bd_h">The board sets the number.<br><span class="mute">Every offer follows it.</span></h2>
+      <p class="bd-p rv" data-t="bd_p">Gross profit, gross profit per person in sales, cash tied up in stock: the board picks the number for the year. DemandMatch operationalizes it. Every night its matching engine works out who to call, what to offer and at what price. Every morning each person in sales has their list, and what they close is counted back against the target.</p>
+      <ul class="bd-pts rv"><li><b>Operationalized</b><span>The target is in every suggestion, not in a slide deck.</span></li><li><b>The whole team</b><span>Everyone in sales works towards the same number on the same day.</span></li><li><b>Like a CFO</b><span>Account executives act as finance would, without the finance background.</span></li></ul>
+      <p class="bd-ex rv" data-t="bd_ex">Example: polymer prices fall. Revenue falls with them, but at the same euros per tonne gross profit holds. Steering by revenue would send the team the wrong way. Nobody can rework that for every customer by hand; the engine does it every night.</p>
+    </div>
+    <div class="bd-flow rv" data-board><div class="bd-s bd-goal-c"><p class="bd-k" id="bd-k"><i aria-hidden="true"></i>Board target · once a year<em>Sample data</em></p>
+        <div class="bd-seg" role="radiogroup" aria-labelledby="bd-k"><button type="button" role="radio" aria-checked="true" tabindex="0" data-target="0">Gross profit</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-target="1">Gross profit per person</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-target="2">Cash tied up in stock</button></div>
+        <div aria-live="polite"><p class="bd-goal">€180m → €200m</p>
+        <div class="bd-prog" aria-hidden="true"><i style="width:17%"></i></div><p class="bd-progl"><span>€183.4m so far</span><span>€200m</span></p></div></div>
+      <div class="bd-s bd-eng"><p class="bd-k"><i aria-hidden="true"></i>DemandMatch · every night</p><p class="bd-eng-t">Matching engine</p><p class="bd-eng-s">stock · demand · prices · margin</p></div>
+      <ol class="bd-people"><li style="--i:0"><p class="bd-k">07:00 · Inside sales</p><b>Lena</b><span>Call Hanse Closures: 24 t PP at €1,480/t</span><em>+€3,500</em></li><li style="--i:1"><p class="bd-k">07:00 · Account executive</p><b>Jonas</b><span>Offer Medplast 6 t PA66 from Hamburg stock</span><em>+€3,100</em></li><li style="--i:2"><p class="bd-k">07:00 · Field sales</p><b>Aylin</b><span>Raise the tier price at Nordpack by €25/t</span><em>+€1,900</em></li><li style="--i:3"><p class="bd-k">07:00 · Inside sales</p><b>Marc</b><span>Move 18 t HDPE overstock to Weser</span><em>+€1,400</em></li></ol>
+      <div class="bd-s bd-done"><div><p class="bd-k"><i aria-hidden="true"></i>Done today</p><p class="bd-done-s">4 of 4 approved by a person and sent</p></div><p class="bd-total">+€9,900 gross profit</p></div>
+      <div class="bd-ret" aria-hidden="true"><span>Counted back against the target</span></div></div>
+  </section>
+
   <!-- BOTH WAYS: demand finds stock, stock finds demand. Two painted cards with one small piece of the product each -->
   <section class="both wrap band" id="both">
     <div class="sec-h">
@@ -561,6 +583,15 @@
   <section class="roi wrap" id="roi">
     <div class="sec-h">
       <h2 class="h2 rv" data-th="roi_h">What it is worth to you.<br><span class="mute">Your figures, counted conservatively.</span></h2>
+    </div>
+    <!-- the explainer film (roi.js): 46 seconds, no sound, captions in the picture; 16:9, and 4:5 on phones. Recorded from
+         the real calculator. A new take gets a new file name (v2 ...), as with the intro film. Its steps follow as text -->
+    <div class="roi-film rv" data-src="../assets/video/calc.en.v1.mp4" data-src-phone="../assets/video/calc.en.4x5.v1.mp4">
+      <button class="roi-film-b" type="button" aria-describedby="roi-film-steps">
+        <picture><source media="(max-width: 720px)" srcset="../assets/video/calc-en-4x5-v1.webp"><img src="../assets/video/calc-en-v1.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+        <span class="roi-film-p"><i class="ph-light ph-play" aria-hidden="true"></i><span data-t="roi_film">How to read the calculator</span><small data-t="roi_film_len">0:46</small></span>
+      </button>
+      <ol class="roi-film-steps" id="roi-film-steps"><li>Enter five figures about your company.</li><li>Read your value per year, counted conservatively.</li><li>Cash from stock comes once. It is never added in.</li><li>Check what has to be true, and ask your head of sales.</li><li>Switch to Expected to see the upside.</li><li>Or open every assumption and move it yourself.</li><li>Send the link or print the PDF without giving an email address.</li></ol>
     </div>
     <div id="roi-app"><p class="roi-static" data-t="roi_static">Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales and an average order of €10,000. Conservative: €2.4m a year, plus €5.0m of cash released from stock, once. That assumes 1.5 extra orders per person in sales per year (0.5% more revenue), €10 more margin on an average order (0.1 points) and 3.5% of stock finding a buyer earlier. Expected (1% revenue, 0.3 points, 10.5% of stock): €6.4m a year and €15.1m of cash released, once. Freed sales time of 10 to 20%, 40 to 80 full-time people, is shown separately.</p></div>
     <div class="roi-asks rv">
@@ -684,7 +715,7 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=50857ca5"></script>
+<script src="../assets/js/site.js?v=86687c50"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=df90e2c6"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/app/engine.js?v=8505b732"></script>
@@ -695,7 +726,8 @@
 <script src="../assets/js/systems.js?v=3f15ff41"></script>
 <script src="../assets/js/stage.js?v=d3193b24"></script>
 <script src="../assets/js/surplus.js?v=1cbdd5d4"></script>
-<script src="../assets/js/roi.js?v=9290c2e2"></script>
+<script src="../assets/js/board.js?v=52b2e6fd"></script>
+<script src="../assets/js/roi.js?v=cd107b7c"></script>
 <script src="../assets/js/monet.js?v=ccdce081"></script>
 </body>
 </html>

@@ -14,6 +14,22 @@ Bestand wartet im Lager.
 Dazwischen geht Umsatz verloren.
 DemandMatch bringt beides zusammen.
 
+## Der Vorstand gibt die Zahl vor. Jedes Angebot folgt ihr.
+
+Rohertrag, Rohertrag pro Person im Vertrieb, im Bestand gebundene Liquidität: Der Vorstand legt die Zahl für das Jahr fest. DemandMatch operationalisiert sie. Jede Nacht rechnet die Matching-Engine aus, wen Sie anrufen, was Sie anbieten und zu welchem Preis. Jeden Morgen hat jede Person im Vertrieb ihre Liste, und jeder Abschluss wird auf das Ziel angerechnet.
+
+- **Operationalisiert**: Das Ziel steckt in jedem Vorschlag, nicht in einer Präsentation.
+- **Das ganze Team**: Alle im Vertrieb arbeiten am selben Tag auf dieselbe Zahl hin.
+- **Wie ein CFO**: Ihr Vertrieb handelt, wie Finance es würde, ohne Finanzhintergrund.
+
+Beispiel: Die Polymerpreise fallen. Der Umsatz fällt mit, aber bei gleichen Euro pro Tonne bleibt der Rohertrag stabil. Wer nach Umsatz steuert, schickt das Team in die falsche Richtung. Das kann niemand von Hand für jeden Kunden nachrechnen; die Engine tut es jede Nacht.
+
+Rohertrag (Beispieldaten): 180 Mio. € → 200 Mio. €. 07:00: Lena: Hanse Closures anrufen: 24 t PP zu 1.480 €/t (+3.500 €); Jonas: Medplast 6 t PA66 aus dem Lager Hamburg anbieten (+3.100 €); Aylin: Staffelpreis bei Nordpack um 25 €/t anheben (+1.900 €); Marc: 18 t HDPE Überbestand an Weser verkaufen (+1.400 €). Heute erledigt: +9.900 € Rohertrag, 4 von 4 von einem Menschen freigegeben und versendet. Wird auf das Ziel angerechnet.
+
+Rohertrag pro Person (Beispieldaten): 450.000 € → 500.000 €. 07:00: Lena: Drei vorbereitete Angebote vor 9 Uhr freigeben (+4.800 €); Jonas: Hanse Closures anrufen: 24 t PP zu 1.480 €/t (+3.500 €); Aylin: Nordpack die vorbereitete Preisliste schicken statt hinzufahren (+1.900 €); Marc: Sechs Dokumentenanfragen mit einer Freigabe beantworten (2 Std. gespart). Heute erledigt: +10.200 € Rohertrag, mit demselben Team, 5 Stunden Suchen gespart. Wird auf das Ziel angerechnet.
+
+Liquidität im Bestand (Beispieldaten): 150 Mio. € → 130 Mio. €. 07:00: Lena: Hanse Closures zuerst 12 t PP aus Altbestand anbieten (−17.800 €); Jonas: PA66 im Zulauf bei Medplast platzieren, bevor es ankommt (−20.400 €); Aylin: 9 t ABS, 240 Tage im Lager, bei Nordpack abbauen (−13.300 €); Marc: 18 t HDPE Überbestand an Weser verkaufen (−22.500 €). Heute erledigt: 74.000 € weniger im Bestand gebunden, 4 von 4 von einem Menschen freigegeben und versendet. Wird auf das Ziel angerechnet.
+
 ## Bedarf findet Bestand. Bestand findet Bedarf.
 
 ### Die Anfrage findet den richtigen Bestand.
@@ -73,6 +89,16 @@ Liest aus Ihren bestehenden Systemen: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail, 
 Fünf Zahlen zu Ihrem Unternehmen genügen. Jede Annahme ist sichtbar und verstellbar, und jede steht so da, dass Ihre Vertriebsleitung sie beurteilen kann. Ohne E-Mail-Adresse.
 
 Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % Lagerbestand, 400 Personen im Vertrieb und einem durchschnittlichen Auftrag von 10.000 €. Vorsichtig: 2,4 Mio. € pro Jahr, dazu einmalig 5,0 Mio. € frei werdende Liquidität aus Bestand. Das setzt voraus: 1,5 zusätzliche Aufträge pro Person im Vertrieb und Jahr (0,5 % mehr Umsatz), 10 € mehr Marge auf einen durchschnittlichen Auftrag (0,1 Prozentpunkte) und 3,5 % des Bestands, die früher einen Käufer finden. Erwartet (1 % Umsatz, 0,3 Prozentpunkte, 10,5 % des Bestands): 6,4 Mio. € pro Jahr und einmalig 15,1 Mio. € Liquidität. Frei werdende Vertriebszeit von 10 bis 20 %, das sind 40 bis 80 Vollzeitstellen, weisen wir getrennt aus.
+
+### So lesen Sie den Rechner
+
+1. Fünf Zahlen zu Ihrem Unternehmen eingeben.
+2. Ihren Wert pro Jahr ablesen, vorsichtig gerechnet.
+3. Liquidität aus Bestand fällt einmal an. Sie wird nie addiert.
+4. Prüfen, was dafür stimmen muss, und die Vertriebsleitung fragen.
+5. Auf „Erwartet“ wechseln zeigt das Potenzial nach oben.
+6. Oder jede Annahme öffnen und selbst verstellen.
+7. Link schicken oder PDF drucken. Ohne E-Mail-Adresse.
 
 ### Was jeder am Tisch fragen wird.
 

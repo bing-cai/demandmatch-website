@@ -6,6 +6,21 @@
    year with its range, cash released from stock (once, never added), where the value comes from in both directions of
    the match, freed capacity (shown, counted at a quarter only on request) and the three years.
    The formulas are also written out in the page (roi_formulas). */
+// the explainer film above the calculator: the poster is a button; a press puts the film in its place (4:5 on phones).
+// No sound in the file, the captions are in the picture, so it starts muted and plays inline everywhere
+(() => {
+  const f = document.querySelector('.roi-film'), b = f?.querySelector('.roi-film-b'); if (!b) return;
+  b.addEventListener('click', () => {
+    const phone = matchMedia('(max-width: 720px)').matches && f.dataset.srcPhone;
+    const v = document.createElement('video');
+    Object.assign(v, { src: phone ? f.dataset.srcPhone : f.dataset.src, controls: true, muted: true, playsInline: true, autoplay: true, preload: 'auto' });
+    v.setAttribute('playsinline', ''); v.setAttribute('aria-label', b.textContent.trim()); v.setAttribute('aria-describedby', 'roi-film-steps');
+    // the phone film fails: the 16:9 one; that fails too: the poster comes back
+    v.addEventListener('error', () => { if (phone && !v.dataset.fallback) { v.dataset.fallback = '1'; v.src = f.dataset.src; v.play()?.catch(() => {}); } else { v.replaceWith(b); } });
+    b.replaceWith(v); v.focus({ preventScroll: true }); v.play()?.catch(() => {});
+  });
+})();
+
 (() => {
   const host = document.getElementById('roi-app'); if (!host || !window.UI) return;
   const t = k => window.UI.t(k), de = window.UI.lang === 'de';
@@ -56,7 +71,7 @@
   const CASE = n => Object.fromEntries(FX.map(i => [i.k, i.v[n]]));
 
   // opens on the conservative case: the lower number is the one that survives the questions
-  const S = { preset: 0, cap: false }; // preset 0 conservative, 1 expected, 2 your numbers
+  const S = { preset: 0, cap: false }; // preset 0 conservative, 1 expected; 2 = the visitor moved an effect slider, so neither case is marked
   IN.forEach(i => { S[i.k] = Array.isArray(i.v) ? i.v[0] : i.v; });
 
   // ------------------------------------------------------------------ the model
@@ -154,7 +169,7 @@
       input.style.setProperty('--p', `${((input.value - i.min) / (i.max - i.min)) * 100}%`);
       if (i.hint) el.querySelector('small').textContent = i.hint(S, m);
     });
-    qa('[data-preset]').forEach(b => { const on = +b.dataset.preset === S.preset; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+    qa('[data-preset]').forEach((b, n) => { const on = n === S.preset; b.setAttribute('aria-checked', String(on)); b.tabIndex = on || (S.preset === 2 && n === 0) ? 0 : -1; });
     q('.roi-sw input').checked = S.cap;
 
     // the verdict, one sentence; every number in it comes from the model and the formatters above
@@ -187,8 +202,7 @@
   }
   function preset(n) {
     S.preset = n;
-    if (n < 2) FX.forEach(i => { S[i.k] = i.v[n]; });
-    else open(true);
+    FX.forEach(i => { S[i.k] = i.v[n]; });
     setControls();
   }
 
@@ -198,10 +212,10 @@
     paint();
   }));
   qa('[data-preset]').forEach(b => b.addEventListener('click', () => preset(+b.dataset.preset)));
-  // the three cases are one radio group: arrow keys move and choose, Tab enters and leaves it once
+  // the two cases are one radio group: arrow keys move and choose, Tab enters and leaves it once
   q('.roi-presets').addEventListener('keydown', e => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return;
-    e.preventDefault(); const n = (S.preset + step + 3) % 3; preset(n); q(`[data-preset="${n}"]`).focus();
+    e.preventDefault(); const n = S.preset === 2 ? (step > 0 ? 0 : 1) : 1 - S.preset; preset(n); q(`[data-preset="${n}"]`).focus();
   });
   q('.roi-sw input').addEventListener('change', e => { S.cap = e.target.checked; paint(); });
   more.addEventListener('click', () => open(more.getAttribute('aria-expanded') !== 'true', true));
@@ -244,5 +258,5 @@
   const out = q('.roi-out');
   const fit = () => { const h = out.offsetHeight; out.style.setProperty('--roi-top', `${Math.min(76, innerHeight - h - 16)}px`); };
   addEventListener('resize', fit); new ResizeObserver(fit).observe(out); fit();
-  window.ROI = { model, S };
+  window.ROI = { model, S, paint: setControls };   // paint: redraw after S was set from outside (the explainer film's recorder)
 })();
