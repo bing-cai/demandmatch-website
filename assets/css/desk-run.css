@@ -82,3 +82,19 @@
 @media (min-width: 1100px) and (min-height: 620px) {
   .sales-page main > :is(section, .hero-gallery), .sales-page :is(.s-desk-snap, .sy-run-snap, .s-film-sec) { scroll-snap-stop: always; }
 }
+
+/* the requests get done, one after the other (Richard 2026-12-03: "like the film at the end, ratatata, everything gets done;
+   you see: when something is done it is ticked off by itself"). Each status starts "Open" and flips to what DemandMatch did,
+   with a tick, row after row while the count runs. systems.js writes both labels on the sales page only. */
+#systems .sy-flip { display: inline-grid; vertical-align: middle; }
+#systems .sy-flip > .sy-st { grid-area: 1 / 1; justify-self: start; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+#systems .sy-flip > .sy-st i { font-size: 1.15em; }
+#systems .sy-flip > .old { background: #eef0f3; color: #555; }
+#systems .sy-flip > .sy-st { align-self: center; }
+/* "Check with you" (the site's own .ask is a card class, so the pill is called need here) */
+#systems .sy-flip > .need { background: #fdf0d9; color: #9a6200; }
+#systems:not(.is-on) .sy-flip > .new { opacity: 0; transform: scale(.6); }
+#systems:not(.is-on) .sy-flip > * { transition: none; }
+#systems.is-on .sy-flip > .old { opacity: 0; transition: opacity 120ms linear calc(3000ms + var(--i) * 260ms); }
+#systems.is-on .sy-flip > .new { transition: opacity 140ms ease calc(3000ms + var(--i) * 260ms), transform 460ms cubic-bezier(.34, 1.56, .64, 1) calc(3000ms + var(--i) * 260ms); }
+@media (prefers-reduced-motion: reduce) { #systems .sy-flip > * { transition: none !important; } }

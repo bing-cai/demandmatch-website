@@ -811,12 +811,21 @@
       const state = steps[i][3]?.();
       if (state) Object.assign(st, { menu: null, drawer: null, chat: null, push: null, compose: null, bulk: null, linesFor: null, cust: null, case: null, offer: null, modal: null, q: '', oTab: 'details' }, state);
       st.tour = i; render(!!state);
+      // a step may also do something by itself once its screen is there (the margin glides, the AI answers)
+      const k = ++tourTok, act = steps[i][4];
+      if (act) setTimeout(() => { if (k === tourTok && st.tour === i) act(root, () => k === tourTok && st.tour === i); }, reduced ? 0 : 700);
     }
+    let tourTok = 0;
     function tour() {
       const steps = tourSteps();
       if (st.tour < 0 || !steps || !steps[st.tour] || (!st.tourDeep && (st.offer || st.linesFor || st.cust || st.case))) return '';
       const [anchor, title, text] = steps[st.tour], n = steps.length;
-      return `<div class="bfa-tour" data-anchor="${esc(anchor)}"><div class="spot"></div><div class="pop"><button class="bfa-ic x" data-act="tourend" aria-label="${esc(L('End tour', 'Tour beenden'))}">${ph('x')}</button>${n > 6 ? `<small class="tk">${st.tour + 1} / ${n}</small>` : ''}<b>${title}</b><p>${text}</p>
+      const deep = st.tourDeep, xl = deep ? L('Try it yourself', 'Selbst ausprobieren') : L('End tour', 'Tour beenden');
+      if (deep) return `<div class="bfa-tour deep" data-anchor="${esc(anchor)}"><div class="spot"></div><div class="pop" role="dialog" aria-label="${esc(title)}"><button class="bfa-ic x" data-act="tourend" aria-label="${esc(xl)}" title="${esc(xl)}">${ph('x')}</button>
+        <small class="tk"><b>${st.tour + 1}</b> / ${n}</small><b class="tt">${title}</b><p>${text}</p>
+        <span class="segs" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i < st.tour ? 'done' : i === st.tour ? 'on' : ''}"></i>`).join('')}</span>
+        <div class="tf"><span class="kh" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></span>${st.tour ? `<button class="bfa-btn sm" data-act="tourprev">${L('Back', 'Zurück')}</button>` : ''}<button class="bfa-btn sm primary" data-act="tournext">${st.tour === n - 1 ? L('Try it yourself', 'Selbst ausprobieren') : L('Next', 'Weiter')}${st.tour === n - 1 ? '' : ph('caret-right')}</button></div></div></div>`;
+      return `<div class="bfa-tour" data-anchor="${esc(anchor)}"><div class="spot"></div><div class="pop"><button class="bfa-ic x" data-act="tourend" aria-label="${esc(xl)}">${ph('x')}</button>${n > 6 ? `<small class="tk">${st.tour + 1} / ${n}</small>` : ''}<b>${title}</b><p>${text}</p>
         <div class="tf">${n > 6 ? `<span class="bar"><i style="width:${(st.tour + 1) / n * 100}%"></i></span>` : `<span class="dots">${Array.from({ length: n }, (_, i) => `<i class="${i === st.tour ? 'on' : ''}"></i>`).join('')}</span>`}${st.tour ? `<button class="bfa-btn sm" data-act="tourprev">${L('Prev', 'Zurück')}</button>` : ''}<button class="bfa-btn sm primary" data-act="tournext">${st.tour === n - 1 ? L('Done', 'Fertig') : L('Next', 'Weiter')}${st.tour === n - 1 ? '' : ph('caret-right')}</button></div></div></div>`;
     }
     // bring the target into view inside the app's own scroll boxes (never the page itself)
@@ -837,11 +846,13 @@
       const r = { left: r1.left, right: r1.right, width: r1.width, top: Math.max(r1.top, r0.top + 8), bottom: Math.min(r1.bottom, r0.bottom - 8) }; r.height = r.bottom - r.top;
       const spot = t.querySelector('.spot'), pop = t.querySelector('.pop');
       Object.assign(spot.style, { left: `${r.left - r0.left - pad}px`, top: `${r.top - r0.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px` });
-      const pw = 300, ph0 = pop.offsetHeight, below = r.bottom - r0.top + 14, above = r.top - r0.top - ph0 - 14;
+      const pw = pop.offsetWidth || 300, ph0 = pop.offsetHeight, below = r.bottom - r0.top + 14, above = r.top - r0.top - ph0 - 14;
       let left = Math.min(Math.max(12, r.left - r0.left + r.width / 2 - pw / 2), r0.width - pw - 12);
       if (r.right - r0.left > r0.width - 120) left = Math.max(12, r.right - r0.left - pw);
       // below if it fits, else above (the role switcher sits at the bottom), else inside the target's top right corner
       let top = below + ph0 <= r0.height - 12 ? below : above >= 12 ? above : null;
+      // a tall target with room beside it (the PDF): the card sits next to it, not over it
+      if (top == null && r0.right - r.right >= pw + 28) { left = r.right - r0.left + 16; top = Math.max(12, Math.min(r0.height - ph0 - 12, r.top - r0.top + r.height / 2 - ph0 / 2)); }
       if (top == null) { top = r.top - r0.top + 16; left = Math.max(12, Math.min(r0.width - pw - 12, r.right - r0.left - pw - 16)); }
       Object.assign(pop.style, { left: `${left}px`, top: `${top}px` });
     }
@@ -986,6 +997,11 @@
       if (e.key === 'Escape') { st.drawer = null; st.modal = null; st.menu = null; st.tour = -1; st.chat = null; st.compose = null; st.bulk = null; render(); }
     });
     addEventListener('resize', () => { if (st.tour >= 0) placeTour(); });
+    // the long tour: the arrow keys step through it (not while typing or on the margin slider)
+    addEventListener('keydown', e => {
+      if (st.tour < 0 || !st.tourDeep || e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); tourGo(st.tour + 1); } else if (e.key === 'ArrowLeft' && st.tour) { e.preventDefault(); tourGo(st.tour - 1); }
+    });
 
     subs.add((kind, msg) => { if (kind === 'toast') { if (!opts.mini) toast(msg); } else render(); });
     window.UI?.onLang(() => emit()); // texts inside the derived data (checks) follow the language too
