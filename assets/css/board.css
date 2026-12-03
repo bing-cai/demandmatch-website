@@ -12,23 +12,27 @@
 .bd-ex { margin: 22px 0 0; max-width: 52ch; }
 .bd-ex p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 
-/* the notes on the picture: a numbered dot on the engine, the lists and the day's total. Hover or focus shows the note,
+/* the notes on the picture: a numbered dot beside the engine, the lists and the day's total, all three in one column in
+   the stage's left gutter (--pl), centred on their row, never on a card. Hover or focus shows the note beside the dot,
    a tap pins it. The touch target reaches 44px around the 26px dot */
-.bd-note { position: absolute; left: -14px; top: -14px; z-index: 2; }
+.bd-note { position: absolute; left: calc(var(--pl) / -2 - 15px); top: 50%; z-index: 2; margin-top: -13px; }
+/* the engine is centred at half the stage's width, so its gutter sits half its own width further out */
+.bd-eng .bd-note { left: calc((1 - 1 / var(--ew)) * 50% - var(--pl) / 2 - 17px); }
 .bd-note button { position: relative; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink);
   font: 500 12px/1 var(--mono); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .bd-note button::after { content: ""; position: absolute; inset: -11px; }
 .bd-note button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .bd-note button[aria-expanded="true"], .bd-note:hover button { background: var(--ink); color: #fff; }
-.bd-eng .bd-note button { box-shadow: 0 0 0 2px #fff; }
-.bd-tip { position: absolute; left: 0; top: calc(100% + 8px); display: none; width: min(260px, 62vw); padding: 11px 13px 12px; background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--bordeaux);
+.bd-tip { position: absolute; left: calc(100% + 10px); top: -6px; display: none; width: min(260px, 62vw); padding: 11px 13px 12px; background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--bordeaux);
   font: 400 13.5px/1.45 var(--font); letter-spacing: 0; text-transform: none; text-align: left; }
 .bd-tip b { display: block; margin-bottom: 2px; font-weight: 600; }
+.bd-done .bd-tip { top: auto; bottom: -6px; }
 .bd-note:hover .bd-tip, .bd-note:focus-within .bd-tip, .bd-note button[aria-expanded="true"] + .bd-tip { display: block; }
 :is(.bd-s, .bd-people li):has(.bd-note:hover, .bd-note:focus-within, .bd-note [aria-expanded="true"]) { z-index: 5; }
 
 /* the stage and its labels */
-.bd-flow { --gap: 34px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--gap) 0; min-width: 0; padding: clamp(16px, 2vw, 28px); padding-right: clamp(46px, 4.4vw, 62px);
+.bd-flow { --gap: 34px; --pl: clamp(40px, 3.4vw, 52px); --cg: 10px; --ew: .5; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--gap) 0; min-width: 0;
+  padding: clamp(16px, 2vw, 28px) clamp(46px, 4.4vw, 62px) clamp(16px, 2vw, 28px) var(--pl);
   background: var(--surface); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); }
 .bd-s, .bd-people li { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); }
 .bd-s { justify-self: stretch; padding: 16px 18px; }
@@ -49,31 +53,32 @@
 .bd-progl { display: flex; justify-content: space-between; gap: 12px; margin: 7px 0 0; font: 400 12px/1.2 var(--mono); color: var(--ink-2); }
 
 /* 2 the engine, hanging from the target by one ink line */
-.bd-eng { justify-self: center; width: min(100%, 320px); background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--bordeaux); }
+.bd-eng { justify-self: center; width: calc(var(--ew) * 100%); background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--bordeaux); }
 .bd-eng::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 2px); width: 2px; height: var(--gap); margin-left: -1px; background: var(--ink); }
 .bd-eng .bd-k { color: #fff; }
 .bd-eng-t { margin: 9px 0 0; font: 600 22px/1.15 var(--font); letter-spacing: -.015em; }
 .bd-eng-s { margin: 5px 0 0; font-size: 13.5px; color: #d2d0c9; }
 
 /* 3 the people: a rail under the engine with one coloured drop to each list */
-.bd-people { position: relative; justify-self: stretch; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.bd-people { position: relative; justify-self: stretch; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cg); margin: 0; padding: 0; list-style: none; }
 .bd-people::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + var(--gap) / 2); width: 2px; height: calc(var(--gap) / 2); margin-left: -1px; background: var(--ink); }
-.bd-people::after { content: ""; position: absolute; left: 12.5%; right: 12.5%; bottom: calc(100% + var(--gap) / 2 - 2px); height: 2px; background: var(--ink); }
+.bd-people::after { content: ""; position: absolute; left: calc(12.5% - var(--cg) * .375 - 1.5px); right: calc(12.5% - var(--cg) * .375 - 1.5px); bottom: calc(100% + var(--gap) / 2 - 2px); height: 2px; background: var(--ink); }
 .bd-people li { display: flex; flex-direction: column; padding: 11px 12px 12px; min-width: 0; }
 .bd-people li::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 2px); width: 3px; height: calc(var(--gap) / 2 - 2px); margin-left: -1.5px; background: var(--c, var(--navy)); }
 .bd-people li:nth-child(2) { --c: var(--bordeaux); } .bd-people li:nth-child(3) { --c: var(--racing); }
 /* the dashed drop from each list to the day's total */
 .bd-people li::after { content: ""; position: absolute; left: 50%; top: calc(100% + 6px); width: 0; height: calc(var(--gap) - 8px); border-left: 2px dashed var(--ink-3); }
-.bd-people .bd-k { font-size: 11px; color: var(--ink-3); letter-spacing: .04em; }
+.bd-people .bd-k { display: block; font-size: 11px; line-height: 1.35; color: var(--ink-3); letter-spacing: .03em; }
+.bd-people .bd-k span { display: block; white-space: nowrap; }
 .bd-people li > b { margin-top: 7px; font-size: 16px; font-weight: 600; }
-.bd-people li > span:not(.bd-note) { margin-top: 3px; font-size: 13.5px; line-height: 1.38; color: var(--ink-2); hyphens: auto; overflow-wrap: break-word; }
+.bd-people li > span:not(.bd-note) { margin-top: 3px; font-size: 13.5px; line-height: 1.38; color: var(--ink-2); hyphens: manual; overflow-wrap: normal; text-wrap: pretty; }
 .bd-people em { margin-top: auto; padding-top: 9px; font: 500 12px/1 var(--mono); font-style: normal; color: var(--racing); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* 4 done today */
-.bd-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.bd-done { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 24px; }
 .bd-done .bd-k i { background: var(--racing); }
 .bd-done-s { margin: 7px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
-.bd-total { margin: 0; font: 600 clamp(19px, 1.7vw, 24px)/1.15 var(--font); letter-spacing: -.015em; font-variant-numeric: lining-nums tabular-nums; }
+.bd-total { margin: 0; text-align: right; font: 600 clamp(19px, 1.7vw, 24px)/1.15 var(--font); letter-spacing: -.015em; font-variant-numeric: lining-nums tabular-nums; }
 
 /* the return line: from "done today" up the right edge into the progress bar, with its label set along it */
 .bd-ret { position: absolute; top: 190px; bottom: 56px; right: clamp(14px, 1.4vw, 20px); width: clamp(26px, 2.6vw, 36px); border: 3px solid var(--racing); border-left: 0; pointer-events: none; }

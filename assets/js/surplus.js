@@ -7,6 +7,9 @@
   const svg = board.querySelector('.sp-flow'), list = board.querySelector('.sp-list'), lot = board.querySelector('.sp-lot');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = matchMedia('(min-width: 1001px)');
+  // computers (the first screen holds the promise and the picture, hf-hero.css): the lines run through DemandMatch, a freight
+  // label between the stock and the customers. hero-run.js turns that into a scroll story; without it, it simply stands there
+  const CMP = matchMedia('(min-width: 1100px) and (min-height: 620px)');
   const t = k => window.UI.t(k);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -97,8 +100,9 @@
     pickArt();
     lot.style.transform = '';
     if (sail) placeMark();
-    if (!wide.matches) { if (sail) drawNarrow(); else { svg.innerHTML = ''; if (!sail) placeNarrow(); } return; }
+    if (!wide.matches) { board.classList.remove('routed'); if (sail) drawNarrow(); else { svg.innerHTML = ''; if (!sail) placeNarrow(); } return; }
     lot.style.marginTop = lot.style.marginLeft = '';
+    board.classList.remove('routed');
     list.querySelectorAll('.sp-row').forEach(li => li.style.removeProperty('--at'));
     svg.setAttribute('viewBox', `0 0 ${board.clientWidth} ${board.clientHeight}`);
     const f = n => n.toFixed(1);
@@ -111,6 +115,7 @@
     } else if (sail) {
       [x0, y0] = fromArt(ART.out);
       html += `<circle class="src-ring" cx="${f(x0)}" cy="${f(y0)}" r="6"/>`;
+      if (node && CMP.matches) { svg.innerHTML = html; routed(x0, y0); return; }
     } else {
       [x0, y0] = fromArt(ART.out);
       // the lot tag hangs below the container, its string tied to the container's lower corner
@@ -138,10 +143,58 @@
     board.classList.add('anchored');
   }
 
+  // computers: one trunk from the container into DemandMatch, then a line from DemandMatch to each customer. The small
+  // containers ride the whole way, through the label, to the customers who fit
+  function routed(x0, y0) {
+    const f = n => n.toFixed(1), b = board.getBoundingClientRect(), [lx, ly] = pos(list), cta = document.querySelector('.sail > .hero .cta-row');
+    board.classList.add('routed'); // shows the label, so it can be measured
+    const nw = node.offsetWidth, nh = node.offsetHeight;
+    const pins = [...list.querySelectorAll('.sp-row')].map(li => { const pin = li.querySelector('.sp-pin'), [px, py] = pos(pin); return [px - 4, py + pin.offsetHeight / 2]; });
+    const ymid = pins.length ? (pins[0][1] + pins[pins.length - 1][1]) / 2 : ly + list.offsetHeight / 2;
+    // a little past half way across, well up towards the customers; never on the buttons, never on the ship
+    const lab = lot.querySelector('.sp-label')?.getBoundingClientRect();
+    const nx = Math.round(Math.max(x0 + (lx - x0) * .54, lab ? lab.right - b.left + 44 + nw / 2 : 0));
+    // clear of the buttons; once it stands right of them, only clear of the lead above them
+    const btn = cta ? Math.max(...[...cta.children].map(c => c.getBoundingClientRect().right)) - b.left : 0, lead = cta?.previousElementSibling;
+    const floor = !cta ? 0 : nx - nw / 2 > btn + 40 && lead ? lead.getBoundingClientRect().bottom - b.top + 36 + nh / 2 : cta.getBoundingClientRect().bottom - b.top + 40 + nh / 2;
+    const ny = Math.round(Math.max(floor, Math.min(y0 - 90, ymid + (y0 - ymid) * .32)));
+    node.style.left = `${Math.round(nx - nw / 2)}px`; node.style.top = `${Math.round(ny - nh / 2)}px`;
+    const nL = nx - nw / 2 - 2, nR = nx + nw / 2 + 2, n = pins.length;
+    let html = svg.innerHTML;
+    // the trunk keeps low along the ship until it is past the "Your stock" label, then rises into DemandMatch
+    const span = nL - x0, c1 = Math.min(nL - 20, Math.max(x0 + span * .55, lab ? lab.right - b.left + 50 : 0));
+    const trunk = `M${f(x0)} ${f(y0)} C${f(c1)} ${f(y0)} ${f(nL - span * .3)} ${f(ny)} ${f(nL)} ${f(ny)}`;
+    html += `<path class="ln trunk" d="${trunk}" pathLength="1"/>`;
+    html += `<rect class="port" x="${f(nL - 4)}" y="${f(ny - 3)}" width="6" height="6"/><rect class="port" x="${f(nR - 2)}" y="${f(ny - 3)}" width="6" height="6"/>`;
+    [...list.querySelectorAll('.sp-row')].forEach((li, i) => {
+      const [x1, y1] = pins[i], sy = ny + (i - (n - 1) / 2) * 3, mx = nR + (x1 - nR) * .5;
+      const fan = `C${f(mx)} ${f(sy)} ${f(mx)} ${f(y1)} ${f(x1)} ${f(y1)}`, d = `M${f(nR + 4)} ${f(sy)} ${fan}`;
+      const k = li.classList.contains('no') ? 'no' : li.classList.contains('maybe') ? 'maybe' : 'fit', c = getComputedStyle(li).getPropertyValue('--c');
+      html += `<path class="ln fan ${k}" d="${d}" pathLength="1" data-i="${i}" style="--i:${i}; stroke: ${c}"/>`;
+      if (k !== 'no' && !reduced) {
+        const all = `${trunk} L${f(nR + 4)} ${f(sy)} ${fan}`, m = k === 'fit' ? 3 : 2;
+        for (let j = 0; j < m; j++) html += `<rect class="pel box" x="-6" y="-3.5" width="12" height="7" rx="1.2" style="offset-path: path('${all}'); fill: ${c}; --j:${j}; --n:${m}; --i:${i}"/>`;
+      }
+    });
+    svg.innerHTML = html;
+    board.classList.add('anchored', 'routed');
+    board.dispatchEvent(new Event('sp:drawn'));
+  }
+
+  // the DemandMatch label: the header's own logo (its two arcs, demand and supply, close when the stock is read) and the name
+  let node = null;
+  if (sail) {
+    node = document.createElement('div'); node.className = 'sp-node'; node.setAttribute('aria-hidden', 'true');
+    const mk = document.querySelector('.brand-mark svg');
+    node.innerHTML = `<span class="sp-node-mark">${mk ? mk.outerHTML : ''}</span><b>DemandMatch</b>`;
+    board.append(node);
+  }
+  board.spDraw = () => draw();
+
   rows();
   window.UI.onLang(rows);
   let tm, lastW = innerWidth; addEventListener('resize', () => { if (!wide.matches && innerWidth === lastW) return; lastW = innerWidth; clearTimeout(tm); tm = setTimeout(draw, 120); });
-  wide.addEventListener('change', draw);
+  wide.addEventListener('change', draw); CMP.addEventListener('change', draw);
   document.fonts?.ready.then(draw);
   // also when the picture swaps painting (crossing the phone/desktop width loads the other one)
   img.addEventListener('load', draw);
@@ -163,6 +216,7 @@
   function play() {
     if (board.classList.contains('play')) return;
     board.classList.add('play');
+    if (board.classList.contains('hr')) return; // computers: the scroll is the clock (hero-run.js)
     if (!wide.matches) timers.push(setTimeout(() => board.classList.add('flow'), reduced ? 0 : LAND + 200));
     const el = list.querySelector('[data-count]'); if (!el) return;
     [...list.querySelectorAll('.sp-row:not(.no)')].forEach((li, n) => {

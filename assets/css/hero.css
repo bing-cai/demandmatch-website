@@ -50,7 +50,7 @@ html .sail .sp-lot::after { content: ''; position: absolute; inset: -22px; --m: 
 /* the label: a square freight label on a short stem, not a pill. What it is, large; its state in Bordeaux capitals */
 .sail .sp-label { position: absolute; left: -7px; bottom: calc(100% + 22px); display: grid; gap: 6px; margin: 0; padding: 11px 16px 12px 14px;
   border: 2px solid var(--ink); border-radius: 2px; background: #fff; box-shadow: 4px 4px 0 var(--ink); white-space: nowrap;
-  opacity: 0; transform: translateY(-10px); transition: opacity 350ms ease 650ms, transform 650ms cubic-bezier(.34, 1.4, .64, 1) 650ms; }
+  opacity: 0; transform: translateY(-10px); transition: opacity 350ms ease 650ms, transform 650ms cubic-bezier(.22, 1, .36, 1) 650ms; }
 .sail .sp-label::before { content: ''; position: absolute; left: 22px; top: calc(100% + 2px); width: 2px; height: 20px; background: var(--ink); }
 .sail .sp-label b { font: 600 21px/1 var(--font); letter-spacing: -.025em; color: var(--ink); }
 .sail .sp-label span { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bordeaux); }
@@ -73,7 +73,7 @@ html .sail .sp-lot::after { content: ''; position: absolute; inset: -22px; --m: 
 .sail .sp-list { padding: 8px; }
 .sail .sp-found { display: flex; align-items: center; gap: 14px; padding: 12px 12px 16px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
 .sail .sp-found b { display: inline-block; font: 500 46px/.8 var(--font); letter-spacing: -.05em; color: var(--ink); font-variant-numeric: tabular-nums; min-width: .62em; }
-.sail .sp-found b.tick { animation: tick 520ms cubic-bezier(.34, 1.56, .64, 1); }
+.sail .sp-found b.tick { animation: tick 520ms cubic-bezier(.22, 1, .36, 1); }
 @keyframes tick { from { transform: translateY(6px) scale(.85); opacity: .4; } to { transform: none; opacity: 1; } }
 .sail .sp-found span { max-width: 22ch; font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
 
@@ -89,7 +89,7 @@ html .sail .sp-board.play .sp-row:not(.no) .sp-pin { background: var(--c); color
 .sail .sp-who b { font-size: 14.5px; }
 .sail .sp-who p { margin-top: 3px; }
 html .sail .sp-row:not(.no) em { background: color-mix(in srgb, var(--c) 10%, #fff); color: var(--c); }
-.sail .sp-out em { opacity: 0; transform: scale(.7); transition: opacity 360ms ease, transform 520ms cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(1250ms + var(--i) * 170ms); }
+.sail .sp-out em { opacity: 0; transform: scale(.7); transition: opacity 360ms ease, transform 520ms cubic-bezier(.22, 1, .36, 1); transition-delay: calc(1250ms + var(--i) * 170ms); }
 .sail .sp-board.play .sp-out em { opacity: 1; transform: none; }
 .sail .sp-row { transition-delay: calc(1100ms + var(--i) * 170ms); }
 /* the two left out: smaller and quieter, dimmed with ink 3 and size rather than opacity, so they still read at 4.5:1 */
@@ -250,7 +250,7 @@ html .sail .sp-board { row-gap: 34px; }
   html .sail .sp-board:not(.run) .sp-flow .pel { animation-play-state: paused; }
 
   /* each label lands as its line arrives */
-  html .sail .sp-list .sp-row:not(.no) { transition: opacity 320ms ease, transform 560ms cubic-bezier(.34, 1.4, .64, 1), box-shadow 220ms ease;
+  html .sail .sp-list .sp-row:not(.no) { transition: opacity 320ms ease, transform 560ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease;
     transition-delay: calc(1380ms + var(--k, 0) * 260ms), calc(1380ms + var(--k, 0) * 260ms), 0ms; }
   html .sail .sp-board.anchored:not(.play) .sp-list .sp-row:not(.no) { opacity: 0; transform: translateY(16px) scale(.96); transition-delay: 0ms; transition-duration: 0ms; }
   html .sail .sp-pin { transition-delay: calc(1500ms + var(--k, 0) * 260ms); }

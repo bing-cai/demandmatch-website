@@ -339,19 +339,24 @@
 <link rel="stylesheet" href="../assets/css/systems.css?v=990f7a7c">
 <link rel="stylesheet" href="../assets/css/roi.css?v=863ba3da">
 <link rel="stylesheet" href="../assets/css/flow.css?v=cc6d1bc1">
-<link rel="stylesheet" href="../assets/css/gap.css?v=c147359b">
-<link rel="stylesheet" href="../assets/css/board.css?v=def0fd23">
+<link rel="stylesheet" href="../assets/css/gap.css?v=36660523">
+<link rel="stylesheet" href="../assets/css/board.css?v=8618ead9">
 <link rel="stylesheet" href="../assets/icons/style.css?v=2a36dc2a">
-<link rel="stylesheet" href="../assets/app/app.css?v=220b75d8">
-<link rel="stylesheet" href="../assets/app/ae.css?v=fb449f9a">
-<link rel="stylesheet" href="../assets/app/gantt.css?v=93a75ad0">
 <link rel="stylesheet" href="../assets/css/site.css?v=8fb1ecf4">
 <link rel="stylesheet" href="../assets/css/monet.css?v=aa841784">
 <link rel="stylesheet" href="../assets/css/type.css?v=6b0c6624">
 <link rel="stylesheet" href="../assets/css/mobile.css?v=16dee573">
 <link rel="stylesheet" href="../assets/css/rail.css?v=15b54042">
-<link rel="stylesheet" href="../assets/css/hero.css?v=d38cc24b">
+<link rel="stylesheet" href="../assets/css/hero.css?v=dd9174ba">
 <link rel="stylesheet" href="../assets/css/freight.css?v=5d3fda1b">
+<link rel="stylesheet" href="../assets/css/home-feed.css?v=32364b9d">
+<link rel="stylesheet" href="../assets/css/hf-hero.css?v=1f894869">
+<link rel="stylesheet" href="../assets/css/hf-story.css?v=bca899e0">
+<link rel="stylesheet" href="../assets/css/hf-gap.css?v=906148f6">
+<link rel="stylesheet" href="../assets/css/hf-value.css?v=b64a1d4b">
+<link rel="stylesheet" href="../assets/css/hf-end.css?v=95990716">
+<link rel="stylesheet" href="../assets/css/hf-run.css?v=8c5b2826"><!-- the phone feed and the screen-by-screen page (2026-12-03), loaded last -->
+<link rel="stylesheet" href="../assets/css/hf-phone.css?v=de68995e"><!-- phones only: the picture peeking into the first screen, the why lines set word by word -->
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -390,7 +395,7 @@
       <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
       <div class="menu-act">
         <a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20fit%20check" class="btn btn-ink" data-mail><span data-t="cta">Book a fit check</span></a>
-        <button class="btn btn-soft" type="button" data-open-app><span data-t="cta_try">Try the product</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-cursor-click"></i></span></button>
+        <a class="btn btn-soft" href="../en/sales/#product"><span data-t="cta_try">Try the product</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span></a>
       </div>
     </div>
   </div>
@@ -423,7 +428,7 @@
           <ol class="sp-list glass" data-ta="sp_list_label" aria-label="Customers who fit this stock"><li class="sp-row fit" style="--i:0"><span class="sp-pin" aria-hidden="true"></span><div class="sp-who"><b>Customer 1</b><p>Buys this product regularly. The next order is due soon.</p><small></small></div><div class="sp-out"><em>Fits</em></div></li><li class="sp-row fit" style="--i:1"><span class="sp-pin" aria-hidden="true"></span><div class="sp-who"><b>Customer 2</b><p>Ordered the same product before.</p><small></small></div><div class="sp-out"><em>Fits</em></div></li><li class="sp-row maybe" style="--i:2"><span class="sp-pin" aria-hidden="true"></span><div class="sp-who"><b>Customer 3</b><p>Asked about it on the phone.</p><small></small></div><div class="sp-out"><em>Maybe</em></div></li><li class="sp-row no" style="--i:3"><span class="sp-pin" aria-hidden="true"></span><div class="sp-who"><b>Customer 4</b><p>Needs a different specification.</p><small></small></div><div class="sp-out"><em>Left out</em></div></li><li class="sp-row no" style="--i:4"><span class="sp-pin" aria-hidden="true"></span><div class="sp-who"><b>Customer 5</b><p>This product does not fit.</p><small></small></div><div class="sp-out"><em>Left out</em></div></li></ol>
           <div class="sp-foot glass">
             <p><b data-t="sp_sum_a">Your stock to 3 customers, 2 left out on purpose.</b> <span data-t="sp_sum_b">Three personal emails wait for approval.</span></p>
-            <a class="btn btn-soft btn-sm" href="#systems" data-open-push><span data-t="sp_open">See it in the product</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span></a>
+            <a class="btn btn-soft btn-sm" href="../en/sales/#product"><span data-t="sp_open">See it in the product</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span></a>
           </div>
         </div>
       </div>
@@ -436,8 +441,8 @@
   <section class="intro wrap in-compact" id="intro">
     <div class="in-frame rv" data-src="../assets/video/intro.{lang}.v7.mp4" data-src-phone="../assets/video/intro.{lang}.4x5.v7.mp4" data-vtt="../assets/video/intro.{lang}.vtt">
       <picture>
-        <source media="(max-width: 720px)" srcset="../assets/video/poster-de-4x5-v7.webp" data-lang-src="../assets/video/poster-{lang}-4x5-v7.webp" width="864" height="1080">
-        <img class="in-poster" src="../assets/video/poster-de-v7.webp" data-lang-src="../assets/video/poster-{lang}-v7.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        <source media="(max-width: 720px)" srcset="../assets/video/poster-de-4x5-v8.webp" data-lang-src="../assets/video/poster-{lang}-4x5-v8.webp" width="864" height="1080">
+        <img class="in-poster" src="../assets/video/poster-de-v8.webp" data-lang-src="../assets/video/poster-{lang}-v8.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
       </picture>
       <span class="in-len">1:19</span>
       <button class="in-play" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></i><span data-t="in_play">Play the video</span></button>
@@ -465,7 +470,7 @@
       <div class="gp-c gp-b" style="--r:0"><b>18 t HDPE</b><span>Hamburg, bay 14</span><em class="w">210 days in stock</em><em class="d">matched to Weser</em></div>
       <div class="gp-c gp-b" style="--r:1"><b>24 t PP 7032E3</b><span>Rotterdam</span><em class="w">48 days in stock</em><em class="d">matched to Hanse</em></div>
       <div class="gp-c gp-b" style="--r:2"><b>6 t PA66 GF30</b><span>Hamburg, bay 3</span><em class="w">95 days in stock</em><em class="d">matched to Medplast</em></div>
-      <div class="gp-mid"><p class="gp-lost"><span>Sales lost</span></p><svg class="gp-lines" viewBox="0 0 100 300" preserveAspectRatio="none" fill="none"><path d="M0 50 C50 50 50 150 100 150"/><path d="M0 150 C50 150 50 250 100 250"/><path d="M0 250 C50 250 50 50 100 50"/></svg></div>
+      <div class="gp-mid"><p class="gp-lost"><span>Sales lost</span></p><p class="gp-hub"><span class="gp-mk"><svg viewBox="0 0 64 64" fill="currentColor"><path class="arc-d" d="M8.0835 30A24 24 0 0 1 55.9165 30H47.8745A16 16 0 0 0 16.1255 30Z"/><path class="arc-s" d="M55.9165 34A24 24 0 0 1 8.0835 34H16.1255A16 16 0 0 0 47.8745 34Z"/></svg></span><b>DemandMatch</b></p><svg class="gp-lines" viewBox="0 0 100 300" preserveAspectRatio="none" fill="none"><path d="M0 50 C50 50 50 150 100 150"/><path d="M0 150 C50 150 50 250 100 250"/><path d="M0 250 C50 250 50 50 100 50"/></svg></div>
       <p class="gp-s">Sample data</p>
     </div>
   </section>
@@ -502,6 +507,7 @@
          the real calculator. A new take gets a new file name (v2 ...), as with the intro film. Its steps follow as text -->
     <div class="roi-film rv" data-src="../assets/video/calc.en.v4.mp4" data-src-phone="../assets/video/calc.en.4x5.v4.mp4">
       <button class="roi-film-b" type="button" aria-describedby="roi-film-steps">
+        <picture><source media="(max-width: 720px)" srcset="../assets/video/calc-en-4x5-v4.webp"><img src="../assets/video/calc-en-v4.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
         <span class="roi-film-p"><i class="ph-light ph-play" aria-hidden="true"></i><span data-t="roi_film">How to read the calculator</span><small data-t="roi_film_len">0:53</small></span>
       </button>
       <ol class="roi-film-steps" id="roi-film-steps"><li>Enter three figures about your company.</li><li>Read your value per year, counted conservatively.</li><li>Cash from stock comes once. It is never added in.</li><li>Open “What has to be true” and ask your head of sales.</li><li>Switch to Expected to see the upside.</li><li>Open “Where the value comes from”.</li><li>Or adjust every assumption yourself.</li><li>Send the link or print the PDF.</li><li>In the value assessment we measure these numbers on your own data.</li></ol>
@@ -515,7 +521,7 @@
   </section>
 
   <!-- HOW IT WORKS: the systems graphic (systems.js); under it "Click to try it" opens the real app in a window over the page (stage.js) -->
-  <section class="sec-systems band" id="systems"><div class="wrap"><h2 class="h2">Three systems.<br><span class="mute">One list.</span></h2><p><a href="sales/">For sales teams: your day with DemandMatch</a></p></div></section>
+  <section class="sec-systems band" id="systems" data-demo="../en/sales/#product" data-run><div class="wrap"><h2 class="h2">Three systems.<br><span class="mute">One list.</span></h2><p><a href="sales/">For sales teams: your day with DemandMatch</a></p></div></section>
   <!-- PILOT: every step from the fit check to expansion, each ending with the customer's decision. Only the value
        assessment names a price (rendered by the build from T.st_rows) -->
   <section class="pilot wrap" id="pilot">
@@ -538,6 +544,18 @@
         </ol></div>
       <p class="pl-note">Prices net, excl. VAT. In the US the value assessment costs $22,000, excl. sales tax. There is no price list for the license: we set it on the value we measure together on your data, so it is always a small part of that value.</p>
     </div>
+    <script>/* phones (hf-end.css): the six steps are one sideways swipe with one row of dots under it, each step's "what happens" open */
+    (() => { const p = document.querySelector('#pilot .pl-path'); if (!p) return; const c = [...p.querySelectorAll('.pl-st > li')]; if (c.length < 2) return;
+      p.querySelectorAll('.pl-st[data-rail]').forEach(o => o.removeAttribute('data-rail'));
+      const d = document.createElement('div'); d.className = 'rail-dots pl-dots'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = c.map(() => '<button type="button" tabindex="-1"><i></i></button>').join(''); p.after(d); const b = [...d.children];
+      const mq = matchMedia('(max-width: 760px)'), pad = () => parseFloat(getComputedStyle(p).scrollPaddingLeft) || 0, x0 = () => p.getBoundingClientRect().left + pad();
+      const mark = () => { let k = 0, m = 1e9; c.forEach((li, i) => { const v = Math.abs(li.getBoundingClientRect().left - x0()); if (v < m) { m = v; k = i; } });
+        if (p.scrollLeft + p.clientWidth >= p.scrollWidth - 4) k = c.length - 1; b.forEach((e, i) => e.classList.toggle('on', i === k)); };
+      b.forEach((e, i) => e.addEventListener('click', () => p.scrollBy({ left: c[i].getBoundingClientRect().left - x0(), behavior: 'smooth' })));
+      p.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+      const set = () => { if (mq.matches) { p.tabIndex = 0; p.querySelectorAll('.pl-d').forEach(x => { x.open = true; }); } else p.removeAttribute('tabindex'); mark(); };
+      mq.addEventListener?.('change', set); set(); })();</script>
   </section>
 
   <!-- WHO: the two founders, in their own short band (they sat at the foot of the path before) -->
@@ -577,6 +595,8 @@
         <div class="ge-p" role="tabpanel" id="ge-p5" aria-labelledby="ge-t5"><i class="ph-light ph-stairs" aria-hidden="true"></i><h3>Price in steps</h3><p>The license grows with the scope: one country first, then the group. Each step fits your budget and your approvals, and the decision rests on measured numbers.</p></div>
       </div></div>
     </div>
+    <script>/* phones (hf-end.css): the six points are rows that open in place, not a swipe rail */
+    document.querySelectorAll('#germany .ge-ps[data-rail]').forEach(r => r.removeAttribute('data-rail'));</script>
   </section>
 
   <!-- FAQ: plain questions and answers, written out in the page (and as FAQPage data) so people, search engines and AI agents get the same facts -->
@@ -595,24 +615,22 @@
       <details class="faq-i"><summary><h3>What happens to our data?</h3><i aria-hidden="true"></i></summary><p>No system change, no big project. DemandMatch has read-only access to ERP, CRM and inbox and changes nothing there. Your data stays where it is. We set up the connection and access rights together with your IT.</p></details>
       <details class="faq-i"><summary><h3>How do we get started?</h3><i aria-hidden="true"></i></summary><p>With a free fit check: you send us a few facts first (industry, revenue, ERP, size of your sales team), so we only talk where it fits. Then a value assessment on one division's data and a 30-day pilot on your real data, for one product family and one team, with success criteria agreed in writing upfront. Week 1: connect read-only. Week 2: match your real requests against your real stock, with your rules on margin and customers. Weeks 3 and 4: your team works with it, and together we measure what it brings.</p></details>
       <details class="faq-i"><summary><h3>Who is behind DemandMatch?</h3><i aria-hidden="true"></i></summary><p>DemandMatch was founded in Berlin by Bing Cai (CEO, Staff Forward Deployed Engineer) and Richard von Waldow (GTM, Enterprise Partnerships). Contact: hello@demandmatch.io.</p></details></div>
+    <!-- phones: the first six questions fit one screen; this shows the rest (hf-end.css, no script) -->
+    <label class="faq-all"><input type="checkbox"><span data-t="faq_all">Show all questions</span><i aria-hidden="true"></i></label>
   </section>
 
-  <!-- CLOSE: the last painting -->
+  <!-- CLOSE: one short line, the fit check as the one big action, trying the product as the quiet second, the quay under them -->
   <section class="close" id="contact">
+    <div class="wrap close-in">
+      <h2 class="h2" data-th="end_h">Your next order<br><span class="mute">is already in your inbox.</span></h2>
+      <div class="cta-row">
+        <a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20fit%20check" class="btn btn-ink" data-mail><span data-t="cta">Book a fit check</span></a>
+        <a class="btn btn-soft" href="../en/sales/#product"><span data-t="cta_try">Try the product</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span></a>
+      </div>
+    </div>
     <div class="close-art" aria-hidden="true"><img src="../assets/art/quay-evening-1536.webp" srcset="../assets/art/quay-evening-640.webp 640w, ../assets/art/quay-evening-1024.webp 1024w, ../assets/art/quay-evening-1536.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async" data-close-art></div>
   </section>
 
-  <!-- THE PRODUCT: the real app with sample data, in a window over the page. Every [data-open-app] opens it, and the
-       other sections open a screen of it through the dm:open event (stage.js) -->
-  <dialog class="app-dlg" id="app-dlg" data-ta="try_dlg" aria-label="Try DemandMatch, with sample data">
-    <div class="win-tools">
-      <button class="win-full" type="button" data-ta="full" aria-label="Fullscreen"><i class="ph-light ph-corners-out" aria-hidden="true"></i></button>
-      <button class="win-close" type="button" data-ta="close_app" aria-label="Close"><i class="ph-light ph-x" aria-hidden="true"></i></button>
-    </div>
-    <div class="win" id="win">
-      <div class="win-app"></div>
-    </div>
-  </dialog>
 </main>
 
 <footer class="foot">
@@ -631,24 +649,21 @@
 <!-- phones: the two actions stay within thumb reach once the hero's buttons have scrolled away (mobile.css, site.js) -->
 <div class="m-cta" data-mcta inert>
   <a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20fit%20check" class="btn btn-ink" data-mail><span data-t="cta">Book a fit check</span></a>
-  <button class="btn btn-soft" type="button" data-open-app><span data-t="cta_try">Try the product</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-cursor-click"></i></span></button>
+  <a class="btn btn-soft" href="../en/sales/#product"><span data-t="cta_try">Try the product</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-up-right"></i></span></a>
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=7abd62a7"></script>
+<script src="../assets/js/site.js?v=480a85e7"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=9ad3775f"></script><!-- the fit check request form behind every "Book a fit check" -->
-<script src="../assets/app/engine.js?v=8505b732"></script>
-<script src="../assets/app/sample.js?v=45050d6c"></script>
-<script src="../assets/app/gantt.js?v=104f4347"></script>
-<script src="../assets/app/ae.js?v=9e82a6b9"></script>
-<script src="../assets/app/app.js?v=ceebd50f"></script>
-<script src="../assets/js/systems.js?v=877a5230"></script>
-<script src="../assets/js/stage.js?v=d3193b24"></script>
-<script src="../assets/js/surplus.js?v=1cbdd5d4"></script>
-<script src="../assets/js/gap.js?v=2cd8b071"></script>
-<script src="../assets/js/board.js?v=74c8d4cf"></script>
-<script src="../assets/js/roi.js?v=0f5b401a"></script>
+<script src="../assets/js/systems.js?v=b3097547"></script>
+<script src="../assets/js/surplus.js?v=677334f4"></script>
+<script src="../assets/js/gap.js?v=8d927915"></script>
+<script src="../assets/js/board.js?v=31937608"></script>
+<script src="../assets/js/roi.js?v=64292d73"></script>
 <script src="../assets/js/monet.js?v=ccdce081"></script>
+<script src="../assets/js/hero-run.js?v=98061a60"></script><!-- computers: the hero as a scroll story (before home-feed.js, which counts its snap points) -->
+<script src="../assets/js/home-feed.js?v=09acb235"></script>
+<script src="../assets/js/hf-phone.js?v=e18fd3ce"></script>
 </body>
 </html>

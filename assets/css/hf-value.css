@@ -1,0 +1,264 @@
+/* home feed, part: value (2026-12-03). The value calculator (#roi) and "Three systems. One list." (#systems) as screens
+   of the feed.
+
+   #roi on phones is two screens (roi.js marks where the second one starts, .roi-b, a snap point with its own dash):
+   1. the answer at once: the heading, the two cases, the value per year and the cash released as big figures, and the
+      three company figures as sliders under them;
+   2. everything deeper as rows a thumb opens: what has to be true, all assumptions, the value case (the memo on its
+      painting), what each person at the table asks, how we calculate; then the explainer film as a poster card (Richard
+      2026-12-03: "bigger, more eye-catching"), the estimate note last.
+   On computers it is two screens (the main page's one column, the 5/12 + 7/12 split): 1. the heading, the film's seven
+   steps left and the film right, big, as a poster with its play button; 2. the calculator left and right, the two folds
+   in one row under it (#roi-app snaps, with its own dash on the rail).
+
+   #systems is one screen everywhere: on phones the heading big, the switch as one short row (as on the sales page),
+   the laptop alone as wide as the screen (no group boxes, no wires), the two links stacked above the thumb bar. */
+
+/* ================================================================================================ #roi, every size */
+/* the company figures behind "Adjust all assumptions" have their own fieldset under the first (roi.js) */
+html body .roi-in .roi-gx { margin-top: 0; }
+html body .roi-in .roi-gx .roi-r:first-child { border-top: 1px solid rgb(20 20 20 / .07); }
+html body .roi-in:not(.all) .roi-gx { display: none; }
+.roi-b { display: none; }
+.roi-case { display: none; }
+/* the result strip (tablets and phones): the figure in bold */
+.roi-mini b { font-weight: 600; white-space: nowrap; }
+.roi-mini small { display: none; }
+/* the explainer film, every size: the real poster in a white frame with an ink edge and a printed shadow, the play label
+   on it (flow.css had made it a small button without the picture). Playing, the film takes the poster's place in the
+   same frame (.roi-film-v, roi.js), with a close button on its corner that brings the poster back */
+html body #roi .roi-film-b { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden;
+  background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); }
+html body #roi .roi-film-b picture { display: block; width: 100%; height: 100%; }
+html body #roi .roi-film-b img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html body #roi .roi-film-p { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { html body #roi .roi-film-b:hover .roi-film-p { transform: translate(calc(-50% + 2px), calc(-50% + 2px)); } }
+html body #roi .roi-film-b:active .roi-film-p { transform: translate(calc(-50% + 4px), calc(-50% + 4px)); }
+html body #roi .roi-film-v { position: relative; }
+html body #roi .roi-film-v video { display: block; width: 100%; max-width: none; }
+html body #roi .roi-film-x { position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 var(--ink); font-size: 20px; cursor: pointer;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) { html body #roi .roi-film-x:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); } }
+html body #roi .roi-film-x:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+html body #roi .roi-film-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html body #roi .roi-film-x { transition: none; } }
+@media print { html body .roi-in .roi-gx { display: block !important; } html body .roi-side .roi-out { display: block !important; } html body .roi-case { display: none !important; } }
+
+/* ================================================================================================ #roi, phones */
+@media (max-width: 760px) {
+  html body main > section#roi { display: flex; flex-direction: column; padding-top: 14px; padding-bottom: var(--bar); }
+  html body main > section#roi:has(.roi-b) { min-height: calc(2 * var(--scr)); }
+  #roi #roi-app { display: contents; }
+  /* a row that opens grows downwards: the page does not jump to keep a row further down in place */
+  html body #roi { overflow-anchor: none; }
+  #roi .sec-h { order: 0; margin: 0; }
+  #roi .roi-sheet { order: 1; }
+  #roi .roi-asks { order: 2; }
+  #roi .roi-how { order: 3; }
+  #roi .roi-film { order: 4; }
+  #roi .roi-note { order: 5; }
+  html body #roi .sec-h .h2 { margin: 0; max-width: none; font-size: clamp(32px, 9.6vw, 40px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  html body #roi .sec-h .h2 :is(.mute, br) { display: none; }
+
+  /* screen one: no card around the inputs, the figures straight under the heading */
+  html body #roi .roi-sheet { display: block; margin: 14px 0 0; }
+  html body #roi .roi-in { padding: 0; border: 0; box-shadow: none; background: none; }
+  html body #roi .roi-presets { display: grid; grid-template-columns: 1fr 1fr; width: 100%; box-sizing: border-box; }
+  html body #roi .roi-presets button { font-size: 14.5px; }
+  /* the answer: value per year and cash released, big, side by side on a white label */
+  html body #roi .roi-mini { position: relative; top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 12px 0 0; padding: 0;
+    background: #fff; border: var(--edge); box-shadow: var(--print-s); font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
+  html body #roi .roi-mini span { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 13px 14px 14px; }
+  html body #roi .roi-mini small { display: block; font-size: 12px; line-height: 1.35; color: var(--ink-3); }
+  html body #roi .roi-mini span + span { border-left: 1.5px solid var(--ink); }
+  html body #roi .roi-mini b { font: 500 clamp(27px, 8.4vw, 36px)/1 var(--serif); letter-spacing: -.035em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  html body #roi .roi-mini span + span b { color: var(--ink-2); }
+  /* with every assumption open the answer travels along while the sliders on screen two move */
+  html body #roi .roi-in.all .roi-mini { position: sticky; top: calc(var(--hdr) + 8px); z-index: 3; }
+  html body #roi .roi-in.all .roi-mini span { gap: 4px; padding: 8px 12px 9px; }
+  html body #roi .roi-in.all .roi-mini small { display: none; }
+  html body #roi .roi-in.all .roi-mini b { font-size: clamp(22px, 6.4vw, 26px); }
+  html body #roi .roi-in.all .roi-gx { padding-top: 84px; }
+
+  html body #roi .roi-g1:not(.roi-gx) { margin-top: 22px; }
+  html body #roi .roi-g1 > legend { margin: 0 0 2px; font: 500 12.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  html body #roi .roi-g1 .roi-r { padding: 14px 0 2px; }
+  html body #roi .roi-g1 .roi-r label { font-size: 15px; }
+  html body #roi .roi-g1 .roi-r output { font-size: 16.5px; }
+  html body #roi .roi-g1 .roi-r small { margin-top: -4px; font-size: 12.5px; }
+  html body #roi .roi-r input[type="range"] { height: 42px; }
+
+  /* screen two begins here, one screen below the section's top (roi.js measures screen one into --roi-a) */
+  html body #roi .roi-b { display: block; height: 0; margin-top: max(0px, calc(var(--scr) - var(--roi-a, var(--scr)))); scroll-snap-align: start; }
+  html body #roi .roi-gx { padding-top: 4px; }
+
+  /* screen two: one list of rows, each a full-width line a thumb opens; the same look for all six */
+  html body #roi :is(.roi-fold-fx, .roi-asks, .roi-how) { margin: 0; max-width: none; border-top: 1px solid var(--line); border-bottom: 0; }
+  html body #roi :is(.roi-fold-fx, .roi-asks, .roi-how) > summary,
+  html body #roi .roi-more, html body #roi .roi-case {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 62px; margin: 0; padding: 0;
+    font: 500 16.5px/1.25 var(--font); color: var(--ink); text-align: left; text-decoration: none; }
+  html body #roi .roi-in .roi-fold-fx { margin-top: 0; }
+  html body #roi .roi-fold-fx[open] { padding-bottom: 8px; }
+  html body #roi .roi-more { height: auto; margin: 0; background: none; border: 0; border-top: 1px solid var(--line); box-shadow: none; border-radius: 0; }
+  html body #roi .roi-more i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 2px; font-size: 13px; }
+  html body #roi .roi-how > summary::after { content: "+"; font: 400 15px/1 var(--mono); color: var(--ink); }
+  html body #roi .roi-how[open] > summary::after { content: "−"; }
+  html body #roi .roi-how[open] { padding-bottom: 14px; }
+  html body #roi .roi-how ol { margin-top: 4px; }
+  html body #roi .roi-asks[open] { padding-bottom: 8px; }
+  html body #roi .roi-asks dl { margin-top: 0; }
+  html body #roi .roi-ask { padding: 12px 0; }
+  html body #roi .roi-ask dd { font-size: 14.5px; }
+
+  /* the value case: a row; the memo on its painting opens under it */
+  html body #roi .roi-side { border-top: 1px solid var(--line); }
+  html body #roi .roi-case { border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html body #roi .roi-case .roi-memo-c { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+  html body #roi .roi-case::after { content: "+"; display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 2px; font: 400 15px/1 var(--mono); }
+  html body #roi .roi-case[aria-expanded="true"]::after { content: "−"; }
+  html body #roi .roi-case:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  html body #roi .roi-side:not(.open) .roi-out { display: none; }
+  html body #roi .roi-side.open .roi-out { margin-bottom: 14px; padding-top: 44px; }
+  html body #roi .roi-memo .roi-memo-h { display: none; }
+
+  /* the film: a poster card under the rows (the lower part of the 4:5 poster: its last sliders and the caption bar), the play
+     label on it; pressed, the 4:5 film takes its place, as large as fits above the thumb bar */
+  html body #roi .roi-film { margin: 18px 0 0; }
+  html body #roi .roi-film-b { aspect-ratio: 2 / 1; box-shadow: 4px 4px 0 var(--ink); }
+  html body #roi .roi-film-b img { object-position: 50% 86%; }
+  html body #roi .roi-film-p { top: 36%; min-height: 50px; padding: 0 18px 0 14px; gap: 10px; font-size: 15.5px; }
+  html body #roi .roi-film-p i { font-size: 19px; }
+  html body #roi .roi-film video { width: min(100%, calc((var(--scr) - var(--bar) - 28px) * 4 / 5)); margin: 0 auto; box-shadow: 4px 4px 0 var(--ink); }
+  html body #roi .roi-film-v { scroll-margin-bottom: calc(var(--bar) + 10px); }
+
+  html body #roi .roi-how { border-bottom: 1px solid var(--line); }
+  /* the note closes screen two, just above the thumb bar */
+  html body #roi .roi-note { margin: auto 0 12px; padding-top: 14px; font-size: 13px; line-height: 1.5; }
+}
+/* the smallest phones: the heading and the sliders a little tighter, so screen one still ends above the thumb bar */
+@media (max-width: 760px) and (max-height: 700px) {
+  html body #roi .sec-h .h2 { font-size: clamp(30px, 8.6vw, 36px); }
+  html body #roi .roi-mini span { padding: 9px 12px 10px; }
+  html body #roi .roi-mini b { font-size: clamp(23px, 7vw, 28px); }
+  html body #roi .roi-g1:not(.roi-gx) { margin-top: 12px; }
+  html body #roi .roi-mini small { display: none; }
+  html body #roi .roi-g1 .roi-r { padding-top: 8px; }
+  html body #roi .roi-r input[type="range"] { height: 36px; }
+  html body #roi :is(.roi-fold-fx, .roi-asks, .roi-how) > summary, html body #roi .roi-more, html body #roi .roi-case { min-height: 52px; }
+  html body #roi .roi-film { margin-top: 12px; }
+  html body #roi .roi-note { display: none; }
+}
+/* the screen arriving: heading, cases, answer and sliders lift in one after the other */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.feed-on #roi :is(.sec-h, .roi-presets, .roi-mini, .roi-g1:not(.roi-gx)) { transition: opacity 520ms var(--ease-out), transform 620ms var(--ease-out); transition-delay: calc(var(--k, 0) * 90ms); }
+  #roi .roi-presets { --k: 1; } #roi .roi-mini { --k: 2; } #roi .roi-g1 { --k: 3; }
+  html.feed-on #roi:not(.here) :is(.sec-h, .roi-presets, .roi-g1:not(.roi-gx)), html.feed-on #roi:not(.here) .roi-in:not(.all) .roi-mini { opacity: 0; transform: translateY(18px); }
+}
+
+/* ================================================================================================ #roi, computers: two screens
+   The main page's one column (--max, --gut). Screen one: the heading at the top (the page's heading scale and top
+   padding), under it the film's seven steps (5/12) beside the film (7/12), as large as the screen allows. Screen two:
+   the calculator, full column, the two folds under it; #roi-app snaps one screen below the section's top (roi.js
+   measures how far screen one reaches into --roi-fa) and has its own dash on the rail (home-feed.js). */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html body main > section#roi { --roi-pt: clamp(40px, 7svh, 88px); box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 48px); align-content: start; min-height: calc(2 * var(--scr)); padding-top: var(--roi-pt); padding-bottom: 0; }
+  #roi .sec-h { grid-column: 1 / -1; grid-row: 1; margin: 0; padding: 0; }
+  html body #roi .sec-h .h2 { max-width: none; margin: 0; font-size: clamp(40px, 4.2vw, 64px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  /* screen one: steps left, the film right */
+  html body #roi .roi-film { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 4vw, 64px);
+    align-items: center; justify-self: stretch; margin: clamp(24px, 4svh, 48px) 0 0; }
+  html body #roi :is(.roi-film-b, .roi-film-v) { grid-column: 2; grid-row: 1; }
+  html body #roi .roi-film-steps { position: static; grid-column: 1; grid-row: 1; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  html body #roi .roi-film-steps li { padding: clamp(8px, 1.3svh, 13px) 0; font-size: clamp(14.5px, 1.1vw, 17px); line-height: 1.4; }
+  html body #roi .roi-film-steps li::before { font-size: 12.5px; line-height: 1.85; }
+  /* the play label, big on the poster */
+  html body #roi .roi-film-p { gap: 14px; min-height: 64px; padding: 0 26px 0 20px; font-size: clamp(17px, 1.3vw, 20px); box-shadow: 5px 5px 0 var(--bordeaux); }
+  html body #roi .roi-film-p i { font-size: 26px; }
+  html body #roi .roi-film-p small { font-size: 13px; }
+  @media (hover: hover) and (pointer: fine) { html body #roi .roi-film-b:hover .roi-film-p { box-shadow: 3px 3px 0 var(--bordeaux); } }
+  /* screen two: the calculator */
+  #roi #roi-app { grid-column: 1 / -1; grid-row: 3; margin-top: calc(max(0px, var(--scr) - var(--roi-fa, var(--scr))) + var(--roi-pt));
+    scroll-snap-align: start; scroll-margin-top: var(--roi-pt); }
+  html body #roi .roi-sheet { margin-top: 0; }
+  html body #roi .roi-in { padding: clamp(18px, 2.6svh, 28px) clamp(24px, 2.6vw, 40px); }
+  html body #roi .roi-g1:not(.roi-gx) { margin-top: clamp(10px, 1.6svh, 18px); }
+  html body #roi .roi-g legend { margin-bottom: 2px; }
+  html body #roi .roi-r { padding: 8px 0 4px; }
+  html body #roi .roi-in .roi-fold { margin-top: 10px; }
+  html body #roi .roi-in .roi-more { height: 44px; margin-top: 10px; }
+  html body #roi .roi-out { padding: clamp(36px, 5svh, 56px) clamp(12px, 1.2vw, 18px) clamp(12px, 1.2vw, 18px); }
+  html body #roi .roi-memo { padding: clamp(16px, 2.2svh, 22px) clamp(18px, 1.8vw, 26px); }
+  html body #roi .roi-facts { margin-top: 12px; }
+  html body #roi .roi-f { padding: 10px 0; }
+  html body #roi .roi-act { margin-top: 6px; padding-top: 6px; }
+  html body #roi .roi-free { display: none; }
+  html body #roi .roi-note { margin: 16px 0 0; max-width: none; font-size: 13px; }
+  html body #roi :is(.roi-asks, .roi-how) { grid-row: 4; align-self: start; max-width: none; margin: 12px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  html body #roi .roi-asks { grid-column: 1; }
+  html body #roi .roi-how { grid-column: 2; }
+  html body #roi :is(.roi-asks, .roi-how) > summary { min-height: 50px; font-size: 15.5px; }
+  html body #roi .roi-asks .roi-ask { grid-template-columns: minmax(0, 1fr); }
+}
+/* laptops that are not tall: the third slider's hint goes, so the calculator still fits its screen */
+@media (min-width: 1100px) and (min-height: 620px) and (max-height: 820px) {
+  html body #roi .roi-in:not(.all) .roi-g1 .roi-r small { display: none; }
+  html body #roi .roi-verdict { font-size: clamp(19px, 1.5vw, 23px); }
+}
+
+/* ================================================================================================ #systems, every size that snaps
+   The painting fills the whole screen behind the section (cranes above, the ship below, the laptop in the white
+   between), so it no longer runs into the screens before and after it. */
+@media (max-width: 760px), (min-width: 1100px) and (min-height: 620px) {
+  html body main > section#systems { position: relative; isolation: isolate; box-sizing: border-box; overflow: clip; }
+  html body #systems .sy-scene { position: static; }
+  html body #systems .sy-bg { left: 0; right: 0; top: 0; bottom: 0; width: auto; margin: 0; }
+}
+
+/* ================================================================================================ #systems, phones: one screen */
+@media (max-width: 760px) {
+  html body main > section#systems { display: flex; flex-direction: column; height: var(--scr); min-height: 0; padding: 14px 0 calc(var(--bar) + 12px); }
+  html body #systems > .wrap { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  html body #systems .sy-scene { display: flex; flex: 1; flex-direction: column; min-height: 0; padding-top: 0; }
+  html body #systems .sy-bg { background-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 100%); }
+  /* the heading: big, on its white label; the line under it goes (the switch says the same) */
+  html body #systems .sy-head2 { gap: 42px; }
+  html body #systems .sy-title { padding: 12px 16px 13px; }
+  html body #systems .sy-title .h2 { font-size: clamp(32px, 9.6vw, 40px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  html body #systems .sy-title .sub { display: none; }
+  html body #systems .sy-rk { min-height: 0; padding: 10px 12px 11px; gap: 6px; }
+  html body #systems .sy-rk b { font-size: 22px; }
+  html body #systems .sy-rk small { font-size: 12.5px; line-height: 1.3; }
+  /* the laptop alone, as wide as the screen, in the white between cranes and ship: no group boxes, no wires */
+  html body #systems :is(.sy-groups, .sy-wires) { display: none; }
+  html body #systems .sy-stage { display: flex; flex: 1; flex-direction: column; justify-content: center; min-height: 0; margin: 0; padding: 0;
+    background: none; border: 0; box-shadow: none; overflow: visible; }
+  html body #systems .sy-lap { width: 88%; margin: 0 auto; }
+  /* the two ways on, stacked above the thumb bar */
+  html body #systems .sy-try { flex-direction: column; align-items: stretch; gap: 12px; margin: 0; }
+  html body #systems .sy-try :is(.sy-try-b, .sy-sales) { justify-content: center; width: 100%; box-sizing: border-box; min-height: 52px; font-size: 16px; text-align: center; }
+  html body #systems .sy-try .sy-sales { padding-inline: 16px; }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  html body #systems .sy-title .h2 { font-size: clamp(28px, 8.4vw, 34px); }
+  html body #systems .sy-rk small { display: none; }
+  html body #systems .sy-try :is(.sy-try-b, .sy-sales) { min-height: 46px; padding-block: 6px; font-size: 15px; }
+  html body #systems .sy-try { gap: 10px; margin-top: 10px; }
+  html body #systems .sy-lap { width: 76%; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.feed-on #systems :is(.sy-head2, .sy-stage, .sy-try) { transition: opacity 520ms var(--ease-out), transform 620ms var(--ease-out); }
+  html.feed-on #systems .sy-stage { transition-delay: 90ms; } html.feed-on #systems .sy-try { transition-delay: 180ms; }
+  html.feed-on #systems:not(.here) :is(.sy-head2, .sy-stage, .sy-try) { opacity: 0; transform: translateY(18px); }
+}
+
+/* ================================================================================================ #systems, computers: one screen */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html body main > section#systems { display: flex; flex-direction: column; justify-content: center; min-height: var(--scr); padding-top: clamp(16px, 2.4svh, 28px); padding-bottom: clamp(16px, 2.4svh, 28px); }
+  html body #systems .sy-scene { padding-top: 0; }
+  html body #systems .sy-stage { margin-top: clamp(14px, 2svh, 24px); padding-top: clamp(1rem, 2.4svh, 2rem); padding-bottom: clamp(1.6rem, 3.4svh, 2.6rem);
+    max-width: max(720px, calc((100svh - 330px) * 2)); margin-inline: auto; }
+}

@@ -1,0 +1,267 @@
+/* home feed, part: end (2026-12-03)
+   The last five screens and the footer: the pilot steps, who you work with, built for German companies, the questions,
+   the close. Mostly text, so they share one calm rhythm: the heading at the top, one thing filling the rest of the
+   screen, the parts lifting in as the screen arrives. Phones (up to 760px) first; computers (1100px and up, 620px high)
+   one screen each as well. */
+
+/* "show all questions" is a phone thing (the first questions fit one screen there) */
+.faq-all { display: none; }
+
+/* ================================================================================================ phones */
+@media (max-width: 760px) {
+  /* every end screen: from under the header to above the thumb bar, the heading first */
+  html body main > section:is(#pilot, #team, #germany, #faq, #contact) { box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start;
+    min-height: var(--scr); margin: 0; padding: clamp(18px, 3.4svh, 30px) var(--gut) var(--bar); }
+  html body main > section:is(#pilot, #team, #germany, #faq) { padding-bottom: calc(var(--bar) + 6px); }
+  html body main > section:is(#pilot, #team, #germany, #faq, #contact) :is(.sec-h, .pilot-h) { margin: 0; max-width: none; }
+  html body main > section:is(#pilot, #team, #germany, #faq, #contact) h2.h2 { margin: 0; max-width: none; font-size: clamp(32px, 9.6vw, 40px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  html body main > section:is(#pilot, #team, #germany, #faq) h2.h2 :is(.mute, br) { display: none; }
+
+  /* ---------------------------------------------------------------- 1. the steps: one sideways swipe of six cards, dots under it */
+  html body main > section#pilot { height: var(--scr); }
+  #pilot .pl-art { display: none; }
+  html body #pilot .pl-path { flex: 1 1 0; min-height: 0; display: flex; gap: 10px; margin: clamp(14px, 2.6svh, 22px) calc(-1 * var(--gut)) 0; padding: 0 var(--gut) 10px;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); overscroll-behavior-x: contain; scrollbar-width: none; }
+  #pilot .pl-path::-webkit-scrollbar { display: none; }
+  #pilot .pl-path:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  html body #pilot .pl-grp { display: flex; flex-direction: column; flex: none; min-width: 0; gap: 0; }
+  /* the phase tab rides along at the left while its steps pass */
+  html body #pilot .pl-grp .pl-ph { position: sticky; left: var(--gut); z-index: 1; align-self: flex-start; flex: none; }
+  html body #pilot .pl-path .pl-st { display: flex; flex: 1 1 auto; gap: 10px; min-height: 0; margin: 0; padding: 0; overflow: visible; background: none; border: 0; box-shadow: none; }
+  html body #pilot .pl-path .pl-st li, html body #pilot .pl-path.in .pl-st li { box-sizing: border-box; display: flex; flex-direction: column; flex: none;
+    width: calc(100vw - 2 * var(--gut) - 30px); margin: 0; padding: 20px 20px 18px; scroll-snap-align: start;
+    background: #fff; border: var(--edge); border-radius: 0 2px 2px 2px; box-shadow: 4px 4px 0 var(--ink); }
+  #pilot .pl-st li > * { grid-area: auto !important; }
+  #pilot .pl-top { align-items: flex-end; }
+  #pilot .pl-n { font-size: 60px !important; }
+  #pilot .pl-k { margin-top: 18px; }
+  html body #pilot .pl-st h3 { margin: 6px 0 0; font-size: clamp(24px, 7vw, 28px); line-height: 1.08; }
+  /* what happens is always open on the phone (the script opens it); the toggle is not needed */
+  #pilot .pl-d { margin: 12px 0 0; }
+  #pilot .pl-d > summary { display: none; }
+  html body #pilot .pl-what { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  html body #pilot .pl-st li > .pl-pr { margin: auto 0 0; padding: 14px 0 0; border-top: 2px solid var(--ink); border-left: 0; }
+  #pilot .pl-pr b { font-size: 26px; }
+  #pilot .pl-pr small { margin-top: 6px; font-size: 14px; }
+  #pilot .pl-note, #pilot .pl-grp .rail-dots { display: none; }
+  html body #pilot .pl-dots { display: flex; flex: none; margin: 6px 0 0; }
+
+  /* ---------------------------------------------------------------- 2. the founders: two cards, photo, name, role, the bio */
+  html body main > section#team { padding-top: clamp(18px, 3.4svh, 30px); }
+  html body #team .team { display: flex; flex: 1; flex-direction: column; margin: 0; padding: 0; border: 0; text-align: left; }
+  /* "founded in Berlin by" is small print here (the questions say it too) */
+  html body #team .team > p { display: none; }
+  html body #team .team-l { display: flex; flex: 1; flex-direction: column; justify-content: flex-start; gap: 14px; margin-top: clamp(14px, 2.6svh, 22px); }
+  html body #team .team a { display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 14px; align-items: start;
+    padding: 12px 14px 14px; background: #fff; border: var(--edge); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); }
+  html body #team .team a > .ph { grid-row: 1 / 3; width: 56px; height: 56px; box-shadow: none; }
+  html body #team .team a > span { display: contents; }
+  html body #team .team b { grid-column: 2; grid-row: 1; align-self: end; margin-top: 4px; font-size: 19px; }
+  html body #team .team small { grid-column: 2; grid-row: 2; align-self: start; margin-top: 5px; font-size: 11px; line-height: 1.35; }
+  html body #team .team .bio { grid-column: 1 / -1; grid-row: 3; margin: 10px 0 0; max-width: none; font-size: 14px; line-height: 1.45;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; overflow: hidden; }
+
+  /* ---------------------------------------------------------------- 3. Germany: six rows that open in place, the open one under its name */
+  html body #germany .ge, html body #germany .ge.js { display: flex; flex: none; flex-direction: column; margin: clamp(14px, 2.6svh, 22px) 0 0; gap: 0;
+    border-top: var(--edge); border-bottom: var(--edge); }
+  html body #germany .ge :is(.ge-tabs, .ge-stage, .ge-ps) { display: contents; }
+  html body #germany .ge-art, html body #germany .ge .rail-dots { display: none; }
+  html body #germany .ge .ge-tab { order: var(--o); display: grid; grid-template-columns: 30px minmax(0, 1fr) 14px; align-items: center; gap: 10px; width: 100%;
+    min-height: 0; padding: 13px 4px 13px 2px; border-bottom: 1px dashed var(--rule); text-align: left; }
+  html body #germany .ge .ge-tab:last-child { border-bottom: 0; }
+  html body #germany .ge .ge-tab span { font-size: 19px; line-height: 1.15; }
+  html body #germany .ge .ge-tab::after { content: "+"; width: auto; height: auto; border: 0; background: none; font: 400 20px/1 var(--mono); color: var(--c); }
+  html body #germany .ge .ge-tab[aria-selected="true"] { padding-inline: 10px 8px; background: var(--ink); color: #fff; border-bottom-color: transparent; }
+  html body #germany .ge .ge-tab[aria-selected="true"]::after { content: "\2212"; background: none; color: #fff; }
+  html body #germany .ge .ge-p { order: var(--o); position: static; display: none; max-width: none; margin: 0; padding: 14px 12px 16px; opacity: 1; transform: none; visibility: visible;
+    background: color-mix(in srgb, var(--c) 6%, #fff); border: 0; border-bottom: 1px dashed var(--rule); border-radius: 0; box-shadow: none; }
+  html body #germany .ge .ge-p.on { display: block; }
+  html body #germany .ge .ge-p::before, html body #germany .ge .ge-p > i, html body #germany .ge .ge-p > h3 { display: none; }
+  html body #germany .ge .ge-p p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+  #germany .ge-tab:nth-child(1) { --o: 1; } #germany .ge-p:nth-child(1) { --o: 2; }
+  #germany .ge-tab:nth-child(2) { --o: 3; } #germany .ge-p:nth-child(2) { --o: 4; }
+  #germany .ge-tab:nth-child(3) { --o: 5; } #germany .ge-p:nth-child(3) { --o: 6; }
+  #germany .ge-tab:nth-child(4) { --o: 7; } #germany .ge-p:nth-child(4) { --o: 8; }
+  #germany .ge-tab:nth-child(5) { --o: 9; } #germany .ge-p:nth-child(5) { --o: 10; }
+  #germany .ge-tab:nth-child(6) { --o: 11; } #germany .ge-p:nth-child(6) { --o: 12; }
+  /* the last row's panel closes the list without a second rule */
+  html body #germany .ge .ge-p:nth-child(6) { border-bottom: 0; }
+
+  /* ---------------------------------------------------------------- 4. the questions: rows with a plus; the first six, then "show all" */
+  html body #faq .faq-l { margin: clamp(14px, 2.6svh, 22px) 0 0; }
+  html body #faq .faq-i summary { gap: 16px; min-height: 0; padding: 14px 0; }
+  html body #faq .faq-i h3 { font-size: 17px; line-height: 1.25; }
+  html body #faq .faq-i p { padding: 0 0 16px; font-size: 15.5px; line-height: 1.5; }
+  #faq:not(:has(.faq-all input:checked)) .faq-i:nth-child(n+7) { display: none; }
+  #faq:not(:has(.faq-all input:checked)) .faq-i:nth-child(6) { border-bottom: var(--edge); }
+  html body #faq .faq-all { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 4px 0 0; padding: 0;
+    font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #faq .faq-all input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  #faq .faq-all i { position: relative; width: 14px; height: 14px; }
+  #faq .faq-all i::before, #faq .faq-all i::after { content: ""; position: absolute; top: 6.5px; left: 0; width: 14px; height: 1.5px; background: var(--ink); }
+  #faq .faq-all i::after { transform: rotate(90deg); }
+  #faq .faq-all:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+  html body #faq .faq-all:has(input:checked) { display: none; }
+
+  /* ---------------------------------------------------------------- 5. the close: a short line, the big fit check, try the product, the quay */
+  html body main > section#contact { height: var(--scr); padding: 0; text-align: center; }
+  html body #contact .close-in { flex: none; display: flex; flex-direction: column; align-items: stretch; padding: clamp(22px, 5svh, 44px) var(--gut) 0; }
+  html body #contact h2.h2 { font-size: clamp(34px, 10vw, 44px); }
+  html body #contact h2.h2 .mute { color: var(--ink-3); }
+  html body #contact .cta-row { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; margin: clamp(20px, 3.4svh, 30px) 0 0; }
+  html body #contact .cta-row .btn { justify-content: center; }
+  html body #contact .cta-row a[data-mail] { height: 72px; padding-inline: 24px; background: var(--ink); color: #fff; border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--bordeaux); font-size: 20px; font-weight: 600; }
+  html body #contact .cta-row a[data-mail]::after { content: "\2192"; margin-left: 12px; font-size: 22px; }
+  html body #contact .cta-row .btn-soft { height: 52px; background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  html body #contact .close-art { position: relative; flex: 1 1 0; min-height: 200px; height: auto; margin: -8px 0 0; }
+  html body #contact .close-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 70%; animation: none; }
+
+  /* ---------------------------------------------------------------- 6. the footer: one tidy last screen */
+  html body > .foot { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: var(--scr); padding-bottom: env(safe-area-inset-bottom); }
+  html body > .foot .foot-in { padding-top: clamp(32px, 6svh, 56px); padding-bottom: 24px; row-gap: 28px; }
+  html body > .foot .foot-base { padding-bottom: 24px; }
+}
+
+/* tall phones: eight questions fit before "show all" */
+@media (max-width: 760px) and (min-height: 800px) {
+  #faq:not(:has(.faq-all input:checked)) .faq-i:is(:nth-child(7), :nth-child(8)) { display: block; }
+  #faq:not(:has(.faq-all input:checked)) .faq-i:nth-child(6) { border-bottom: 1px dashed var(--rule); }
+  #faq:not(:has(.faq-all input:checked)) .faq-i:nth-child(8) { border-bottom: var(--edge); }
+  html body #pilot .pl-what { font-size: 17px; }
+}
+
+/* short phones (iPhone SE and the like): the same screens, tightened */
+@media (max-width: 760px) and (max-height: 720px) {
+  html body main > section:is(#pilot, #team, #germany, #faq, #contact) h2.h2 { font-size: 30px; }
+  #pilot .pl-n { font-size: 46px !important; }
+  #pilot .pl-k { margin-top: 10px; }
+  html body #pilot .pl-path .pl-st li, html body #pilot .pl-path.in .pl-st li { padding: 14px 16px 14px; }
+  html body #pilot .pl-st h3 { font-size: 22px; }
+  html body #pilot .pl-what { font-size: 14.5px; line-height: 1.42; }
+  #pilot .pl-pr b { font-size: 21px; }
+  #pilot .pl-pr small { font-size: 13px; }
+  html body #team .team-l { gap: 10px; margin-top: 12px; }
+  html body #team .team a { grid-template-columns: 52px minmax(0, 1fr); padding: 10px 12px 12px; }
+  html body #team .team a > .ph { width: 52px; height: 52px; }
+  html body #team .team b { font-size: 17px; }
+  html body #team .team .bio { margin-top: 8px; font-size: 13.5px; line-height: 1.42; -webkit-line-clamp: 5; }
+  html body #germany .ge .ge-tab { padding-block: 9px; }
+  html body #germany .ge .ge-tab span { font-size: 17px; }
+  html body #germany .ge .ge-p { padding: 10px 10px 12px; }
+  html body #germany .ge .ge-p p { font-size: 14px; line-height: 1.42; }
+  html body #faq .faq-i summary { padding: 10px 0; }
+  html body #faq .faq-i h3 { font-size: 15.5px; }
+  html body #contact .cta-row { gap: 10px; }
+  html body #contact .cta-row a[data-mail] { height: 60px; font-size: 18px; }
+  html body #contact .cta-row .btn-soft { height: 46px; }
+  html body > .foot .foot-in { padding-top: 24px; row-gap: 16px; }
+  html body > .foot .foot-b p { margin: 10px 0 16px; }
+  html body > .foot .foot-c a { min-height: 34px; }
+  html body > .foot .foot-base { padding-top: 12px; padding-bottom: 12px; }
+}
+
+/* ================================================================================================ computers
+   One content column for the whole end of the page (the layout rule): every section sits centred in the page's column
+   (max-width var(--max), side padding var(--gut)); headings left at the column's left edge, the same size and the same
+   top padding everywhere; the visual under the heading spans the column. The close is the bookend: centred, its
+   painting full width. (Before: these sections had `margin: 0`, which cancelled .wrap's `margin: 0 auto`, so on wide
+   screens they hugged the left edge of the window.) */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html body main > section:is(#pilot, #team, #germany, #faq) { --top: clamp(40px, 7svh, 88px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start;
+    width: 100%; max-width: var(--max); min-height: var(--scr); margin: 0 auto; padding: var(--top) var(--gut) clamp(32px, 6svh, 72px); }
+  html body main > section:is(#pilot, #team, #germany, #faq) :is(.sec-h, .pilot-h) { max-width: none; margin: 0; }
+  html body main > section:is(#pilot, #team, #germany, #faq) h2.h2 { max-width: 22ch; margin: 0; font-size: clamp(40px, 4.2vw, 64px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  html body main > section:is(#pilot, #team, #germany, #faq) h2.h2 .mute { font-size: inherit; }
+  html body main > section:is(#germany, #faq) h2.h2 { max-width: none; }
+
+  /* 1. the steps. The heading at the top left; the pipeline painted across the column behind it, its pipes rising to the
+     right and landing on the cards; the six steps (four to start, two running) span the column in six equal columns;
+     the price note under them. A grid: heading / painting room / steps. */
+  html body main > section#pilot { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(clamp(48px, 9svh, 120px), 1fr) auto;
+    padding-bottom: clamp(24px, 4.4svh, 52px); }
+  html body #pilot .pilot-h { grid-area: 1 / 1; position: relative; z-index: 1; }
+  html body #pilot .pilot-h .h2 { max-width: 16ch; }
+  html body #pilot .pl-art { grid-area: 1 / 1 / 3 / 2; position: relative; z-index: -1; top: auto; left: auto; width: auto; height: auto; min-height: 0;
+    margin: calc(-1 * var(--top)) 0 -26px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
+  /* the painting's pipes fill its lower half: show that half, as tall as the room, from the right edge of the column */
+  html body #pilot .pl-art img { position: absolute; right: 0; bottom: 0; width: auto; max-width: none; height: min(172%, 880px); object-fit: fill;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%); mask-image: linear-gradient(90deg, transparent 0, #000 26%); }
+  html body #pilot .pl-path { grid-area: 3 / 1; grid-template-columns: minmax(0, 4fr) minmax(0, 2fr); column-gap: 14px; row-gap: 0; margin: 0; padding: 0; }
+  html body #pilot .pl-grp:first-child .pl-st { grid-template-columns: repeat(4, minmax(0, 1fr)); } /* also between 1100 and 1240px, where monet.css drops to two columns */
+  html body #pilot .pl-grp + .pl-grp .pl-st { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body #pilot .pl-grp + .pl-grp .pl-st li { display: flex; flex-direction: column; }
+  html body #pilot .pl-grp { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  html body #pilot .pl-grp .pl-st { flex: 1 1 auto; align-self: stretch; }
+  html body #pilot .pl-grp + .pl-grp .pl-st li > .pl-pr { padding: 14px 0 0; border-left: 0; border-top: 2px solid var(--ink); align-self: stretch; }
+  html body #pilot .pl-path .pl-st li, html body #pilot .pl-path.in .pl-st li { padding: clamp(18px, 2.6svh, 26px) clamp(16px, 1.4vw, 24px) clamp(18px, 2.4svh, 24px); }
+  html body #pilot .pl-top { flex-direction: column; align-items: flex-start; gap: 12px; }
+  html body #pilot .pl-st h3 { font-size: clamp(17px, 1.3vw, 19px); hyphens: auto; -webkit-hyphens: auto; }
+  /* the price rules line up: everything above them is the same height in every column */
+  html body #pilot .pl-what { flex: 0 0 auto; }
+  html body #pilot .pl-st li > .pl-pr { margin-top: clamp(16px, 2.6svh, 26px); }
+  html body #pilot .pl-pr b { font-size: clamp(19px, 1.55vw, 22px); }
+  html body #pilot .pl-note { grid-column: 1 / -1; margin: clamp(14px, 2.2svh, 24px) 0 0; max-width: 110ch; }
+
+  /* 2. the founders: the heading, the small "founded in Berlin by", the two side by side across the column */
+  html body main > section#team h2.h2 { margin-bottom: clamp(28px, 5svh, 64px); }
+  html body #team .team { margin: 0; padding: 0; text-align: left; }
+  html body #team .team > p { margin: 0 0 clamp(14px, 2svh, 22px); text-align: left; }
+  html body #team .team-l { padding-top: clamp(24px, 3.6svh, 40px); border-top: var(--edge); }
+  html body #team .team-l { column-gap: clamp(32px, 4vw, 64px); }
+  html body #team .team a { grid-template-columns: clamp(112px, 15svh, 168px) minmax(0, 1fr); gap: clamp(22px, 2vw, 32px); }
+  html body #team .team .ph { width: clamp(112px, 15svh, 168px); height: clamp(112px, 15svh, 168px); }
+  html body #team .team b { font-size: clamp(19px, 1.5vw, 24px); }
+  html body #team .team .bio { max-width: 60ch; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.55; }
+
+  /* 3. Germany: the heading in its two lines, then the names (5/12) beside the painting with the open point (7/12) */
+  html body #germany .ge, html body #germany .ge.js { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(24px, 3vw, 48px);
+    flex: 1 1 auto; min-height: 0; max-height: 640px; margin-top: clamp(24px, 4svh, 48px); }
+  html body #germany .ge-stage { min-height: 0; }
+  html body #germany .ge .ge-tab { padding-block: clamp(10px, 1.6svh, 16px); }
+
+  /* 4. the questions: the heading in its two lines, the eleven in two columns across the column */
+  html body #faq .faq-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 4vw, 64px); align-items: start; margin-top: clamp(24px, 4svh, 48px);
+    border-top: 0; }
+  html body #faq .faq-i { border-top: var(--edge); border-bottom: 0; }
+  html body #faq .faq-i:nth-child(n+3) { border-top: 1px dashed var(--rule); }
+  html body #faq .faq-i:nth-last-child(-n+2) { border-bottom: var(--edge); }
+  html body #faq .faq-i:nth-child(odd):nth-last-child(2) { border-bottom: 1px dashed var(--rule); }
+  html body #faq .faq-i:last-child:nth-child(odd) { border-bottom: var(--edge); }
+  html body #faq .faq-i summary { padding: clamp(10px, 1.8svh, 20px) 0; }
+  html body #faq .faq-i h3 { font-size: clamp(17px, 1.35vw, 21px); }
+  #faq .faq-all { display: none; }
+
+  /* 5. the close (the bookend, centred): the heading, the fit check first, then the quay painting across the whole width
+     at its own proportions (as on the sales page): the cranes rise right under the buttons, the quay and the water run on
+     below the fold, a soft fade only at the top into the white. The footer snaps to its end after it. */
+  html body main > section#contact { box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; height: auto; min-height: var(--scr); padding: 0; }
+  html body #contact .close-in { position: relative; z-index: 1; flex: none; padding: clamp(40px, 9svh, 110px) var(--gut) 0; }
+  html body #contact h2.h2 { font-size: clamp(44px, 4.8vw, 72px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  html body #contact .cta-row { gap: 16px; margin-top: clamp(22px, 3.4svh, 36px); }
+  html body #contact .cta-row a[data-mail] { height: 64px; padding-inline: 30px; background: var(--ink); color: #fff; border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--bordeaux); font-size: 19px; font-weight: 600; }
+  html body #contact .cta-row a[data-mail]::after { content: "\2192"; margin-left: 12px; font-size: 21px; }
+  html body #contact .cta-row .btn-soft { height: 64px; padding-inline: 26px; background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-size: 17px; }
+  html body #contact .close-art { position: relative; flex: none; width: 100%; height: auto; min-height: 0; margin: -10vw 0 0; overflow: visible; pointer-events: none;
+    -webkit-mask-image: none; mask-image: none; }
+  /* the painting stays when the footer below takes the screen (it is still half in view) */
+  html body main > section#contact#contact:not(.here) .close-art { opacity: 1; translate: none; }
+  html body #contact .close-art img { position: static; display: block; width: 100%; max-width: none; height: auto; transform: none; animation: none; object-fit: fill;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%); mask-image: linear-gradient(180deg, transparent 0, #000 18%); }
+}
+
+/* ================================================================================================ the arrival (all sizes) */
+@media (prefers-reduced-motion: no-preference) {
+  main > section:is(#pilot, #team, #germany, #faq, #contact) :is(.pilot-h, .sec-h, #team > .h2, .close-in > .h2, .pl-path, .pl-dots, .team > p, .team-l > a, .ge, .faq-l, .faq-all, .cta-row, .close-art) {
+    transition: opacity 520ms var(--ease-out), translate 640ms var(--ease-out), transform 1100ms var(--ease-out), filter 900ms var(--ease-out); transition-delay: calc(var(--k, 0) * 90ms); }
+  main > section:is(#pilot, #team, #germany, #faq, #contact) :is(.team > p, .close-in > .h2 + *) { --k: 1; }
+  main > section:is(#pilot, #team, #germany, #faq, #contact) :is(.pl-path, .ge, .faq-l, .team-l > a:first-child, .close-art) { --k: 2; }
+  main > section:is(#pilot, #team, #germany, #faq, #contact) :is(.pl-dots, .faq-all, .team-l > a:last-child) { --k: 3; }
+  html main > section:is(#pilot, #team, #germany, #faq, #contact):not(.here) :is(.pilot-h, .sec-h, #team > .h2, .close-in > .h2, .pl-path, .pl-dots, .team > p, .team-l > a, .ge, .faq-l, .faq-all, .cta-row, .close-art) {
+    opacity: 0; translate: 0 22px; transition-duration: 200ms; transition-delay: 0ms; }
+}
+
+/* short laptops (up to 740px high): the price small print under the steps goes, so the steps stay one screen */
+@media (min-width: 1100px) and (min-height: 620px) and (max-height: 740px) { html body #pilot .pl-note { display: none; } }

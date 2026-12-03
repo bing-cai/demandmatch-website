@@ -159,7 +159,7 @@
           ${big.map(k => `<span class="sy-ic">${art(k)}</span>`).join('')}<span class="sy-ic sy-folder">${small.map(s => `<span>${s}</span>`).join('')}</span></div>`).join('')}</div>
         <div class="sy-lap"><div class="sy-lid"><div class="sy-screen"><span class="sy-notch"></span><div class="sy-fit"><div class="sy-canvas">${desktop()}${app()}</div></div></div></div><div class="sy-deck"><span></span></div></div>
       </div></div>
-      <div class="sy-try rv"><button class="sy-try-b" type="button" data-open-app><i class="ph-light ph-cursor-click" aria-hidden="true"></i><span>${t('try')}</span></button>
+      <div class="sy-try rv">${host.dataset.demo ? `<a class="sy-try-b" href="${host.dataset.demo}">` : '<button class="sy-try-b" type="button" data-open-app>'}<i class="ph-light ph-cursor-click" aria-hidden="true"></i><span>${t('try')}</span>${host.dataset.demo ? '</a>' : '</button>'}
         ${SALES ? (host.dataset.product ? `<a class="btn btn-soft sy-sales" href="${host.dataset.product}"><span>${t('s_to_product')}</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-right"></i></span></a>` : '')
           : `<a class="btn btn-soft sy-sales" href="${t('s_link')}"><span>${t('s_try_sales')}</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-right"></i></span></a>`}</div>
     </div>`;
@@ -174,7 +174,9 @@
   // the heading becomes "One system for everything", and the one screen opens. Swipe up and it all comes apart again.
   // The chapter is two screens tall with its stage held (feed.css); the scroll is the clock, followed by a slow spring
   // so one swipe plays over about a second and a half; the merge on the screen is a short authored sequence in time.
-  function RUN() { return SALES && !reduced && matchMedia('(max-width: 760px)').matches; }
+  // the main page runs it too on phones (Richard 2026-12-03: "like the sales page"): its #systems carries data-run
+  const RUNS = SALES || host.hasAttribute('data-run');
+  function RUN() { return RUNS && !reduced && matchMedia('(max-width: 760px)').matches; }
   // every system that feeds it: communication, documents, records
   const KEYS = ['outlook', 'whatsapp', 'teams', 'phone', 'mail', 'gmail', 'slack', 'zoom', 'excel', 'word', 'pdf', 'ppt', 'sap', 'salesforce', 'hubspot', 'dynamics', 'netsuite', 'oracle'];
   const EXTRA = { gmail: '#ea4335', slack: '#4a154b', zoom: '#2d8cff', hubspot: '#ff7a59' };
@@ -184,7 +186,7 @@
   const SPOT = i => { const a = -Math.PI / 2 + (i / NK) * Math.PI * 2; return [640 + Math.cos(a) * 400, 400 + Math.sin(a) * 255]; };
   let R = null;
   function mountRun() {
-    if (!SALES) return;
+    if (!RUNS) return;
     const wrap = host.querySelector(':scope > .wrap'), title = host.querySelector('.sy-title'), canvas = host.querySelector('.sy-canvas'), lid = host.querySelector('.sy-lid');
     if (!wrap || !title || !canvas || !lid) return;
     host.querySelectorAll('.sy-orbit, .sy-hl, .sy-one, .sy-count, .sy-out').forEach(n => n.remove());

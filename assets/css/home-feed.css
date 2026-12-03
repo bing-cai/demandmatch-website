@@ -1,0 +1,46 @@
+/* THE MAIN PAGE AS A FEED OF SCREENS (2026-12-03). The sales page's phone feed (feed.css there) brought to the main page:
+   mobile first, one swipe = one screen, big short headings, the dash rail at the right edge. Loaded last on the main page.
+   Phones (up to 760px) first; computers (1100px and up, 620px high) snap screen by screen as the sales page does.
+   The paintings stay as they are for now (Richard: "die Bilder erstmal außen vor lassen").
+
+   Shared measures: --scr is one screen under the header, --bar the room the thumb bar (.m-cta) takes at the bottom. */
+
+:root { --hdr: 64px; --scr: calc(100svh - var(--hdr)); --bar: 0px; }
+
+/* ------------------------------------------------------------------------------------------------ the rail (all sizes)
+   One dash per screen at the right edge; the screen in view is the long dark one. It replaces the dot rail on the left. */
+html body .rail { display: none !important; }
+.h-rail { position: fixed; z-index: 30; right: 14px; top: 50%; display: flex; flex-direction: column; gap: 6px; transform: translateY(-50%); pointer-events: none; transition: opacity 300ms ease; }
+.h-rail i { width: 3px; height: 12px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: height 360ms var(--ease-out), background-color 360ms ease; }
+.h-rail i.on { height: 30px; background: var(--ink); }
+html:has(.menu:not([hidden])) .h-rail, html:has(dialog[open]) .h-rail { opacity: 0; }
+@media (max-width: 760px) {
+  .h-rail { right: 5px; gap: 5px; }
+  .h-rail i { height: 10px; } .h-rail i.on { height: 26px; }
+}
+
+/* ------------------------------------------------------------------------------------------------ phones: the snap rhythm */
+@media (max-width: 760px) {
+  :root { --bar: calc(78px + env(safe-area-inset-bottom)); }
+  html { scroll-snap-type: y mandatory; scroll-padding-top: var(--hdr); }
+  main > .hero-gallery > .hero, main > .hero-gallery > #match, main > section, body > .foot { scroll-snap-align: start; }
+  /* every section is at least one screen, its content from the top down, room for the thumb bar at the bottom */
+  html body main > section { box-sizing: border-box; min-height: var(--scr); }
+  /* the close and the footer: no thumb bar (the close has its own big button) */
+  html.feed-end .m-cta { opacity: 0 !important; transform: translateY(12px); pointer-events: none; }
+}
+
+/* ------------------------------------------------------------------------------------------------ computers: the snap rhythm */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html { scroll-snap-type: y mandatory; scroll-padding-top: var(--hdr); }
+  main > .hero-gallery, main > section, body > .foot { scroll-snap-align: start; }
+}
+
+/* the screen arriving: its parts lift in (sections opt in with .hf-in on the parts that should move) */
+@media (prefers-reduced-motion: no-preference) {
+  html main > section .hf-in { transition: opacity 520ms var(--ease-out), transform 620ms var(--ease-out); transition-delay: calc(var(--k, 0) * 90ms); }
+  html main > section:not(.here) .hf-in { opacity: 0; transform: translateY(18px); }
+}
+
+/* computers: the footer is shorter than a screen; it snaps to its end, so the close above stays whole (as on the sales page) */
+@media (min-width: 1100px) and (min-height: 620px) { body > .foot { scroll-snap-align: end; } }

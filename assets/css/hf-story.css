@@ -1,0 +1,203 @@
+/* home feed, part: story (2026-12-03). The problem (#why) and the board's number (#board) as screens of the feed.
+
+   #why runs as two screens, on phones and on computers that snap:
+   1. the three lines of the problem, big, alone on the screen; they ink in one after the other as the screen arrives;
+   2. the answer, "DemandMatch brings them together", as the heading, and the gap picture under it; the lines of the
+      picture draw across as this screen arrives (gap.js watches the last line). The last line is the second screen's snap
+      point and has its own dash on the rail (home-feed.js).
+   The section is two screens high; the grid gives screen one the free room (its two spacer rows are the only flexible
+   rows) and screen two exactly one screen. The picture keeps clear of the answer line by its height: two lines on
+   phones, one on computers (checked DE and EN, 375 to 430px and 1280 to 1920px).
+
+   #board is one screen: the heading's first line, the one line of text, then the cascade condensed: the target as tabs
+   with the number and its progress, the engine as one dark row, the four morning lists as a sideways swipe on phones,
+   and the day's total. The notes, the example and the return line are details for computers. */
+
+/* ================================================================================================ #why */
+@media (max-width: 760px), (min-width: 1100px) and (min-height: 620px) {
+  html body main > section#why { --e: clamp(28px, 8.4vw, 36px); box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(20px, .7fr) auto auto auto minmax(var(--bar), 1.3fr) var(--scr);
+    height: calc(2 * var(--scr)); min-height: 0; padding-top: 0; padding-bottom: 0; }
+  html body #why .say .ln { grid-column: 1; margin: 0; font-size: clamp(34px, 10.2vw, 44px); line-height: 1.04; letter-spacing: -.022em; text-wrap: balance; }
+  #why .say .ln:nth-child(1) { grid-row: 2; --k: 0; }
+  #why .say .ln:nth-child(2) { grid-row: 3; --k: 1; margin-top: .42em; }
+  #why .say .ln:nth-child(3) { grid-row: 4; --k: 2; margin-top: .42em; }
+  /* screen two: the answer on top, the picture filling the rest down to the thumb bar */
+  html body #why .say .ln-end { grid-row: 6; align-self: start; margin: 16px 0 0; font-size: var(--e); line-height: 1.04; scroll-snap-align: start; scroll-margin-top: 16px; }
+  html body #why .gp { grid-column: 1; grid-row: 6; align-self: stretch; margin: calc(16px + 2.08 * var(--e) + 18px) 0 calc(var(--bar) + 6px); }
+}
+
+/* phones: the picture says less, larger */
+@media (max-width: 760px) {
+  #why .gp { padding: 12px 12px 8px; grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); }
+  #why .gp-c { justify-content: center; margin: 6px 0; }
+  #why .gp-c b { font-size: 14.5px; }
+  #why .gp-h { margin-bottom: 4px; }
+  #why .gp-s { margin-top: 6px; }
+  #why .gp-lost { left: 8px; right: 8px; }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  #why .gp-c span { display: none; }
+  #why .gp-c em { margin-top: 4px; }
+}
+@media (max-width: 380px) {
+  #why .gp { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); padding-inline: 10px; }
+  #why .gp-c { padding-inline: 8px; }
+  #why .gp-c b { font-size: 13.5px; }
+}
+
+/* computers: the lines at the size of the page's other statements, the answer on one line, the picture at its width */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html body main > section#why { --e: clamp(40px, 3.6vw, 60px); grid-template-rows: minmax(24px, .8fr) auto auto auto minmax(24px, 1.2fr) var(--scr); }
+  html body #why .say .ln:not(.ln-end) { font-size: clamp(52px, 5.4vw, 84px); line-height: 1.02; }
+  #why .say .ln:nth-child(2), #why .say .ln:nth-child(3) { margin-top: .18em; }
+  html body #why .say .ln-end { margin-top: clamp(28px, 10svh, 120px); scroll-margin-top: clamp(28px, 10svh, 120px); }
+  html body #why .gp { align-self: start; margin: calc(clamp(28px, 10svh, 120px) + 1.1 * var(--e) + clamp(24px, 4svh, 44px)) 0 0; }
+}
+
+/* the lines ink in, one after the other, as their screen arrives (home-feed.js marks it .here); the scroll-linked ink of
+   site.css is for the pages that do not snap */
+@media (max-width: 760px), (min-width: 1100px) and (min-height: 620px) {
+  html.ready #why .say .ln { animation: none; color: var(--ink); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference), (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  html.ready #why .say .ln { transition: color 700ms ease, transform 640ms var(--ease-out); transition-delay: calc(var(--k, 0) * 160ms + 80ms); }
+  html.ready #why:not(.here) .say .ln:not(.ln-end), html.ready #why .say .ln-end:not(.here) { color: var(--ink-mute); transform: translateY(14px); transition-delay: 0ms; }
+  /* the picture's lines draw once the answer has settled */
+  #why .gp:not(.wait) .gp-lines { transition-delay: 420ms; }
+}
+
+/* ================================================================================================ #board */
+/* phones: one screen */
+@media (max-width: 760px) {
+  html body main > section#board { box-sizing: border-box; display: flex; flex-direction: column; gap: 0; height: var(--scr); min-height: 0;
+    padding: 14px var(--gut) calc(var(--bar) + 6px); }
+  html body #board h2.h2 { margin: 0; font-size: clamp(30px, 9vw, 38px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  #board h2 :is(.mute, br) { display: none; }
+  html body #board .bd-p { margin: 10px 0 0; font-size: 15px; line-height: 1.42; }
+  #board .bd-ex, #board .bd-note, #board .bd-ret, #board .bd-eng-s, #board .bd-done-s { display: none; }
+
+  html body #board .bd-flow { --gap: clamp(12px, 2.4svh, 28px); flex: 0 0 auto; min-height: 0; margin: 14px 0 auto; padding: 12px; }
+  #board .bd-s { padding: 11px 12px; box-shadow: 3px 3px 0 var(--ink); }
+  #board .bd-k { font-size: 11px; letter-spacing: .04em; }
+  #board .bd-goal-c .bd-k em { padding-left: 8px; }
+  #board .bd-seg { margin-top: 10px; }
+  #board .bd-seg button { min-height: 44px; font-size: 12.5px; line-height: 1.15; }
+  #board .bd-goal { margin-top: 10px; font-size: 22px; }
+  #board .bd-prog { height: 8px; margin-top: 9px; }
+  #board .bd-progl { margin-top: 5px; font-size: 11px; }
+
+  /* the engine: one dark row */
+  #board .bd-eng { justify-self: stretch; width: auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 9px 12px; box-shadow: 3px 3px 0 var(--bordeaux); }
+  #board .bd-eng .bd-k { font-size: 11px; }
+  #board .bd-eng-t { margin: 0; font-size: 17px; }
+  #board .bd-eng::after { content: ""; position: absolute; left: 50%; top: calc(100% + 2px); width: 2px; height: var(--gap); margin-left: -1px; background: var(--ink); }
+
+  /* the morning lists: a sideways swipe inside the stage, the next list peeking */
+  html body #board .bd-people { display: flex; gap: 10px; margin: 0 -12px; padding: 0 12px 4px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    scroll-padding-inline: 12px; overscroll-behavior-x: contain; scrollbar-width: none; }
+  #board .bd-people::-webkit-scrollbar { display: none; }
+  #board .bd-people::before, #board .bd-people::after, html body #board .bd-people li::before, html body #board .bd-people li::after { display: none; }
+  html body #board .bd-people li { flex: 0 0 82%; display: flex; flex-direction: column; padding: 10px 12px 11px; scroll-snap-align: start; box-shadow: 3px 3px 0 var(--ink); }
+  html body #board .bd-people li > b { margin-top: 5px; font-size: 15.5px; }
+  html body #board .bd-people li > span:not(.bd-note) { margin-top: 2px; font-size: 14px; line-height: 1.35; }
+  /* the label on one line again: time · role */
+  html body #board .bd-people .bd-k span { display: inline; }
+  #board .bd-people .bd-role::before { content: " · "; }
+  html body #board .bd-people em { margin: 0; padding-top: 7px; align-self: flex-start; }
+
+  /* done today: one row, its line up to the lists */
+  #board .bd-done { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 10px 12px; gap: 0 12px; }
+  #board .bd-done > div { display: contents; }
+  #board .bd-done .bd-k { grid-column: 1; grid-row: 1; }
+  #board .bd-done .bd-total { grid-column: 2; grid-row: 1; }
+  #board .bd-done .bd-done-s { grid-column: 1 / -1; grid-row: 2; }
+  #board .bd-done::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 2px); width: 0; height: calc(var(--gap) - 2px); border-left: 2px dashed var(--ink-3); }
+  #board .bd-total { font-size: 17px; text-align: right; white-space: nowrap; }
+}
+/* small phones: the cascade gets the room */
+@media (max-width: 760px) and (max-height: 760px) {
+  html body #board .bd-p { display: none; }
+  #board .bd-goal-c .bd-k em, #board .bd-progl, #board .bd-eng .bd-k, #board .bd-people .bd-k { display: none; }
+  #board .bd-seg button { min-height: 40px; }
+  html body #board .bd-people li > b { margin-top: 0; }
+  html body #board .bd-flow { --gap: 10px; padding: 10px; }
+  html body #board .bd-people { margin-inline: -10px; padding-inline: 10px; scroll-padding-inline: 10px; }
+  #board .bd-s { padding: 9px 11px; }
+  #board .bd-goal-c .bd-k { letter-spacing: .02em; }
+  #board .bd-goal { margin-top: 8px; font-size: 20px; }
+}
+/* taller phones: the day's line (approved by a person) and what the engine reads come back */
+@media (max-width: 760px) and (min-height: 880px) {
+  html body #board .bd-done-s { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; }
+}
+@media (max-width: 760px) and (min-height: 900px) {
+  html body #board .bd-eng-s { display: block; flex-basis: 100%; margin: 2px 0 0; font-size: 12.5px; }
+}
+
+/* computers that snap: one screen in the page's one column (the layout rule of the main page). The heading at the top,
+   left, at the page's heading size, across the whole column: two calm lines, the grey one under the black one. The line
+   of text under it, then the cascade across the full column: the target as one row (the switch left, the number and its
+   progress right), the engine, the four lists wide enough that every word stands whole, the day's total as one row. The
+   example opens as a label over the cascade, so the screen keeps its height */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html body main > section#board { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start;
+    row-gap: clamp(16px, 3svh, 36px); height: var(--scr); min-height: 0; padding-top: clamp(40px, 7svh, 88px); padding-bottom: clamp(16px, 3svh, 40px); }
+  html body #board .bd-txt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 72px); align-items: start; }
+  html body #board h2.h2 { grid-column: 1 / -1; max-width: none; font-size: clamp(40px, 4.2vw, 64px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  html body #board .bd-p { grid-column: 1; max-width: 62ch; margin: clamp(12px, 2svh, 22px) 0 0; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.45; }
+  html body #board .bd-ex { position: relative; z-index: 7; grid-column: 2; justify-self: end; margin: clamp(12px, 2svh, 22px) 0 0; }
+  html body #board .bd-ex p { position: absolute; z-index: 6; right: 0; top: calc(100% + 10px); width: min(440px, 36vw); margin: 0; padding: 14px 16px 15px;
+    background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); }
+
+  html body #board .bd-flow { --gap: clamp(16px, 2.6svh, 30px); --cg: clamp(10px, 1vw, 16px); --ew: .38; align-self: start; padding-block: clamp(12px, 1.8svh, 22px); }
+  #board .bd-s { padding: 12px 16px; }
+  /* the target: one row, its label over the switch on the left, the number and its progress on the right ("sample data"
+     in the card's top right corner) */
+  #board .bd-goal-c { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(28px, 3.4vw, 56px); align-items: end; }
+  #board .bd-goal-c > .bd-k { grid-column: 1; grid-row: 1; align-self: start; }
+  #board .bd-goal-c > .bd-k em { position: absolute; top: 12px; right: 16px; padding: 0; line-height: 1.3; }
+  #board .bd-goal-c > .bd-seg { grid-column: 1; grid-row: 2; }
+  #board .bd-goal-c > [aria-live] { grid-column: 2; grid-row: 1 / 3; }
+  #board .bd-seg { margin-top: 10px; }
+  #board .bd-seg button { min-height: 42px; padding-inline: 8px; white-space: nowrap; }
+  #board .bd-goal { margin-top: 0; font-size: clamp(22px, 2vw, 30px); }
+  #board .bd-prog { margin-top: 8px; height: 10px; }
+  /* the engine: its label and name, what it reads beside the name where there is room */
+  #board .bd-eng { padding: 9px 16px 10px; }
+  #board .bd-eng-t { margin-top: 4px; font-size: 19px; }
+  #board .bd-eng-s { margin-top: 2px; }
+  /* the lists: time and role on one line, name and result on the next, then the action */
+  html body #board .bd-people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; align-items: baseline; column-gap: 10px; padding: 10px 14px 12px; }
+  html body #board .bd-people .bd-k { grid-column: 1 / -1; font-size: 11px; letter-spacing: .05em; }
+  html body #board .bd-people .bd-k span { display: inline; }
+  #board .bd-people .bd-role::before { content: " · "; }
+  html body #board .bd-people li > b { grid-column: 1; grid-row: 2; margin-top: 6px; font-size: 16.5px; }
+  html body #board .bd-people em { grid-column: 2; grid-row: 2; margin: 0; padding: 0; font-size: 12.5px; }
+  html body #board .bd-people li > span:not(.bd-note) { grid-column: 1 / -1; grid-row: 3; align-self: start; margin-top: 4px; font-size: clamp(13.5px, 1vw, 15px); line-height: 1.4; }
+  #board .bd-done { padding-block: 11px; }
+  #board .bd-done-s { margin-top: 3px; }
+}
+/* narrower computers: the switch gets the wider half, so "Rohertrag pro Person" stays on one line */
+@media (min-width: 1100px) and (max-width: 1279px) and (min-height: 620px) {
+  #board .bd-goal-c { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 24px; }
+  #board .bd-seg button { padding-inline: 6px; font-size: 13.5px; }
+}
+/* lower computer screens: the engine's inputs and the example step back */
+@media (min-width: 1100px) and (min-height: 620px) and (max-height: 820px) {
+  #board .bd-eng-s, #board .bd-ex { display: none; }
+  html body main > section#board { row-gap: clamp(12px, 2.2svh, 20px); }
+  html body #board .bd-p { grid-column: 1 / -1; max-width: none; margin-top: 10px; font-size: clamp(15.5px, 1.2vw, 17px); }
+  html body #board .bd-flow { --gap: clamp(14px, 2.4svh, 20px); }
+}
+/* laptops of 700 to 760px height: the stage draws in a little, so a list of three lines still leaves the stage's edge */
+@media (min-width: 1100px) and (min-height: 620px) and (max-height: 760px) {
+  html body main > section#board { row-gap: 12px; }
+  html body #board .bd-flow { --gap: 13px; padding-block: 10px; }
+  #board .bd-s { padding-block: 10px; }
+  #board .bd-goal-c > .bd-k em { top: 10px; }
+  html body #board .bd-people li { padding-block: 8px 10px; }
+  html body #board .bd-people li > b { margin-top: 4px; }
+  html body #board .bd-people li > span:not(.bd-note) { margin-top: 3px; line-height: 1.36; }
+  #board .bd-done { padding-block: 9px; }
+}

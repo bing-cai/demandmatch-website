@@ -1,0 +1,136 @@
+/* home feed, part: hero (2026-12-03). The first three screens of the main page: the promise, the matching picture, the film.
+   Phones (up to 760px), as on the sales page's first screen (feed.css there, step 1):
+   - screen 1, the promise: the big headline, centred and balanced, the lead under it, the two actions stacked; whole and calm,
+     nothing cut off at the fold (the painting starts on the next screen);
+   - screen 2, the matching picture: the warehouse with the red pallet, the three customers who fit, the count and the way into
+     the product, all above the thumb bar (surplus.js draws the lines from the painting's real place, so they follow);
+   - screen 3, the founders' film: the 4:5 frame as large as fits between the header and the thumb bar, centred.
+   Computers (1100px and up, 620px high): the promise and the matching picture together are the first screen: the headline on
+   the left, the ship under it, the customers on the right beside both; the film is the next screen, large and centred. */
+
+/* ------------------------------------------------------------------------------------------------ phones */
+@media (max-width: 760px) {
+  /* screen 1: the promise */
+  html .hero-gallery > .hero { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: var(--scr); min-height: 0; margin: 0 auto; padding: 0 var(--gut) clamp(24px, 7svh, 72px); text-align: center; }
+  html .hero-gallery > .hero .h1 { max-width: 11ch; margin-inline: auto; font-size: clamp(40px, 12vw, 56px); line-height: .98; letter-spacing: -.025em; text-wrap: balance; }
+  html .hero-gallery > .hero .lead { max-width: 30ch; margin: clamp(16px, 2.6svh, 24px) auto 0; font-size: 16px; line-height: 1.5; text-wrap: balance; }
+  html .hero-gallery > .hero .cta-row { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; width: min(100%, 320px); margin: clamp(22px, 4svh, 36px) auto 0; }
+  html .hero-gallery > .hero .cta-row .btn { flex: none; justify-content: center; height: 50px; }
+
+  /* screen 2: the matching picture, one screen above the thumb bar */
+  html .hero-gallery > #match { --air: clamp(0px, calc((var(--scr) - var(--bar) - 660px) / 2), 44px);
+    box-sizing: border-box; height: var(--scr); padding: var(--air) 0 var(--bar); overflow: clip; overflow-clip-margin: 24px; }
+  /* the painting comes down with it, so the lines still leave the pallet (surplus.js measures where it really is) */
+  html .sail > .gallery-wallpaper { margin-top: clamp(0px, calc((var(--scr) - var(--bar) - 660px) / 2), 44px); }
+  /* the hint and the second sentence of the summary are the small print here; the cards say it */
+  html .sail .sp-list[data-hint]::before { content: none; }
+  html .sail .sp-foot p span { display: none; }
+  html .sail .sp-found { margin-top: 18px; }
+  html .sail .sp-foot.glass { padding-top: 14px; }
+  html .sail .sp-foot p { font-size: 15px; line-height: 1.4; }
+  html .sail .sp-foot .btn { height: 46px; }
+
+  /* screen 3: the film, as large as fits between the header and the thumb bar */
+  html main > section#intro { display: grid; place-items: center; box-sizing: border-box; height: var(--scr); min-height: 0;
+    padding: 16px var(--gut) calc(var(--bar) + 8px); }
+  html #intro .in-frame { width: min(100%, calc((var(--scr) - var(--bar) - 40px) * 4 / 5)); margin: 0; }
+}
+/* small phones (375 x 667 and the like): the cards keep their names and states, their sentences go */
+@media (max-width: 760px) and (max-height: 740px) {
+  html .hero-gallery > .hero .h1 { font-size: clamp(38px, 11vw, 50px); }
+  html .sail .sp-who p, html .sail .sp-foot p { display: none; }
+  html .sail .sp-found { margin-top: 14px; padding-top: 12px; }
+  html .sail .sp-foot.glass { padding-top: 10px; }
+}
+
+/* ------------------------------------------------------------------------------------------------ computers */
+@media (min-width: 1100px) and (min-height: 620px) {
+  /* the first screen: the promise above the ship on the left, the customers on the right, beside both */
+  html .hero-gallery.sail { --col: 380px; --air: clamp(48px, 5vw, 96px);
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: var(--scr); min-height: 560px; }
+  html .sail > .hero { grid-area: 1 / 1; box-sizing: border-box; width: 100%;
+    padding: clamp(28px, 6svh, 72px) calc(var(--gut) + var(--col) + var(--air)) clamp(8px, 2svh, 24px) var(--gut); }
+  html .sail > .hero .h1 { max-width: none; font-size: clamp(50px, min(4.9vw, 8svh), 70px); line-height: .98; letter-spacing: -.03em; }
+  html .sail > .hero .lead { max-width: 46ch; margin-top: clamp(14px, 2.4svh, 24px); }
+  html .sail > .hero .cta-row { margin-top: clamp(18px, 3.4svh, 32px); }
+  /* the ship fills what is left under the buttons, as high as there is room (its width follows) */
+  html .sail > .gallery-wallpaper { grid-area: 2 / 1; align-self: stretch; justify-self: start; width: auto; height: 100%; max-width: 62%; min-height: 0; }
+  /* the board lies over the whole screen; only its parts take clicks, so the headline's buttons stay reachable */
+  html .hero-gallery > #match { grid-area: 1 / 1 / 3 / 2; min-height: 0; pointer-events: none; }
+  html .sail .sp-stage-sec, html .sail .sp-stage { height: 100%; margin: 0 auto; }
+  html .sail .sp-stage { background: none; }
+  html .sail .sp-board { box-sizing: border-box; height: 100%; min-height: 0; align-content: center; row-gap: clamp(18px, 3.4svh, 34px);
+    padding-block: clamp(12px, 3svh, 32px); }
+  html .sail :is(.sp-list, .sp-foot, .sp-lot) { pointer-events: auto; }
+}
+/* lower computer screens (1280 x 720): the manifest a little tighter, so it fits beside the promise */
+@media (min-width: 1100px) and (min-height: 620px) and (max-height: 800px) {
+  html .sail .sp-found { padding-block: 8px 10px; }
+  html .sail .sp-found b { font-size: 44px; }
+  html .sail .sp-row { padding-block: 8px; }
+  html .sail .sp-row.no { padding-block: 3px; }
+  html .sail .sp-foot { padding: 12px 16px; }
+}
+
+/* the film: one screen, the frame large and centred */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html main > section#intro { display: grid; place-items: center; box-sizing: border-box; height: var(--scr); min-height: 0; padding-block: clamp(24px, 5svh, 56px); }
+  html #intro .in-frame, html #intro .in-frame.big { width: min(100%, 1180px, calc((var(--scr) - 2 * clamp(24px, 5svh, 56px) - 8px) * 16 / 9)); }
+}
+
+/* ------------------------------------------------------------------------------------------------ computers: DemandMatch in the picture
+   Between the stock and the customers stands DemandMatch, a freight label like "Your stock" (white, ink edge, printed shadow)
+   with the header's logo and the name. The lines run through it: one trunk from the container in, one line out to each
+   customer (surplus.js places it and draws them). Without the scroll run (reduced motion) it simply stands there, connected. */
+.sp-node, .hr-scan { display: none; }
+.hr-snap { display: block; width: 1px; height: 0; pointer-events: none; }
+@media (min-width: 1100px) and (min-height: 620px) {
+  /* a square label with the logo, its name under it in the label's mono capitals (as "not sold yet"): small, so the lines have room */
+  html .sail .sp-board.routed .sp-node { position: absolute; z-index: 3; display: grid; place-items: center; box-sizing: border-box; width: 54px; height: 54px; margin: 0;
+    background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); pointer-events: none; transform-origin: 50% 0; }
+  .sp-node-mark { display: grid; width: 30px; height: 30px; color: var(--ink); }
+  .sp-node-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .sp-node b { position: absolute; left: 50%; top: calc(100% + 12px); transform: translateX(-50%); white-space: nowrap;
+    font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+  html .sail .sp-board.routed .sp-flow .trunk { stroke: var(--ink); stroke-width: 1.8; }
+  html .sail .sp-board.routed .sp-flow .port { fill: var(--ink); }
+  /* the left out: a thin pale line all the way, so all five read as checked, three of them chosen */
+  html .sail .sp-board.routed .sp-flow .fan.no { stroke-dasharray: 1 1; stroke-width: 1.2; }
+}
+
+/* ------------------------------------------------------------------------------------------------ computers: the scroll run
+   hero-run.js wraps the hero in .hr-run, three screens tall; the hero stays held under the header while the page snaps at
+   each screen: 1. only the stock, 2. DemandMatch reads it, 3. the customers, found. hero-run.js moves the parts (inline
+   opacity, transform, stroke-dashoffset); the rules here hold the start state and the short arrivals. */
+@media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .hr-run { position: relative; height: calc(3 * var(--scr)); scroll-snap-align: start; }
+  html .hr-run > .hero-gallery.sail { position: sticky; top: var(--hdr); }
+  .hr-run > .hr-snap { position: absolute; left: 0; top: calc(var(--n) * var(--scr)); height: 1px; scroll-snap-align: start; }
+
+  /* the start: nothing but the stock; everything else waits for the scroll */
+  html .sail .sp-board.hr :is(.sp-node, .sp-list, .sp-foot) { opacity: 0; transition: none; will-change: transform, opacity; }
+  html .sail .sp-board.hr .sp-flow .ln { stroke-dashoffset: 1; transition: none; }
+  html .sail .sp-board.hr .sp-flow .port { opacity: 0; transition: opacity 200ms ease; }
+  html .sail .sp-board.hr:not(.flow) .sp-flow .pel { visibility: hidden; animation-play-state: paused; }
+  .sp-node-mark path { transition: none; }
+
+  /* DemandMatch reads the stock: a light passes over the container behind a thin ink line */
+  html .sail .sp-board.hr .hr-scan { display: block; position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+  .hr-fill { position: absolute; inset: 0; background: rgb(255 255 255 / .34); transform: scaleX(0); transform-origin: 0 50%; }
+  .hr-bar { position: absolute; inset: 0; }
+  .hr-bar::before { content: ''; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--ink); box-shadow: 0 0 0 1px rgb(255 255 255 / .85); }
+
+  /* each customer lands as its line arrives: the row slides in, its tile takes the colour, its state stamps in */
+  html .sail .sp-board.hr .sp-row { transition: opacity 360ms ease, transform 560ms cubic-bezier(.16, 1, .3, 1); transition-delay: 0ms; }
+  html .sail .sp-board.hr .sp-row:not(.got) { opacity: 0; transform: translate3d(14px, 0, 0); }
+  html .sail .sp-board.hr .sp-row:not(.no) .sp-pin { transition: background-color 300ms ease 120ms, color 300ms ease 120ms; }
+  html .sail .sp-board.hr .sp-row:not(.no):not(.got) .sp-pin { background: color-mix(in srgb, var(--c) 9%, #fff); color: var(--c); animation: none;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 28%, transparent); }
+  html .sail .sp-board.hr .sp-row.got:not(.no) .sp-pin { background: var(--c); color: #fff; box-shadow: none; animation: land 900ms ease-out 120ms both; }
+  html .sail .sp-board.hr .sp-row.got .sp-out em { opacity: 1; transform: none; transition-delay: 200ms; }
+  html .sail .sp-board.hr .sp-row:not(.got) .sp-out em { opacity: 0; transform: scale(.7); transition-delay: 0ms; }
+}
+/* a computer turned into a narrow window: the wrapper steps aside, the phone screens snap as before */
+.hr-run.off { display: contents; }
+@media (max-width: 760px) { main > .hr-run > .hero-gallery > .hero, main > .hr-run > .hero-gallery > #match { scroll-snap-align: start; } }

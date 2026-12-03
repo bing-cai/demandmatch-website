@@ -1,0 +1,71 @@
+/* home feed, phones only (up to 760px): the motion pass of 2026-12-03 (Richard: "the picture teased half in on the first
+   screen", "animate the three lines better"). Loaded after every other part; nothing here reaches tablets or computers.
+
+   1. The promise and the picture share the first screen: the promise keeps the upper part, the warehouse painting rises
+      into the lower part after the headline has landed, half of it showing, an invitation to swipe. The next snap is the
+      matching screen as before (surplus.js measures the painting where it really is, so the lines still leave the pallet).
+   2. #why: the three lines are set word by word: each word rises out of its own line (a mask, not a fade), line after line;
+      then the revenue in the last line is struck through with one Bordeaux line and dims to ink 3. The answer on the second
+      screen rises the same way. Leaving the section sets them back, so it plays again (hf-phone.js splits the words).
+   Reduced motion: the painting simply stands there, the lines ink in as before (hf-story.css), the strike stands drawn. */
+
+@media (max-width: 760px) {
+  /* ------------------------------------------------------------------ 1. the promise, with the picture peeking in under it
+     --peek is how much of the next screen shows: about a third of a tall phone; small phones give the promise what it needs */
+  html .hero-gallery > .hero { --peek: clamp(96px, 30svh, 270px);
+    height: auto; min-height: calc(var(--scr) - var(--peek)); justify-content: center; padding: 18px var(--gut) 26px; }
+  html .hero-gallery > .hero .h1 { font-size: clamp(38px, 11vw, 52px); }
+  html .hero-gallery > .hero .lead { margin-top: clamp(14px, 2.2svh, 20px); }
+  html .hero-gallery > .hero .cta-row { margin-top: clamp(18px, 3svh, 28px); }
+  html .hero-gallery > .hero .cta-row .btn { height: 48px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* the picture rises into its place right after the page is ready: the painting and the board over it (the stock's frame,
+     its label, the lines) move as one, so surplus.js measures them against each other unchanged and nothing jumps */
+  html .sail .gallery-wallpaper img { transition: opacity 650ms var(--ease-out) 120ms; }
+  html .sail > .gallery-wallpaper, html .hero-gallery > #match { transform: translate3d(0, 28px, 0); transition: transform 1200ms cubic-bezier(.16, 1, .3, 1) 120ms; }
+  html .hero-gallery > #match { opacity: 0; transition: transform 1200ms cubic-bezier(.16, 1, .3, 1) 120ms, opacity 500ms var(--ease-out) 380ms; }
+  html.ready .sail > .gallery-wallpaper, html.ready .hero-gallery > #match { transform: none; }
+  html.ready .hero-gallery > #match { opacity: 1; }
+}
+
+/* ------------------------------------------------------------------ 2. #why, set word by word */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* the split lines leave the older ink-in to the words */
+  html.ready #why.pw-on .say .ln, html.ready #why.pw-on:not(.here) .say .ln:not(.ln-end), html.ready #why.pw-on .say .ln-end:not(.here) {
+    color: var(--ink); transform: none; transition: none; }
+  /* each word in its own window: room below for the descenders (g, p), a little to the sides for the strike's ends */
+  #why .pw { position: relative; display: inline-block; clip-path: inset(-.12em -.08em -.26em -.08em); vertical-align: top; }
+  #why .pw > span { display: inline-block; transform: translate3d(0, 135%, 0); transition: transform 760ms cubic-bezier(.16, 1, .3, 1); }
+  /* arriving: line after line, word after word (--l the line, --i the word); the third line's strike comes last */
+  html.ready #why.here .ln:not(.ln-end) .pw:not(.loss) > span, html.ready #why.here .ln .pw.loss > span, html.ready #why .ln-end.here .pw > span { transform: none;
+    transition-delay: calc(140ms + var(--l, 0) * 420ms + var(--i, 0) * 60ms); }
+  /* leaving: back down at once, out of sight, ready to play again */
+  html.ready #why:not(.here) .pw > span, html.ready #why .ln-end:not(.here) .pw > span { transition-duration: 0ms; transition-delay: 0ms; }
+
+  /* the revenue, struck: one Bordeaux line drawn across, the word dims to ink 3 under it */
+  #why .pw.loss > span { transition-property: transform, color; transition-duration: 760ms, 420ms; }
+  #why .pw.loss::after { content: ''; position: absolute; left: -.04em; right: -.04em; top: 52%; height: max(3px, .085em); background: var(--bordeaux);
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform 0ms; pointer-events: none; }
+  html.ready #why.here .pw.loss::after { transform: none; transition: transform 560ms cubic-bezier(.65, 0, .35, 1) 1500ms; }
+  html.ready #why.here .ln .pw.loss > span { color: var(--ink-3); transition-delay: calc(140ms + var(--l, 0) * 420ms + var(--i, 0) * 60ms), 1640ms; }
+}
+/* reduced motion: the strike stands drawn, the word dimmed; the lines ink in as before */
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  #why .pw.loss { position: relative; color: var(--ink-3); }
+  #why .pw.loss::after { content: ''; position: absolute; left: -.04em; right: -.04em; top: 52%; height: max(3px, .085em); background: var(--bordeaux); }
+}
+
+/* ------------------------------------------------------------------ 3. #why screen two: the matching follows the swipe
+   hf-phone.js adds .pr-run when gap.js offers its steps (DMGap). Screen two gets one more screen of scroll; the answer and the
+   picture stay held under the header while it passes, and the page snaps three times inside it: arriving, the first pair is
+   matched; the next swipe, the second; the next, the third, and the column headings turn. Then the board comes. The snap
+   points are the .pr-snap marks (the held answer itself cannot be one: a held box has no fixed place to snap to). */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html body main > section#why.pr-run { --pin: calc(16px + 2.08 * var(--e) + 18px); position: relative;
+    grid-template-rows: minmax(20px, .7fr) auto auto auto minmax(var(--bar), 1.3fr) calc(2 * var(--scr)); height: calc(3 * var(--scr)); }
+  html body #why.pr-run .say .ln-end { position: sticky; top: calc(var(--hdr) + 16px); scroll-snap-align: none; }
+  html body #why.pr-run .gp { position: sticky; top: calc(var(--hdr) + var(--pin)); align-self: start; box-sizing: border-box;
+    height: calc(var(--scr) - var(--pin) - var(--bar) - 6px); margin: var(--pin) 0 0; }
+  #why .pr-snap { position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--scr) * (1 + var(--n) / 2)); scroll-snap-align: start; pointer-events: none; }
+}

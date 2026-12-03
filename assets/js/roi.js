@@ -8,16 +8,25 @@
    The formulas are also written out in the page (roi_formulas). */
 // the explainer film above the calculator: the poster is a button; a press puts the film in its place (4:5 on phones).
 // The film is spoken and carries its captions in the picture; the press is the gesture that lets it start with sound
+// It sits in a frame (.roi-film-v) with a close button on its corner that brings the poster back (2026-12-03: the film big, not a button)
 (() => {
   const f = document.querySelector('.roi-film'), b = f?.querySelector('.roi-film-b'); if (!b) return;
+  const de = (document.documentElement.lang || 'de').startsWith('de');
   b.addEventListener('click', () => {
     const phone = matchMedia('(max-width: 720px)').matches && f.dataset.srcPhone;
+    const w = document.createElement('div'); w.className = 'roi-film-v';
     const v = document.createElement('video');
     Object.assign(v, { src: phone ? f.dataset.srcPhone : f.dataset.src, controls: true, playsInline: true, autoplay: true, preload: 'auto' });
     v.setAttribute('playsinline', ''); v.setAttribute('aria-label', b.textContent.trim()); v.setAttribute('aria-describedby', 'roi-film-steps');
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'roi-film-x';
+    x.setAttribute('aria-label', de ? 'Film schließen' : 'Close film'); x.innerHTML = '<i class="ph-light ph-x" aria-hidden="true"></i>';
+    const close = () => { v.pause(); w.replaceWith(b); b.focus({ preventScroll: true }); };
+    x.addEventListener('click', close);
     // the phone film fails: the 16:9 one; that fails too: the poster comes back
-    v.addEventListener('error', () => { if (phone && !v.dataset.fallback) { v.dataset.fallback = '1'; v.src = f.dataset.src; v.play()?.catch(() => {}); } else { v.replaceWith(b); } });
-    b.replaceWith(v); v.focus({ preventScroll: true }); v.play()?.catch(() => {});
+    v.addEventListener('error', () => { if (phone && !v.dataset.fallback) { v.dataset.fallback = '1'; v.src = f.dataset.src; v.play()?.catch(() => {}); } else { close(); } });
+    w.append(v, x); b.replaceWith(w); v.focus({ preventScroll: true }); v.play()?.catch(() => {});
+    // phones: the 4:5 film is taller than the poster card, so it is brought fully into view above the thumb bar
+    if (phone) requestAnimationFrame(() => w.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   });
 })();
 
@@ -100,7 +109,9 @@
       ${i.hint ? '<small></small>' : ''}
     </div>`;
   const group = (n, name, note = '') => `
-    <fieldset class="roi-g roi-g${n}"><legend>${esc(name)}</legend>${note ? `<p class="roi-g-s">${esc(note)}</p>` : ''}${IN.filter(i => i.g === n).map(row).join('')}</fieldset>`;
+    <fieldset class="roi-g roi-g${n}"><legend>${esc(name)}</legend>${note ? `<p class="roi-g-s">${esc(note)}</p>` : ''}${IN.filter(i => i.g === n && !i.x).map(row).join('')}</fieldset>`;
+  // the company figures that open with "Adjust all assumptions" sit in their own fieldset right under the first, so on
+  // phones they open on the second screen (hf-value.css), not on the first one above it
   const fact = (k, label) => `<div class="roi-f roi-f-${k}"><dt>${esc(label)}</dt><dd><b></b><small></small></dd></div>`;
   const L = t('roi_l'), D = t('roi_dir');
   const leg = i => `<li><i class="c${i}"></i><span>${esc(L[i])}</span><b></b></li>`;
@@ -111,12 +122,13 @@
         <div class="roi-seg roi-presets" role="radiogroup" aria-label="${esc(t('roi_presets_label'))}">
           ${t('roi_presets').map((n, i) => `<button type="button" role="radio" data-preset="${i}">${esc(n)}</button>`).join('')}
         </div>
-        <div class="roi-mini" aria-hidden="true"><span></span><span></span></div>
-        ${group(1, t('roi_g1'))}
+        <div class="roi-mini"><span></span><span></span></div>
+        ${group(1, t('roi_g1'))}<i class="roi-b" aria-hidden="true"></i>
+        <fieldset class="roi-g roi-g1 roi-gx" aria-label="${esc(t('roi_g1'))}">${IN.filter(i => i.x).map(row).join('')}</fieldset>
         <details class="more roi-fold roi-fold-fx"><summary>${esc(t('roi_g2'))}</summary>${group(2, t('roi_g2'), t('roi_g2_s'))}</details>
         <button class="roi-more" type="button" aria-expanded="false" data-roi-more><span>${esc(t('roi_more'))}</span><i class="ph-light ph-caret-down" aria-hidden="true"></i></button>
       </div>
-      <div class="roi-side"><aside class="roi-out">
+      <div class="roi-side"><button class="roi-case" type="button" aria-expanded="false" aria-controls="roi-out"><span>${esc(t('roi_memo'))}</span><span class="roi-memo-c"></span></button><aside class="roi-out" id="roi-out">
         <img class="roi-art" src="${window.SHARED_BASE || 'assets/'}art/roi-silos-1536.webp" alt="" loading="lazy" decoding="async">
         <div class="roi-memo">
         <p class="roi-memo-h"><span>${esc(t('roi_memo'))}</span><span class="roi-memo-c"></span></p>
@@ -179,7 +191,8 @@
     const verdict = q('.roi-verdict'); verdict.setAttribute('aria-live', 'off');
     verdict.innerHTML = fill(t('roi_verdict')[S.preset], { v: esc(eur(m.value)), w: esc(eur(m.wait)) });
     clearTimeout(paint.say); paint.say = setTimeout(() => { verdict.setAttribute('aria-live', 'polite'); verdict.innerHTML += ''; }, 600);
-    q('.roi-memo-c').textContent = [fill(t('roi_memo_rev'), { r: eur(S.rev) }), S.scope < 100 ? fill(t('roi_memo_scope'), { x: pct(S.scope) }) : ''].filter(Boolean).join(' · ');
+    const memoC = [fill(t('roi_memo_rev'), { r: eur(S.rev) }), S.scope < 100 ? fill(t('roi_memo_scope'), { x: pct(S.scope) }) : ''].filter(Boolean).join(' · ');
+    qa('.roi-memo-c').forEach(el => { el.textContent = memoC; });
     const set = (k, b, s) => { q(`.roi-f-${k} b`).textContent = b; q(`.roi-f-${k} small`).textContent = s; };
     set('val', eur(m.value), fill(t('roi_value_s'), { a: eur(m.range[0]), b: eur(m.range[1]) }));
     set('cash', eur(m.released), t('roi_cash_s'));
@@ -195,14 +208,17 @@
     const cells = qa('.roi-yrs tbody tr');
     [m.val, m.net].forEach((arr, r) => [...cells[r].querySelectorAll('td')].forEach((td, i) => { td.textContent = eur(arr[i]); }));
     const mini = qa('.roi-mini span'), ml = t('roi_mini');
-    mini[0].textContent = `${ml[0]} ${eur(m.value)}`; mini[1].textContent = `${ml[1]} ${eur(m.released)}`;
+    mini[0].innerHTML = `${esc(ml[0])} <b>${esc(eur(m.value))}</b><small>${esc(fill(t('roi_value_s'), { a: eur(m.range[0]), b: eur(m.range[1]) }))}</small>`;
+    mini[1].innerHTML = `${esc(ml[1])} <b>${esc(eur(m.released))}</b><small>${esc(t('roi_cash_s'))}</small>`;
   }
   // all assumptions: the effect sliders and three more company figures
   function open(all, scroll) {
     box.classList.toggle('all', all); more.setAttribute('aria-expanded', String(all));
     if (all) q('.roi-fold-fx').open = true; // the effect sliders live in the folded "what has to be true"
     more.querySelector('span').textContent = t(all ? 'roi_less' : 'roi_more');
-    if (!all && scroll) box.scrollIntoView({ block: 'start' });
+    // phones: back to the top of the second screen either way, where the rows that opened begin
+    if (scroll && matchMedia('(max-width: 760px)').matches) q('.roi-b').scrollIntoView({ block: 'start' });
+    else if (!all && scroll) box.scrollIntoView({ block: 'start' });
   }
   function preset(n) {
     S.preset = n;
@@ -266,5 +282,24 @@
   const out = q('.roi-out');
   const fit = () => { const h = out.offsetHeight; out.style.setProperty('--roi-top', `${Math.min(76, innerHeight - h - 16)}px`); };
   addEventListener('resize', fit); new ResizeObserver(fit).observe(out); fit();
+  // PHONES (the feed, 2026-12-03): the calculator is two screens. Screen one: the heading, the two cases, the result and
+  // the three company figures. Screen two starts at .roi-b, a snap point with its own dash on the rail (home-feed.js),
+  // exactly one screen below the top: --roi-a is the height of screen one's content, the rest of that screen is margin.
+  // The value case opens from a row there (.roi-case); on wider screens that row is hidden and the memo always shows
+  const sec = document.getElementById('roi'), mark = q('.roi-b'), side = q('.roi-side'), caseB = q('.roi-case');
+  const split = () => {
+    const a = mark.getBoundingClientRect().top - sec.getBoundingClientRect().top - (parseFloat(getComputedStyle(mark).marginTop) || 0);
+    sec.style.setProperty('--roi-a', `${Math.round(a)}px`);
+  };
+  new ResizeObserver(split).observe(q('.roi-g1')); sec.querySelector('.sec-h') && new ResizeObserver(split).observe(sec.querySelector('.sec-h'));
+  addEventListener('resize', split); document.fonts?.ready.then(split);
+  // COMPUTERS (hf-value.css): the heading and the film are screen one, the calculator screen two. --roi-fa is how far
+  // screen one's content reaches (the film's frame with its printed shadow); the calculator starts one screen below the top
+  const film = sec.querySelector('.roi-film');
+  if (film) {
+    const fa = () => { sec.style.setProperty('--roi-fa', `${Math.ceil(film.getBoundingClientRect().bottom + 8 - sec.getBoundingClientRect().top)}px`); };
+    const ro = new ResizeObserver(fa); ro.observe(film); sec.querySelector('.sec-h') && ro.observe(sec.querySelector('.sec-h')); addEventListener('resize', fa); document.fonts?.ready.then(fa);
+  }
+  caseB.addEventListener('click', () => { const o = !side.classList.contains('open'); side.classList.toggle('open', o); caseB.setAttribute('aria-expanded', String(o)); });
   window.ROI = { model, S, paint: setControls };   // paint: redraw after S was set from outside (the explainer film's recorder)
 })();
