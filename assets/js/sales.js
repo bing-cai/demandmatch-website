@@ -9,10 +9,11 @@
   const t = k => window.UI.t(k);
 
   // ---------------------------------------------------------------- the desk under the promise (fifth round, after vesence.com):
-  // between the first screen and the desk's own snap point, --p runs from 0 to 1 and the desktop grows to the full width
+  // between the first screen and the desk's own snap point, --p runs from 0 to 1 and the desktop grows to the full width;
+  // on phones (feed.css, 2026-12-03) the same run opens the desk from a card in the first screen to the full screen
   const run = document.querySelector('.s-desk-run'), snapEl = run?.querySelector('.s-desk-snap');
   if (run && snapEl) {
-    const big = matchMedia('(min-width: 1100px) and (min-height: 620px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    const big = matchMedia('(min-width: 1100px) and (min-height: 620px), (max-width: 760px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
     let q = 0;
     const set = () => { q = 0;
       if (!big.matches || still.matches) { run.style.setProperty('--p', 1); return; }
@@ -20,6 +21,30 @@
       run.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / Math.max(1, end))).toFixed(4)); };
     addEventListener('scroll', () => { q ||= requestAnimationFrame(set); }, { passive: true });
     addEventListener('resize', set); big.addEventListener?.('change', set); set();
+  }
+
+  // ---------------------------------------------------------------- phones (feed.css, 2026-12-03): the page as a feed of screens.
+  // The screen in view gets .here (its parts lift in), and a thin rail at the right edge shows which of the screens it is.
+  {
+    const phone = matchMedia('(max-width: 760px)');
+    const marks = [document.querySelector('.s-hero > .hero'), document.querySelector('.s-desk-snap'), ...document.querySelectorAll('main > section:not(.s-desk-run)'), document.querySelector('.foot')].filter(Boolean);
+    const secs = [...document.querySelectorAll('main > section:not(.s-desk-run)')];
+    const rail = document.createElement('div'); rail.className = 's-rail'; rail.setAttribute('aria-hidden', 'true');
+    rail.innerHTML = marks.map(() => '<i></i>').join(''); document.body.append(rail);
+    const ticks = [...rail.children];
+    let q = 0, cur = -1;
+    const set = () => { q = 0;
+      document.documentElement.classList.toggle('feed-on', phone.matches);
+      const line = 64 + innerHeight * .45;
+      let i = 0; marks.forEach((m, k) => { if (m.getBoundingClientRect().top <= line) i = k; });
+      if (i === cur) return; cur = i;
+      ticks.forEach((t, k) => t.classList.toggle('on', k === i)); // the rail: on phones and computers (Richard 2026-12-03)
+      if (!phone.matches) return;
+      secs.forEach(s => s.classList.toggle('here', s === marks[i]));
+      document.documentElement.classList.toggle('feed-end', i >= marks.length - 2); // the close and the footer: no thumb bar
+    };
+    addEventListener('scroll', () => { q ||= requestAnimationFrame(set); }, { passive: true });
+    addEventListener('resize', () => { cur = -1; set(); }); phone.addEventListener?.('change', () => { cur = -1; set(); }); set();
   }
 
   // ---------------------------------------------------------------- 0. the laptop film (film.js plays it by itself and stops it
@@ -133,7 +158,7 @@
       d.querySelector('.s-rd-att i').className = `ph-light ${/\.pdf$/.test(b.dataset.a) ? 'ph-file-pdf' : 'ph-database'}`;
       d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap');
       place(b);
-      if (phone.matches && !small.matches) d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (phone.matches && !small.matches && !feed.matches) d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     // phones: the label opens right under the row of the tag picked; wider screens keep it beside the rack
     const phone = matchMedia('(max-width: 1000px)');
@@ -141,11 +166,22 @@
     // slider and the label sits under it
     const small = matchMedia('(max-width: 720px)');
     const under = () => { const r = rack.querySelector('.s-rack-rows'), n = r.nextElementSibling; return n?.classList.contains('s-dots') ? n : r; }; // after the slider's dots
-    const place = b => { if (phone.matches && !small.matches) b.closest('.s-rr').after(d); else if (d.previousElementSibling !== under()) under().after(d); };
+    // the phone feed (2026-12-03, Richard: "design it better"): the four groups are tabs over one card, the group's requests
+    // are rows in it and the label opens right under the row picked
+    const feed = matchMedia('(max-width: 760px)'), groups = [...rack.querySelectorAll('.s-rr')];
+    const tabs = () => groups.forEach(g => { const h = g.querySelector('.s-rr-t'); if (feed.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; } else { h.removeAttribute('role'); h.removeAttribute('tabindex'); } });
+    const place = b => {
+      groups.forEach(g => g.classList.toggle('on', g === b.closest('.s-rr')));
+      if (feed.matches) { if (d.previousElementSibling !== b) b.after(d); }
+      else if (phone.matches && !small.matches) b.closest('.s-rr').after(d); else if (d.previousElementSibling !== under()) under().after(d);
+    };
+    feed.addEventListener('change', () => { tabs(); place(rack.querySelector('.s-tag2[aria-pressed="true"]')); }); tabs();
+    const openTab = e => { const h = feed.matches && e.target.closest('.s-rr-t'); if (!h) return false; const g = h.closest('.s-rr'); if (!g.classList.contains('on')) pick(g.querySelector('.s-tag2')); return true; };
+    rack.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && openTab(e)) e.preventDefault(); });
     small.addEventListener('change', () => place(rack.querySelector('.s-tag2[aria-pressed="true"]')));
     place(rack.querySelector('.s-tag2[aria-pressed="true"]'));
     phone.addEventListener('change', () => place(rack.querySelector('.s-tag2[aria-pressed="true"]')));
-    rack.addEventListener('click', e => { const b = e.target.closest('.s-tag2'); if (b) pick(b); });
+    rack.addEventListener('click', e => { if (openTab(e)) return; const b = e.target.closest('.s-tag2'); if (b) pick(b); });
   }
 
   // ---------------------------------------------------------------- sideways sliders on phones (05 groups, 06 rules):

@@ -329,11 +329,12 @@
       ['ask', 'Frag die KI: Antworten aus SAP, mit Quelle', 'Ask AI: answers from SAP, with the source']];
     const n = CLIPS.length;
     feed.innerHTML = `<div class="s-feed-in" tabindex="0" aria-label="${T('Produktfilme, nach oben wischen für den nächsten', 'Product films, swipe up for the next one')}">
-      ${CLIPS.map(([id, d, e], i) => `<figure class="s-fd" data-i="${i}" aria-label="${i + 1} / ${n}: ${T(d, e)}"><video muted playsinline loop preload="none" poster="${base}${id}.${en ? 'en' : 'de'}.webp" data-src="${base}${id}.${en ? 'en' : 'de'}.mp4" aria-hidden="true"></video>
+      ${CLIPS.map(([id, d, e], i) => `<figure class="s-fd" data-i="${i}" aria-label="${i + 1} / ${n}: ${T(d, e)}"><video muted playsinline preload="none" poster="${base}${id}.${en ? 'en' : 'de'}.webp" data-src="${base}${id}.${en ? 'en' : 'de'}.mp4" aria-hidden="true"></video>
         <figcaption class="sr">${T(d, e)}</figcaption><button class="s-fd-play" type="button" aria-label="${T('Abspielen oder anhalten', 'Play or pause')}"><i class="ph-light ph-play" aria-hidden="true"></i></button></figure>`).join('')}
       <figure class="s-fd s-fd-end" data-i="${n}"><div><p class="s-fd-k">${T('Am Computer', 'On a computer')}</p><h3>${T('Klicken Sie selbst durch das echte Produkt.', 'Click through the real product yourself.')}</h3>
         <p>${T('Oder zeigen Sie es Ihrem Team im Fit-Check.', 'Or show it to your team in a fit check.')}</p><button class="btn btn-ink s-fd-fc" type="button"><span>${T('Fit-Check anfragen', 'Book a fit check')}</span></button></div></figure></div>
-      <p class="s-fd-hint" aria-hidden="true"><i class="ph-light ph-caret-up"></i>${T('Wischen: nächster Schritt', 'Swipe: next step')}</p>
+      <p class="s-fd-hint" aria-hidden="true">${T('Zur Seite wischen', 'Swipe sideways')}<i class="ph-light ph-caret-right"></i></p>
+      <div class="s-fd-bar" aria-hidden="true">${CLIPS.map(() => '<i></i>').join('')}</div>
       <button class="s-fd-skip" type="button">${T('Überspringen', 'Skip')}<i class="ph-light ph-arrow-down" aria-hidden="true"></i></button>`;
     feed.hidden = false;
     const box = feed.querySelector('.s-feed-in'), figs = [...feed.querySelectorAll('.s-fd')], vids = figs.map(f => f.querySelector('video'));
@@ -343,7 +344,15 @@
     fit(); addEventListener('resize', fit);
     const load = i => { const v = vids[i]; if (v && !v.src) { v.src = v.dataset.src; } };
     let cur = -1, paused = false;
-    const show = i => { cur = i; load(i); load(i + 1); vids.forEach((v, k) => { if (!v) return; if (k === i && !paused) v.play().catch(() => {}); else v.pause(); }); feed.classList.toggle('moved', i > 0); feed.classList.toggle('end', i >= n); };
+    // phones, 2026-12-03 (feed.css): the clips sit side by side, a story bar on top counts them; a clip that ends moves on to
+    // the next by itself; up and down always moves the page
+    const bars = [...feed.querySelectorAll('.s-fd-bar i')];
+    const mark = i => bars.forEach((b, k) => { b.classList.toggle('done', k < i); if (k >= i) b.style.removeProperty('--f'); });
+    const show = i => { cur = i; load(i); load(i + 1); mark(i); vids.forEach((v, k) => { if (!v) return; if (k === i && !paused) { if (v.ended) v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }); feed.classList.toggle('moved', i > 0); feed.classList.toggle('end', i >= n); };
+    vids.forEach((v, k) => { if (!v) return;
+      v.addEventListener('timeupdate', () => { if (k === cur && v.duration) bars[k]?.style.setProperty('--f', (v.currentTime / v.duration).toFixed(3)); });
+      v.addEventListener('ended', () => { if (k !== cur) return; const nx = figs[k + 1]; if (nx) box.scrollTo({ left: nx.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    });
     const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && e.intersectionRatio > .6) show(+e.target.dataset.i); }, { root: box, threshold: [.6] });
     figs.forEach(f => io.observe(f));
     // nothing plays until the feed itself is on screen

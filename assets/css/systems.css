@@ -169,7 +169,9 @@
 @media (max-width: 520px) { .sy-label { text-align: center; width: max-content; }  }
 /* back to off unseen, so the flip plays again next time */
 #systems.sy-snap, #systems.sy-snap * { transition: none !important; }
-@media (prefers-reduced-motion: reduce) { .sy-ping { animation: none; opacity: 1; } .is-on .sy-wires .f { animation: none; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sy-ping { animation: none; opacity: 1; } .is-on .sy-wires .f { animation: none; opacity: 0; }
+  .sy-desk, .sy-app, .sy-tbl tbody tr { transform: none !important; }
+  .is-on .sy-app { transition-delay: 0ms; } .is-on .sy-desk { transition-delay: 220ms; } } /* the switch still crossfades (the app over the desktop, no gap), nothing moves */
 
 /* under the stage: one ink pill that opens the real product (stage.js) */
 .sy-try { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: clamp(28px, 3.4vw, 44px); }

@@ -167,6 +167,84 @@
     host.querySelectorAll('.rv').forEach(el => (reduced || host.dataset.seen ? el.classList.add('in') : io.observe(el)));
     set(on); fit(); requestAnimationFrame(wires);
   }
+  // ------------------------------------------------------------------ the phone run (sales page, Richard 2026-12-03):
+  // no OFF/ON switch. The heading says what today costs ("your sales team loses time between many systems") while every
+  // system it uses swirls around the laptop, on today's desktop with the full Outlook inbox behind it. One swipe down and
+  // they fly, one after another, into a ring on the screen; there they merge into DemandMatch ("all systems in one"),
+  // the heading becomes "One system for everything", and the one screen opens. Swipe up and it all comes apart again.
+  // The chapter is two screens tall with its stage held (feed.css); the scroll is the clock, followed by a slow spring
+  // so one swipe plays over about a second and a half; the merge on the screen is a short authored sequence in time.
+  function RUN() { return SALES && !reduced && matchMedia('(max-width: 760px)').matches; }
+  // every system that feeds it: communication, documents, records
+  const KEYS = ['outlook', 'whatsapp', 'teams', 'phone', 'mail', 'gmail', 'slack', 'zoom', 'excel', 'word', 'pdf', 'ppt', 'sap', 'salesforce', 'hubspot', 'dynamics', 'netsuite', 'oracle'];
+  const EXTRA = { gmail: '#ea4335', slack: '#4a154b', zoom: '#2d8cff', hubspot: '#ff7a59' };
+  const icon = k => OWN[k] || LOGO(k, EXTRA[k] || '#111');
+  const NK = KEYS.length;
+  // where each system lands on the screen, in the screen's own 1280 × 800 units: a ring around the middle
+  const SPOT = i => { const a = -Math.PI / 2 + (i / NK) * Math.PI * 2; return [640 + Math.cos(a) * 400, 400 + Math.sin(a) * 255]; };
+  let R = null;
+  function mountRun() {
+    if (!SALES) return;
+    const wrap = host.querySelector(':scope > .wrap'), title = host.querySelector('.sy-title'), canvas = host.querySelector('.sy-canvas'), lid = host.querySelector('.sy-lid');
+    if (!wrap || !title || !canvas || !lid) return;
+    host.querySelectorAll('.sy-orbit, .sy-hl, .sy-one, .sy-count, .sy-out').forEach(n => n.remove());
+    // the heading of the run: today, then one system (the page's h2 stays for every other size)
+    title.insertAdjacentHTML('afterbegin', `<h2 class="h2 sy-hl"><span class="sy-hl-off">${L('Your sales team loses time between many systems.', 'Ihr Vertrieb verliert Zeit zwischen vielen Systemen.')}</span><span class="sy-hl-on">${L('One system for everything.', 'Ein System für alles.')}</span></h2>`);
+    // on the screen: the systems in a ring merge into DemandMatch
+    canvas.insertAdjacentHTML('beforeend', `<div class="sy-one" aria-hidden="true">${KEYS.map((k, i) => { const [x, y] = SPOT(i); return `<span class="sy-mini" style="--x:${x}px;--y:${y}px;--i:${i}">${icon(k)}</span>`; }).join('')}
+      <div class="sy-one-c"><span class="sy-one-logo">${mask('demandmatch', 'var(--app)')}</span><b>${L('All systems in one.', 'Alle Systeme vereint.')}</b></div></div>`);
+    lid.insertAdjacentHTML('beforeend', `<p class="sy-count" aria-hidden="true"><b>0</b> ${L('requests checked', 'Anfragen geprüft')}</p>`);
+    // what came out of it, one after the other under the laptop (Richard: "3 offers sent, 4 price scales, 10 data sheets")
+    host.querySelector('.sy-out')?.remove();
+    host.querySelector('.sy-lap').insertAdjacentHTML('beforeend', `<ul class="sy-out" aria-hidden="true">${[['3', L('offers sent', 'Angebote verschickt'), 'navy'], ['4', L('price scales sent', 'Preisstaffeln verschickt'), 'racing'], ['10', L('data sheets sent', 'Datenblätter verschickt'), 'bordeaux']]
+      .map(([n, t, c], i) => `<li style="--c:var(--${c});--i:${i}"><b>${n}</b>${t}</li>`).join('')}</ul>`);
+    const orbit = document.createElement('div'); orbit.className = 'sy-orbit'; orbit.setAttribute('aria-hidden', 'true');
+    orbit.innerHTML = KEYS.map(k => `<span class="sy-fly">${icon(k)}</span>`).join(''); wrap.append(orbit);
+    if (!host.querySelector('.sy-run-snap')) host.insertAdjacentHTML('beforeend', '<i class="sy-run-snap" aria-hidden="true"></i>');
+    // one direction for all, so no two systems cross and each stays readable; the mess is in the wobble and tilt
+    const tiles = [...orbit.children].map((el, i) => ({ el, a0: (i / NK) * Math.PI * 2, r: i % 2 ? 1 : .8, wob: .05 + (i % 3) * .03, bob: 4 + (i % 4) * 2, ph: i * 1.7,
+      delay: ((i * 7) % NK) / NK }));
+    R = { orbit, tiles, cnt: lid.querySelector('.sy-count b'), badge: lid.querySelector('.sy-count'), ps: -1, v: 0, last: 0, raf: 0, geo: null, tOn: 0, n: -1 };
+    host.classList.toggle('sy-run', RUN());
+  }
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const inout = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const outc = x => 1 - Math.pow(1 - x, 3);
+  function geometry() {
+    const wrap = R.orbit.parentElement, w = wrap.getBoundingClientRect(), sc = host.querySelector('.sy-screen').getBoundingClientRect(), hd = host.querySelector('.sy-head2').getBoundingClientRect();
+    const ld = host.querySelector('.sy-lid').getBoundingClientRect(), dk = host.querySelector('.sy-deck').getBoundingClientRect();
+    const bar = parseFloat(getComputedStyle(wrap).paddingBottom) || 0;
+    R.geo = { W: w.width, cx: sc.left - w.left + sc.width / 2, cy: sc.top - w.top + sc.height / 2, sx: sc.left - w.left, sy: sc.top - w.top, k: sc.width / 1280, sh: sc.height,
+      top: hd.bottom - w.top, bottom: w.height - bar, L: Math.min(ld.left, dk.left) - w.left, R: Math.max(ld.right, dk.right) - w.left, T: ld.top - w.top, B: dk.bottom - w.top };
+  }
+  function frame(now) {
+    R.raf = 0; if (!RUN() || !host.classList.contains('sy-vis')) { R.last = 0; return; }
+    const dt = R.last ? Math.min(.05, (now - R.last) / 1000) : 1 / 60; R.last = now;
+    const scr = innerHeight - 64, top = host.getBoundingClientRect().top - 64, p = clamp(-top / Math.max(1, host.offsetHeight - scr));
+    // a critically damped spring follows the scroll, its speed capped: the flight takes its time and never jerks
+    if (R.ps < 0) R.ps = p; else { const w = 2.2; R.v += (w * w * (p - R.ps) - 2 * w * R.v) * dt; R.v = clamp(R.v, -.38, .38); R.ps += R.v * dt; if (Math.abs(p - R.ps) < .0004 && Math.abs(R.v) < .002) { R.ps = p; R.v = 0; } }
+    const ps = R.ps, t = now / 1000, g = R.geo || (geometry(), R.geo);
+    if (!on && ps > .6) { set(true); R.tOn = now; } else if (on && ps < .56) set(false);
+    // the count runs once the merge has made way for the screen
+    const n = on ? Math.round(128 * outc(clamp((now - R.tOn - 2700) / 1100))) : 0;
+    if (n !== R.n) { R.n = n; if (n) R.cnt.textContent = n; R.badge.classList.toggle('on', n > 0); }
+    const rx = g.W * .41, up = Math.max(40, g.cy - g.top - 34), down = Math.max(40, g.bottom - 34 - g.cy), ry = g.sh / 2 + 150, s0 = 84 * g.k / 44;
+    NK && R.tiles.forEach((o, i) => {
+      const a = o.a0 + t * .2, sy = Math.sin(a), wob = 1 + Math.sin(t * .9 + o.ph) * o.wob;
+      const ox = g.cx + Math.cos(a) * rx * o.r * wob, oy = g.cy + sy * Math.min(ry, sy < 0 ? up : down) * o.r * wob + Math.sin(t * 1.3 + o.ph) * o.bob;
+      const e = inout(clamp((ps - .06 - o.delay * .25) / .28));
+      const [px, py] = SPOT(i), tx = g.sx + px * g.k, ty = g.sy + py * g.k;
+      const mx = (ox + tx) / 2, my = Math.min(oy, g.T) - 70;
+      const x = (1 - e) * (1 - e) * ox + 2 * (1 - e) * e * mx + e * e * tx, y = (1 - e) * (1 - e) * oy + 2 * (1 - e) * e * my + e * e * ty;
+      const s = 1 + (s0 - 1) * e, rot = Math.sin(t * .9 + o.ph) * 11 * (1 - e);
+      o.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+      o.el.style.opacity = on ? 0 : 1; // landed, the screen's own ring takes over in the same places
+    });
+    R.raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (R && !R.raf && RUN() && host.classList.contains('sy-vis')) R.raf = requestAnimationFrame(frame); }
+  new IntersectionObserver(([e]) => { host.classList.toggle('sy-vis', e.isIntersecting); if (e.isIntersecting) { R && (R.geo = null); kick(); } }, { rootMargin: '10% 0px' }).observe(host);
+  addEventListener('resize', () => { if (!R) return; R.geo = null; host.classList.toggle('sy-run', RUN()); kick(); });
   function sparkle() { return `<svg viewBox="0 0 24 24"><path d="M10 3l1.9 5.6L17.5 10.5l-5.6 1.9L10 18l-1.9-5.6L2.5 10.5l5.6-1.9z" fill="currentColor"/><path d="M18.5 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/></svg>`; }
   function set(v) {
     on = v; host.classList.toggle('is-on', on);
@@ -193,14 +271,23 @@
     svg.innerHTML = paths.map(d => `<path class="w" d="${d}"/>`).join('') + paths.map((d, i) => `<path class="g" pathLength="100" style="--i:${i}" d="${d}"/><path class="f" pathLength="100" style="--i:${i}; --c:${PAINT[i % 3]}" d="${d}"/><path class="f f2" pathLength="100" style="--i:${i + 1.5}; --c:${PAINT[i % 3]}" d="${d}"/>`).join('');
   }
   // the stage well in view: turn on once, after a beat; out of view entirely: back to off, unseen
+  // the sales page on phones (feed.css, Richard 2026-12-03: "it should switch by itself"): while in view, OFF and ON take
+  // turns every few seconds, until someone presses the switch
+  const loops = () => document.body.classList.contains('sales-page') && matchMedia('(max-width: 760px)').matches;
+  let cycle = 0;
   function watch(e) {
     host.classList.toggle('sy-vis', e.isIntersecting);
-    if (touched || reduced) return;
+    if (RUN()) { clearInterval(cycle); cycle = 0; clearTimeout(timer); return; } // the scroll decides (the phone run below)
+    if (touched || reduced) { clearInterval(cycle); cycle = 0; return; }
+    if (loops()) {
+      if (e.intersectionRatio >= .55 && !cycle) cycle = setInterval(() => set(!on), 3600);
+      else if (e.intersectionRatio < .55) { clearInterval(cycle); cycle = 0; }
+    }
     if (e.intersectionRatio >= .55 && !on) { clearTimeout(timer); timer = setTimeout(() => set(true), 700); }
     else if (e.intersectionRatio < .55) clearTimeout(timer);
     if (!e.isIntersecting && on) { host.classList.add('sy-snap'); set(false); void host.offsetWidth; host.classList.remove('sy-snap'); }
   }
-  host.addEventListener('click', e => { if (!e.target.closest('.sy-switch')) return; touched = true; clearTimeout(timer); set(!on); });
+  host.addEventListener('click', e => { if (!e.target.closest('.sy-switch')) return; touched = true; clearTimeout(timer); clearInterval(cycle); cycle = 0; set(!on); });
   host.addEventListener('mousedown', e => { if (e.target.closest('.sy-switch')) e.preventDefault(); }); // no focus ring on a mouse click
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); host.dataset.seen = 1; } }), { threshold: 0.05 });
   let stageIO;
@@ -208,7 +295,8 @@
   // only when the size really changed: redraw the wires and rescale the screen
   new ResizeObserver(() => { const k = `${host.clientWidth}`; if (k === size) return; size = k; fit(); wires(); }).observe(host);
   if (reduced) on = true;
-  render(); observe();
+  render(); observe(); mountRun();
+  window.UI?.onLang(mountRun);
   document.fonts?.ready.then(wires);
   window.UI?.onLang(() => { render(); observe(); });
 })();

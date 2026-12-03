@@ -1,0 +1,420 @@
+/* THE PHONE FEED (Richard 2026-12-03: "mobile first ... TikTok-scrollable: every thing on one screen, you go down, down,
+   down"). Phones only (up to 760px); the computer layout is untouched. Loaded last on the sales page.
+   Step 1: the snap rhythm and the hero.
+   - The page snaps screen by screen: one swipe, one screen (every section, the desk inside the hero, the footer).
+   - The hero's first screen is whole: the promise, the two actions, and the desk painting as a framed card that ends
+     inside the screen, not at the fold. One swipe and the card opens to the full screen, the morning film rises on it
+     (sales.js sets --p from 0 to 1 on phones too).
+   - The painted floor strips and the closing painting stay on computers; on the phone they were strangers between screens. */
+
+@media (max-width: 760px) {
+  html:has(> body.sales-page) { scroll-snap-type: y mandatory; scroll-padding-top: 64px; }
+  .sales-page main > :is(section, .hero-gallery), .sales-page .foot { scroll-snap-align: start; }
+  html body.sales-page .s-floor, html body.sales-page .s-end { display: none !important; }
+
+  /* the first screen: exactly one screen under the header */
+  html .sales-page .hero-gallery.s-hero { display: block; width: auto; min-height: 0; margin: 0; padding: 0; overflow: clip; }
+  html .s-hero > .hero { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    height: calc(100svh - 64px); min-height: 0; margin: 0 auto; padding: clamp(28px, 7svh, 72px) 0 0; }
+  html .s-hero .h1 { max-width: 11ch; font-size: clamp(40px, 12vw, 56px); line-height: .98; letter-spacing: -.025em; text-wrap: balance; }
+  html .s-hero .cta-row { flex-direction: column; align-items: stretch; gap: 10px; width: min(100%, 320px); margin: clamp(20px, 3.6svh, 34px) 0 0; }
+  html .s-hero .cta-row .btn { justify-content: center; height: 50px; }
+}
+
+/* the desk: a card in the first screen that opens to the full screen with one swipe */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .s-desk-run { --peek: 38svh; --side: 16px; --rest: calc(100svh - 64px - var(--peek) + 16px); }
+  html .sales-page .s-desk-run { margin: calc(-1 * var(--peek)) 0 0 !important; padding: 0 !important; min-height: 0 !important; display: block !important;
+    height: calc(var(--peek) + 100svh - 64px); scroll-snap-align: none; }
+  .s-desk { position: sticky; top: 64px; height: calc(100svh - 64px); }
+  /* the card: inset at the sides and at the bottom (so its foot sits above the fold), corners round; all of it goes to 0 */
+  .s-desk-box { position: absolute; inset: 0; clip-path: inset(0 calc((1 - var(--p)) * var(--side)) calc((1 - var(--p)) * var(--rest)) round calc((1 - var(--p)) * 6px)); }
+  .s-desk-edge { display: block; position: absolute; z-index: 2; top: 0; left: calc((1 - var(--p)) * var(--side)); right: calc((1 - var(--p)) * var(--side)); bottom: calc((1 - var(--p)) * var(--rest));
+    border: 2px solid var(--ink); border-radius: calc((1 - var(--p)) * 6px); opacity: calc(1 - var(--p) * 1.4); pointer-events: none; }
+  .s-desk-bg img { transform: scale(calc(1.12 - var(--p) * .12)); transform-origin: 50% 40%; }
+  /* the mark on the closed card: a small freight label (white, ink edge, printed shadow), so it reads on any painting */
+  .s-desk-mark { position: absolute; z-index: 1; left: 50%; top: calc(var(--peek) / 2 - 8px); display: grid; place-items: center; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+    background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink);
+    opacity: calc(1 - var(--p) * 2.4); transform: scale(calc(1 - var(--p) * .4)); pointer-events: none; }
+  html .s-desk-mark .brand-mark { width: 28px; height: 28px; } .s-desk-mark svg { width: 100%; height: 100%; }
+  /* the film rises onto the opened desk */
+  html .s-desk .s-desk-in { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; height: 100%; padding-block: 0;
+    transform: translateY(calc((1 - var(--p)) * 30svh)) scale(calc(.9 + var(--p) * .1)); opacity: calc((var(--p) - .2) * 2.2); }
+  .s-desk-snap { display: block; position: absolute; left: 0; bottom: 0; width: 1px; height: calc(100svh - 64px); scroll-snap-align: start; pointer-events: none; }
+}
+/* reduced motion: the desk simply stands under the first screen, opened */
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  html .sales-page .s-desk-run { margin: 0 !important; scroll-snap-align: start; }
+  .s-desk { min-height: calc(100svh - 64px); display: grid; }
+  html .s-desk .s-desk-in { display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- step 2
+   Every chapter is one screen: from under the header to above the thumb bar (.m-cta). The chapter bar on top, the heading
+   without its grey second line, then the one visual filling the rest. Sideways swipes stay inside a screen (product clips,
+   request rows, rules, roles); up and down always moves the page. Folding a chapter is a computer thing. */
+@media (max-width: 760px) {
+  .sales-page { --bar: calc(78px + env(safe-area-inset-bottom)); --scr: calc(100svh - 64px); }
+  html body.sales-page main > section:not(.s-desk-run) { box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start;
+    min-height: var(--scr); margin: 0 !important; padding: 14px 0 var(--bar) !important; }
+  /* the floor strips' own bottom padding (sales.css, with ids) is gone with the strips */
+  html body.sales-page.sales-page main > section:is(#product, #systems, #video, #day, #requests, #trust, #value, #faq, #contact) { padding-bottom: var(--bar) !important; }
+  html body.sales-page main > section.wrap { padding-inline: clamp(16px, 4vw, 40px) !important; }
+  html body.sales-page main > section > .wrap { display: flex; flex: 1; flex-direction: column; width: 100%; box-sizing: border-box; }
+  .sales-page main .s-ch { margin: 0 0 14px !important; }
+  .sales-page main .sec-h { margin: 0 !important; }
+  .sales-page .s-ch-x { display: none; }
+  .sales-page main section.shut > * { display: revert; }
+  .sales-page main h2.h2, .sales-page main h2.p-h { margin: 0 !important; font-size: clamp(32px, 9.6vw, 40px) !important; line-height: 1.02 !important; letter-spacing: -.02em; text-wrap: balance; }
+  .sales-page main h2 :is(.mute, br) { display: none; }
+
+  /* 01 the product: heading, then the clips side by side, filling the screen; swipe sideways for the next one */
+  .s-play .pt.s-try { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  .s-play .pt-head { margin: 0 !important; }
+  .s-play .pt-note { display: none; }
+  .s-play .s-feed { display: flex; flex: 1; flex-direction: column; min-height: 0; margin: 14px calc(-1 * clamp(16px, 4vw, 40px)) 0; }
+  html body.sales-page main > section.s-play { height: var(--scr); }
+  .s-play .s-feed-in { position: relative; flex: 1 1 0; height: auto; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain; border-block: 2px solid var(--ink); }
+  .s-play .s-fd { flex: 0 0 100%; height: auto; scroll-snap-align: start; }
+  .s-play .s-fd video { position: absolute; inset: 0; }
+  .s-play .s-fd-skip { display: none; }
+  .s-play .s-fd-hint { bottom: 14px; }
+  .s-fd-bar { order: -1; display: flex; gap: 4px; margin: 0 clamp(16px, 4vw, 40px) 8px; }
+  .s-fd-bar i { flex: 1; height: 3px; background: color-mix(in srgb, var(--ink) 16%, transparent); overflow: hidden; }
+  .s-fd-bar i::after { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
+  .s-fd-bar i.done { --f: 1; }
+
+  /* 02 what DemandMatch is: the heading, the switch, the graphic, centred in what is left */
+  html body.sales-page #systems .sy-scene { display: flex; flex: 1; flex-direction: column; margin: 0; }
+  html body.sales-page #systems .sy-head2 { gap: 14px; }
+  html body.sales-page #systems .sy-stage { margin-block: auto; }
+
+  /* 03 the one-minute film: as large as the screen allows, 4 : 5 */
+  .s-video .in-frame { width: min(100%, calc((var(--scr) - var(--bar) - 70px) * .8)); margin: auto !important; }
+
+  /* 04 the day: the 4 : 5 film fits under the heading, one line under it */
+  .s-day-sec .s-dayv { width: min(100%, calc((var(--scr) - var(--bar) - 215px) * .8)); margin: 16px auto 0 !important; }
+  .s-day-sec .s-dayv-sum { margin-top: 10px; font-size: 14px; }
+
+  /* 05 requests: the four rows side by side (already a swipe), the open label under them */
+  .s-req-sec .s-req-hint { display: none !important; }
+  .s-req-sec .s-req-h { gap: 0; }
+  .s-req-sec .s-rack { margin: 12px 0 0 !important; }
+
+  /* 06 trust: the rules and the offer screen, both swipes */
+  .s-trust-sec .s-trust { margin: 12px 0 0 !important; gap: 8px; }
+
+  /* 07 what it brings: the two roles as a swipe pair, three points each; the actions are the thumb bar's */
+  .s-roles-sec .s-rc-ui, .s-roles-sec .s-rc-cta { display: none !important; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- step 3
+   The swipe itself. sales.js marks the screen in view (.here) and fills the rail at the right edge. The screen arriving
+   lifts in, part by part (bar, heading, picture); the one leaving sinks back. A thin rail of ticks at the right edge shows
+   where you are on the page, like the progress of a story. */
+.s-rail { display: none; }
+/* computers too (Richard 2026-12-03: "auch für die Non-Mobile-Version, auch das Default") */
+@media (min-width: 761px) {
+  body.sales-page > .s-rail { position: fixed; z-index: 30; right: 14px; top: 50%; display: flex; flex-direction: column; gap: 6px; transform: translateY(-50%); pointer-events: none; transition: opacity 300ms ease; }
+  body.sales-page > .s-rail i { width: 3px; height: 12px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: height 360ms var(--ease-out), background-color 360ms ease; }
+  body.sales-page > .s-rail i.on { height: 30px; background: var(--ink); }
+  html:has(.menu:not([hidden])) body.sales-page > .s-rail, html:has(dialog[open]) body.sales-page > .s-rail { opacity: 0; }
+}
+@media (max-width: 760px) {
+  .s-rail { position: fixed; z-index: 30; right: 5px; top: 50%; display: flex; flex-direction: column; gap: 5px; transform: translateY(-50%); pointer-events: none;
+    transition: opacity 300ms ease; }
+  .s-rail i { width: 3px; height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: height 360ms var(--ease-out), background-color 360ms ease; }
+  .s-rail i.on { height: 26px; background: var(--ink); }
+  html:has(.menu:not([hidden])) .s-rail { opacity: 0; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.feed-on body.sales-page main > section :is(.s-ch, .sec-h > h2, .pt-head, .s-fd-bar, .s-feed-in, .sy-head2, .sy-stage, .in-frame, .s-dayv, .s-rack, .s-trust, .s-roles2, .faq-l, .close-in > *) {
+    transition: opacity 520ms var(--ease-out), translate 640ms var(--ease-out), scale 640ms var(--ease-out), transform 1100ms var(--ease-out), filter 900ms var(--ease-out);
+    transition-delay: calc(var(--k, 0) * 80ms); }
+  html.feed-on body.sales-page main > section :is(.sec-h > h2, .pt-head, .sy-head2, .close-in > :nth-child(2)) { --k: 1; }
+  html.feed-on body.sales-page main > section :is(.s-fd-bar, .s-feed-in, .sy-stage, .in-frame, .s-dayv, .s-rack, .s-trust, .s-roles2, .faq-l, .close-in > :nth-child(n+3)) { --k: 2; }
+  html.feed-on body.sales-page main > section:not(.here) :is(.s-ch, .sec-h > h2, .pt-head, .s-fd-bar, .s-feed-in, .sy-head2, .sy-stage, .in-frame, .s-dayv, .s-rack, .s-trust, .s-roles2, .faq-l, .close-in > *) {
+    opacity: .2 !important; translate: 0 32px; scale: .97; transition-duration: 240ms; transition-delay: 0ms; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- step 4
+   The last screens: the questions, the close (centred, it is the end of the story), the footer as the floor. */
+@media (max-width: 760px) {
+  .sales-page #faq .sec-h { margin-bottom: 6px !important; }
+  .sales-page #faq .faq-l { margin-top: 8px; }
+  html body.sales-page main > section.s-close { justify-content: center; }
+  .sales-page .s-close .close-in { justify-content: center; }
+  .sales-page .s-close h2.h2 { font-size: clamp(34px, 10vw, 44px) !important; }
+  .sales-page .foot { min-height: var(--scr); box-sizing: border-box; }
+}
+
+/* short phones (iPhone SE and the like): the same screens, tightened so nothing slides under the thumb bar */
+@media (max-width: 760px) and (max-height: 720px) {
+  .sales-page main h2.h2, .sales-page main h2.p-h { font-size: 30px !important; }
+  .sales-page main .s-ch { margin-bottom: 10px !important; }
+  .sales-page .s-tag2 { min-height: 28px; padding: 3px 8px; font-size: 12px; }
+  .sales-page .s-rr { padding-block: 4px; }
+  .sales-page .s-rr-c { gap: 5px; }
+  .sales-page .s-rd .s-rd-p { display: none; }
+  .sales-page .s-rd h3 { margin-top: 6px; font-size: 20px; }
+  .sales-page .s-trust-l + .s-dots, .sales-page .s-break-row p { display: none; }
+  .sales-page .s-of { padding: 12px 14px; }
+  .sales-page .s-of-dec dl { margin-bottom: 8px; }
+  .sales-page .s-of-dec dl div { padding: 3px 0; }
+  .sales-page .s-rd .s-rd-k { display: none; }
+  .sales-page .s-offer .s-of { max-height: 230px; overflow-y: auto; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- round 2
+   Richard 2026-12-03, on his phone: the hero's open desk looked odd (an empty crayon sky behind a cut-off app), the systems
+   graphic should switch by itself with a bigger screen and without the three boxes, no pictures between chapters, the
+   offer screen bigger, the roles designed better, and a big fit-check call to action at the end. */
+@media (max-width: 760px) {
+  /* hero: the ship painting framed on its left part instead of the empty middle; the film on a white screen
+     with an ink edge, so the camera's close-ups read as a screen, not as a cut-out */
+  /* phones: the ship in red, white and navy (hero-ship), whole and across the width at the top of the card; white below,
+     behind the film */
+  html body.sales-page .s-desk-bg { background: #fff; }
+  html body.sales-page .s-desk-bg img { position: absolute; top: 4%; left: -2%; width: 125%; max-width: none; height: auto; object-fit: fill; }
+  html body.sales-page .s-desk .s-film .fm-stage { background: #fff; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); }
+  html body.sales-page .s-desk .s-desk-in { padding-inline: 4px; }
+
+  /* 02: no group boxes, no wires: the laptop alone, as wide as the screen; it switches OFF / ON by itself (systems.js) */
+  html body.sales-page #systems :is(.sy-groups, .sy-wires) { display: none !important; }
+  html body.sales-page #systems .sy-stage { display: flex; flex-direction: column; justify-content: center; flex: 1; max-width: none; margin: 18px 0 0; padding: 0; }
+  /* the deck is 7% wider than the lid on each side: the lid at 87% lets the whole laptop, rounded deck ends included, sit inside the screen */
+  html body.sales-page #systems .sy-lap { width: 87%; margin: 0 auto; }
+  html body.sales-page #systems .sy-head2 { align-items: center; }
+
+  /* 06: the offer screen takes the rest of the screen, its words larger */
+  .s-trust-sec .s-trust { display: flex; flex: 1; flex-direction: column; }
+  .s-trust-sec .s-offer-wrap { display: flex; flex: 1; flex-direction: column; width: 100%; min-width: 0; min-height: 0; }
+  .s-trust-sec .s-offer { flex: 1 1 0; min-height: 0; }
+  .s-trust-sec .s-of { overflow-y: auto; }
+  .s-trust-sec .s-of { padding: 20px 20px 22px; }
+  .s-trust-sec .s-of-k { font-size: 13px; }
+  .s-trust-sec .s-of-msg b { font-size: 16px; }
+  .s-trust-sec :is(.s-of-msg p:last-child, .s-of-rep p:last-child) { font-size: 16.5px; line-height: 1.55; }
+  .s-trust-sec .s-of-dec dl div { font-size: 15px; padding: 7px 0; }
+  .s-trust-sec .s-break-row { margin-top: 6px; }
+
+  /* 07: each role a full card: a coloured head with the role and its promise, then three numbered points */
+  .s-roles-sec .s-roles2 { flex: 1; align-items: stretch; padding-top: 4px !important; padding-bottom: 10px !important; margin-top: 14px; grid-auto-columns: 88%; }
+  .s-roles-sec .s-rc { padding: 0; box-shadow: 6px 6px 0 var(--ink); counter-reset: pt; }
+  .s-roles-sec .s-rc-n { position: static; padding: 18px 20px 0; background: var(--c); font-size: 12px; }
+  .s-roles-sec .s-rc h3 { margin: 0; padding: 12px 20px 22px; background: var(--c); color: #fff; font-size: 26px; line-height: 1.12; }
+  .s-roles-sec .s-rc ul { display: flex; flex: 1; flex-direction: column; justify-content: space-evenly; margin: 0; padding: 6px 20px 10px; }
+  .s-roles-sec .s-rc li { counter-increment: pt; gap: 14px; padding: 12px 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); font-size: 16px; line-height: 1.4; color: var(--ink); }
+  .s-roles-sec .s-rc li:first-child { border-top: 0; }
+  .s-roles-sec .s-rc li i { display: none; }
+  .s-roles-sec .s-rc li::before { content: counter(pt, decimal-leading-zero); flex: none; min-width: 30px; font: 500 15px/1.5 var(--mono); color: var(--c); }
+
+  /* the close: the fit check is the one big action; trying the product stays as the quiet second; the thumb bar steps aside */
+  .sales-page .s-close .cta-row { flex-direction: column; align-items: stretch; gap: 14px; width: 100%; margin-top: 30px; }
+  .sales-page .s-close .cta-row a[data-mail] { order: -1; justify-content: center; height: 72px; padding-inline: 24px; background: var(--ink); color: #fff; border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--bordeaux); font-size: 20px; font-weight: 600; }
+  .sales-page .s-close .cta-row a[data-mail]::after { content: "→"; margin-left: 12px; font-size: 22px; }
+  .sales-page .s-close .cta-row a.btn-ink:not([data-mail]) { justify-content: center; height: 52px; background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .sales-page .s-close .s-cfo { margin-top: 22px; }
+  html.feed-end .m-cta { opacity: 0 !important; transform: translateY(12px); pointer-events: none; }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .s-roles-sec .s-rc-n { padding-top: 12px; }
+  .s-roles-sec .s-rc h3 { padding: 8px 18px 14px; font-size: 20px; }
+  .s-roles-sec .s-rc ul { padding: 2px 18px 6px; }
+  .s-roles-sec .s-rc li { padding: 7px 0; font-size: 14px; line-height: 1.35; }
+  .sales-page #faq .faq-l summary, .sales-page #faq .faq-l .faq-q { padding-block: 10px; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- round 3
+   The close gets a painting: the quay with its cranes, the same picture as the end of the main page.
+   Not a thumbnail: it takes the whole lower part of the last screen, edge to edge, and fades up into the white. */
+.s-close-art { display: none; }
+@media (max-width: 760px) {
+  html body.sales-page.sales-page main > section#contact { justify-content: flex-start; padding-top: 0; padding-bottom: 0 !important; }
+  .sales-page .s-close .close-in { flex: none; padding-top: clamp(20px, 4svh, 40px) !important; }
+  .sales-page .s-close .cta-row { margin-top: 22px; }
+  .sales-page .s-close .s-cfo { margin-top: 16px; }
+  .sales-page .s-close-art { display: block; flex: 1 1 0; min-height: 240px; margin: -12px 0 0; position: relative; mix-blend-mode: multiply; }
+  .sales-page .s-close-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 70%;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%); mask-image: linear-gradient(180deg, transparent, #000 26%); }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .sales-page .s-close h2.h2 { font-size: 32px !important; }
+  .sales-page .s-close .cta-row { margin-top: 16px; gap: 10px; }
+  .sales-page .s-close .cta-row a[data-mail] { height: 60px; }
+  .sales-page .s-close .cta-row a.btn-ink:not([data-mail]) { height: 46px; }
+  .sales-page .s-close .s-cfo { margin-top: 10px; font-size: 14px; }
+}
+
+/* 05 on phones (Richard 2026-12-03: "design it better"): no half-cut slider any more. The four groups are tabs (number and
+   name, the open one in its colour) over one card; the card lists the group's five requests as rows; the row picked turns
+   its colour and the label with what DemandMatch prepares opens right under it. Everything on one screen. */
+@media (max-width: 760px) {
+  html body.sales-page #requests .s-rack { display: block; }
+  html body.sales-page #requests .s-rack-rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; overflow: visible; border: 0; }
+  html body.sales-page #requests .s-rr { display: contents; }
+  html body.sales-page #requests .s-dots { display: none; }
+  html body.sales-page #requests .s-rr-t { grid-row: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; min-height: 58px; margin: 0; padding: 8px 8px 9px;
+    background: #fff; color: var(--ink); border: 2px solid var(--ink); border-right-width: 0; font: 500 11px/1.2 var(--mono); letter-spacing: .02em; text-transform: uppercase;
+    hyphens: auto; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 200ms ease, color 200ms ease; }
+  html body.sales-page #requests .s-rr:last-child .s-rr-t { border-right-width: 2px; }
+  html body.sales-page #requests .s-rr-t b { font: 500 16px/1 var(--mono); color: var(--c); transition: color 200ms ease; }
+  html body.sales-page #requests .s-rr.on .s-rr-t { background: var(--c); color: #fff; }
+  html body.sales-page #requests .s-rr.on .s-rr-t b { color: #fff; }
+  html body.sales-page #requests .s-rr-t:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+  html body.sales-page #requests .s-rr-c { grid-row: 2; grid-column: 1 / -1; display: none; flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 0;
+    background: #fff; border: 2px solid var(--ink); border-top: 0; box-shadow: 6px 6px 0 var(--ink); }
+  html body.sales-page #requests .s-rr.on .s-rr-c { display: flex; }
+  html body.sales-page #requests .s-tag2 { justify-content: flex-start; gap: 12px; width: 100%; min-height: 50px; margin: 0; padding: 0 16px; background: none; color: var(--ink);
+    border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 0; box-shadow: none; transform: none !important; font-size: 16px; text-align: left; }
+  html body.sales-page #requests .s-tag2:first-child { border-top: 0; }
+  html body.sales-page #requests .s-tag2::after { content: "+"; margin-left: auto; font: 400 20px/1 var(--mono); color: var(--c); }
+  html body.sales-page #requests .s-tag2[aria-pressed="true"] { background: var(--c); color: #fff; border-top-color: transparent; font-weight: 500; }
+  html body.sales-page #requests .s-tag2[aria-pressed="true"]::after { content: "−"; color: #fff; }
+  html body.sales-page #requests .s-tag2[aria-pressed="true"] + .s-rd + .s-tag2 { border-top-style: solid; border-top-color: var(--ink); }
+  html body.sales-page #requests .s-rr-c .s-rd { margin: 0; padding: 12px 16px 16px; background: color-mix(in srgb, var(--c) 7%, #fff); border: 0; box-shadow: none; }
+  html body.sales-page #requests .s-rr-c .s-rd h3 { display: none; }
+  html body.sales-page #requests .s-rr-c .s-rd .s-rd-k { margin: 0; }
+  html body.sales-page #requests .s-rr-c .s-rd .s-rd-p { display: block; margin: 8px 0 0; font-size: 15px; line-height: 1.45; }
+  html body.sales-page #requests .s-rr-c .s-rd .s-rd-att { margin-top: 12px; background: #fff; }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  html body.sales-page #requests .s-rr-t { min-height: 50px; padding: 7px 5px; font-size: 11px; letter-spacing: .02em; }
+  html body.sales-page #requests .s-tag2 { min-height: 42px; font-size: 15px; }
+  html body.sales-page #requests .s-rr-c .s-rd { padding: 10px 14px 12px; }
+  html body.sales-page #requests .s-rr-c .s-rd .s-rd-k { display: none; }
+  html body.sales-page #requests .s-rr-c .s-rd .s-rd-p { margin: 0; font-size: 14px; }
+  html body.sales-page #requests .s-rr-c .s-rd .s-rd-att { margin-top: 8px; padding: 6px 10px; }
+}
+
+/* computers: the chapter labels are gone (build), so the headlines carry the chapter, bigger */
+@media (min-width: 761px) {
+  html body.sales-page main .h2 { font-size: clamp(40px, 4.6vw, 72px); line-height: 1.02; }
+  html body.sales-page #systems .sy-title .h2 { font-size: clamp(40px, 4.6vw, 72px); }
+}
+
+/* computers (Richard 2026-12-03): the dash rail on the right replaces the labelled rail on the left; the close is one
+   screen like on the phone: heading, the fit check first, and the quay with its cranes filling the rest (no extra
+   picture after it) */
+@media (min-width: 761px) {
+  html body.sales-page .rail { display: none !important; }
+  html body.sales-page .s-end { display: none !important; }
+  html body.sales-page main > section#contact { display: flex; flex-direction: column; justify-content: flex-start; min-height: calc(100svh - 64px); box-sizing: border-box; padding: 0 !important; }
+  html body.sales-page .s-close .close-in { flex: none; padding: clamp(40px, 9svh, 110px) 0 0 !important; }
+  .sales-page .s-close .cta-row { margin-top: clamp(22px, 3svh, 36px); }
+  .sales-page .s-close .cta-row a[data-mail] { order: -1; height: 64px; padding-inline: 30px; background: var(--ink); color: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--bordeaux); font-size: 19px; font-weight: 600; }
+  .sales-page .s-close .cta-row a[data-mail]::after { content: "→"; margin-left: 12px; font-size: 21px; }
+  .sales-page .s-close .cta-row a.btn-ink:not([data-mail]) { height: 64px; background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .sales-page .s-close .s-cfo { margin-top: 18px; }
+  .sales-page .s-close-art { display: block; position: relative; flex: 1 1 0; min-height: clamp(260px, 50svh, 680px); margin: 8px 0 0; mix-blend-mode: multiply; }
+  /* the whole painting (cranes to water), as big as the rest of the screen allows; its white sky meets the page, its sides fade */
+  .sales-page .s-close-art { overflow: hidden; }
+  .sales-page .s-close-art img { position: absolute; bottom: 0; left: 50%; width: auto; max-width: none; height: 100%; transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
+  .sales-page .s-close h2 .mute { display: none; }
+  .sales-page .foot { scroll-snap-align: end; }
+}
+
+/* computers, round 4 (Richard: "make the crane picture big, it can run past the screen"): the painting runs the full width
+   at its own proportions, so the cranes rise right under the buttons and the quay and the water continue below the fold */
+@media (min-width: 761px) {
+  .sales-page .s-close-art { flex: none; min-height: 0; margin: -10vw 0 0; overflow: visible; pointer-events: none; }
+  .sales-page .s-close .close-in { position: relative; z-index: 1; }
+  .sales-page .s-close-art img { position: static; display: block; width: 100%; height: auto; transform: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%); mask-image: linear-gradient(180deg, transparent 0, #000 18%); }
+}
+
+/* 02 on phones, the run (Richard 2026-12-03). Two screens tall, the stage held in place, snap points at the mess and at
+   the one screen. The heading tells today ("your sales team loses time between many systems"), every system swirls round
+   the laptop over a full Outlook inbox; one swipe and they fly into a ring on the screen, merge into DemandMatch ("all
+   systems in one"), the heading becomes "One system for everything" and the screen opens (systems.js drives it). */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html body.sales-page.sales-page main > section#systems.sy-run { position: relative; display: block; height: calc(2 * var(--scr)); min-height: 0; padding: 0 !important; overflow: visible; }
+  html body.sales-page #systems.sy-run > .wrap { position: sticky; top: 64px; box-sizing: border-box; display: flex; flex-direction: column; height: var(--scr); padding-top: 14px; padding-bottom: var(--bar); overflow: clip; }
+  html body.sales-page #systems.sy-run .sy-switch { display: none !important; }
+  html body.sales-page #systems.sy-run .sy-stage { position: relative; z-index: 1; }
+  .sy-run-snap { display: none; }
+  html body.sales-page #systems.sy-run .sy-run-snap { display: block; position: absolute; left: 0; bottom: 0; width: 1px; height: var(--scr); scroll-snap-align: start; pointer-events: none; }
+
+  /* the heading: today, then the one system; the same place, the same big size */
+  html body.sales-page #systems.sy-run .sy-title > .h2:not(.sy-hl) { display: none; }
+  html body.sales-page #systems.sy-run .sy-hl { display: grid; margin: 0; font-size: clamp(34px, 10.4vw, 44px); line-height: 1.02; letter-spacing: -.025em; text-align: center; text-wrap: balance; }
+  #systems .sy-hl span { grid-area: 1 / 1; align-self: center; transition: opacity 260ms ease, transform 420ms cubic-bezier(.16, 1, .3, 1); }
+  #systems .sy-hl .sy-hl-on { opacity: 0; transform: translateY(18px); }
+  #systems.is-on .sy-hl .sy-hl-off { opacity: 0; transform: translateY(-14px); }
+  #systems.is-on .sy-hl .sy-hl-on { opacity: 1; transform: none; transition: opacity 500ms ease 450ms, transform 800ms cubic-bezier(.16, 1, .3, 1) 450ms; }
+
+  /* the systems: the page's own app tiles, moved only by transform */
+  html body.sales-page #systems.sy-run .sy-orbit { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  #systems .sy-orbit .sy-fly { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 11px; overflow: hidden; background: #fff;
+    box-shadow: 0 8px 16px -8px rgb(20 30 40 / .5), 0 0 0 1px rgb(20 20 20 / .08); will-change: transform, opacity; backface-visibility: hidden; }
+  #systems :is(.sy-fly, .sy-mini) > svg { display: block; width: 100%; height: 100%; }
+  #systems :is(.sy-fly, .sy-mini) > .fm-ic-wrap { display: grid; place-items: center; width: 100%; height: 100%; }
+  #systems :is(.sy-fly, .sy-mini) .fm-mask { display: block; width: 66%; height: 66%; }
+
+  /* today's desktop: the Outlook inbox fills the screen, the other windows lie on it */
+  #systems.sy-run .sy-files, #systems.sy-run .sy-sap { display: none; }
+  #systems.sy-run .sy-ol { left: 0; top: 0; width: 1280px; height: 800px; border-radius: 0; box-shadow: none; }
+  #systems.sy-run .sy-ol > .sy-tt { height: 52px; padding: 0 20px; font-size: 20px; }
+  #systems.sy-run .sy-olb { grid-template-columns: 230px 1fr; height: calc(100% - 52px); }
+  #systems.sy-run .sy-olb nav { gap: 20px; padding: 24px 20px; font-size: 20px; }
+  #systems.sy-run .sy-olb li { padding: 15px 24px; font-size: 21px; }
+  #systems.sy-run .sy-olb li time { font-size: 19px; }
+  #systems.sy-run .sy-pdf { left: 600px; top: 120px; width: 300px; height: 600px; }
+  #systems.sy-run .sy-xl { left: 880px; top: 70px; width: 370px; height: 340px; }
+  #systems.sy-run .sy-tm { left: 760px; top: 440px; width: 470px; height: 320px; }
+
+  /* on the screen: the systems in a ring merge into DemandMatch, then make way for it */
+  html body.sales-page #systems.sy-run .sy-one { display: block; position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  #systems .sy-one { visibility: hidden; }
+  #systems .sy-one::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #systems .sy-mini { position: absolute; left: 0; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 21px; overflow: hidden; background: #fff;
+    box-shadow: 0 16px 32px -16px rgb(20 30 40 / .5), 0 0 0 2px rgb(20 20 20 / .08); transform: translate(var(--x), var(--y)); }
+  #systems .sy-one-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+  #systems .sy-one-logo { display: block; width: 170px; height: 170px; opacity: 0; transform: scale(.55); }
+  #systems .sy-one-logo .fm-mask { display: block; width: 100%; height: 100%; }
+  #systems .sy-one-c b { font: 700 116px/1 var(--font); letter-spacing: -.03em; color: var(--ink); opacity: 0; transform: translateY(40px); }
+  #systems.sy-run.is-on .sy-one { visibility: visible; animation: sy-one-out 500ms ease 2500ms forwards; }
+  #systems.sy-run.is-on .sy-one::before { animation: sy-fade 400ms ease forwards; }
+  #systems.sy-run.is-on .sy-mini { animation: sy-merge 900ms cubic-bezier(.65, 0, .35, 1) calc(250ms + var(--i) * 22ms) both; }
+  #systems.sy-run.is-on .sy-one-logo { animation: sy-pop 700ms cubic-bezier(.16, 1, .3, 1) 950ms forwards; }
+  #systems.sy-run.is-on .sy-one-c b { animation: sy-rise 700ms cubic-bezier(.16, 1, .3, 1) 1200ms forwards; }
+  @keyframes sy-fade { to { opacity: 1; } }
+  @keyframes sy-merge { to { transform: translate(640px, 400px) scale(.2); opacity: 0; } }
+  @keyframes sy-pop { to { opacity: 1; transform: none; } }
+  @keyframes sy-rise { to { opacity: 1; transform: none; } }
+  @keyframes sy-one-out { to { opacity: 0; } }
+
+  /* the one screen opens under it: no movement of its own, the rows come in once the merge is done */
+  #systems.sy-run :is(.sy-desk, .sy-app) { transform: none; }
+  #systems.sy-run .sy-desk { transition: opacity 160ms linear 200ms; }
+  #systems.sy-run .sy-app { transition: opacity 300ms cubic-bezier(.16, 1, .3, 1); }
+  #systems.sy-run.is-on .sy-desk { transition-delay: 220ms; }
+  #systems.sy-run:not(.is-on) .sy-desk { transition-delay: 0ms; }
+  #systems.sy-run:not(.is-on) .sy-app { transition: opacity 220ms ease 60ms; }
+  #systems.sy-run.is-on .sy-app { transition-delay: 0ms; }
+  #systems.sy-run.is-on .sy-tbl tbody tr { transition-delay: calc(2650ms + var(--i) * 70ms); }
+  #systems.sy-run:not(.is-on) .sy-tbl tbody tr { transition-delay: 0ms; transition-duration: 150ms; }
+
+  /* the count of checked requests, on the screen's corner */
+  html body.sales-page #systems.sy-run .sy-count { display: flex; position: absolute; right: 10px; bottom: 16px; z-index: 3; align-items: center; gap: 6px; margin: 0; padding: 5px 8px 4px;
+    background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 2px 2px 0 var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    opacity: 0; transform: translateY(8px); transition: opacity 200ms ease, transform 400ms cubic-bezier(.16, 1, .3, 1); }
+  html body.sales-page #systems.sy-run .sy-count b { min-width: 3ch; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  html body.sales-page #systems.sy-run .sy-count::before { content: ""; width: 7px; height: 7px; background: var(--racing); }
+  html body.sales-page #systems.sy-run .sy-count.on { opacity: 1; transform: none; }
+  /* the results, once the count is done: three labels under the laptop, one after the other, in the three paints */
+  html body.sales-page #systems.sy-run .sy-lap { position: relative; }
+  html body.sales-page #systems.sy-run .sy-out { display: flex; position: relative; margin-top: clamp(18px, 3.2svh, 30px); flex-direction: column; align-items: center; gap: clamp(6px, 1.2svh, 10px); margin-bottom: 0; padding: 0; list-style: none; }
+  #systems .sy-out li { display: flex; align-items: center; gap: 9px; padding: 7px 12px 6px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 var(--ink);
+    font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translateY(12px) scale(.96); transition: opacity 160ms ease, transform 160ms ease; }
+  #systems .sy-out li::before { content: ""; width: 8px; height: 8px; background: var(--c); }
+  #systems .sy-out li b { font: 700 17px/1 var(--font); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  #systems.sy-run.is-on .sy-out li { opacity: 1; transform: none; transition: opacity 300ms ease, transform 600ms cubic-bezier(.16, 1, .3, 1); transition-delay: calc(3700ms + var(--i) * 320ms); }
+  @media (max-height: 700px) { #systems .sy-out li { padding: 5px 9px 4px; font-size: 11px; } #systems .sy-out li b { font-size: 15px; } }
+  #systems.sy-run.is-on.sy-vis .sy-tbl tbody tr { animation: sy-pass 8.4s linear infinite; animation-delay: calc(var(--i) * 1.2s + 3.6s); }
+  @keyframes sy-pass { 0%, 1% { background: transparent; } 3%, 11% { background: color-mix(in srgb, var(--racing) 9%, transparent); } 15%, 100% { background: transparent; } }
+}
+.sy-orbit, .sy-hl, .sy-one, .sy-count, .sy-out { display: none; }
