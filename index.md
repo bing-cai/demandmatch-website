@@ -94,13 +94,15 @@ Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % 
 
 ### So lesen Sie den Rechner
 
-1. Fünf Zahlen zu Ihrem Unternehmen eingeben.
+1. Drei Zahlen zu Ihrem Unternehmen eingeben.
 2. Ihren Wert pro Jahr ablesen, vorsichtig gerechnet.
 3. Liquidität aus Bestand fällt einmal an. Sie wird nie addiert.
-4. Prüfen, was dafür stimmen muss, und die Vertriebsleitung fragen.
+4. „Was dafür stimmen muss“ öffnen und die Vertriebsleitung fragen.
 5. Auf „Erwartet“ wechseln zeigt das Potenzial nach oben.
-6. Oder jede Annahme öffnen und selbst verstellen.
-7. Link schicken oder PDF drucken. Ohne E-Mail-Adresse.
+6. „Woher der Wert kommt“ öffnen.
+7. Oder jede Annahme selbst verstellen.
+8. Link schicken oder PDF drucken.
+9. In der Potenzialanalyse messen wir diese Zahlen mit Ihren eigenen Daten.
 
 ### Was jeder am Tisch fragen wird.
 

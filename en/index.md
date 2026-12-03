@@ -94,13 +94,15 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 
 ### How to read the calculator
 
-1. Enter five figures about your company.
+1. Enter three figures about your company.
 2. Read your value per year, counted conservatively.
 3. Cash from stock comes once. It is never added in.
-4. Check what has to be true, and ask your head of sales.
+4. Open “What has to be true” and ask your head of sales.
 5. Switch to Expected to see the upside.
-6. Or open every assumption and move it yourself.
-7. Send the link or print the PDF without giving an email address.
+6. Open “Where the value comes from”.
+7. Or adjust every assumption yourself.
+8. Send the link or print the PDF.
+9. In the value assessment we measure these numbers on your own data.
 
 ### What each person at the table will ask.
 

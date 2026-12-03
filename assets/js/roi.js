@@ -7,13 +7,13 @@
    the match, freed capacity (shown, counted at a quarter only on request) and the three years.
    The formulas are also written out in the page (roi_formulas). */
 // the explainer film above the calculator: the poster is a button; a press puts the film in its place (4:5 on phones).
-// No sound in the file, the captions are in the picture, so it starts muted and plays inline everywhere
+// The film is spoken and carries its captions in the picture; the press is the gesture that lets it start with sound
 (() => {
   const f = document.querySelector('.roi-film'), b = f?.querySelector('.roi-film-b'); if (!b) return;
   b.addEventListener('click', () => {
     const phone = matchMedia('(max-width: 720px)').matches && f.dataset.srcPhone;
     const v = document.createElement('video');
-    Object.assign(v, { src: phone ? f.dataset.srcPhone : f.dataset.src, controls: true, muted: true, playsInline: true, autoplay: true, preload: 'auto' });
+    Object.assign(v, { src: phone ? f.dataset.srcPhone : f.dataset.src, controls: true, playsInline: true, autoplay: true, preload: 'auto' });
     v.setAttribute('playsinline', ''); v.setAttribute('aria-label', b.textContent.trim()); v.setAttribute('aria-describedby', 'roi-film-steps');
     // the phone film fails: the 16:9 one; that fails too: the poster comes back
     v.addEventListener('error', () => { if (phone && !v.dataset.fallback) { v.dataset.fallback = '1'; v.src = f.dataset.src; v.play()?.catch(() => {}); } else { v.replaceWith(b); } });

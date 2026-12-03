@@ -94,13 +94,15 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 
 ### How to read the calculator
 
-1. Enter five figures about your company.
+1. Enter three figures about your company.
 2. Read your value per year, counted conservatively.
 3. Cash from stock comes once. It is never added in.
-4. Check what has to be true, and ask your head of sales.
+4. Open “What has to be true” and ask your head of sales.
 5. Switch to Expected to see the upside.
-6. Or open every assumption and move it yourself.
-7. Send the link or print the PDF without giving an email address.
+6. Open “Where the value comes from”.
+7. Or adjust every assumption yourself.
+8. Send the link or print the PDF.
+9. In the value assessment we measure these numbers on your own data.
 
 ### What each person at the table will ask.
 
@@ -415,13 +417,15 @@ Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % 
 
 ### So lesen Sie den Rechner
 
-1. Fünf Zahlen zu Ihrem Unternehmen eingeben.
+1. Drei Zahlen zu Ihrem Unternehmen eingeben.
 2. Ihren Wert pro Jahr ablesen, vorsichtig gerechnet.
 3. Liquidität aus Bestand fällt einmal an. Sie wird nie addiert.
-4. Prüfen, was dafür stimmen muss, und die Vertriebsleitung fragen.
+4. „Was dafür stimmen muss“ öffnen und die Vertriebsleitung fragen.
 5. Auf „Erwartet“ wechseln zeigt das Potenzial nach oben.
-6. Oder jede Annahme öffnen und selbst verstellen.
-7. Link schicken oder PDF drucken. Ohne E-Mail-Adresse.
+6. „Woher der Wert kommt“ öffnen.
+7. Oder jede Annahme selbst verstellen.
+8. Link schicken oder PDF drucken.
+9. In der Potenzialanalyse messen wir diese Zahlen mit Ihren eigenen Daten.
 
 ### Was jeder am Tisch fragen wird.
 
