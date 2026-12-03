@@ -202,12 +202,20 @@ html .s-play.win-host .s-try .win.s-app { position: absolute; left: 20px; top: 2
 html.win-big { overflow: hidden; }
 .win-slot { width: 100%; }
 html .s-play.win-host .s-try .win.s-app { top: 64px; height: calc(100% - 84px); }
-html .win-host > .win-full { position: absolute; top: 14px; right: 20px; width: auto; height: 36px; display: inline-flex; align-items: center; gap: 10px; padding: 0 8px 0 16px;
-  border: 2px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink); font: 500 14px/1 var(--font); box-shadow: 4px 4px 0 var(--bordeaux); cursor: pointer; }
-.win-host > .win-full kbd { padding: 4px 7px; border: 1px solid var(--ink); border-radius: 2px; background: #f3f2ee; font: 400 11px/1 var(--mono); letter-spacing: .04em; }
-.win-host > .win-full:hover { background: #fff; transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--bordeaux); }
-.win-host > .win-full:active { transform: translate(4px, 4px); box-shadow: none; }
-.win-host > .win-full:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* the bar centred on top while the window is big (Richard 2026-12-03: "bigger and in the middle"): Esc back to the page, and
+   while the tour runs, × to try it yourself */
+.win-bar { display: none; }
+.win-host > .win-bar { position: absolute; top: 10px; left: 50%; z-index: 2; display: flex; gap: 12px; transform: translateX(-50%); white-space: nowrap; }
+html .win-host > .win-bar > :is(.win-full, .win-solo) { position: static; inset: auto; width: auto; height: 44px; display: inline-flex; align-items: center; gap: 12px; padding: 0 18px 0 8px;
+  border: 2px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink); font: 500 16px/1 var(--font); box-shadow: 4px 4px 0 var(--bordeaux); cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease; }
+.win-host > .win-bar kbd { display: grid; place-items: center; min-width: 40px; height: 28px; padding: 0 8px; border: 1.5px solid var(--ink); border-radius: 2px; background: #f3f2ee; font: 500 13px/1 var(--mono); letter-spacing: .04em; }
+.win-host > .win-bar .win-solo { display: none; }
+.win-host > .win-bar .win-solo kbd { font-size: 18px; }
+.win-host.touring > .win-bar .win-solo { display: inline-flex; }
+.win-host > .win-bar > :is(.win-full, .win-solo):hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--bordeaux); }
+.win-host > .win-bar > :is(.win-full, .win-solo):active { transform: translate(4px, 4px); box-shadow: none; }
+.win-host > .win-bar > :is(.win-full, .win-solo):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* phones (2026-12-03): the feed of product clips, one 9:16 clip per screen between the header and the button bar; swipe up for
    the next, "Skip" goes on down the page (product.js mountFeed) */
