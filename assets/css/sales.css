@@ -536,3 +536,57 @@ html body.sales-page #systems[data-meadow].is-on::after { opacity: 1; transform:
 @media (prefers-reduced-motion: reduce) { html body.sales-page #systems[data-meadow]::before, html body.sales-page #systems[data-meadow]::after { transform: none !important; transition: opacity 200ms ease; } }
 /* audit: the FAQ questions break evenly on phones */
 .sales-page .faq-i summary h3 { text-wrap: balance; }
+
+/* phones (2026-12-03, Richard: "a slider here too"; "everything has to fit on one phone screen, and everything stays reachable"):
+   05's four request groups and 06's three rules are sideways sliders with dots, so each section fits one screen */
+.s-dots { display: none; }
+@media (max-width: 720px) {
+  .s-dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 0; }
+  .s-dots i { width: 8px; height: 8px; background: color-mix(in srgb, var(--ink) 22%, transparent); cursor: pointer; transition: width 240ms var(--ease-out), background-color 200ms ease; }
+  .s-dots i.on { width: 22px; background: var(--ink); }
+  [data-slide] { display: flex; gap: 12px; margin-inline: -16px; padding: 4px 16px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  [data-slide]::-webkit-scrollbar { display: none; }
+  [data-slide] > * { flex: 0 0 84%; scroll-snap-align: start; }
+  /* 05 */
+  html .sales-page .s-rack-rows { border: 0; }
+  html .sales-page .s-rr { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 0 0 12px; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  html .sales-page .s-rr + .s-rr { border-top: 2px solid var(--ink); }
+  html .sales-page .s-rr-c { padding: 0 12px; }
+  html .sales-page .s-rd { margin-top: 12px; padding: 14px 16px; box-shadow: var(--print-s); }
+  html .sales-page .s-rd h3 { margin-top: 0; font-size: 20px; }
+  html .sales-page .s-rd :is(.s-rd-note, .btn) { display: none; }
+  html .sales-page .s-rd-p { font-size: 14.5px; }
+  html .sales-page .s-req-h .s-req-hint { margin: 4px 0 0; }
+  /* 06 */
+  html .sales-page .s-trust-l { margin-bottom: 0; }
+  html .sales-page .s-trust-l li { display: flex; align-items: center; min-height: 96px; padding: 14px 16px; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  html .sales-page .s-trust-l li:last-child { border-bottom: 2px solid var(--ink); }
+  html .sales-page .s-trust-l h3 { font-size: 19px; }
+}
+@media (max-width: 720px) {
+  html .sales-page :is(#requests, #trust) { padding-top: 14px; }
+  html .sales-page :is(#requests, #trust) .h2 { font-size: 28px; line-height: 1.08; }
+  html .sales-page :is(#requests, #trust) .s-ch { margin-bottom: 0; }
+  html .sales-page #requests .s-req-hint { display: none; }
+  html .sales-page .s-rack { margin-top: 14px; }
+  html .sales-page .s-trust { margin-top: 14px; gap: 0; }
+  html .sales-page .s-trust-l li { min-height: 64px; padding: 10px 14px; }
+  html .sales-page .s-trust-l h3 { font-size: 17px; }
+  html .sales-page .s-offer-wrap { margin-top: 12px; padding: 0; overflow: visible; }
+  html .sales-page .s-offer-art { display: none; }
+  html .sales-page .s-offer { display: flex; gap: 12px; background: none; border: 0; box-shadow: none; overflow-x: auto; }
+  html .sales-page .s-of { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 14px 14px 16px; }
+  html .sales-page .s-break-row { margin-top: 8px; padding: 0; }
+}
+@media (max-width: 720px) {
+  html .sales-page :is(#requests, #trust) .h2 { margin-top: 12px; }
+  html .sales-page .s-offer-wrap { border: 0; box-shadow: none; background: none; }
+  html .sales-page .s-offer { align-items: flex-start; }
+  html .sales-page .s-break-row { display: grid; gap: 8px; background: none; border: 0; }
+  html .sales-page .s-break-row p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+}
+@media (max-width: 720px) {
+  html body.sales-page .s-offer-wrap .s-break-row { border: 0; box-shadow: none; background: none; padding: 0; }
+  html .sales-page .s-offer { align-items: stretch; }
+}
+[data-slide]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

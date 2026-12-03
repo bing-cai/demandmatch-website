@@ -17,28 +17,74 @@
   // the app (about 430 KB): on the sales page it is fetched only when the demo window comes near on a computer, or when a
   // path is started; phones show films and never fetch it (audit). Calls before it is there do nothing (the proxy below)
   let real = null;
-  const mount = () => real || (window.BFApp ? (real = window.BFApp.mount(root, { lite: win.hasAttribute('data-lite') })) : null); // data-lite: the calm demo
+  const mount = () => real || (window.BFApp ? (real = window.BFApp.mount(root, { lite: win.hasAttribute('data-lite'), deep: true })) : null); // data-lite: the calm demo
   const ready = () => window.BFApp ? Promise.resolve(mount()) : window.DMLoadApp().then(mount);
   const app = new Proxy({}, { get: (_, k) => (...a) => mount()?.[k]?.(...a) });
   if (window.BFApp) mount();
   else if (!(win.hasAttribute('data-autotour') && matchMedia('(max-width: 720px)').matches)) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); ready(); } }, { rootMargin: '120% 0px' }); io.observe(win); }
   const full = win.querySelector('.win-full');
-  full.addEventListener('click', async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await win.requestFullscreen(); } catch (err) {} });
-  document.addEventListener('fullscreenchange', () => { full.innerHTML = `<i class="ph-light ph-corners-${document.fullscreenElement ? 'in' : 'out'}" aria-hidden="true"></i>`; });
+  const grows = win.hasAttribute('data-autotour'); // the sales page: the window grows over the page instead of browser fullscreen
+  if (!grows) {
+    full.addEventListener('click', async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await win.requestFullscreen(); } catch (err) {} });
+    document.addEventListener('fullscreenchange', () => { full.innerHTML = `<i class="ph-light ph-corners-${document.fullscreenElement ? 'in' : 'out'}" aria-hidden="true"></i>`; });
+  }
+
+  // ------------------------------------------------------------------ the window grows to the screen (sales page)
+  // Richard 2026-12-03: "click to play, and it grows by itself like the hero; Escape takes you out again". The window moves
+  // into a fixed layer over the page (no transformed ancestor can trap it), grows from where it sat to the screen, and on
+  // Escape, the corner button or a click beside it shrinks back into its place. Reduced motion: no growing, just there.
+  let big = false, busy = false;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slot = document.createElement('div'); slot.className = 'win-slot';
+  const host = document.createElement('section'); host.className = 'p-play s-play win-host'; host.setAttribute('role', 'dialog'); host.setAttribute('aria-modal', 'true'); host.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'DemandMatch app, full screen' : 'DemandMatch-App, Vollbild');
+  host.innerHTML = '<div class="pt s-try"></div>';
+  const EASE = 'cubic-bezier(.16, 1, .3, 1)';
+  const box = r => ({ left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+  const icon = () => { full.innerHTML = big ? `<span>${document.documentElement.lang === 'en' ? 'Close' : 'Schließen'}</span><kbd>Esc</kbd>` : '<i class="ph-light ph-corners-out" aria-hidden="true"></i>'; full.setAttribute('aria-label', big ? (document.documentElement.lang === 'en' ? 'Close (Esc)' : 'Schließen (Esc)') : (document.documentElement.lang === 'en' ? 'Full screen' : 'Vollbild')); };
+  async function grow() {
+    if (big || busy) return; busy = true; big = true;
+    const r = win.getBoundingClientRect();
+    slot.style.height = `${r.height}px`; win.before(slot); host.firstChild.append(win); host.append(full); document.body.append(host);
+    document.documentElement.classList.add('win-big'); icon();
+    if (!calm()) {
+      const to = win.getBoundingClientRect();
+      host.animate([{ backgroundColor: 'rgb(14 18 24 / 0)' }, {}], { duration: 420, easing: 'ease-out' });
+      await win.animate([box(r), box(to)], { duration: 620, easing: EASE }).finished.catch(() => {});
+    }
+    dispatchEvent(new Event('resize')); busy = false; full.focus({ preventScroll: true });
+  }
+  async function shrink() {
+    if (!big || busy) return; busy = true;
+    const from = win.getBoundingClientRect(), to = slot.getBoundingClientRect();
+    if (!calm()) {
+      host.animate([{}, { backgroundColor: 'rgb(14 18 24 / 0)' }], { duration: 420, easing: 'ease-in', fill: 'forwards' });
+      await win.animate([box(from), box(to)], { duration: 480, easing: EASE, fill: 'forwards' }).finished.catch(() => {});
+    }
+    slot.replaceWith(win); win.append(full); host.remove(); host.getAnimations().forEach(a => a.cancel()); win.getAnimations().forEach(a => a.cancel());
+    document.documentElement.classList.remove('win-big'); big = false; icon(); dispatchEvent(new Event('resize')); busy = false;
+  }
+  if (grows) {
+    icon();
+    full.addEventListener('click', () => (big ? shrink() : win.classList.contains('live') ? grow() : win.querySelector('.win-try').click()));
+    host.addEventListener('click', e => { if (e.target === host || e.target === host.firstChild) shrink(); });
+    host.addEventListener('keydown', e => { // keep the keyboard inside the big window
+      if (e.key !== 'Tab') return; const f = [...host.querySelectorAll('button, input, select, [contenteditable="true"], a[href]')].filter(x => !x.disabled && x.offsetParent); if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && big) shrink(); }, true);
+  }
 
   const demo = win.closest('[data-demo]');
   if (demo) root.inert = true; // keyboard cannot wander into the app behind its start overlay
   if (!demo) {
-    const go = () => { if (win.classList.contains('live')) return; win.classList.add('live'); ready().then(() => setTimeout(() => app.startTour(), 250)); };
+    // the first click on "Click to try it": on the sales page the window grows to the screen first, then the tour starts
+    // (2026-12-03; until then the tour started by itself when the window came into view)
+    const go = async () => { if (win.classList.contains('live')) return; win.classList.add('live'); const g = grows ? grow() : null; await ready(); await g; setTimeout(() => app.startTour(), grows ? 120 : 250); };
     win.querySelector('.win-try').addEventListener('click', go);
-    // the sales page (sixth round): the program's own tour starts by itself once the window is well in view on a computer
-    if (win.hasAttribute('data-autotour') && !matchMedia('(max-width: 720px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { threshold: .6 }); io.observe(win);
-    }
-    // phones: a film of the tour instead of the program
-    const film = win.parentElement.querySelector('[data-app-film]');
-    if (film && matchMedia('(max-width: 720px)').matches) { const v = film.querySelector('video'), lang = document.documentElement.lang === 'en' ? 'en' : 'de', src = `${window.SHARED_BASE || 'assets/'}video/demo-tour.${lang}`;
-      v.src = `${src}.mp4`; v.poster = `${src}.webp`; film.hidden = false; }
+    // phones (Richard 2026-12-03: "a computer view, in TikTok format, quick, always saying what is happening; scroll down and
+    // there is a new page each time"): a feed of short 9:16 clips of the real program on a computer, one per screen, between
+    // the header and the button bar. The clip in view plays, the others wait; only the one in view and the next are loaded.
+    const feed = win.parentElement.querySelector('[data-feed]');
+    if (feed && matchMedia('(max-width: 720px)').matches) mountFeed(feed);
     return;
   }
 
@@ -269,4 +315,44 @@
   // for the film recorder and for testing: DMDemo.go(2), DMDemo.next(), DMDemo.rect()
   window.DMDemo = { n: N, go: i => { setAuto(false); show(Math.max(0, Math.min(N, Math.floor(+i) || 0))); }, auto: setAuto, next, back, app, step: () => cur,
     rect() { const s = spot.getBoundingClientRect(); return spot.classList.contains('on') ? { x: s.left, y: s.top, w: s.width, h: s.height } : null; } };
+
+  function mountFeed(feed) {
+    const en = document.documentElement.lang === 'en', T = (d, e) => (en ? e : d), base = `${window.SHARED_BASE || 'assets/'}video/feed/`;
+    const CLIPS = [['day', 'Ihr Tag: alle Aufgaben in einer Liste, nach Priorität', 'Your day: every task in one list, by priority'],
+      ['inbox', 'Posteingang: E-Mail, WhatsApp, Anrufe und SAP an einem Ort', 'Inbox: email, WhatsApp, calls and SAP in one place'],
+      ['offer', 'Angebot: schon entworfen und vor dem Versand geprüft', 'Offer: already drafted and checked before it goes out'],
+      ['margin', 'Marge: ziehen, und Preise, Summe und PDF folgen', 'Margin: drag it, and prices, total and PDF follow'],
+      ['send', 'Senden: ein Klick, das Nachfassen ist geplant', 'Send: one click, the follow-up is planned'],
+      ['order', 'Auftrag: Abruf aus dem Rahmenvertrag, mit einem Klick in SAP', 'Order: a framework call-off, into SAP with one click'],
+      ['outbound', 'Outbound: wer laut Kaufrhythmus jetzt bestellen müsste', 'Outbound: who should order now by their buying rhythm'],
+      ['push', 'Bestand findet Bedarf: zu jedem Produkt die passenden Kunden', 'Stock finds demand: the customers who fit each product'],
+      ['ask', 'Frag die KI: Antworten aus SAP, mit Quelle', 'Ask AI: answers from SAP, with the source']];
+    const n = CLIPS.length;
+    feed.innerHTML = `<div class="s-feed-in" tabindex="0" aria-label="${T('Produktfilme, nach oben wischen für den nächsten', 'Product films, swipe up for the next one')}">
+      ${CLIPS.map(([id, d, e], i) => `<figure class="s-fd" data-i="${i}" aria-label="${i + 1} / ${n}: ${T(d, e)}"><video muted playsinline loop preload="none" poster="${base}${id}.${en ? 'en' : 'de'}.webp" data-src="${base}${id}.${en ? 'en' : 'de'}.mp4" aria-hidden="true"></video>
+        <figcaption class="sr">${T(d, e)}</figcaption><button class="s-fd-play" type="button" aria-label="${T('Abspielen oder anhalten', 'Play or pause')}"><i class="ph-light ph-play" aria-hidden="true"></i></button></figure>`).join('')}
+      <figure class="s-fd s-fd-end" data-i="${n}"><div><p class="s-fd-k">${T('Am Computer', 'On a computer')}</p><h3>${T('Klicken Sie selbst durch das echte Produkt.', 'Click through the real product yourself.')}</h3>
+        <p>${T('Oder zeigen Sie es Ihrem Team im Fit-Check.', 'Or show it to your team in a fit check.')}</p><button class="btn btn-ink s-fd-fc" type="button"><span>${T('Fit-Check anfragen', 'Book a fit check')}</span></button></div></figure></div>
+      <p class="s-fd-hint" aria-hidden="true"><i class="ph-light ph-caret-up"></i>${T('Wischen: nächster Schritt', 'Swipe: next step')}</p>
+      <button class="s-fd-skip" type="button">${T('Überspringen', 'Skip')}<i class="ph-light ph-arrow-down" aria-hidden="true"></i></button>`;
+    feed.hidden = false;
+    const box = feed.querySelector('.s-feed-in'), figs = [...feed.querySelectorAll('.s-fd')], vids = figs.map(f => f.querySelector('video'));
+    // one screen: from under the header to above the button bar
+    const fit = () => { const h = document.querySelector('header.top')?.getBoundingClientRect().height || 60, bar = document.querySelector('.m-cta'), bh = bar && getComputedStyle(bar).display !== 'none' ? Math.max(bar.offsetHeight + 24, innerHeight - bar.getBoundingClientRect().top + 8) : 12;
+      feed.style.setProperty('--fd-top', `${Math.round(h)}px`); feed.style.setProperty('--fd-h', `${Math.round(innerHeight - h - bh)}px`); };
+    fit(); addEventListener('resize', fit);
+    const load = i => { const v = vids[i]; if (v && !v.src) { v.src = v.dataset.src; } };
+    let cur = -1, paused = false;
+    const show = i => { cur = i; load(i); load(i + 1); vids.forEach((v, k) => { if (!v) return; if (k === i && !paused) v.play().catch(() => {}); else v.pause(); }); feed.classList.toggle('moved', i > 0); feed.classList.toggle('end', i >= n); };
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && e.intersectionRatio > .6) show(+e.target.dataset.i); }, { root: box, threshold: [.6] });
+    figs.forEach(f => io.observe(f));
+    // nothing plays until the feed itself is on screen
+    const on = new IntersectionObserver(es => { fit(); const vis = es[0].intersectionRatio > .5; if (!vis) vids.forEach(v => v?.pause()); else if (cur >= 0 && !paused) vids[cur]?.play().catch(() => {}); }, { threshold: [0, .5] });
+    on.observe(box);
+    feed.addEventListener('click', e => {
+      const b = e.target.closest('.s-fd-play'); if (b) { const v = b.parentElement.querySelector('video'); paused = !v.paused; if (v.paused) v.play().catch(() => {}); else v.pause(); b.parentElement.classList.toggle('paused', v.paused); b.setAttribute('aria-pressed', String(v.paused)); return; }
+      if (e.target.closest('.s-fd-fc')) { document.querySelector('[data-mail][data-fc]')?.click(); return; }
+      if (e.target.closest('.s-fd-skip')) { const nx = feed.closest('section')?.nextElementSibling; nx?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    });
+  }
 })();

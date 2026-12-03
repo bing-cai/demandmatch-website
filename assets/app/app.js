@@ -125,11 +125,16 @@
     });
     const byOrd = new Map();
     for (const m of R.matches.filter(m => isCallOff(m.d))) (byOrd.get(m.d.customer) || byOrd.set(m.d.customer, []).get(m.d.customer)).push(m);
-    const orders = [...byOrd.entries()].map(([customer, ms]) => {
+    const orders = [...byOrd.entries()].map(([customer, ms0]) => {
+      const oid = `AB-2026-${5100 + hash(`${customer}|ab`) % 800}`, pov = model.prices[oid] || {};
+      const ms = ms0.map(m => { const cost = m.s.price * (1 - (m.s.margin || 0)), pr = pov[m.s.grade]; return pr == null ? { ...m, list: m.s.price, cost } : { ...m, list: m.s.price, cost, s: { ...m.s, price: pr, margin: (pr - cost) / pr }, value: m.qty * pr, margin: m.qty * (pr - cost) }; });
       const cm = msgs.filter(x => x.customer === customer && x.lines.some(isCallOff));
-      const o = { id: `AB-2026-${5100 + hash(`${customer}|ab`) % 800}`, kind: 'order', customer, ms, value: ms.reduce((a, m) => a + m.value, 0), margin: ms.reduce((a, m) => a + m.margin, 0), qty: ms.reduce((a, m) => a + m.qty, 0),
+      const o = { id: oid, kind: 'order', customer, ms, value: ms.reduce((a, m) => a + m.value, 0), margin: ms.reduce((a, m) => a + m.margin, 0), qty: ms.reduce((a, m) => a + m.qty, 0),
         conf: Math.min(...cm.map(x => x.conf)), msgs: cm, demand: R.demand.filter(d => d.customer === customer && isCallOff(d)) };
-      o.checks = checks(o); o.warn = o.checks.filter(c => c.s === 'warn').length; o.status = model.status[o.id] || 'review'; o.risk = o.ms.some(m => !m.onTime) ? 'late' : 'ok';
+      o.checks = checks(o);
+      const moved = ms.find(m => Math.abs(m.s.price - m.list) > .001); // the framework price is the contract: a different one needs the head of sales
+      if (moved) o.checks.push({ s: 'warn', t: L(`${moved.s.grade}: ${nf(moved.s.price, 2)} €/kg instead of the framework price ${nf(moved.list, 2)}, release by the head of sales`, `${moved.s.grade}: ${nf(moved.s.price, 2)} €/kg statt Rahmenpreis ${nf(moved.list, 2)}, Freigabe Vertriebsleitung`) });
+      o.warn = o.checks.filter(c => c.s === 'warn').length; o.status = model.status[o.id] || 'review'; o.risk = o.ms.some(m => !m.onTime) ? 'late' : 'ok';
       return o;
     });
     return { R, msgs, offers, orders, customers };
@@ -631,6 +636,36 @@
     }
 
     // ---------------- offer detail (split view)
+    // the margin of the whole offer or order as one control (Richard 2026-12-03: "Marge verstellbar"): drag it and every line price
+    // follows (price = cost / (1 - margin)); the numbers update while dragging, the offer, PDF, checks and email on release
+    const MMAX = 30;
+    const pctOf = o => (o.value ? o.margin / o.value * 100 : 0);
+    const listPct = o => { const v = o.ms.reduce((a, m) => a + m.qty * m.list, 0); return v ? o.ms.reduce((a, m) => a + m.qty * (m.list - m.cost), 0) / v * 100 : 0; };
+    const atMargin = (o, pct) => o.ms.map(m => { const pr = Math.round(m.cost / (1 - pct / 100) * 100) / 100; return { g: m.s.grade, pr, value: m.qty * pr, margin: m.qty * (pr - m.cost) }; });
+    function marginBox(o, edit) {
+      const pct = pctOf(o), lp = listPct(o), moved = o.ms.some(m => Math.abs(m.s.price - m.list) > .001);
+      return `<div class="ae-mgn ${pct < 5 ? 'low' : ''}" data-tour="tmargin" data-mgn="${o.id}" style="--v:${Math.min(100, Math.max(0, pct / MMAX * 100))}%;--f:${5 / MMAX * 100}%">
+        <div class="mh"><span><b>${L('Margin', 'Marge')}</b><small>${edit ? L('Drag it: every price follows.', 'Ziehen: alle Preise folgen.') : L('Fixed: the order is in SAP.', 'Fest: der Auftrag steht in SAP.')}</small></span><span class="mv"><b data-mv>${nf(pct, 1)} %</b><em data-me>${eur(o.margin)}</em></span></div>
+        ${edit ? `<input type="range" min="0" max="${MMAX}" step="0.5" value="${Math.min(MMAX, Math.round(pct * 2) / 2)}" data-margin="${o.id}" aria-label="${esc(L('Margin in percent', 'Marge in Prozent'))}">
+        <div class="ms"><span class="fl">${L('floor 5 %', 'Untergrenze 5 %')}</span><span>${MMAX} %</span></div>
+        <div class="mq">${[['list', `${L('List', 'Liste')} ${nf(lp, 1)} %`], ...[8, 10, 12, 15].map(v => [v, `${v} %`])].map(([v, l]) => `<button class="${v === 'list' ? (moved ? '' : 'on') : moved && Math.abs(pct - v) < .05 ? 'on' : ''}" data-act="margin" data-id="${o.id}" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
+        <div class="mt"><span>${o.kind === 'order' ? L('Order value', 'Auftragswert') : L('Offer value', 'Angebotswert')}</span><b data-mt>${eur(o.value)}</b></div></div>`;
+    }
+    function setMargin(id, v) {
+      const o = [...D.offers, ...D.orders].find(x => x.id === id); if (!o) return;
+      if (v === 'list') { delete model.prices[id]; emit(); toast(L('List prices back. Offer, total and email updated.', 'Wieder Listenpreise. Angebot, Summe und E-Mail aktualisiert.')); return; }
+      const pct = Math.max(0, Math.min(MMAX, +v)); model.prices[id] = Object.fromEntries(atMargin(o, pct).map(x => [x.g, x.pr])); emit();
+      toast(L(`Margin ${nf(pct, 1)} %: prices, total, PDF and email updated.`, `Marge ${nf(pct, 1)} %: Preise, Summe, PDF und E-Mail angepasst.`));
+    }
+    function previewMargin(el) { // while dragging: only the numbers, no new render (that would drop the slider from under the pointer)
+      const id = el.dataset.margin, o = [...D.offers, ...D.orders].find(x => x.id === id); if (!o) return;
+      const pct = +el.value, rows = atMargin(o, pct), val = rows.reduce((a, x) => a + x.value, 0), mg = rows.reduce((a, x) => a + x.margin, 0);
+      const box = el.closest('.ae-mgn'); box.style.setProperty('--v', `${pct / MMAX * 100}%`); box.classList.toggle('low', pct < 5);
+      box.querySelector('[data-mv]').textContent = `${nf(pct, 1)} %`; box.querySelector('[data-me]').textContent = eur(mg); box.querySelector('[data-mt]').textContent = eur(val);
+      for (const x of rows) { root.querySelectorAll(`input[data-price="${CSS.escape(`${id}|${x.g}`)}"]`).forEach(i => { i.value = x.pr.toFixed(2); }); }
+      const byG = {}; o.ms.forEach((m, i) => { byG[m.s.grade] = (byG[m.s.grade] || 0) + rows[i].value; });
+      for (const g in byG) root.querySelectorAll(`[data-lv="${CSS.escape(`${id}|${g}`)}"]`).forEach(e => { e.textContent = eur(byG[g]); });
+    }
     function offerDetail() {
       const o = D.offers.find(x => x.id === st.offer) || D.orders.find(x => x.id === st.offer); if (!o) return '';
       const ord = o.kind === 'order', c = meta(o.customer), dsrc = [...new Set(o.msgs.map(m => m.channel))];
@@ -661,12 +696,12 @@
           ${fld(L('Issue date', 'Ausstellungsdatum'), short(NOW))}${fld(L('Valid until', 'Gültig bis'), short(new Date(+NOW + 14 * 864e5)))}
           ${fld(L('Currency', 'Währung'), 'EUR')}${po ? fld(L('Tiers', 'Staffeln'), '1 / 3 / 5 t') : fld(L('Total quantity', 'Gesamtmenge'), tons(o.ms.reduce((a, m) => a + m.qty, 0)))}
           ${po ? '' : fld(L('Total value', 'Gesamtwert'), eur(o.value))}</div></details>
-        ${po ? '' : `<details class="bfa-sec ae-lines" open><summary>${L('Lines', 'Positionen')} (${o.ms.length})${ph('caret-down')}</summary>${o.ms.map(m => { const fl = m.cost / .95, ch2 = Math.abs(m.s.price - m.list) > .001; return `<div class="ae-lrow ${m.s.price < fl ? 'low' : ''}">
+        ${po ? '' : `<details class="bfa-sec ae-lines" open><summary>${L('Lines', 'Positionen')} (${o.ms.length})${ph('caret-down')}</summary>${marginBox(o, !sent)}${o.ms.map(m => { const fl = m.cost / .95, ch2 = Math.abs(m.s.price - m.list) > .001; return `<div class="ae-lrow ${m.s.price < fl ? 'low' : ''}">
           <span class="g"><b>${esc(m.s.grade)}</b><small>${tons(m.qty)} · ${!m.s.week ? `<i class="av ok">${L('in stock', 'ab Lager')}</i>` : `<i class="av ${m.onTime ? 'info' : 'warn'}">${L('inbound', 'Zulauf')} ${wk(m.s.week)}</i>`}</small></span>
-          <label class="pr"><input type="number" step="0.01" min="0" inputmode="decimal" value="${m.s.price.toFixed(2)}" data-price="${o.id}|${esc(m.s.grade)}" ${sent || ord ? 'disabled' : ''} aria-label="${esc(L(`Price per kg for ${m.s.grade}`, `Preis pro kg für ${m.s.grade}`))}"><span>€/kg</span></label>
-          <em>${eur(m.value)}</em>
+          <label class="pr"><input type="number" step="0.01" min="0" inputmode="decimal" value="${m.s.price.toFixed(2)}" data-price="${o.id}|${esc(m.s.grade)}" ${sent ? 'disabled' : ''} aria-label="${esc(L(`Price per kg for ${m.s.grade}`, `Preis pro kg für ${m.s.grade}`))}"><span>€/kg</span></label>
+          <em data-lv="${o.id}|${esc(m.s.grade)}">${eur(m.value)}</em>
           <small class="hint">${L('List', 'Liste')} ${nf(m.list, 2)} · ${L('floor', 'Untergrenze')} ${nf(fl, 2)} · ${L('margin', 'Marge')} ${nf((m.s.margin || 0) * 100, 1)} %${ch2 ? ` · <b>${L('changed', 'geändert')}</b>` : ''}</small></div>`; }).join('')}
-          ${!sent && !ord ? `<p class="ae-lnote">${ph('pencil-simple')}${L('Change a price and the document, the total, the checks and the email follow at once.', 'Preis ändern: Dokument, Summe, Prüfung und E-Mail passen sich sofort an.')}</p>` : ''}</details>`}`
+          ${!sent ? `<p class="ae-lnote">${ph('pencil-simple')}${ord ? L('A call-off runs at the framework price; a different price goes to the head of sales for release.', 'Ein Abruf läuft zum Rahmenpreis; ein anderer Preis geht zur Freigabe an die Vertriebsleitung.') : L('Change a price and the document, the total, the checks and the email follow at once.', 'Preis ändern: Dokument, Summe, Prüfung und E-Mail passen sich sofort an.')}</p>` : ''}</details>`}`
         : `${AE ? `<div class="bfa-gemi"><div class="gh">${ph('sparkle')}<b>${L('AI summary', 'KI-Zusammenfassung')}</b>${conf(o.conf)}<span class="nx">${L('Next', 'Nächster Schritt')}: <b>${esc(next)}</b></span></div><p>${esc(summary)}</p></div>${AE.sourceBrief(o)}` : ''}<div class="bfa-val ${o.warn ? 'has-warn' : ''}"><div class="vh">${ph('shield-check')}<b>${ord ? L('Checks before the order', 'Prüfung vor Auftrag') : L('Pre-send validation', 'Prüfung vor Versand')}</b><span class="vc"><i class="p"></i>${o.checks.length - o.warn} ${L('pass', 'ok')}<i class="w"></i>${o.warn} ${L('warn', 'Warnung')}<i class="f"></i>0 ${L('fail', 'Fehler')}</span></div>
           ${o.checks.map(c => `<div class="vrow ${c.s}">${ph(c.s === 'pass' ? 'check-circle' : 'warning-circle')}<span>${esc(c.t)}</span><b>${c.s === 'pass' ? 'PASS' : 'WARN'}</b></div>`).join('')}</div>
         ${AE ? `<details class="bfa-sec"><summary>${L('Order overview', 'Auftragsübersicht')}${ph('caret-down')}</summary><div class="bfa-fgrid">
@@ -765,25 +800,49 @@
       ['tiles', L('Live status at a glance', 'Live-Status auf einen Blick'), L('How many offers are drafted, waiting for you and already with the customer.', 'Wie viele Angebote entworfen sind, auf Sie warten und schon beim Kunden liegen.')],
       ['filters', L('Find anything fast', 'Alles schnell finden'), L('Search by customer, grade or demand reference, and narrow by status and source.', 'Suchen Sie nach Kunde, Type oder Bedarfsreferenz und filtern Sie nach Status und Quelle.')],
     ];
+    // the long tour (opts.deep, the sales and product pages; Richard 2026-12-03: "more of the product: into inbound and outbound,
+    // straight into an order, margin adjustable"): each step may carry the screen it shows ([anchor, title, text, state]),
+    // so the tour walks through the menu, opens an offer and an order. An anchor is a data-tour name or a CSS selector.
+    const DEEP = () => (opts.deep && AE?.deepTour ? AE.deepTour() : null);
+    const tourSteps = () => (st.tourDeep ? DEEP() : TOURS()[st.page]);
+    function tourGo(i) {
+      const steps = tourSteps();
+      if (!steps || i < 0 || i >= steps.length) { Object.assign(st, { tour: -1, tourDeep: false }); render(); return; }
+      const state = steps[i][3]?.();
+      if (state) Object.assign(st, { menu: null, drawer: null, chat: null, push: null, compose: null, bulk: null, linesFor: null, cust: null, case: null, offer: null, modal: null, q: '', oTab: 'details' }, state);
+      st.tour = i; render(!!state);
+    }
     function tour() {
-      const steps = TOURS()[st.page];
-      if (st.tour < 0 || !steps || st.offer || st.linesFor || st.cust || st.case) return '';
+      const steps = tourSteps();
+      if (st.tour < 0 || !steps || !steps[st.tour] || (!st.tourDeep && (st.offer || st.linesFor || st.cust || st.case))) return '';
       const [anchor, title, text] = steps[st.tour], n = steps.length;
-      return `<div class="bfa-tour" data-anchor="${anchor}"><div class="spot"></div><div class="pop"><button class="bfa-ic x" data-act="tourend">${ph('x')}</button><b>${title}</b><p>${text}</p>
-        <div class="tf"><span class="dots">${Array.from({ length: n }, (_, i) => `<i class="${i === st.tour ? 'on' : ''}"></i>`).join('')}</span>${st.tour ? `<button class="bfa-btn sm" data-act="tourprev">${L('Prev', 'Zurück')}</button>` : ''}<button class="bfa-btn sm primary" data-act="tournext">${st.tour === n - 1 ? L('Done', 'Fertig') : L('Next', 'Weiter')}${st.tour === n - 1 ? '' : ph('caret-right')}</button></div></div></div>`;
+      return `<div class="bfa-tour" data-anchor="${esc(anchor)}"><div class="spot"></div><div class="pop"><button class="bfa-ic x" data-act="tourend" aria-label="${esc(L('End tour', 'Tour beenden'))}">${ph('x')}</button>${n > 6 ? `<small class="tk">${st.tour + 1} / ${n}</small>` : ''}<b>${title}</b><p>${text}</p>
+        <div class="tf">${n > 6 ? `<span class="bar"><i style="width:${(st.tour + 1) / n * 100}%"></i></span>` : `<span class="dots">${Array.from({ length: n }, (_, i) => `<i class="${i === st.tour ? 'on' : ''}"></i>`).join('')}</span>`}${st.tour ? `<button class="bfa-btn sm" data-act="tourprev">${L('Prev', 'Zurück')}</button>` : ''}<button class="bfa-btn sm primary" data-act="tournext">${st.tour === n - 1 ? L('Done', 'Fertig') : L('Next', 'Weiter')}${st.tour === n - 1 ? '' : ph('caret-right')}</button></div></div></div>`;
+    }
+    // bring the target into view inside the app's own scroll boxes (never the page itself)
+    function reveal(a) {
+      for (let p = a.parentElement; p && p !== root; p = p.parentElement) {
+        if (!/(auto|scroll)/.test(getComputedStyle(p).overflowY) || p.scrollHeight <= p.clientHeight) continue;
+        const pr = p.getBoundingClientRect(), r = a.getBoundingClientRect();
+        if (r.top < pr.top || r.top > pr.top + pr.height * .55) p.scrollTop += r.top - pr.top - 16; // the top in view is enough
+      }
     }
     function placeTour() {
       const t = root.querySelector('.bfa-tour'); if (!t) return;
-      const a = root.querySelector(`[data-tour="${t.dataset.anchor}"]`);
-      if (!a) { st.tour = -1; t.remove(); return; } // the step's target is gone: end the tour instead of leaving the app dimmed
-      const r0 = root.getBoundingClientRect(), r = a.getBoundingClientRect(), pad = 6;
+      const k = t.dataset.anchor, a = /^[.#\[]/.test(k) ? root.querySelector(k) : root.querySelector(`[data-tour="${k}"]`);
+      if (!a) { Object.assign(st, { tour: -1, tourDeep: false }); t.remove(); return; } // the step's target is gone: end the tour instead of leaving the app dimmed
+      reveal(a);
+      const r0 = root.getBoundingClientRect(), r1 = a.getBoundingClientRect(), pad = 6;
+      // a tall target (a whole table) is cut to what is visible in the app
+      const r = { left: r1.left, right: r1.right, width: r1.width, top: Math.max(r1.top, r0.top + 8), bottom: Math.min(r1.bottom, r0.bottom - 8) }; r.height = r.bottom - r.top;
       const spot = t.querySelector('.spot'), pop = t.querySelector('.pop');
       Object.assign(spot.style, { left: `${r.left - r0.left - pad}px`, top: `${r.top - r0.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px` });
-      const pw = 300, below = r.bottom - r0.top + 14;
+      const pw = 300, ph0 = pop.offsetHeight, below = r.bottom - r0.top + 14, above = r.top - r0.top - ph0 - 14;
       let left = Math.min(Math.max(12, r.left - r0.left + r.width / 2 - pw / 2), r0.width - pw - 12);
-      if (r.right - r0.left > r0.width - 120) left = r.right - r0.left - pw;
-      // no room below (the role switcher sits at the bottom): open above the target
-      const top = below + pop.offsetHeight > r0.height - 12 ? Math.max(12, r.top - r0.top - pop.offsetHeight - 14) : below;
+      if (r.right - r0.left > r0.width - 120) left = Math.max(12, r.right - r0.left - pw);
+      // below if it fits, else above (the role switcher sits at the bottom), else inside the target's top right corner
+      let top = below + ph0 <= r0.height - 12 ? below : above >= 12 ? above : null;
+      if (top == null) { top = r.top - r0.top + 16; left = Math.max(12, Math.min(r0.width - pw - 12, r.right - r0.left - pw - 16)); }
       Object.assign(pop.style, { left: `${left}px`, top: `${top}px` });
     }
 
@@ -799,15 +858,18 @@
       personal: (t, c) => personal(t, c), offerDoc: o => offerDoc(o), offerOf: m => offerOf(m), docRequests: () => docRequests(), tightFamilies: () => tightFamilies(), priceNotices: () => priceNotices(), go: (p, x) => go(p, x), render: a => render(a), emit: () => emit(), toast: m => toast(m),
       get D() { return D; } }) : null;
 
-    let lastPage = '';
+    let lastPage = '', lastTab = '';
     function render(animate) {
       if (!D) D = derive();
-      const sc = root.querySelector('.bfa-content'), keep = sc && lastPage === pageKey() ? sc.scrollTop : 0;
+      const sc = root.querySelector('.bfa-content'), same = lastPage === pageKey(), keep = sc && same ? sc.scrollTop : 0;
+      // the offer's two panes scroll on their own: keep them where they were (a price or margin change must not jump to the top)
+      const inner = same && lastTab === st.oTab ? ['.bfa-pbody', '.bfa-docwrap'].map(k => [k, root.querySelector(k)?.scrollTop || 0]) : [];
       const anim = animate || lastPage !== pageKey();
       root.innerHTML = `${sidebar()}<div class="bfa-main">${header()}<div class="bfa-content ${anim ? 'anim' : ''}">${content()}</div></div>${drawer()}${AE ? AE.overlays() : ''}${modal()}${tour()}<div class="bfa-toasts">${st.toasts.map(t => toastHtml(t)).join('')}</div>`;
       AE?.after(root);
       const nc = root.querySelector('.bfa-content'); if (nc && keep) nc.scrollTop = keep;
-      lastPage = pageKey();
+      for (const [k, v] of inner) { const el = root.querySelector(k); if (el && v) el.scrollTop = v; }
+      lastPage = pageKey(); lastTab = st.oTab;
       st.fresh = false;
       if (st.tour >= 0) requestAnimationFrame(placeTour);
     }
@@ -890,18 +952,21 @@
         case 'refresh': emit(); toast(L('Synced with SAP, CRM and the inbox', 'Mit SAP, CRM und Posteingang synchronisiert')); break;
         case 'toast': toast(el.dataset.msg); break;
         case 'flip': el.classList.toggle('on'); break;
-        case 'tour': st.page = TOURS()[st.page] ? st.page : AE ? 'today' : 'cockpit'; Object.assign(st, { offer: null, linesFor: null, cust: null, case: null, chat: null, tour: 0 }); render(true); break;
-        case 'tournext': st.tour = st.tour >= (TOURS()[st.page] || TOUR()).length - 1 ? -1 : st.tour + 1; render(); break;
-        case 'tourprev': st.tour = Math.max(0, st.tour - 1); render(); break;
-        case 'tourend': st.tour = -1; render(); break;
+        case 'tour': if (DEEP()) { st.tourDeep = true; tourGo(0); break; } st.page = TOURS()[st.page] ? st.page : AE ? 'today' : 'cockpit'; Object.assign(st, { offer: null, linesFor: null, cust: null, case: null, chat: null, tour: 0 }); render(true); break;
+        case 'tournext': tourGo(st.tour + 1); break;
+        case 'tourprev': tourGo(Math.max(0, st.tour - 1)); break;
+        case 'tourend': Object.assign(st, { tour: -1, tourDeep: false }); render(); break;
+        case 'margin': setMargin(id, el.dataset.v); break;
       }
     });
     root.addEventListener('input', e => {
+      if (e.target.dataset.margin) { previewMargin(e.target); return; }
       if (e.target.dataset.act !== 'q') return;
       st.q = e.target.value; const pos = e.target.selectionStart; render();
       const inp = root.querySelector('input[data-act="q"]'); if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
     });
     root.addEventListener('change', async e => {
+      if (e.target.dataset.margin) { setMargin(e.target.dataset.margin, e.target.value); return; }
       if (e.target.dataset.price) { // the account manager sets a price on a line
         const [id, g] = e.target.dataset.price.split('|'), v = parseFloat(String(e.target.value).replace(',', '.'));
         if (v > 0) { (model.prices[id] = model.prices[id] || {})[g] = v; emit(); toast(L(`${g}: ${nf(v, 2)} €/kg. Offer, total and email updated.`, `${g}: ${nf(v, 2)} €/kg. Angebot, Summe und E-Mail aktualisiert.`)); }
@@ -925,7 +990,7 @@
     subs.add((kind, msg) => { if (kind === 'toast') { if (!opts.mini) toast(msg); } else render(); });
     window.UI?.onLang(() => emit()); // texts inside the derived data (checks) follow the language too
     render();
-    return { startTour() { if (st.tour < 0 && !opts.mini && TOURS()[st.page] && !st.cust && !st.case && !st.offer) { st.tour = 0; render(); } }, openNew() { st.tour = -1; st.modal = 'new'; render(); }, render,
+    return { startTour() { if (st.tour >= 0 || opts.mini) return; if (DEEP()) { st.tourDeep = true; tourGo(0); return; } if (TOURS()[st.page] && !st.cust && !st.case && !st.offer) { st.tour = 0; render(); } }, touring: () => st.tour >= 0, openNew() { st.tour = -1; st.modal = 'new'; render(); }, render,
       // jump to a screen from the page around the app ("Show me in the product")
       open({ page, case: c, cust, chat, push } = {}) { Object.assign(st, { tour: -1, offer: null, linesFor: null, drawer: null, modal: null, menu: null, q: '', push: push || null, compose: null, bulk: null, page: page || (c || cust ? st.page : 'today'), case: c || null, cust: cust || null, chat: null }); render(true); if (chat && AE) AE.act('ae-chat', c ? `case:${c}` : `cust:${cust}`); } };
   }

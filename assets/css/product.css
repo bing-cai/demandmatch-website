@@ -188,3 +188,45 @@ html .s-play .s-try .win.s-app { height: clamp(420px, calc(100svh - 64px - 220px
 html .s-try .win .bfa, html .s-try .win .bfa * { --a-ink-3: #696a72; --gx-ink-3: #696a72; --a-ok: #2f6a44; }
 .s-try .win :is(.bfa-tile em, .bfa-table th, .bfa-dh .srcs small, .bfa-val .vrow b, .bfa-price .pt em i, .gx-weeks span, .gx-group, .gx-val u, .gx-mk.k-order em, .ae-rolemenu > small) { font-size: 11px; }
 html .s-try .win :is(.ae-dir, .ae-srct) { font-size: 12px; }
+
+/* 2026-12-03: "Click to try it" grows the window to the screen (product.js grow/shrink); Escape, the corner button or a click
+   beside it takes it back. The window sits in a fixed layer over the page while it is big. */
+.win-host { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 0; background: rgb(20 20 20 / .62); }
+.win-host > .pt { position: absolute; inset: 0; margin: 0; padding: 0; max-width: none; }
+html .s-play.win-host .s-try .win.s-app { position: absolute; left: 20px; top: 20px; width: calc(100% - 40px); height: calc(100% - 40px); max-width: none; opacity: 1; transform: none;
+  border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); }
+html.win-big { overflow: hidden; }
+.win-slot { width: 100%; }
+html .s-play.win-host .s-try .win.s-app { top: 64px; height: calc(100% - 84px); }
+html .win-host > .win-full { position: absolute; top: 14px; right: 20px; width: auto; height: 36px; display: inline-flex; align-items: center; gap: 10px; padding: 0 8px 0 16px;
+  border: 2px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink); font: 500 14px/1 var(--font); box-shadow: 4px 4px 0 var(--bordeaux); cursor: pointer; }
+.win-host > .win-full kbd { padding: 4px 7px; border: 1px solid var(--ink); border-radius: 2px; background: #f3f2ee; font: 400 11px/1 var(--mono); letter-spacing: .04em; }
+.win-host > .win-full:hover { background: #fff; transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--bordeaux); }
+.win-host > .win-full:active { transform: translate(4px, 4px); box-shadow: none; }
+.win-host > .win-full:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* phones (2026-12-03): the feed of product clips, one 9:16 clip per screen between the header and the button bar; swipe up for
+   the next, "Skip" goes on down the page (product.js mountFeed) */
+.s-feed { position: relative; margin: 18px -16px 0; scroll-margin-top: var(--fd-top, 60px); }
+.s-feed[hidden] { display: none; }
+.s-feed-in { height: var(--fd-h, 70svh); overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior-y: auto; scrollbar-width: none; background: #f3f2ee; outline: none; }
+.s-feed-in::-webkit-scrollbar { display: none; }
+.s-fd { position: relative; height: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; display: grid; place-items: center; overflow: hidden; }
+.s-fd video { width: 100%; height: 100%; object-fit: contain; background: #f3f2ee; }
+.s-fd-play { position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s-fd-play i { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 2px solid #fff; border-radius: 2px; background: var(--ink); box-shadow: 4px 4px 0 var(--bordeaux); color: #fff; font-size: 28px; opacity: 0; transform: scale(.8); transition: opacity 200ms ease, transform 240ms var(--ease-out); }
+.s-fd.paused .s-fd-play i { opacity: 1; transform: none; }
+.s-fd-play:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.s-fd-end { padding: 28px 24px; text-align: left; }
+.s-fd-end > div { padding: 24px 22px; background: #fff; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.s-fd-k { margin: 0; font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.s-fd-end h3 { margin: 12px 0 0; font: 600 26px/1.12 var(--font); letter-spacing: -.02em; text-wrap: balance; }
+.s-fd-end p:not(.s-fd-k) { margin: 10px 0 18px; color: var(--ink-2); }
+.s-fd-hint { position: absolute; left: 50%; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 7px 12px; transform: translateX(-50%); border-radius: 2px; background: var(--ink); box-shadow: 3px 3px 0 var(--bordeaux); color: #fff; font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity 300ms ease; animation: s-fd-nudge 1.6s var(--ease-out) 1s 3 both; }
+.s-feed.moved .s-fd-hint { opacity: 0; }
+@keyframes s-fd-nudge { 0%, 100% { transform: translate(-50%, 0); } 40% { transform: translate(-50%, -6px); } }
+.s-fd-skip { position: absolute; right: 12px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink); font: 500 13px/1 var(--font); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
+.s-fd-skip:active { transform: translate(2px, 2px); box-shadow: none; }
+.s-feed.end .s-fd-skip { display: none; }
+@media (prefers-reduced-motion: reduce) { .s-fd-hint { animation: none; } }
+@media (min-width: 721px) { .s-feed { display: none; } }

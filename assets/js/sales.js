@@ -133,15 +133,31 @@
       d.querySelector('.s-rd-att i').className = `ph-light ${/\.pdf$/.test(b.dataset.a) ? 'ph-file-pdf' : 'ph-database'}`;
       d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap');
       place(b);
-      if (phone.matches) d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (phone.matches && !small.matches) d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     // phones: the label opens right under the row of the tag picked; wider screens keep it beside the rack
     const phone = matchMedia('(max-width: 1000px)');
-    const place = b => { if (phone.matches) b.closest('.s-rr').after(d); else if (d.parentNode !== rack) rack.append(d); };
+    // small phones (2026-12-03, Richard: "a slider here", "everything on one phone screen"): the four groups are a sideways
+    // slider and the label sits under it
+    const small = matchMedia('(max-width: 720px)');
+    const under = () => { const r = rack.querySelector('.s-rack-rows'), n = r.nextElementSibling; return n?.classList.contains('s-dots') ? n : r; }; // after the slider's dots
+    const place = b => { if (phone.matches && !small.matches) b.closest('.s-rr').after(d); else if (d.previousElementSibling !== under()) under().after(d); };
+    small.addEventListener('change', () => place(rack.querySelector('.s-tag2[aria-pressed="true"]')));
     place(rack.querySelector('.s-tag2[aria-pressed="true"]'));
     phone.addEventListener('change', () => place(rack.querySelector('.s-tag2[aria-pressed="true"]')));
     rack.addEventListener('click', e => { const b = e.target.closest('.s-tag2'); if (b) pick(b); });
   }
+
+  // ---------------------------------------------------------------- sideways sliders on phones (05 groups, 06 rules):
+  // a row of dots under each one shows where you are; a tap on a dot goes there
+  document.querySelectorAll('[data-slide]').forEach(sl => {
+    sl.tabIndex = 0; // keyboard: arrow keys scroll the slider
+    const items = [...sl.children].filter(x => !x.matches('.s-rd')), dots = document.createElement('div'); dots.className = 's-dots'; dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = items.map(() => '<i></i>').join(''); sl.after(dots);
+    const mark = () => { const w = sl.clientWidth, i = Math.round(sl.scrollLeft / Math.max(1, items[0].getBoundingClientRect().width + 12)); [...dots.children].forEach((x, k) => x.classList.toggle('on', k === Math.min(items.length - 1, i))); };
+    sl.addEventListener('scroll', mark, { passive: true }); mark();
+    dots.addEventListener('click', e => { const k = [...dots.children].indexOf(e.target); if (k >= 0) items[k].scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'smooth' }); });
+  });
 
   // ---------------------------------------------------------------- 2. the checker
   const offer = document.querySelector('[data-offer]');
@@ -157,7 +173,9 @@
       ok.disabled = broken; why.hidden = !broken;
       if (broken) { ok.classList.remove('done'); ok.innerHTML = `<span>${t('s_ok')}</span>`; }
     }
-    brk.addEventListener('click', () => set(brk.getAttribute('aria-pressed') !== 'true'));
+    brk.addEventListener('click', () => { set(brk.getAttribute('aria-pressed') !== 'true');
+      // phones: the three panels are a slider; show the decision, where approval locks or opens again
+      const sl = offer.querySelector('.s-offer'); if (matchMedia('(max-width: 720px)').matches) sl.scrollTo({ left: sl.scrollWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     ok.addEventListener('click', () => {
       if (ok.disabled || ok.classList.contains('done')) return;
       ok.classList.add('done');
