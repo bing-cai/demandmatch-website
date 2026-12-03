@@ -83,6 +83,12 @@ Und Freitag ist Monatsende.
 - Fehlt etwas, sagt DemandMatch, was: „Kein Liefertermin genannt“, statt zu raten.
 - Sie bleiben in Outlook: Der Entwurf liegt dort, Sie senden.
 
+### Ihr Kunde: Bekommt schneller eine Antwort, und sie stimmt.
+
+- Seine Anfrage bleibt nicht liegen: Der Entwurf steht, bevor jemand sie öffnet.
+- Preis, Liefertermin und Datenblatt in einer Antwort, ohne Rückfrage.
+- Bestellt er regelmäßig, meldet sich der Vertrieb, bevor er fragen muss.
+
 ## Fragen aus dem Vertrieb.
 
 ### Schickt DemandMatch E-Mails von selbst?

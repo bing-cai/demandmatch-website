@@ -251,4 +251,15 @@
     });
   }
 
+  // 07 on phones: each role's moment in the product builds itself when its card is in view, and again on the next visit
+  // (feed.css .ui-run / .go); with reduced motion or on bigger screens it simply stands there
+  const roles = document.querySelector('.s-roles2');
+  if (roles && matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    roles.classList.add('ui-run');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.intersectionRatio >= .6) e.target.classList.add('go'); else if (!e.isIntersecting) e.target.classList.remove('go');
+    }), { threshold: [0, .6] });
+    roles.querySelectorAll('.s-rc').forEach(c => io.observe(c));
+  }
+
 })();

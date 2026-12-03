@@ -57,6 +57,14 @@
   .s-desk-tag span::before { content: ''; width: 8px; height: 8px; background: var(--bordeaux); }
 }
 .s-desk-tag { display: none; }
+/* 07: the moment in the product builds itself when its card comes into view (sales.js .go): the rows one after the other;
+   the customer's reply a beat after the question, then the time it took */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  :root .s-roles-sec .s-roles2.ui-run .s-rc .s-rc-ui > div { opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 320ms ease, transform 520ms cubic-bezier(.16, 1, .3, 1); transition-delay: 0ms; }
+  :root .s-roles-sec .s-roles2.ui-run .s-rc.go .s-rc-ui > div { opacity: 1; transform: none; transition-delay: calc(220ms + var(--k) * 240ms); }
+  :root .s-roles-sec .s-roles2.ui-run .s-rc.go .s-ui-2 > div:nth-child(2) { transition-delay: 1050ms; }
+  :root .s-roles-sec .s-roles2.ui-run .s-rc.go .s-ui-2 > div:nth-child(3) { transition-delay: 1700ms; }
+}
 /* reduced motion: the desk simply stands under the first screen, opened */
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
   html .sales-page .s-desk-run { margin: 0 !important; scroll-snap-align: start; }
@@ -131,7 +139,7 @@
   .s-trust-sec .s-trust { margin: 12px 0 0 !important; gap: 8px; }
 
   /* 07 what it brings: the two roles as a swipe pair, three points each; the actions are the thumb bar's */
-  .s-roles-sec .s-rc-ui, .s-roles-sec .s-rc-cta { display: none !important; }
+  .s-roles-sec .s-rc-cta { display: none !important; }
 }
 
 /* ---------------------------------------------------------------------------------------------------------------- step 3
@@ -238,16 +246,49 @@
   .s-trust-sec .s-of-dec dl div { font-size: 15px; padding: 7px 0; }
   .s-trust-sec .s-break-row { margin-top: 6px; }
 
-  /* 07: each role a full card: a coloured head with the role and its promise, then three numbered points */
+  /* 07: each role a full card (Richard 2026-12-03: "make it better built, and the customer too, who gets an answer sooner"):
+     a coloured head with the role and its promise, then the moment in the product that keeps it (the approval route, the
+     scale, the reply), then three numbered points. Coming into view, the moment builds itself (sales.js adds .go) */
   .s-roles-sec .s-roles2 { flex: 1; align-items: stretch; padding-top: 4px !important; padding-bottom: 10px !important; margin-top: 14px; grid-auto-columns: 88%; }
   .s-roles-sec .s-rc { padding: 0; box-shadow: 6px 6px 0 var(--ink); counter-reset: pt; }
-  .s-roles-sec .s-rc-n { position: static; padding: 18px 20px 0; background: var(--c); font-size: 12px; }
-  .s-roles-sec .s-rc h3 { margin: 0; padding: 12px 20px 22px; background: var(--c); color: #fff; font-size: 26px; line-height: 1.12; }
-  .s-roles-sec .s-rc ul { display: flex; flex: 1; flex-direction: column; justify-content: space-evenly; margin: 0; padding: 6px 20px 10px; }
-  .s-roles-sec .s-rc li { counter-increment: pt; gap: 14px; padding: 12px 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); font-size: 16px; line-height: 1.4; color: var(--ink); }
+  .s-roles-sec .s-rc-n { position: static; padding: 16px 18px 0; background: var(--c); font-size: 12px; }
+  .s-roles-sec .s-rc h3 { margin: 0; padding: 10px 18px 18px; background: var(--c); color: #fff; font-size: 24px; line-height: 1.12; }
+  .s-roles-sec .s-rc ul { display: flex; flex: 1; flex-direction: column; justify-content: space-evenly; margin: 0; padding: 4px 18px 8px; }
+  .s-roles-sec .s-rc li { counter-increment: pt; gap: 12px; padding: 9px 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); font-size: 15px; line-height: 1.38; color: var(--ink); }
   .s-roles-sec .s-rc li:first-child { border-top: 0; }
+  .s-roles-sec .s-rc li:nth-child(n+4) { display: none; }
   .s-roles-sec .s-rc li i { display: none; }
-  .s-roles-sec .s-rc li::before { content: counter(pt, decimal-leading-zero); flex: none; min-width: 30px; font: 500 15px/1.5 var(--mono); color: var(--c); }
+  .s-roles-sec .s-rc li::before { content: counter(pt, decimal-leading-zero); flex: none; min-width: 26px; font: 500 14px/1.5 var(--mono); color: var(--c); }
+
+  /* the moment in the product: one framed label under the head */
+  .s-roles-sec .s-rc-ui div::before { content: none; } /* the computers' colour bar per row (sales.css) */
+  html .s-roles-sec .s-rc-ui { order: 0; display: grid; margin: 16px 18px 2px; padding: 0; border: 2px solid var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--ink); font-size: 14px; }
+  .s-roles-sec .s-rc ul { order: 1; }
+  html .s-roles-sec .s-rc-ui div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; padding: 9px 12px; border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); font-size: 14px; }
+  html .s-roles-sec .s-rc-ui div:first-child { border-top: 0; }
+  .s-roles-sec .s-rc-ui span { color: var(--ink); }
+  .s-roles-sec .s-rc-ui b { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink); white-space: nowrap; }
+  /* head of sales: where a margin goes for approval, from the rep up to product management */
+  .s-roles-sec .s-ui-0 span { display: inline-flex; align-items: center; gap: 9px; }
+  .s-roles-sec .s-ui-0 span::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--racing); }
+  .s-roles-sec .s-ui-0 div:nth-child(2) span::before { background: var(--navy); }
+  .s-roles-sec .s-ui-0 div:nth-child(3) span::before { background: var(--bordeaux); }
+  .s-roles-sec .s-ui-0 b { padding: 4px 7px; border: 1.5px solid currentColor; }
+  /* sales rep: the scale that answers a price request, ready */
+  .s-roles-sec .s-ui-1 div:first-child { background: color-mix(in srgb, var(--c) 9%, #fff); }
+  .s-roles-sec .s-ui-1 div:first-child span { font-weight: 600; }
+  .s-roles-sec .s-ui-1 div:first-child b { padding: 4px 7px; background: var(--c); color: #fff; }
+  .s-roles-sec .s-ui-1 div:not(:first-child) :is(span, b) { font: 500 15px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  /* the customer: asked at 09:12, answered at 09:26 */
+  html .s-roles-sec .s-ui-2 { gap: 8px; padding: 12px; background: color-mix(in srgb, var(--ink) 4%, #fff); }
+  html .s-roles-sec .s-ui-2 div { display: grid; gap: 5px; justify-content: stretch; max-width: 84%; padding: 9px 11px; border: 1.5px solid var(--ink); background: #fff; }
+  html .s-roles-sec .s-ui-2 div:nth-child(2) { justify-self: end; background: var(--c); border-color: var(--c); }
+  .s-roles-sec .s-ui-2 div span { font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .s-roles-sec .s-ui-2 div b { font: 400 14.5px/1.35 var(--font); letter-spacing: 0; text-transform: none; white-space: normal; text-align: left; color: var(--ink); }
+  .s-roles-sec .s-ui-2 div:nth-child(2) :is(span, b) { color: #fff; }
+  html .s-roles-sec .s-ui-2 div:nth-child(3) { display: flex; justify-self: center; gap: 8px; max-width: none; padding: 6px 10px; border: 0; background: none; }
+  .s-roles-sec .s-ui-2 div:nth-child(3) span { font-size: 11px; color: var(--ink-2); }
+  .s-roles-sec .s-ui-2 div:nth-child(3) b { padding: 4px 8px; background: var(--ink); color: #fff; font: 500 12px/1 var(--mono); letter-spacing: .04em; }
 
   /* the close: the fit check is the one big action; trying the product stays as the quiet second; the thumb bar steps aside */
   .sales-page .s-close .cta-row { flex-direction: column; align-items: stretch; gap: 14px; width: 100%; margin-top: 30px; }
@@ -260,9 +301,14 @@
 }
 @media (max-width: 760px) and (max-height: 720px) {
   .s-roles-sec .s-rc-n { padding-top: 12px; }
-  .s-roles-sec .s-rc h3 { padding: 8px 18px 14px; font-size: 20px; }
-  .s-roles-sec .s-rc ul { padding: 2px 18px 6px; }
-  .s-roles-sec .s-rc li { padding: 7px 0; font-size: 14px; line-height: 1.35; }
+  .s-roles-sec .s-rc h3 { padding: 8px 16px 12px; font-size: 19px; }
+  html .s-roles-sec .s-rc-ui { margin: 12px 16px 0; }
+  html .s-roles-sec .s-rc-ui div { padding: 7px 10px; font-size: 13px; }
+  html .s-roles-sec .s-ui-2 { gap: 6px; padding: 9px; }
+  .s-roles-sec .s-ui-2 div b { font-size: 13.5px; }
+  .s-roles-sec .s-rc ul { padding: 0 16px 4px; }
+  .s-roles-sec .s-rc li { padding: 6px 0; font-size: 13.5px; line-height: 1.32; }
+  .s-roles-sec .s-rc li:nth-child(n+3) { display: none; }
   .sales-page #faq .faq-l summary, .sales-page #faq .faq-l .faq-q { padding-block: 10px; }
 }
 

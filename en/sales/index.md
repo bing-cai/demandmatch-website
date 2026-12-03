@@ -83,6 +83,12 @@ And Friday is month end.
 - If something is missing, DemandMatch says what, “No delivery date given”, instead of guessing.
 - You stay in Outlook: the draft lands there, you send it.
 
+### Your customer: Gets an answer sooner, and it is right.
+
+- Their request never sits: the draft is ready before anyone opens it.
+- Price, delivery date and data sheet in one reply, no back and forth.
+- If they order regularly, sales calls before they have to ask.
+
 ## Questions from sales.
 
 ### Does DemandMatch send emails by itself?

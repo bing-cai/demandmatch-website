@@ -106,9 +106,17 @@ html .s-systems .sy-scene { padding-top: clamp(56px, 7vw, 110px); }
 
 /* ------------------------------------------------------------------ 06 what it brings: head of sales and sales rep side by side
    (Richard 2026-12-02: one screen, "Testperson Head of Sales oder Vertriebsmitarbeiter"), two label cards, no painting */
-.s-roles2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); margin-top: clamp(18px, 2.6svh, 32px); }
+.s-roles2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); margin-top: clamp(18px, 2.6svh, 32px); }
 .s-rc { --c: var(--navy); --c-ink: var(--navy-ink, var(--navy)); display: flex; flex-direction: column; padding: 0 0 clamp(16px, 2vw, 22px); background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: var(--print); }
 .s-rc + .s-rc { --c: var(--racing); --c-ink: var(--racing-ink); }
+.s-rc.s-rc-2 { --c: var(--bordeaux); --c-ink: var(--bordeaux); } /* the customer */
+/* the customer's piece reads as a short exchange: who and when above, the message under it; the time it took at the end */
+.s-rc-ui.s-ui-2 div { display: grid; justify-content: stretch; gap: 3px; }
+.s-rc-ui.s-ui-2 div span { font: 500 11px/1.2 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.s-rc-ui.s-ui-2 div b { text-align: left; color: var(--ink); }
+.s-rc-ui.s-ui-2 div:nth-child(2) b { color: var(--c-ink); }
+.s-rc-ui.s-ui-2 div:nth-child(3) { display: flex; justify-content: space-between; }
+.s-rc-ui.s-ui-2 div:nth-child(3) b { font-family: var(--mono); color: var(--c-ink); }
 .s-rc-n { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px clamp(16px, 2vw, 24px) 9px; background: var(--c); color: #fff; font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .s-rc-n i { font-size: 18px; }
 .s-rc h3 { margin: clamp(14px, 2svh, 20px) clamp(16px, 2vw, 24px) 0; font: 500 clamp(21px, 1.9vw, 27px)/1.15 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
