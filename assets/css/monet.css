@@ -6,7 +6,7 @@
   --surface: #f5f5f7; --band: #f5f5f7;
 
   --hair: 0 0 0 .5px rgb(0 0 0 / .1);
-  --lift: 0 0 0 .5px rgb(0 0 0 / .08), 0 2px 6px rgb(20 30 60 / .05), 0 24px 48px -24px rgb(20 30 60 / .28);
+  --lift: 0 0 0 .5px rgb(0 0 0 / .08), 0 2px 6px rgb(20 20 20 / .05), 0 24px 48px -24px rgb(20 20 20 / .28);
 }
 
 /* ------------------------------------------------------------------ type: one grotesk for everything that is said */
@@ -27,7 +27,7 @@
 .card-art { margin: 0; min-height: 460px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgb(20 30 60 / .35); }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgb(20 20 20 / .35); }
   .card:hover .card-art > img { transform: scale(1.035); }
 }
 @media (max-width: 720px) { .card-h { padding: 24px 22px 20px; }  }
@@ -99,7 +99,7 @@
 
 .pl-st li::before { content: none; }
 @media (hover: hover) and (pointer: fine) {
-  .pl-path.in .pl-st li:hover { transform: translateY(-4px); transition-delay: 0ms; box-shadow: 0 0 0 .5px rgb(0 0 0 / .08), 0 34px 60px -28px rgb(20 30 60 / .4); }
+  .pl-path.in .pl-st li:hover { transform: translateY(-4px); transition-delay: 0ms; box-shadow: 0 0 0 .5px rgb(0 0 0 / .08), 0 34px 60px -28px rgb(20 20 20 / .4); }
 }
 .pl-top { display: flex; justify-content: space-between; gap: 10px; }
 

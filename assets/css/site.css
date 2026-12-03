@@ -8,7 +8,7 @@
   --paper: #ffffff; --paper-2: #f6f5f2; 
   --ink: #141414; --ink-2: #55555c; --ink-3: #636369; --ink-4: #c9c8c4;
   /* text tones that keep WCAG AA: the pale second line of a headline (3:1 on white), the same on the band, gold text (4.5:1) */
-  --ink-mute: #959289; --ink-mute-band: #8a8780;
+  --ink-mute: #726f67; --ink-mute-band: #6f6c64; /* AA on white and the grey bands (were #959289 / #8a8780, 3.1:1) */
   --line: rgb(20 20 20 / .08); --line-2: rgb(20 20 20 / .14);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -120,7 +120,7 @@ button { font: inherit; color: inherit; }
 
 .win { position: relative; width: 100%; overflow: hidden;
    -webkit-backdrop-filter: blur(28px) saturate(1.25); backdrop-filter: blur(28px) saturate(1.25);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / .55) inset, 0 0 0 1px rgb(20 30 40 / .08), 0 40px 80px -36px rgb(20 35 50 / .45), 0 12px 24px -16px rgb(20 35 50 / .25);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .55) inset, 0 0 0 1px rgb(20 20 20 / .08), 0 40px 80px -36px rgb(20 20 20 / .45), 0 12px 24px -16px rgb(20 20 20 / .25);
       }
 .seen .win { opacity: 1; transform: none; }
 .win-app { position: absolute; inset: 0; }
@@ -177,7 +177,7 @@ html:has(.app-dlg[open]) { overflow: hidden; }
 
 .dock { position: relative; width: 100%; max-width: 1080px; border-radius: 14px; padding: 6px 6px 0;
   background: rgb(255 255 255 / .78); -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);
-  box-shadow: 0 0 0 1px rgb(20 30 40 / .06), 0 20px 40px -28px rgb(20 35 50 / .4);
+  box-shadow: 0 0 0 1px rgb(20 20 20 / .06), 0 20px 40px -28px rgb(20 20 20 / .4);
   opacity: 0; transform: translateY(20px); transition: opacity 900ms var(--ease-out), transform 1100ms var(--ease-out); transition-delay: 1250ms; }
 .seen .dock { opacity: 1; transform: none; }
 .dock-tabs { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }

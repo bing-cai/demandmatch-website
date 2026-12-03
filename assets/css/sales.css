@@ -230,7 +230,7 @@ html .s-of + .s-of { border-left: 1px solid color-mix(in srgb, var(--ink) 12%, t
   .s-desk-in { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; width: min(100% - 2 * clamp(56px, 7vw, 120px), 1240px); height: 100%; padding-block: 6svh; transform-origin: 50% 0; }
   .s-desk-in .pt-head { display: none; }
   html body .s-play .s-desk .pt .win.p-app { height: calc(100svh - 64px - 12svh - 42px); }
-  .s-desk .pt-frame { box-shadow: 0 30px 60px -30px rgb(20 30 50 / .45), 8px 8px 0 var(--ink); }
+  .s-desk .pt-frame { box-shadow: 0 30px 60px -30px rgb(20 20 20 / .45), 8px 8px 0 var(--ink); }
   /* as on vesence.com: the painting shows faintly beyond the window, the window first holds only the painting and the
      mark, the program slides in while it grows, and the painting's foot fades into the page */
   .s-desk::before { content: ""; position: absolute; inset: 0; z-index: 0; background: url("../art/desk-1280.webp") 50% 55% / cover no-repeat; opacity: calc(.42 * (1 - var(--p)));
