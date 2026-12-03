@@ -48,3 +48,8 @@ html:has(.menu:not([hidden])) .h-rail, html:has(dialog[open]) .h-rail { opacity:
 
 /* computers: the footer is shorter than a screen; it snaps to its end, so the close above stays whole (as on the sales page) */
 @media (min-width: 1100px) and (min-height: 620px) { body > .foot { scroll-snap-align: end; } }
+/* computers: one screen per gesture, as on the sales page; a trackpad flick stops at the next screen instead of running past
+   it (Richard 2026-12-03: "with the third scroll I'm already at the next thing without reading the finished one") */
+@media (min-width: 1100px) and (min-height: 620px) {
+  main > section, #why .say .ln-end, #roi > #roi-app, main .sy-run-snap { scroll-snap-stop: always; }
+}

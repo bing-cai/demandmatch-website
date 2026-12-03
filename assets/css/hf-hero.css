@@ -104,9 +104,10 @@
    each screen: 1. only the stock, 2. DemandMatch reads it, 3. the customers, found. hero-run.js moves the parts (inline
    opacity, transform, stroke-dashoffset); the rules here hold the start state and the short arrivals. */
 @media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
-  .hr-run { position: relative; height: calc(3 * var(--scr)); scroll-snap-align: start; }
+  .hr-run { position: relative; height: calc(3 * var(--scr)); scroll-snap-align: start; scroll-snap-stop: always; }
   html .hr-run > .hero-gallery.sail { position: sticky; top: var(--hdr); }
-  .hr-run > .hr-snap { position: absolute; left: 0; top: calc(var(--n) * var(--scr)); height: 1px; scroll-snap-align: start; }
+  /* one step per gesture: a trackpad flick no longer runs through the story into the next screen (Richard 2026-12-03) */
+  .hr-run > .hr-snap { position: absolute; left: 0; top: calc(var(--n) * var(--scr)); height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
 
   /* the start: nothing but the stock; everything else waits for the scroll */
   html .sail .sp-board.hr :is(.sp-node, .sp-list, .sp-foot) { opacity: 0; transition: none; will-change: transform, opacity; }

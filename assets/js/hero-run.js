@@ -47,8 +47,9 @@
   function frame(now) {
     raf = 0; if (!on) return;
     const p = target(), dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
-    // a critically damped spring follows the scroll, its speed capped: one snap plays over about a second
-    if (ps < 0) ps = p; else { const w = 6; v += (w * w * (p - ps) - 2 * w * v) * dt; v = clamp(v, -.75, .75); ps += v * dt; if (Math.abs(p - ps) < .0005 && Math.abs(v) < .003) { ps = p; v = 0; } }
+    // a critically damped spring follows the scroll, its speed capped: one snap plays over about half a second, so each
+    // step stands finished soon after its screen arrives (2026-12-03: it used to lag a second behind and read as unfinished)
+    if (ps < 0) ps = p; else { const w = 9; v += (w * w * (p - ps) - 2 * w * v) * dt; v = clamp(v, -1.6, 1.6); ps += v * dt; if (Math.abs(p - ps) < .0005 && Math.abs(v) < .003) { ps = p; v = 0; } }
     paint(ps);
     if (ps !== p || v) raf = requestAnimationFrame(frame); else last = 0;
   }
@@ -72,13 +73,13 @@
     const k = io(seg(s, .36, .14));
     if (E.arcs.length === 2) { E.arcs[0].style.transform = `translateY(${px((1 - k) * -7)}px)`; E.arcs[1].style.transform = `translateY(${px((1 - k) * 7)}px)`; }
     // 3. the manifest opens, the lines go out one after the other, each customer lands as its line arrives
-    const l = out(seg(s, .5, .1));
+    const l = out(seg(s, .5, .08));
     E.list.style.opacity = l.toFixed(3); E.list.style.pointerEvents = l < .5 ? 'none' : '';
     E.list.style.transform = l < 1 ? `translate3d(${px((1 - l) * 28)}px, 0, 0)` : '';
     E.ports[1] && (E.ports[1].style.opacity = s > .55 ? 1 : 0);
     let n = 0;
     E.fans.forEach((ln, i) => {
-      const f = io(seg(s, .56 + i * .06, .1));
+      const f = io(seg(s, .54 + i * .05, .08));
       if (ln) ln.style.strokeDashoffset = (1 - f).toFixed(4);
       const got = f > .96, row = E.rows[i];
       if (got !== E.got[i]) { E.got[i] = got; row.classList.toggle('got', got); }
@@ -88,11 +89,11 @@
       const up = n > E.n && E.n >= 0; E.n = n; E.count.textContent = n;
       E.count.classList.remove('tick'); if (up) { void E.count.offsetWidth; E.count.classList.add('tick'); }
     }
-    const g = out(seg(s, .86, .1));
+    const g = out(seg(s, .78, .1));
     E.foot.style.opacity = g.toFixed(3); E.foot.style.pointerEvents = g < .5 ? 'none' : '';
     E.foot.style.transform = g < 1 ? `translate3d(0, ${px((1 - g) * 18)}px, 0)` : '';
     // at rest on the last screen, the small containers ride from the ship through DemandMatch to the customers
-    board.classList.toggle('flow', s > .97);
+    board.classList.toggle('flow', s > .93);
   }
 
   function clear() {

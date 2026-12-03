@@ -201,3 +201,36 @@
   html body #board .bd-people li > span:not(.bd-note) { margin-top: 3px; line-height: 1.36; }
   #board .bd-done { padding-block: 9px; }
 }
+
+/* #board on computers: the day runs through the cascade (board.js adds .play on each arrival of the screen and after each
+   switch; the numbers count up there). 0.0 s the line comes down from the target; 0.3 s the engine sets down; 0.7 s it
+   reads (a Bordeaux line passes over it); 1.3 s the rail branches out; 1.6 s the four lists land one after the other and
+   count their result; 2.5 s the dashed lines drop; 2.8 s "done today" lands and counts the total; 3.5 s the green line
+   carries it back up and the progress bar takes it in. Reduced motion: everything stands. (Richard 2026-12-03) */
+#board .bd-read { display: none; }
+@media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  #board .bd-flow.play .bd-eng::before { transform-origin: 50% 0; animation: bd-grow-y 320ms cubic-bezier(.65, 0, .35, 1) both; }
+  #board .bd-flow.play .bd-eng { animation: bd-set 460ms cubic-bezier(.16, 1, .3, 1) 280ms both; }
+  #board .bd-read { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  #board .bd-read::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--bordeaux); opacity: 0; }
+  #board .bd-read::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .07); transform: scaleX(0); transform-origin: 0 50%; }
+  #board .bd-flow.play .bd-read::before { animation: bd-sweep 620ms cubic-bezier(.65, 0, .35, 1) 720ms both; }
+  #board .bd-flow.play .bd-read::after { animation: bd-fill 620ms cubic-bezier(.65, 0, .35, 1) 720ms both; }
+  #board .bd-flow.play .bd-people::before { transform-origin: 50% 0; animation: bd-grow-y 200ms linear 1280ms both; }
+  #board .bd-flow.play .bd-people::after { animation: bd-grow-x 420ms cubic-bezier(.16, 1, .3, 1) 1420ms both; }
+  #board .bd-flow.play .bd-people li::before { transform-origin: 50% 0; animation: bd-grow-y 220ms ease-out calc(1600ms + var(--i) * 160ms) both; }
+  #board .bd-flow.play .bd-people li { animation: bd-land 520ms cubic-bezier(.16, 1, .3, 1) calc(1700ms + var(--i) * 160ms) both; }
+  #board .bd-flow.play .bd-people li::after { transform-origin: 50% 0; animation: bd-grow-y 300ms ease-out calc(2550ms + var(--i) * 70ms) both; }
+  #board .bd-flow.play .bd-done { animation: bd-land 520ms cubic-bezier(.16, 1, .3, 1) 2820ms both; }
+  #board .bd-flow.play .bd-ret { animation: bd-draw 760ms cubic-bezier(.65, 0, .35, 1) 3700ms both; }
+  #board .bd-flow.play .bd-prog { outline: 2px solid transparent; outline-offset: 3px; animation: bd-take 700ms ease-out 4400ms both; }
+  #board .bd-flow.play .bd-prog i { animation: bd-bar 900ms cubic-bezier(.16, 1, .3, 1) 200ms both; }
+}
+@keyframes bd-grow-y { from { transform: scaleY(0); } }
+@keyframes bd-grow-x { from { transform: scaleX(0); } }
+@keyframes bd-set { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes bd-land { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes bd-sweep { 0% { opacity: 1; left: 0; } 92% { opacity: 1; } 100% { opacity: 0; left: calc(100% - 3px); } }
+@keyframes bd-fill { 0% { transform: scaleX(0); opacity: 1; } 80% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes bd-bar { from { width: 0; } }
+@keyframes bd-take { 0%, 100% { outline-color: transparent; } 30% { outline-color: var(--racing); } }
