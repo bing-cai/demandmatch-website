@@ -214,9 +214,10 @@
 
 /* source cards: the email, call, CRM entry or SAP signal behind an action */
 .ae-srcs { display: flex; flex-direction: column; gap: 8px; }
-.ae-src { padding: 10px 12px; border-radius: 10px; background: var(--a-card); border: 1px solid var(--a-line); border-left: 3px solid var(--a-line-2); }
-.ae-src.k-email { border-left-color: #3b8ee0; } .ae-src.k-whatsapp { border-left-color: #25d366; background: rgb(37 211 102 / .04); } .ae-src.k-calls, .ae-src.k-call { border-left-color: var(--a-acc); }
-.ae-src.k-crm { border-left-color: #ff7a59; } .ae-src.k-sap { border-left-color: #0faaff; } .ae-src.k-visit { border-left-color: var(--a-ok); } .ae-src.k-rule, .ae-src.k-pm { border-left-color: var(--a-info-2, #7aa7c7); }
+.ae-src { padding: 10px 12px; border-radius: 10px; background: var(--a-card); border: 1px solid var(--a-line); }
+/* the channel reads from its own coloured logo at the start of the card (srcIcon), not from a stripe down the side */
+.ae-src .sh > :is(.bfa-logo, .bfa-glyph):first-child { width: 18px; height: 18px; font-size: 19px; }
+.ae-src.k-whatsapp { background: rgb(37 211 102 / .04); }
 .ae-src .sh { display: flex; align-items: center; gap: 7px; font-size: 12px; } .ae-src .sh b { color: var(--a-ink); } .ae-src .sh span { color: var(--a-ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ae-src .sh time { margin-left: auto; color: var(--a-ink-3); font-size: 11px; white-space: nowrap; font-family: var(--mono, ui-monospace); }
 .ae-src .st { margin-top: 5px; font-size: 12px; font-weight: 500; color: var(--a-ink); }
