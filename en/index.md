@@ -14,6 +14,8 @@ Stock waits in the warehouse.
 In between, sales are lost.
 DemandMatch brings them together.
 
+Example: three requests wait in the inbox and three lots wait in the warehouse. DemandMatch matches each request to the stock that fits.
+
 ## The board sets the number. Every offer follows it.
 
 Gross profit, gross profit per person in sales, cash tied up in stock: the board picks the number for the year. DemandMatch operationalizes it. Every night its matching engine works out who to call, what to offer and at what price. Every morning each person in sales has their list, and what they close is counted back against the target.

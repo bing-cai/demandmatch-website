@@ -338,6 +338,7 @@
 </script>
 <link rel="stylesheet" href="../assets/css/systems.css?v=47b8a5e6">
 <link rel="stylesheet" href="../assets/css/roi.css?v=863ba3da">
+<link rel="stylesheet" href="../assets/css/gap.css?v=c147359b">
 <link rel="stylesheet" href="../assets/css/board.css?v=914c894f">
 <link rel="stylesheet" href="../assets/icons/style.css?v=2a36dc2a">
 <link rel="stylesheet" href="../assets/app/app.css?v=220b75d8">
@@ -451,6 +452,21 @@
       <span class="ln" data-t="why3">In between, sales are lost.</span>
       <span class="ln ln-end" data-t="why4">DemandMatch brings them together.</span>
     </h2>
+    <!-- the picture of the four lines: requests wait on the left, stock on the right, the gap between them; when the last
+         line arrives the lines draw across and every label turns from waiting to matched (gap.js; sample data; without
+         scripts it stands matched). It sits between line three and line four (order in gap.css) -->
+    <div class="gp rv" data-gap role="img" aria-label="Example: three requests wait in the inbox and three lots wait in the warehouse. DemandMatch matches each request to the stock that fits.">
+      <p class="gp-h gp-a"><i></i><span>Inbox</span><em class="w">requests waiting</em><em class="d">answered</em></p>
+      <p class="gp-h gp-b"><i></i><span>Warehouse</span><em class="w">stock waiting</em><em class="d">moving</em></p>
+      <div class="gp-c gp-a" style="--r:0"><b>Hanse Closures</b><span>needs 24 t PP</span><em class="w">unanswered 3 days</em><em class="d">offer ready</em></div>
+      <div class="gp-c gp-a" style="--r:1"><b>Medplast</b><span>needs 6 t PA66 GF30</span><em class="w">unanswered 26 hours</em><em class="d">offer ready</em></div>
+      <div class="gp-c gp-a" style="--r:2"><b>Weser Getränketechnik</b><span>needs 18 t HDPE</span><em class="w">unanswered 5 days</em><em class="d">offer ready</em></div>
+      <div class="gp-c gp-b" style="--r:0"><b>18 t HDPE</b><span>Hamburg, bay 14</span><em class="w">210 days in stock</em><em class="d">matched to Weser</em></div>
+      <div class="gp-c gp-b" style="--r:1"><b>24 t PP 7032E3</b><span>Rotterdam</span><em class="w">48 days in stock</em><em class="d">matched to Hanse</em></div>
+      <div class="gp-c gp-b" style="--r:2"><b>6 t PA66 GF30</b><span>Hamburg, bay 3</span><em class="w">95 days in stock</em><em class="d">matched to Medplast</em></div>
+      <div class="gp-mid"><p class="gp-lost"><span>Sales lost</span></p><svg class="gp-lines" viewBox="0 0 100 300" preserveAspectRatio="none" fill="none"><path d="M0 50 C50 50 50 150 100 150"/><path d="M0 150 C50 150 50 250 100 250"/><path d="M0 250 C50 250 50 50 100 50"/></svg></div>
+      <p class="gp-s">Sample data</p>
+    </div>
   </section>
 
   <!-- BOARD: the value for finance, drawn as a process. The board names the number for the year (gross profit, gross profit
@@ -715,7 +731,7 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=86687c50"></script>
+<script src="../assets/js/site.js?v=50f3250f"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=df90e2c6"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/app/engine.js?v=8505b732"></script>
@@ -726,6 +742,7 @@
 <script src="../assets/js/systems.js?v=3f15ff41"></script>
 <script src="../assets/js/stage.js?v=d3193b24"></script>
 <script src="../assets/js/surplus.js?v=1cbdd5d4"></script>
+<script src="../assets/js/gap.js?v=2cd8b071"></script>
 <script src="../assets/js/board.js?v=52b2e6fd"></script>
 <script src="../assets/js/roi.js?v=cd107b7c"></script>
 <script src="../assets/js/monet.js?v=ccdce081"></script>

@@ -14,6 +14,8 @@ Bestand wartet im Lager.
 Dazwischen geht Umsatz verloren.
 DemandMatch bringt beides zusammen.
 
+Beispiel: Drei Anfragen warten im Postfach, drei Posten warten im Lager. DemandMatch ordnet jeder Anfrage den passenden Bestand zu.
+
 ## Der Vorstand gibt die Zahl vor. Jedes Angebot folgt ihr.
 
 Rohertrag, Rohertrag pro Person im Vertrieb, im Bestand gebundene Liquidität: Der Vorstand legt die Zahl für das Jahr fest. DemandMatch operationalisiert sie. Jede Nacht rechnet die Matching-Engine aus, wen Sie anrufen, was Sie anbieten und zu welchem Preis. Jeden Morgen hat jede Person im Vertrieb ihre Liste, und jeder Abschluss wird auf das Ziel angerechnet.

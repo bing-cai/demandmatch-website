@@ -58,6 +58,7 @@
         ['gpt', 'chat-circle-text', 'Fragen', 'Bestand, Preise, Datenblätter, Alternativen. Fragen Sie, die Antwort nennt ihre Quelle.']
       ],
       why_eyebrow: 'Das Problem',
+      gp_in: ["Postfach", "Anfragen warten", "beantwortet"], gp_wh: ["Lager", "Bestand wartet", "in Bewegung"], gp_lost: "Umsatz verloren", gp_req: [["Hanse Closures", "braucht 24 t PP", "seit 3 Tagen offen", "Angebot bereit"], ["Medplast", "braucht 6 t PA66 GF30", "seit 26 Stunden offen", "Angebot bereit"], ["Weser Getränketechnik", "braucht 18 t HDPE", "seit 5 Tagen offen", "Angebot bereit"]], gp_stock: [["18 t HDPE", "Hamburg, Halle 14", "210 Tage im Lager", "passt zu Weser"], ["24 t PP 7032E3", "Rotterdam", "48 Tage im Lager", "passt zu Hanse"], ["6 t PA66 GF30", "Hamburg, Halle 3", "95 Tage im Lager", "passt zu Medplast"]], gp_alt: "Beispiel: Drei Anfragen warten im Postfach, drei Posten warten im Lager. DemandMatch ordnet jeder Anfrage den passenden Bestand zu.",
       why1: 'Anfragen warten im Postfach.', why2: 'Bestand wartet im Lager.', why3: 'Dazwischen geht Umsatz verloren.', why4: 'DemandMatch bringt beides zusammen.',
       how_a: 'Also haben wir eine Ebene gebaut,', how_b: 'die über Ihren Systemen liegt.',
       c1_h: 'Liest, was schon da ist.', c1_p: 'ERP, CRM, Postfach und Telefon. Lesend, ohne Systemwechsel.',
@@ -300,6 +301,7 @@
         ['gpt', 'chat-circle-text', 'Ask', 'Stock, prices, data sheets, alternatives. Ask, and the answer names its source.']
       ],
       why_eyebrow: 'The problem',
+      gp_in: ["Inbox", "requests waiting", "answered"], gp_wh: ["Warehouse", "stock waiting", "moving"], gp_lost: "Sales lost", gp_req: [["Hanse Closures", "needs 24 t PP", "unanswered 3 days", "offer ready"], ["Medplast", "needs 6 t PA66 GF30", "unanswered 26 hours", "offer ready"], ["Weser Getränketechnik", "needs 18 t HDPE", "unanswered 5 days", "offer ready"]], gp_stock: [["18 t HDPE", "Hamburg, bay 14", "210 days in stock", "matched to Weser"], ["24 t PP 7032E3", "Rotterdam", "48 days in stock", "matched to Hanse"], ["6 t PA66 GF30", "Hamburg, bay 3", "95 days in stock", "matched to Medplast"]], gp_alt: "Example: three requests wait in the inbox and three lots wait in the warehouse. DemandMatch matches each request to the stock that fits.",
       why1: 'Requests wait in the inbox.', why2: 'Stock waits in the warehouse.', why3: 'In between, sales are lost.', why4: 'DemandMatch brings them together.',
       how_a: 'So we built a layer', how_b: 'that sits on top of your systems.',
       c1_h: 'Reads what is already there.', c1_p: 'ERP, CRM, inbox and phone. Read-only, no system change.',
