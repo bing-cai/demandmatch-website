@@ -254,7 +254,7 @@
 .ae-callcard .tel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono, ui-monospace); font-size: 12.5px; color: var(--a-ink); }
 .ae-callcard.live { border-color: rgb(28 135 82 / .45); background: rgb(28 135 82 / .05); }
 .ae-live { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--a-ok); white-space: nowrap; }
-.ae-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--a-ok); animation: ae-pulse 1.4s infinite; }
+.ae-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--a-ok); box-shadow: 0 0 0 3px rgb(28 135 82 / .16); } /* a still dot: the data is sample data, not live */
 @keyframes ae-pulse { 0% { box-shadow: 0 0 0 0 rgb(28 135 82 / .5); } 70% { box-shadow: 0 0 0 8px rgb(28 135 82 / 0); } 100% { box-shadow: 0 0 0 0 rgb(28 135 82 / 0); } }
 .ae-pts { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--a-card); border: 1px solid var(--a-line); }
 .ae-pts label { display: flex; gap: 9px; align-items: flex-start; padding: 6px 0; border-top: 1px solid var(--a-line); font-size: 12.5px; color: var(--a-ink); cursor: pointer; } .ae-pts small + label { border-top: 0; }
@@ -316,7 +316,7 @@
 .ae-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -10px rgb(0 0 0 / .5); }
 .ae-fab.drag { cursor: grabbing; transform: scale(1.04); transition: none; }
 .ae-fab .ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--a-acc); color: var(--a-on-acc); font-size: 17px; }
-.ae-fab:not(.on) .ic { animation: ae-glow 2.8s ease-in-out infinite; }
+.ae-fab:not(.on) .ic { animation: none; }
 @keyframes ae-glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--a-acc-rgb) / .45); } 50% { box-shadow: 0 0 0 7px rgb(var(--a-acc-rgb) / 0); } }
 .ae-fab .lb { font-size: 13px; font-weight: 500; letter-spacing: -.005em; white-space: nowrap; }
 .ae-fab .grip { font-style: normal; opacity: .45; font-size: 14px; margin-left: 2px; }

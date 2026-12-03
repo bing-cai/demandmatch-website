@@ -176,10 +176,10 @@ html .s-play .pt .win.p-app { height: clamp(320px, calc(100svh - 64px - 250px), 
 
 /* the full program as it is live (sixth round): a large rounded window with a soft shadow, the program's own tour inside */
 html .s-play .s-try .win.s-app { height: clamp(420px, calc(100svh - 64px - 220px), 920px); border: 0; border-radius: 14px; overflow: hidden; background: #fff;
-  box-shadow: 0 0 0 1px rgb(20 30 40 / .08), 0 40px 80px -40px rgb(20 35 50 / .5); }
+  box-shadow: 0 0 0 1px rgb(20 20 20 / .08), 0 40px 80px -40px rgb(20 20 20 / .5); }
 .s-try .win .bfa { --a-bg: #ffffff; --a-side: #f7f8f9; --a-card: #ffffff; --a-card-2: #f6f7f8; --a-th: #f6f7f8; --a-docbg: #eef0f2; --a-btn-hover: #f0f1f3; --a-hover: rgb(20 24 30 / .04); }
 .s-app-film { margin: 0; }
-.s-app-film video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 14px; background: #f6f7f8; box-shadow: 0 0 0 1px rgb(20 30 40 / .08), 0 24px 48px -28px rgb(20 35 50 / .45); }
+.s-app-film video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 14px; background: #f6f7f8; box-shadow: 0 0 0 1px rgb(20 20 20 / .08), 0 24px 48px -28px rgb(20 20 20 / .45); }
 @media (max-width: 720px) { .s-try .win.s-app { display: none; } }
 @media (min-width: 721px) { .s-app-film { display: none; } }
 
