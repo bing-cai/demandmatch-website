@@ -1,4 +1,4 @@
-/* #board: the cascade. Board target (once a year) -> matching engine (every night) -> each person's list (07:00) -> done
+/* #board: the cascade. Board target (once a year) -> matching engine -> each person's list (07:00) -> done
    today, and the green line that carries the day's result back up to the target's progress bar. The switch picks the
    target; the goal, the four actions and the day's total are rewritten from T.bd_cases (sample data). */
 (() => {

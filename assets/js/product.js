@@ -40,19 +40,11 @@
   host.innerHTML = '<div class="pt s-try"></div>';
   const EASE = 'cubic-bezier(.16, 1, .3, 1)';
   const box = r => ({ left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
-  // while big, one bar centred on top (Richard 2026-12-03: "bigger and in the middle"): "Press Esc to go back to the page" and,
-  // while the tour runs, "Click × to try it yourself" (ends the tour, the app stays open for the visitor's own clicks)
-  const EN = () => document.documentElement.lang === 'en';
-  const bar = document.createElement('div'); bar.className = 'win-bar';
-  const solo = document.createElement('button'); solo.type = 'button'; solo.className = 'win-solo';
-  solo.innerHTML = `<kbd aria-hidden="true">×</kbd><span>${EN() ? 'Click × to try it yourself' : '× klicken: selbst ausprobieren'}</span>`;
-  solo.addEventListener('click', () => { root.querySelector('.bfa-tour [data-act="tourend"]')?.click(); full.focus({ preventScroll: true }); });
-  new MutationObserver(() => host.classList.toggle('touring', !!root.querySelector(':scope > .bfa-tour'))).observe(root, { childList: true });
-  const icon = () => { full.innerHTML = big ? `<kbd aria-hidden="true">Esc</kbd><span>${EN() ? 'Press Esc to go back to the page' : 'Esc drücken: zurück zur Seite'}</span>` : '<i class="ph-light ph-corners-out" aria-hidden="true"></i>'; full.setAttribute('aria-label', big ? (EN() ? 'Back to the page (Esc)' : 'Zurück zur Seite (Esc)') : (EN() ? 'Full screen' : 'Vollbild')); };
+  const icon = () => { full.innerHTML = big ? `<span>${document.documentElement.lang === 'en' ? 'Close' : 'Schließen'}</span><kbd>Esc</kbd>` : '<i class="ph-light ph-corners-out" aria-hidden="true"></i>'; full.setAttribute('aria-label', big ? (document.documentElement.lang === 'en' ? 'Close (Esc)' : 'Schließen (Esc)') : (document.documentElement.lang === 'en' ? 'Full screen' : 'Vollbild')); };
   async function grow() {
     if (big || busy) return; busy = true; big = true;
     const r = win.getBoundingClientRect();
-    slot.style.height = `${r.height}px`; win.before(slot); host.firstChild.append(win); bar.append(full, solo); host.append(bar); document.body.append(host);
+    slot.style.height = `${r.height}px`; win.before(slot); host.firstChild.append(win); host.append(full); document.body.append(host);
     document.documentElement.classList.add('win-big'); icon();
     if (!calm()) {
       const to = win.getBoundingClientRect();

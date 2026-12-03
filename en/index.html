@@ -357,7 +357,7 @@
 <link rel="stylesheet" href="../assets/css/hf-end.css?v=95990716">
 <link rel="stylesheet" href="../assets/css/hf-run.css?v=f0067cd7"><!-- the phone feed and the screen-by-screen page (2026-12-03), loaded last -->
 <link rel="stylesheet" href="../assets/css/hf-why.css?v=fc7d2aec"><!-- computers that snap: the why lines set word by word, the lost revenue struck -->
-<link rel="stylesheet" href="../assets/css/hf-phone.css?v=de68995e"><!-- phones only: the picture peeking into the first screen, the why lines set word by word -->
+<link rel="stylesheet" href="../assets/css/hf-phone.css?v=fd485425"><!-- phones only: the picture peeking into the first screen, the why lines set word by word -->
 <link rel="stylesheet" href="../assets/css/hf-desk-run.css?v=1255cf63"><!-- computers: the systems run, as on the sales page -->
 </head>
 <body>
@@ -478,20 +478,20 @@
   </section>
 
   <!-- BOARD: the value for finance, drawn as a process. The board names the number for the year (gross profit, gross profit
-       per person, cash tied up in stock); every night the matching engine turns it into each person's list for the morning;
+       per person, cash tied up in stock); the matching engine turns it into each person's list for the morning;
        what they close is counted back against the target (the green line). The target switch rewrites the whole cascade
        (board.js; sample data; without scripts it stands on gross profit) -->
   <section class="board wrap" id="board">
     <div class="bd-txt">
       <h2 class="h2 rv" data-th="bd_h">The board sets the number.<br><span class="mute">Every offer follows it.</span></h2>
       <p class="bd-p rv" data-t="bd_p">DemandMatch operationalizes the target: every morning each person in sales knows who to call, what to offer and at what price.</p>
-      <details class="bd-ex more rv"><summary data-t="bd_ex_s">An example: polymer prices fall</summary><p data-t="bd_ex">Polymer prices fall. Revenue falls with them, but at the same euros per tonne gross profit holds. Steering by revenue would send the team the wrong way. Nobody can rework that for every customer by hand; the engine does it every night.</p></details>
+      <details class="bd-ex more rv"><summary data-t="bd_ex_s">An example: polymer prices fall</summary><p data-t="bd_ex">Polymer prices fall. Revenue falls with them, but at the same euros per tonne gross profit holds. Steering by revenue would send the team the wrong way. Nobody can rework that for every customer by hand; the engine does it.</p></details>
     </div>
     <div class="bd-flow rv" data-board><div class="bd-s bd-goal-c"><p class="bd-k" id="bd-k"><i aria-hidden="true"></i>Board target · once a year<em>Sample data</em></p>
         <div class="bd-seg" role="radiogroup" aria-labelledby="bd-k"><button type="button" role="radio" aria-checked="true" tabindex="0" data-target="0">Gross profit</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-target="1">Gross profit per person</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-target="2">Cash tied up in stock</button></div>
         <div aria-live="polite"><p class="bd-goal">€180m → €200m</p>
         <div class="bd-prog" aria-hidden="true"><i style="width:17%"></i></div><p class="bd-progl"><span>€183.4m so far</span><span>€200m</span></p></div></div>
-      <div class="bd-s bd-eng"><span class="bd-note"><button type="button" aria-expanded="false" aria-controls="bd-n1" aria-label="Note 1: Operationalized">1</button><span class="bd-tip" id="bd-n1" role="note"><b>Operationalized</b>The target is in every suggestion, not in a slide deck.</span></span><p class="bd-k"><i aria-hidden="true"></i>DemandMatch · every night</p><p class="bd-eng-t">Matching engine</p><p class="bd-eng-s">stock · demand · prices · margin</p></div>
+      <div class="bd-s bd-eng"><span class="bd-note"><button type="button" aria-expanded="false" aria-controls="bd-n1" aria-label="Note 1: Operationalized">1</button><span class="bd-tip" id="bd-n1" role="note"><b>Operationalized</b>The target is in every suggestion, not in a slide deck.</span></span><p class="bd-k"><i aria-hidden="true"></i>DemandMatch</p><p class="bd-eng-t">Matching engine</p><p class="bd-eng-s">stock · demand · prices · margin</p></div>
       <ol class="bd-people"><li style="--i:0"><span class="bd-note"><button type="button" aria-expanded="false" aria-controls="bd-n2" aria-label="Note 2: The whole team">2</button><span class="bd-tip" id="bd-n2" role="note"><b>The whole team</b>Everyone in sales works towards the same number on the same day.</span></span><p class="bd-k">07:00 · Inside sales</p><b>Lena</b><span>Call Hanse Closures: 24 t PP at €1,480/t</span><em>+€3,500</em></li><li style="--i:1"><p class="bd-k">07:00 · Account executive</p><b>Jonas</b><span>Offer Medplast 6 t PA66 from Hamburg stock</span><em>+€3,100</em></li><li style="--i:2"><p class="bd-k">07:00 · Field sales</p><b>Aylin</b><span>Raise the tier price at Nordpack by €25/t</span><em>+€1,900</em></li><li style="--i:3"><p class="bd-k">07:00 · Inside sales</p><b>Marc</b><span>Move 18 t HDPE overstock to Weser</span><em>+€1,400</em></li></ol>
       <div class="bd-s bd-done"><span class="bd-note"><button type="button" aria-expanded="false" aria-controls="bd-n3" aria-label="Note 3: Like a CFO">3</button><span class="bd-tip" id="bd-n3" role="note"><b>Like a CFO</b>Account executives act as finance would, without the finance background.</span></span><div><p class="bd-k"><i aria-hidden="true"></i>Done today</p><p class="bd-done-s">4 of 4 approved by a person and sent</p></div><p class="bd-total">+€9,900 gross profit</p></div>
       <div class="bd-ret" aria-hidden="true"><span>Counted back against the target</span></div></div>
@@ -655,18 +655,18 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=c63b62a6"></script>
+<script src="../assets/js/site.js?v=9bd79fb4"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=9ad3775f"></script><!-- the fit check request form behind every "Book a fit check" -->
-<script src="../assets/js/systems.js?v=7b30d60f"></script>
+<script src="../assets/js/systems.js?v=57e125c3"></script>
 <script src="../assets/js/surplus.js?v=a59037f3"></script>
 <script src="../assets/js/gap.js?v=8d927915"></script>
-<script src="../assets/js/board.js?v=d31d2b17"></script>
+<script src="../assets/js/board.js?v=62c6f80b"></script>
 <script src="../assets/js/roi.js?v=64292d73"></script>
 <script src="../assets/js/monet.js?v=ccdce081"></script>
 <script src="../assets/js/hero-run.js?v=c3dc5b38"></script><!-- computers: the hero as a scroll story (before home-feed.js, which counts its snap points) -->
 <script src="../assets/js/home-feed.js?v=09acb235"></script>
-<script src="../assets/js/hf-phone.js?v=c9ce60c9"></script>
+<script src="../assets/js/hf-phone.js?v=b32a188c"></script>
 <script src="../assets/js/hf-why.js?v=a04fd46d"></script>
 </body>
 </html>
