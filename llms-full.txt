@@ -337,9 +337,9 @@ DemandMatch bringt beides zusammen.
 
 Beispiel: Drei Anfragen warten im Postfach, drei Posten warten im Lager. DemandMatch ordnet jeder Anfrage den passenden Bestand zu.
 
-## Der Vorstand gibt die Zahl vor. Jedes Angebot folgt ihr.
+## Die Geschäftsführung gibt die Zahl vor. Jedes Angebot folgt ihr.
 
-Rohertrag, Rohertrag pro Person im Vertrieb, im Bestand gebundene Liquidität: Der Vorstand legt die Zahl für das Jahr fest. DemandMatch operationalisiert sie. Jede Nacht rechnet die Matching-Engine aus, wen Sie anrufen, was Sie anbieten und zu welchem Preis. Jeden Morgen hat jede Person im Vertrieb ihre Liste, und jeder Abschluss wird auf das Ziel angerechnet.
+Rohertrag, Rohertrag pro Person im Vertrieb, im Bestand gebundene Liquidität: Die Geschäftsführung legt die Zahl für das Jahr fest. DemandMatch operationalisiert sie. Jede Nacht rechnet die Matching-Engine aus, wen Sie anrufen, was Sie anbieten und zu welchem Preis. Jeden Morgen hat jede Person im Vertrieb ihre Liste, und jeder Abschluss wird auf das Ziel angerechnet.
 
 - **Operationalisiert**: Das Ziel steckt in jedem Vorschlag, nicht in einer Präsentation.
 - **Das ganze Team**: Alle im Vertrieb arbeiten am selben Tag auf dieselbe Zahl hin.
