@@ -316,52 +316,39 @@
   window.DMDemo = { n: N, go: i => { setAuto(false); show(Math.max(0, Math.min(N, Math.floor(+i) || 0))); }, auto: setAuto, next, back, app, step: () => cur,
     rect() { const s = spot.getBoundingClientRect(); return spot.classList.contains('on') ? { x: s.left, y: s.top, w: s.width, h: s.height } : null; } };
 
+  // phones: the product plays by itself, one take of about 40 s in eight steps, instead of nine clips to swipe (Richard
+  // 2026-12-03: "one thing that plays, short, no voice, with what belongs to each step"). tools/product-film/ records it; each
+  // step's sentence is in the picture; the bar above shows the steps, a tap on one jumps there. It plays muted and loops while
+  // the screen is in view and stops when it leaves; a tap on it pauses or plays.
   function mountFeed(feed) {
-    const en = document.documentElement.lang === 'en', T = (d, e) => (en ? e : d), base = `${window.SHARED_BASE || 'assets/'}video/feed/`;
-    const CLIPS = [['day', 'Ihr Tag: alle Aufgaben in einer Liste, nach Priorität', 'Your day: every task in one list, by priority'],
-      ['inbox', 'Posteingang: E-Mail, WhatsApp, Anrufe und SAP an einem Ort', 'Inbox: email, WhatsApp, calls and SAP in one place'],
-      ['offer', 'Angebot: schon entworfen und vor dem Versand geprüft', 'Offer: already drafted and checked before it goes out'],
-      ['margin', 'Marge: ziehen, und Preise, Summe und PDF folgen', 'Margin: drag it, and prices, total and PDF follow'],
-      ['send', 'Senden: ein Klick, das Nachfassen ist geplant', 'Send: one click, the follow-up is planned'],
-      ['order', 'Auftrag: Abruf aus dem Rahmenvertrag, mit einem Klick in SAP', 'Order: a framework call-off, into SAP with one click'],
-      ['outbound', 'Outbound: wer laut Kaufrhythmus jetzt bestellen müsste', 'Outbound: who should order now by their buying rhythm'],
-      ['push', 'Bestand findet Bedarf: zu jedem Produkt die passenden Kunden', 'Stock finds demand: the customers who fit each product'],
-      ['ask', 'Frag die KI: Antworten aus SAP, mit Quelle', 'Ask AI: answers from SAP, with the source']];
-    const n = CLIPS.length;
-    feed.innerHTML = `<div class="s-feed-in" tabindex="0" aria-label="${T('Produktfilme, nach oben wischen für den nächsten', 'Product films, swipe up for the next one')}">
-      ${CLIPS.map(([id, d, e], i) => `<figure class="s-fd" data-i="${i}" aria-label="${i + 1} / ${n}: ${T(d, e)}"><video muted playsinline preload="none" poster="${base}${id}.${en ? 'en' : 'de'}.webp" data-src="${base}${id}.${en ? 'en' : 'de'}.mp4" aria-hidden="true"></video>
-        <figcaption class="sr">${T(d, e)}</figcaption><button class="s-fd-play" type="button" aria-label="${T('Abspielen oder anhalten', 'Play or pause')}"><i class="ph-light ph-play" aria-hidden="true"></i></button></figure>`).join('')}
-      <figure class="s-fd s-fd-end" data-i="${n}"><div><p class="s-fd-k">${T('Am Computer', 'On a computer')}</p><h3>${T('Klicken Sie selbst durch das echte Produkt.', 'Click through the real product yourself.')}</h3>
-        <p>${T('Oder zeigen Sie es Ihrem Team im Fit-Check.', 'Or show it to your team in a fit check.')}</p><button class="btn btn-ink s-fd-fc" type="button"><span>${T('Fit-Check anfragen', 'Book a fit check')}</span></button></div></figure></div>
-      <p class="s-fd-hint" aria-hidden="true">${T('Zur Seite wischen', 'Swipe sideways')}<i class="ph-light ph-caret-right"></i></p>
-      <div class="s-fd-bar" aria-hidden="true">${CLIPS.map(() => '<i></i>').join('')}</div>
-      <button class="s-fd-skip" type="button">${T('Überspringen', 'Skip')}<i class="ph-light ph-arrow-down" aria-hidden="true"></i></button>`;
+    const en = document.documentElement.lang === 'en', T = (d, e) => (en ? e : d), L = en ? 'en' : 'de', base = `${window.SHARED_BASE || 'assets/'}video/`;
+    // chapter starts in seconds (tools/product-film/enc.mjs prints them), and their names
+    const AT = { de: [0, 5.06, 9.35, 14.71, 19.1, 23.6, 29.42, 33.52], en: [0, 5.06, 9.35, 14.71, 19.08, 23.56, 29.21, 33.31] }[L];
+    const CH = [T('Ihr Tag', 'Your day'), T('Alle Kanäle', 'Every channel'), T('Angebot', 'Offer'), T('Marge', 'Margin'), T('Senden', 'Send'),
+      T('Auftrag', 'Order'), T('Nachbestellung', 'Reorders'), T('Frag die KI', 'Ask AI')];
+    feed.innerHTML = `<div class="s-feed-in"><figure class="s-fd s-fd-one"><video muted playsinline loop preload="none" poster="${base}product-${L}-v2.webp" data-src="${base}product.${L}.v2.mp4" aria-hidden="true"></video>
+        <figcaption class="sr">${T('DemandMatch in 40 Sekunden, acht Schritte: ', 'DemandMatch in 40 seconds, eight steps: ')}${CH.join(', ')}.</figcaption>
+        <button class="s-fd-play" type="button" aria-label="${T('Anhalten oder abspielen', 'Pause or play')}" aria-pressed="false"><i class="ph-light ph-play" aria-hidden="true"></i></button></figure></div>
+      <div class="s-fd-bar s-fd-chs" role="group" aria-label="${T('Kapitel', 'Chapters')}">${CH.map((c, i) => `<button type="button" aria-label="${i + 1}. ${c}"><i></i></button>`).join('')}</div>`;
     feed.hidden = false;
-    const box = feed.querySelector('.s-feed-in'), figs = [...feed.querySelectorAll('.s-fd')], vids = figs.map(f => f.querySelector('video'));
-    // one screen: from under the header to above the button bar
-    const fit = () => { const h = document.querySelector('header.top')?.getBoundingClientRect().height || 60, bar = document.querySelector('.m-cta'), bh = bar && getComputedStyle(bar).display !== 'none' ? Math.max(bar.offsetHeight + 24, innerHeight - bar.getBoundingClientRect().top + 8) : 12;
+    const box = feed.querySelector('.s-feed-in'), fig = feed.querySelector('.s-fd'), v = fig.querySelector('video'), segs = [...feed.querySelectorAll('.s-fd-chs i')];
+    const fit = () => { const h = document.querySelector('header.top')?.getBoundingClientRect().height || 60, bar = document.querySelector('.m-cta'), bh = bar && getComputedStyle(bar).display !== 'none' ? Math.max(bar.offsetHeight + 24, innerHeight - bar.getBoundingClientRect().top + 12) : 24;
       feed.style.setProperty('--fd-top', `${Math.round(h)}px`); feed.style.setProperty('--fd-h', `${Math.round(innerHeight - h - bh)}px`); };
     fit(); addEventListener('resize', fit);
-    const load = i => { const v = vids[i]; if (v && !v.src) { v.src = v.dataset.src; } };
-    let cur = -1, paused = false;
-    // phones, 2026-12-03 (feed.css): the clips sit side by side, a story bar on top counts them; a clip that ends moves on to
-    // the next by itself; up and down always moves the page
-    const bars = [...feed.querySelectorAll('.s-fd-bar i')];
-    const mark = i => bars.forEach((b, k) => { b.classList.toggle('done', k < i); if (k >= i) b.style.removeProperty('--f'); });
-    const show = i => { cur = i; load(i); load(i + 1); mark(i); vids.forEach((v, k) => { if (!v) return; if (k === i && !paused) { if (v.ended) v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }); feed.classList.toggle('moved', i > 0); feed.classList.toggle('end', i >= n); };
-    vids.forEach((v, k) => { if (!v) return;
-      v.addEventListener('timeupdate', () => { if (k === cur && v.duration) bars[k]?.style.setProperty('--f', (v.currentTime / v.duration).toFixed(3)); });
-      v.addEventListener('ended', () => { if (k !== cur) return; const nx = figs[k + 1]; if (nx) box.scrollTo({ left: nx.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-    });
-    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && e.intersectionRatio > .6) show(+e.target.dataset.i); }, { root: box, threshold: [.6] });
-    figs.forEach(f => io.observe(f));
-    // nothing plays until the feed itself is on screen
-    const on = new IntersectionObserver(es => { fit(); const vis = es[0].intersectionRatio > .5; if (!vis) vids.forEach(v => v?.pause()); else if (cur >= 0 && !paused) vids[cur]?.play().catch(() => {}); }, { threshold: [0, .5] });
-    on.observe(box);
-    feed.addEventListener('click', e => {
-      const b = e.target.closest('.s-fd-play'); if (b) { const v = b.parentElement.querySelector('video'); paused = !v.paused; if (v.paused) v.play().catch(() => {}); else v.pause(); b.parentElement.classList.toggle('paused', v.paused); b.setAttribute('aria-pressed', String(v.paused)); return; }
-      if (e.target.closest('.s-fd-fc')) { document.querySelector('[data-mail][data-fc]')?.click(); return; }
-      if (e.target.closest('.s-fd-skip')) { const nx = feed.closest('section')?.nextElementSibling; nx?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
-    });
+    let paused = false, seen = false;
+    const load = () => { if (!v.src) v.src = v.dataset.src; };
+    const play = () => { load(); if (v.ended) v.currentTime = 0; v.play().catch(() => {}); };
+    const state = () => { fig.classList.toggle('paused', v.paused); fig.querySelector('.s-fd-play').setAttribute('aria-pressed', String(!v.paused)); };
+    // the bar: chapters before the current one full, the current one filling as it runs
+    const paint = () => { const t = v.currentTime || 0; let c = 0; while (c + 1 < AT.length && AT[c + 1] <= t) c++;
+      segs.forEach((s, k) => { const a = AT[k], b = AT[k + 1] ?? (v.duration || a + 12); s.style.setProperty('--f', k < c ? 1 : k > c ? 0 : Math.min(1, (t - a) / (b - a)).toFixed(3)); }); };
+    v.addEventListener('timeupdate', paint); v.addEventListener('play', state); v.addEventListener('pause', state); v.addEventListener('ended', () => { state(); paint(); });
+    feed.querySelectorAll('.s-fd-chs button').forEach((b, k) => b.addEventListener('click', () => { load(); const go = () => { v.currentTime = AT[k] + .05; paint(); paused = false; play(); };
+      v.readyState >= 1 ? go() : v.addEventListener('loadedmetadata', go, { once: true }); }));
+    fig.querySelector('.s-fd-play').addEventListener('click', () => { if (v.paused) { paused = false; play(); } else { paused = true; v.pause(); } });
+    // play while the screen is in view (muted), stop when it leaves
+    new IntersectionObserver(es => { fit(); const vis = es[0].intersectionRatio > .5;
+      if (!vis) v.pause(); else if (!paused && !(seen && v.ended)) { seen = true; play(); } }, { threshold: [0, .5] }).observe(box);
+    state();
   }
 })();

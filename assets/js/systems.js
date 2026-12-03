@@ -256,8 +256,10 @@
     R.raf = 0; if (!RUN() || !host.classList.contains('sy-vis')) { R.last = 0; return; }
     const dt = R.last ? Math.min(.05, (now - R.last) / 1000) : 1 / 60; R.last = now;
     const scr = innerHeight - 64, top = host.getBoundingClientRect().top - 64, p = clamp(-top / Math.max(1, host.offsetHeight - scr));
-    // a critically damped spring follows the scroll, its speed capped: the flight takes its time and never jerks
-    if (R.ps < 0) R.ps = p; else { const w = 2.2; R.v += (w * w * (p - R.ps) - 2 * w * R.v) * dt; R.v = clamp(R.v, -.38, .38); R.ps += R.v * dt; if (Math.abs(p - R.ps) < .0004 && Math.abs(R.v) < .002) { R.ps = p; R.v = 0; } }
+    // a critically damped spring follows the scroll, its speed capped: the flight in takes its time and never jerks; going back
+    // up it returns quickly, so the systems are round the laptop again by the time the heading is (Richard 2026-12-03: buggy
+    // when scrolling down and up again)
+    if (R.ps < 0) R.ps = p; else { const w = 2.2; R.v += (w * w * (p - R.ps) - 2 * w * R.v) * dt; R.v = clamp(R.v, -1.2, .38); R.ps += R.v * dt; if (Math.abs(p - R.ps) < .0004 && Math.abs(R.v) < .002) { R.ps = p; R.v = 0; } }
     const ps = R.ps, t = now / 1000, g = R.geo || (geometry(), R.geo);
     if (!on && ps > .6) { set(true); R.tOn = now; } else if (on && ps < .56) set(false);
     // the count runs once the merge has made way for the screen
@@ -289,7 +291,8 @@
     R.raf = requestAnimationFrame(frame);
   }
   function kick() { if (R && !R.raf && RUN() && host.classList.contains('sy-vis')) R.raf = requestAnimationFrame(frame); }
-  new IntersectionObserver(([e]) => { host.classList.toggle('sy-vis', e.isIntersecting); if (e.isIntersecting) { R && (R.geo = null); kick(); } }, { rootMargin: '10% 0px' }).observe(host);
+  // out of view the run forgets where it was: back in view it starts where the scroll is, with no catching up from before
+  new IntersectionObserver(([e]) => { host.classList.toggle('sy-vis', e.isIntersecting); if (R) { R.ps = -1; R.v = 0; } if (e.isIntersecting) { R && (R.geo = null); kick(); } }, { rootMargin: '10% 0px' }).observe(host);
   addEventListener('resize', () => { if (!R) return; R.geo = null; host.classList.toggle('sy-run', RUN()); kick(); });
   function sparkle() { return `<svg viewBox="0 0 24 24"><path d="M10 3l1.9 5.6L17.5 10.5l-5.6 1.9L10 18l-1.9-5.6L2.5 10.5l5.6-1.9z" fill="currentColor"/><path d="M18.5 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/></svg>`; }
   function set(v) {

@@ -99,6 +99,11 @@
   .s-fd-bar i { flex: 1; height: 3px; background: color-mix(in srgb, var(--ink) 16%, transparent); overflow: hidden; }
   .s-fd-bar i::after { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
   .s-fd-bar i.done { --f: 1; }
+  /* the one film's chapters: each a tap target (24px tall) around its 4px segment; a tap jumps to the chapter */
+  .s-fd-chs { gap: 3px; margin-bottom: 4px; }
+  .s-fd-chs button { flex: 1; display: grid; align-items: center; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .s-fd-chs button i { display: block; height: 4px; }
+  .s-fd-chs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
   /* 02 what DemandMatch is: the heading, the switch, the graphic, centred in what is left */
   html body.sales-page #systems .sy-scene { display: flex; flex: 1; flex-direction: column; margin: 0; }
