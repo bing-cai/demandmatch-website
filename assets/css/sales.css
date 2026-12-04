@@ -210,7 +210,9 @@ html .s-of + .s-of { border-left: 1px solid color-mix(in srgb, var(--ink) 12%, t
    a desktop painted with a misty harbour that peeks in at the bottom of the first screen. Scrolling down, the desktop grows
    from a framed window to the full width (sales.js sets --p from 0 to 1 between the two snap points) and the program on it
    plays the tour. Phones and reduced motion: the desktop is simply there at full width. */
-.s-hero .lead, .s-hero .s-for, .s-hero .s-h1b { display: none; }
+.s-hero .s-for, .s-hero .s-h1b { display: none; }
+/* what it is, in one sentence under the promise (2026-12-04: a reader new to it could not say what DemandMatch does until screen 8) */
+.s-hero .lead { max-width: 46ch; margin: clamp(16px, 2.6svh, 28px) auto 0; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
 .s-hero > .hero { text-align: center; }
 .s-hero .h1 { max-width: 13ch; margin-inline: auto; font-size: clamp(46px, 7vw, 112px); line-height: .98; }
 .s-hero .cta-row { justify-content: center; }
@@ -224,9 +226,10 @@ html .s-of + .s-of { border-left: 1px solid color-mix(in srgb, var(--ink) 12%, t
 @media (min-width: 1100px) and (min-height: 620px) {
   html .sales-page .hero-gallery.s-hero { display: block; width: auto; min-height: 0; margin: 0; padding: 0; overflow: clip; }
   html .s-hero > .hero { box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; width: min(100% - 2 * clamp(16px, 4vw, 40px), 1320px);
-    height: calc(100svh - 64px); min-height: 0; margin: 0 auto; padding: clamp(56px, 13svh, 150px) 0 0; }
+    height: calc(100svh - 64px); min-height: 0; margin: 0 auto; padding: clamp(28px, 7.5svh, 110px) 0 0; }
   html .s-hero .h1 { max-width: 14ch; font-size: clamp(58px, 6.6vw, 112px); }
-  html .s-hero .cta-row { margin: clamp(26px, 4.4svh, 44px) 0 0; flex-wrap: nowrap; }
+  html .s-hero .cta-row { margin: clamp(18px, 3.2svh, 40px) 0 0; flex-wrap: nowrap; }
+  @media (max-height: 800px) { html .s-hero .h1 { font-size: clamp(50px, 5.6vw, 96px); } }
   /* the run: it starts 24svh before the first screen ends (the peek) and is one screen plus that long; the desktop sticks
      under the header, the second snap point is the run's last screen, where --p is 1 */
   html .sales-page .s-desk-run { margin: -24svh 0 0 !important; padding: 0 !important; min-height: 0 !important; display: block !important; height: calc(24svh + 100svh - 64px); scroll-snap-align: none; }

@@ -15,9 +15,11 @@
   /* the first screen: exactly one screen under the header */
   html .sales-page .hero-gallery.s-hero { display: block; width: auto; min-height: 0; margin: 0; padding: 0; overflow: clip; }
   html .s-hero > .hero { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-    height: calc(100svh - 64px); min-height: 0; margin: 0 auto; padding: clamp(28px, 7svh, 72px) 0 0; }
-  html .s-hero .h1 { max-width: 11ch; font-size: clamp(40px, 12vw, 56px); line-height: .98; letter-spacing: -.025em; text-wrap: balance; }
-  html .s-hero .cta-row { flex-direction: column; align-items: stretch; gap: 10px; width: min(100%, 320px); margin: clamp(20px, 3.6svh, 34px) 0 0; }
+    height: calc(100svh - 64px); min-height: 0; margin: 0 auto; padding: clamp(16px, 3.4svh, 56px) 0 0; }
+  html .s-hero .lead { max-width: 34ch; margin-top: clamp(10px, 1.8svh, 18px); font-size: 15px; line-height: 1.4; }
+  html .s-hero .h1 { max-width: 11ch; font-size: clamp(36px, 10.6vw, 52px); line-height: .98; letter-spacing: -.025em; text-wrap: balance; }
+  html .s-hero .cta-row { flex-direction: column; align-items: stretch; gap: 10px; width: min(100%, 320px); margin: clamp(12px, 2.2svh, 26px) 0 0; }
+  @media (max-height: 700px) { html .s-hero .cta-row { gap: 8px; } html .s-hero .cta-row .btn { height: 46px; } }
   html .s-hero .cta-row .btn { justify-content: center; height: 50px; }
 }
 
@@ -274,6 +276,8 @@
   .s-roles-sec .s-ui-0 div:nth-child(2) span::before { background: var(--navy); }
   .s-roles-sec .s-ui-0 div:nth-child(3) span::before { background: var(--bordeaux); }
   .s-roles-sec .s-ui-0 b { padding: 4px 7px; border: 1.5px solid currentColor; }
+  /* a long role (Produktmanagement) on a narrow phone goes under its line instead of over the box's edge */
+  html .s-roles-sec .s-ui-0 div { flex-wrap: wrap; row-gap: 6px; }
   /* sales rep: the scale that answers a price request, ready */
   .s-roles-sec .s-ui-1 div:first-child { background: color-mix(in srgb, var(--c) 9%, #fff); }
   .s-roles-sec .s-ui-1 div:first-child span { font-weight: 600; }

@@ -2,7 +2,7 @@
 
 > Für Vertriebsleitung und Account Executives im B2B-Handel: DemandMatch liest jede Anfrage, findet Material, Lager und Preis und bereitet das Angebot vor. Sie geben frei und verkaufen.
 
-DemandMatch bringt Anfragen und Bestand zusammen. Das Angebot ist vorbereitet, Sie geben nur frei.
+DemandMatch liest jede Kundenanfrage, prüft Bestand und Preis in Ihren Systemen und schreibt die Antwort. Ihr Team prüft und sendet.
 Für Head of Sales und Vertriebsmitarbeiter im B2B-Großhandel.
 
 Seite: https://demandmatch.io/vertrieb/ · Hauptseite: https://demandmatch.io/ · Kontakt: hello@demandmatch.io
@@ -65,14 +65,14 @@ Und Freitag ist Monatsende.
 
 - **Die KI schreibt Worte, keine Zahlen.** Preise, Mengen, Lager und Wochen rechnet der Code aus Ihren Regeln. Die KI formuliert nur den Text drumherum.
 - **Freigabe gesperrt, solange etwas nicht stimmt.** Steht im Entwurf eine Zahl, die nicht im Angebot steht, oder ein Versprechen, das es nicht gibt, lässt er sich nicht freigeben. Der Grund steht daneben.
-- **Marge unter dem Band? Dann entscheidet die Teamleitung.** Unter dem Band geht die Freigabe an die Teamleitung, unter der Untergrenze an das Produktmanagement. Sie sehen sofort, wer freigeben muss.
+- **Marge unter dem Preisband? Dann entscheidet die Teamleitung.** Unter dem Band geht die Freigabe an die Teamleitung, unter der Untergrenze an das Produktmanagement. Sie sehen sofort, wer freigeben muss.
 
 ## Was Sie davon haben. Je nach Rolle.
 
 ### Head of Sales: Das Team trifft die Zahl, ohne dass Sie jeder Anfrage hinterherlaufen.
 
 - Keine Anfrage bleibt liegen: Jede steht mit Frist und Wert auf einer Liste.
-- Ihre Preisregeln gelten für alle: Band, Staffel, Untergrenze, Freigabestufen.
+- Ihre Preisregeln gelten für alle: Preisband, Staffel, Untergrenze, Freigabestufen.
 - Knappe Ware wird nach Abrufen, Marge und Ankunft verteilt, als Vorschlag, den das Produktmanagement freigibt.
 - Jeder Schritt wird protokolliert. Ein Schalter hält alles an.
 

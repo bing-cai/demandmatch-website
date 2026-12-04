@@ -2,7 +2,7 @@
 
 > For heads of sales and account executives in B2B distribution: DemandMatch reads every request, finds the material, warehouse and price and prepares the offer. You approve and sell.
 
-DemandMatch brings requests and stock together. The offer is prepared, you only approve it.
+DemandMatch reads every customer request, checks stock and price in your systems and drafts the reply. Your team reviews and sends.
 For heads of sales and sales reps in B2B wholesale.
 
 Page: https://demandmatch.io/en/sales/ · Main page: https://demandmatch.io/en/ · Contact: hello@demandmatch.io
@@ -65,14 +65,14 @@ And Friday is month end.
 
 - **AI writes words, not numbers.** Prices, quantities, warehouses and weeks come from code and your rules. The AI only writes the text around them.
 - **Approve is locked while anything is off.** If the draft holds a number that is not in the offer, or a promise the offer does not make, it cannot be approved. The reason is shown next to it.
-- **Margin below the band? Your team lead decides.** Below the band, approval goes to the team lead; below the floor, to the product manager. You see at once who needs to approve.
+- **Margin below the price band? Your team lead decides.** Below the band, approval goes to the team lead; below the floor, to the product manager. You see at once who needs to approve.
 
 ## What’s in it for you. Role by role.
 
 ### Head of sales: Your team makes the number without you chasing every request.
 
 - No request is left waiting: each one sits on a list with its deadline and value.
-- Your pricing rules hold for everyone: bands, scales, the floor, approval levels.
+- Your pricing rules hold for everyone: price bands, scales, the floor, approval levels.
 - Scarce material is shared by call-offs, margin and arrival, as a proposal the product manager approves.
 - Every step is logged. One switch stops everything.
 
