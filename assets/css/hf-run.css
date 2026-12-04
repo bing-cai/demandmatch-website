@@ -101,6 +101,12 @@
   html body:not(.sales-page) #systems.sy-run .sy-title { margin: 0 0 clamp(14px, 3svh, 28px); padding: 0; background: none; border: 0; box-shadow: none; }
   html body:not(.sales-page) #systems.sy-run .sy-title .sub { display: none; }
   html body:not(.sales-page) #systems.sy-run :is(.sy-head2 .sy-switch, .sy-try) { display: none !important; }
+  /* the same measures as the sales page (Richard 2026-12-04: "on the sales page it flows better"): the heading at its size,
+     two lines instead of three, so the laptop stays big and high and the change of heading does not jump in height */
+  html body:not(.sales-page) #systems.sy-run .sy-title { margin: 0; }
+  html body:not(.sales-page) #systems.sy-run .sy-hl { font-size: 30px; line-height: 1.02; }
+  html body:not(.sales-page) #systems.sy-run .sy-stage { margin: 18px 0 0; }
+  html body:not(.sales-page) #systems.sy-run .sy-lap { width: 84%; }
 }
 
 /* audit 2026-12-03: the table's group heads in the systems picture at the 11px floor and in ink-3 (#888 on #fafafb read 3.4:1) */
