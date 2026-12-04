@@ -365,6 +365,48 @@
   html body.sales-page #requests .s-rr-c .s-rd .s-rd-p { display: block; margin: 8px 0 0; font-size: 15px; line-height: 1.45; }
   html body.sales-page #requests .s-rr-c .s-rd .s-rd-att { margin-top: 12px; background: #fff; }
 }
+/* 05 swipe (Richard 2026-12-04: "swipeable left and right, with motion graphics"): sales.js moves the card with the finger and
+   flies it out; here: the arrows and the segment bar under the card, the rows coming in one after the other, the label being
+   written (a line runs across, the text uncovers left to right, the source chip slides in), and the hand that shows it once */
+.s-rq-nav, .s-rq-hand { display: none; }
+@media (max-width: 760px) {
+  html body.sales-page #requests { overflow-x: clip; }
+  html body.sales-page #requests .s-rack { position: relative; touch-action: pan-y; }
+  html body.sales-page #requests .s-rr-c { touch-action: pan-y; will-change: transform; user-select: none; -webkit-user-select: none; }
+  html body.sales-page #requests .s-rq-nav { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+  .s-rq-seg { display: flex; flex: 1; gap: 5px; }
+  .s-rq-seg i { flex: 1; height: 6px; background: color-mix(in srgb, var(--ink) 14%, transparent); transform-origin: 0 50%; transition: background-color 280ms ease, flex-grow 420ms cubic-bezier(.16, 1, .3, 1); }
+  .s-rq-seg i.on { flex-grow: 3.2; background: var(--c); }
+  .s-rq-n { font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .s-rq-ar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px;
+    box-shadow: 3px 3px 0 var(--ink); font-size: 20px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 140ms ease, box-shadow 140ms ease, opacity 200ms ease; }
+  .s-rq-ar:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+  .s-rq-ar:disabled { opacity: .3; box-shadow: none; cursor: default; }
+  .s-rq-ar:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  /* the hand, once */
+  html body.sales-page #requests .s-rq-hand { position: absolute; z-index: 3; right: 18%; top: 46%; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-size: 30px; opacity: 0; pointer-events: none; transition: opacity 300ms ease; }
+  html body.sales-page #requests .s-rack.teach .s-rq-hand { opacity: 1; animation: s-rq-hand 1100ms ease-in-out 450ms 2 both; }
+}
+@keyframes s-rq-hand { 0% { transform: none; } 45% { transform: translateX(-70px) rotate(-8deg); } 70%, 100% { transform: none; } }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* the rows of a group coming in */
+  html body.sales-page #requests .s-rr.enter .s-tag2 { animation: s-rq-row 460ms cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(120ms + var(--i, 0) * 50ms); }
+  /* the label being written: a line in the group's colour runs across its top, the text uncovers from the left, the chip slides in */
+  html body.sales-page #requests .s-rr-c .s-rd { position: relative; }
+  html body.sales-page #requests .s-rr-c .s-rd::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; }
+  html body.sales-page #requests .s-rr-c .s-rd.swap::before { animation: s-rq-scan 620ms cubic-bezier(.65, 0, .35, 1) both; }
+  html body.sales-page #requests .s-rr-c .s-rd.swap .s-rd-k i { animation: s-rq-blink 560ms steps(2, jump-none) 2; }
+  html body.sales-page #requests .s-rr-c .s-rd.swap .s-rd-p { animation: s-rq-write 700ms cubic-bezier(.4, 0, .2, 1) 120ms both; }
+  html body.sales-page #requests .s-rr-c .s-rd.swap .s-rd-att { animation: s-rq-chip 560ms cubic-bezier(.16, 1, .3, 1) 520ms both; }
+  html body.sales-page #requests .s-rr-c .s-rd.swap .s-rd-att i { animation: s-rq-pop 420ms cubic-bezier(.34, 1.56, .64, 1) 760ms both; }
+}
+@keyframes s-rq-row { from { opacity: 0; transform: translateX(26px); } }
+@keyframes s-rq-scan { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes s-rq-blink { from { opacity: 1; } to { opacity: .15; } }
+@keyframes s-rq-write { from { clip-path: inset(0 100% 0 0); opacity: .4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes s-rq-chip { from { opacity: 0; transform: translateX(-18px); box-shadow: 0 0 0 var(--c); } }
+@keyframes s-rq-pop { from { transform: scale(.4) rotate(-20deg); } }
 @media (max-width: 760px) and (max-height: 720px) {
   html body.sales-page #requests .s-rr-t { min-height: 50px; padding: 7px 5px; font-size: 11px; letter-spacing: .02em; }
   html body.sales-page #requests .s-tag2 { min-height: 42px; font-size: 15px; }

@@ -214,6 +214,74 @@
     place(rack.querySelector('.s-tag2[aria-pressed="true"]'));
     phone.addEventListener('change', () => place(rack.querySelector('.s-tag2[aria-pressed="true"]')));
     rack.addEventListener('click', e => { if (openTab(e)) return; const b = e.target.closest('.s-tag2'); if (b) pick(b); });
+
+    // the phone feed (2026-12-04, Richard: "swipeable left and right, with motion"): the card follows the finger sideways and
+    // flies out, the next group's card comes in from the other side, its rows one after the other; arrows and a segment bar
+    // under it; the first time the chapter is in view the card nudges once with a hand, to show it can be swiped
+    const still = matchMedia('(prefers-reduced-motion: reduce)'), EASE = 'cubic-bezier(.16, 1, .3, 1)';
+    const cur = () => Math.max(0, groups.findIndex(g => g.classList.contains('on')));
+    const card = () => groups[cur()].querySelector('.s-rr-c');
+    const nav = document.createElement('div'); nav.className = 's-rq-nav';
+    nav.innerHTML = `<button class="s-rq-ar" type="button" data-d="-1" aria-label="${t('s_req_prev')}"><i class="ph-light ph-arrow-left" aria-hidden="true"></i></button>` +
+      `<span class="s-rq-seg" aria-hidden="true">${groups.map(g => `<i style="--c:${g.style.getPropertyValue('--c')}"></i>`).join('')}</span>` +
+      `<span class="s-rq-n" aria-hidden="true"></span>` +
+      `<button class="s-rq-ar" type="button" data-d="1" aria-label="${t('s_req_next')}"><i class="ph-light ph-arrow-right" aria-hidden="true"></i></button>`;
+    rack.append(nav);
+    const sync = () => { const i = cur(); [...nav.querySelector('.s-rq-seg').children].forEach((x, k) => x.classList.toggle('on', k === i));
+      nav.querySelector('.s-rq-n').textContent = `${String(i + 1).padStart(2, '0')} / ${String(groups.length).padStart(2, '0')}`;
+      nav.style.setProperty('--c', groups[i].style.getPropertyValue('--c'));
+      nav.querySelectorAll('.s-rq-ar').forEach(b => { b.disabled = (+b.dataset.d < 0 && i === 0) || (+b.dataset.d > 0 && i === groups.length - 1); }); };
+    const enter = (g, dir) => {
+      g.querySelectorAll('.s-tag2').forEach((b, k) => b.style.setProperty('--i', k));
+      g.classList.remove('enter'); void g.offsetWidth; g.classList.add('enter');
+      if (!still.matches && dir) g.querySelector('.s-rr-c').animate([{ transform: `translateX(${dir * 55}%) rotate(${dir * 2.5}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: EASE });
+      sync();
+    };
+    let busy = false;
+    const back = (c, from) => { c.style.transform = ''; if (from && !still.matches) c.animate([{ transform: `translateX(${from}px) rotate(${from * .02}deg)` }, { transform: 'none' }], { duration: 420, easing: EASE }); };
+    const to = (n, from = 0) => {
+      const i = cur(), c = card(), dir = Math.sign(n - i);
+      if (n < 0 || n >= groups.length || !dir) return back(c, from);
+      if (busy) return; busy = true; hand(false);
+      const done = () => { c.style.transform = ''; pick(groups[n].querySelector('.s-tag2')); enter(groups[n], dir); busy = false; };
+      if (still.matches) return done();
+      c.animate([{ transform: `translateX(${from}px) rotate(${from * .02}deg)`, opacity: 1 }, { transform: `translateX(${-dir * 110}%) rotate(${-dir * 4}deg)`, opacity: 0 }],
+        { duration: from ? 200 : 240, easing: 'cubic-bezier(.4, 0, 1, 1)' }).finished.then(done, done);
+    };
+    nav.addEventListener('click', e => { const b = e.target.closest('.s-rq-ar'); if (b) to(cur() + +b.dataset.d); });
+    // a tap on another tab: the same flight, in the direction of the tab
+    rack.addEventListener('click', e => { const h = feed.matches && e.target.closest('.s-rr-t'); if (!h) return; const n = groups.indexOf(h.closest('.s-rr'));
+      if (n !== cur()) { e.stopImmediatePropagation(); to(n); } }, true);
+    rack.addEventListener('keydown', e => { if (!feed.matches || !/^Arrow(Left|Right)$/.test(e.key) || !e.target.closest('.s-rr-t, .s-tag2')) return; e.preventDefault(); to(cur() + (e.key === 'ArrowRight' ? 1 : -1)); });
+    // the finger: sideways moves the card (rubber at the ends), up and down stays the page's
+    let drag = null, dragged = false;
+    rack.addEventListener('pointerdown', e => { if (!feed.matches || busy || e.button > 0 || e.target.closest('.s-rq-nav')) return; drag = { x: e.clientX, y: e.clientY, t: performance.now(), on: false, id: e.pointerId, dx: 0 }; });
+    rack.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) { drag.on = true; drag.c = card(); drag.x = e.clientX; drag.t = performance.now(); hand(false); try { rack.setPointerCapture(e.pointerId); } catch (err) {} } else if (Math.abs(dy) > 10) drag = null; return; }
+      const d = e.clientX - drag.x, i = cur(), edge = (d > 0 && i === 0) || (d < 0 && i === groups.length - 1);
+      drag.dx = edge ? d * .28 : d; drag.v = (e.clientX - (drag.px ?? drag.x)) / Math.max(1, performance.now() - (drag.pt ?? drag.t)); drag.px = e.clientX; drag.pt = performance.now();
+      drag.c.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx * .02}deg)`;
+    });
+    const end = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (!d.on) return;
+      dragged = true; setTimeout(() => { dragged = false; }, 60);
+      const w = d.c.offsetWidth, dir = (d.dx < -w * .22 || (d.v || 0) < -.45) ? 1 : (d.dx > w * .22 || (d.v || 0) > .45) ? -1 : 0;
+      if (e.type === 'pointercancel' || !dir) back(d.c, d.dx); else to(cur() + dir, d.dx); };
+    rack.addEventListener('pointerup', end); rack.addEventListener('pointercancel', end);
+    rack.addEventListener('click', e => { if (dragged) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    // the hand: once, the first time the chapter is mostly in view
+    const handEl = document.createElement('span'); handEl.className = 's-rq-hand'; handEl.setAttribute('aria-hidden', 'true'); handEl.innerHTML = '<i class="ph-light ph-hand-tap"></i>';
+    rack.append(handEl);
+    let taught = false;
+    function hand(on) { taught = taught || !on; rack.classList.toggle('teach', !!on); }
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || taught || !feed.matches || still.matches) return; io.disconnect();
+      setTimeout(() => { if (taught) return; rack.classList.add('teach'); const c = card();
+        c.animate([{ transform: 'none' }, { transform: 'translateX(-38px) rotate(-1.2deg)', offset: .35 }, { transform: 'translateX(6px)', offset: .7 }, { transform: 'none' }], { duration: 1100, easing: 'ease-in-out', delay: 450 });
+        setTimeout(() => hand(false), 2600); }, 500);
+    }, { threshold: .6 }); io.observe(rack); }
+    sync(); enter(groups[cur()], 0);
   }
 
   // ---------------------------------------------------------------- sideways sliders on phones (05 groups, 06 rules):
