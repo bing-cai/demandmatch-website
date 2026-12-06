@@ -33,21 +33,21 @@
     // tick is a button to its screen with the screen's name beside it on hover, and an ink thumb rolls along the ticks
     // with the scroll itself instead of jumping from one to the next. On phones it stays a quiet indicator.
     const KEY = { systems: 's_nav_before', product: 's_nav_product', video: 's_nav_video', day: 's_nav_day', requests: 's_nav_req', value: 's_nav_value', faq: 's_nav_faq' };
-    const de = () => (window.UI?.lang || document.documentElement.lang || 'de') === 'de';
+    const lg = () => window.UI?.lang || document.documentElement.lang || 'de', de = () => lg() === 'de', W3 = (d, e, z) => (lg() === 'de' ? d : lg() === 'zh' ? z : e);
     const name = m => {
       if (m.matches('.s-hero > .hero')) return 'Start';
-      if (m.matches('.s-desk-snap')) return de() ? 'Ihr Morgen' : 'Your morning';
-      if (m.matches('.foot')) return de() ? 'Ende' : 'End';
+      if (m.matches('.s-desk-snap')) return W3('Ihr Morgen', 'Your morning', '您的上午');
+      if (m.matches('.foot')) return W3('Ende', 'End', '结尾');
       if (KEY[m.id] && window.UI?.t) return window.UI.t(KEY[m.id]);
-      if (m.id === 'contact') return 'Fit-Check';
-      if (m.id === 'trust') return de() ? 'Kontrolle' : 'Control';
+      if (m.id === 'contact') return W3('Fit-Check', 'Fit check', '初谈');
+      if (m.id === 'trust') return W3('Kontrolle', 'Control', '把关');
       const h = m.querySelector('h2'); return (h?.textContent || m.id).trim().replace(/\s+/g, ' ').slice(0, 34);
     };
     const rail = document.createElement('nav'); rail.className = 's-rail';
     rail.innerHTML = marks.map(() => '<button type="button" class="s-rail-b"><i></i><span></span></button>').join('') + '<b class="s-rail-k" aria-hidden="true"></b>';
     document.body.append(rail);
     const btns = [...rail.querySelectorAll('.s-rail-b')], thumb = rail.querySelector('.s-rail-k');
-    const label = () => { rail.setAttribute('aria-label', de() ? 'Abschnitte' : 'Sections');
+    const label = () => { rail.setAttribute('aria-label', W3('Abschnitte', 'Sections', '章节'));
       btns.forEach((b, k) => { const n = name(marks[k]); b.querySelector('span').textContent = n; b.setAttribute('aria-label', n); }); };
     label(); window.UI?.onLang?.(label);
     btns.forEach((b, k) => b.addEventListener('click', () => {
@@ -122,7 +122,7 @@
   if (dayv) {
     const v = dayv.querySelector('video'), btn = dayv.querySelector('[data-dayv-toggle]'), sum = dayv.querySelector('[data-dayv-sum]');
     const phone = matchMedia('(max-width: 720px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
-    const lang = () => (window.UI?.lang || document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
+    const lang = () => (window.UI?.lang || document.documentElement.lang || 'de').slice(0, 2) === 'de' ? 'de' : 'en'; // Chinese pages show the English film
     const ALT = { de: 'Film: Ein Tag im Vertrieb füllt sich mit 20 Aufgaben. DemandMatch bereitet 16 davon vor, 4 bleiben bei Ihnen.',
                   en: 'Film: a day in sales fills up with 20 tasks. DemandMatch prepares 16 of them, 4 stay with you.' };
     let wanted = !still.matches, near = false, inView = false;

@@ -44,3 +44,17 @@ html[data-type="signal"] :is(.h2, .say) { letter-spacing: -.018em; line-height: 
 html[data-type="signal"] :is(.card-h h3, .pl-st h3, .ge-p h3, .faq-i h3) { font-weight: 600; letter-spacing: -.02em; }
 html[data-type="signal"] body { letter-spacing: -.005em; }
 html[data-type="signal"] :is(.sp-k, .pl-dur, .lang button) { font-size: .92em; }
+
+/* Simplified Chinese (2026-12-06): Latin and figures stay in the brand faces, Chinese falls to the system's Simplified face.
+   Tightened tracking is for Latin; on Chinese it makes the characters touch. Lines may break between any two characters,
+   but not before closing punctuation. */
+html:lang(zh)[data-type] {
+  --serif: 'Bricolage Grotesque', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+  --font: 'Bricolage Grotesque', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+  --mono: 'Space Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', monospace;
+}
+html:lang(zh) :is(h1, h2, h3, .h1, .h2, .h3) { letter-spacing: 0; line-height: 1.2; }
+html:lang(zh) body { line-break: strict; }
+.lang button[data-lang="zh"] { letter-spacing: 0; }
+/* phones: the three problem lines are single Chinese phrases; keep each on one line where it fits */
+@media (max-width: 760px) { html:lang(zh) body #why .say .ln { font-size: min(8.4vw, 36px); line-height: 1.25; } }

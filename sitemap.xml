@@ -5,6 +5,7 @@
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://demandmatch.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://demandmatch.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://demandmatch.io/"/>
   </url>
   <url>
@@ -12,6 +13,7 @@
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://demandmatch.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://demandmatch.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://demandmatch.io/"/>
   </url>
   <url>
@@ -19,6 +21,7 @@
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://demandmatch.io/vertrieb/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://demandmatch.io/en/sales/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/sales/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://demandmatch.io/vertrieb/"/>
   </url>
   <url>
@@ -26,6 +29,7 @@
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://demandmatch.io/vertrieb/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://demandmatch.io/en/sales/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/sales/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://demandmatch.io/vertrieb/"/>
   </url>
   <url>
@@ -33,6 +37,7 @@
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://demandmatch.io/vertrieb/produkt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://demandmatch.io/en/sales/product/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/sales/product/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://demandmatch.io/vertrieb/produkt/"/>
   </url>
   <url>
@@ -40,6 +45,31 @@
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://demandmatch.io/vertrieb/produkt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://demandmatch.io/en/sales/product/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/sales/product/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://demandmatch.io/vertrieb/produkt/"/>
+  </url>
+  <url>
+    <loc>https://demandmatch.io/zh/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://demandmatch.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://demandmatch.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://demandmatch.io/"/>
+  </url>
+  <url>
+    <loc>https://demandmatch.io/zh/sales/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://demandmatch.io/vertrieb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://demandmatch.io/en/sales/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/sales/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://demandmatch.io/vertrieb/"/>
+  </url>
+  <url>
+    <loc>https://demandmatch.io/zh/sales/product/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://demandmatch.io/vertrieb/produkt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://demandmatch.io/en/sales/product/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/sales/product/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://demandmatch.io/vertrieb/produkt/"/>
   </url>
 </urlset>

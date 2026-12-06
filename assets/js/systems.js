@@ -13,7 +13,7 @@
 (() => {
   const host = document.getElementById('systems'); if (!host) return;
   const lang = () => window.UI?.lang || document.documentElement.lang || 'de';
-  const L = (en, de) => (lang() === 'de' ? de : en);
+  const L = (en, de) => { const l = lang(); return l === 'de' ? de : l === 'zh' ? (window.ZH_UI?.[en] ?? en) : en; };
   const ph = n => `<i class="ph-light ph-${n}" aria-hidden="true"></i>`;
   const base = window.SHARED_BASE || '../shared/';
   const src = n => new URL(`${base}logos/${n}.svg`, document.baseURI).href;

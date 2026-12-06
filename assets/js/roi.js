@@ -22,7 +22,7 @@
     Object.assign(v, { src: phone ? f.dataset.srcPhone : f.dataset.src, controls: true, playsInline: true, autoplay: true, preload: 'auto' });
     v.setAttribute('playsinline', ''); v.setAttribute('aria-label', b.textContent.trim()); v.setAttribute('aria-describedby', 'roi-film-steps');
     const x = document.createElement('button'); x.type = 'button'; x.className = 'roi-film-x';
-    x.setAttribute('aria-label', de ? 'Film schließen' : 'Close film'); x.innerHTML = '<i class="ph-light ph-x" aria-hidden="true"></i>';
+    x.setAttribute('aria-label', de ? 'Film schließen' : document.documentElement.lang === 'zh' ? '关闭影片' : 'Close film'); x.innerHTML = '<i class="ph-light ph-x" aria-hidden="true"></i>';
     const close = () => { v.pause(); w.replaceWith(b); b.focus({ preventScroll: true }); };
     x.addEventListener('click', close);
     // the phone film fails: the 16:9 one; that fails too: the poster comes back
@@ -35,7 +35,7 @@
 
 (() => {
   const host = document.getElementById('roi-app'), M = window.ROIModel; if (!host || !window.UI || !M) return;
-  const t = k => window.UI.t(k), de = window.UI.lang === 'de';
+  const t = k => window.UI.t(k), de = window.UI.lang === 'de', zh = window.UI.lang === 'zh';
   const U = t('roi_u'), UN = t('roi_un'), LV = t('roi_lv'), IL = t('roi_i'), OWN = t('roi_own'), TAG = t('roi_tags'), GRP = t('roi_grp');
   const DAY_MIN = 480;
 
@@ -43,10 +43,14 @@
   // one formatter per number of decimals: a drag repaints every row, so they are made once
   const NF = {}, nf = (v, d = 0) => (NF[d] ||= new Intl.NumberFormat(de ? 'de-DE' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d })).format(v);
   const big = (v, unitDe, unitEn) => { const d = v >= 100 ? 0 : 1; return de ? `${nf(v, d)} ${unitDe} €` : `€${nf(v, d)}${unitEn}`; };
-  const plain = v => (de ? `${nf(v)} €` : `€${nf(v)}`);
+  const plain = v => (de ? `${nf(v)} €` : zh ? `${nf(v)} 欧元` : `€${nf(v)}`);
+  // Chinese: 12 亿欧元 · 240 万欧元 · 78.6 万欧元, rounded as coarsely as the English (one decimal of a million, whole thousands)
+  const zn = v => nf(v, Math.round(v * 10) % 10 ? 1 : 0);
+  const eurZh = a => (a >= 1e8 ? `${zn(Math.round(a / 1e7) / 10)} 亿欧元` : a >= 999500 ? `${nf(Math.round(a / 1e5) * 10)} 万欧元` : a >= 1e4 ? `${zn(Math.round(a / 1000) / 10)} 万欧元` : `${nf(a >= 1000 ? Math.round(a / 1000) * 1000 : Math.round(a))} 欧元`);
   // results: thousands and millions with one decimal; under a thousand to the euro
   const eur = v => {
     const a = Math.abs(v), s = v < 0 ? '−' : '';
+    if (zh) return s + eurZh(a);
     if (a >= 1e9) return s + big(a / 1e9, 'Mrd.', 'bn');
     if (a >= 999500) return s + big(a / 1e6, 'Mio.', 'm');
     if (a >= 1000) return s + (de ? `${nf(Math.round(a / 1000))} ${UN.k} €` : `€${nf(Math.round(a / 1000))}${UN.k}`);
@@ -58,7 +62,7 @@
   const fill = (s, o) => s.replace(/\{(\w)\}/g, (m, k) => (k in o ? o[k] : m));
   // an input's value in its unit
   const UNIT = {
-    eur: v => (v >= 1e8 ? eur(v) : plain(v)), pct, eurt: v => (de ? `${nf(v)} €/t` : `€${nf(v)}/t`), n: v => nf(v),
+    eur: v => (v >= 1e8 ? eur(v) : plain(v)), pct, eurt: v => (de ? `${nf(v)} €/t` : zh ? `${nf(v)} 欧元/吨` : `€${nf(v)}/t`), n: v => nf(v),
     days: v => `${num(v)} ${UN.day[v === 1 ? 0 : 1]}`, pts: v => `${num(v)} ${UN.pts}`, x: v => `${nf(v)} ${UN.x}`
   };
   const fmt = (k, v) => (k === 'people' ? `${nf(v)} ${t('roi_people_u')}` : UNIT[M.BY[k].u](v));
@@ -339,7 +343,7 @@
   const th = cols => `<thead><tr>${cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>`;
   const tr = (cells, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}>${cells.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`;
   const caseName = () => (own() ? U.p_own : U.p_cases[S.preset]);
-  const headP = title => `<header><h1>${esc(title)}</h1><p>${esc([caseName(), fill(t('roi_memo_rev'), { r: eur(S.rev) }), fill(U.scope_line, { x: pct(S.scope) }), new Date().toLocaleDateString(de ? 'de-DE' : 'en-GB')].join(' · '))}</p></header>`;
+  const headP = title => `<header><h1>${esc(title)}</h1><p>${esc([caseName(), fill(t('roi_memo_rev'), { r: eur(S.rev) }), fill(U.scope_line, { x: pct(S.scope) }), new Date().toLocaleDateString(de ? 'de-DE' : zh ? 'zh-CN' : 'en-GB')].join(' · '))}</p></header>`;
   const footP = `<div class="pf"><p>${esc(U.foot)}</p><p>demandmatch.io · hello@demandmatch.io</p></div>`;
   function sheetCase() {
     const m = M.model(S), range = M.range(S), ch = M.changedKeys(S), sw = M.switched(S);

@@ -104,14 +104,6 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 8. Send the link or print the PDF.
 9. In the value assessment we measure these numbers on your own data.
 
-### What each person at the table will ask.
-
-- **Finance: Is the money real?** Only hard levers go into the value per year: margin, gross profit from extra orders, avoided write-downs, storage cost and freight. Every assumption has a visible default and a person on your team who knows the number. A 20% overlap haircut is already taken off. Cash and freed capacity are shown separately. The value assessment replaces every assumption with a number measured on your data.
-- **Management: What is the risk?** Each step ends with your decision. The fit check is free, the value assessment has a fixed price, and the pilot has its success criteria in writing before it starts.
-- **Sales: Does it change how my team works?** DemandMatch reads, matches and prepares. Your people review and approve, and the customer stays with them. No offer goes out before they have seen it.
-- **IT: What does it touch?** It reads from ERP, CRM and inbox and changes nothing there. No migration and no new master data. Accounts and rights are set with your IT.
-- **Works council and data protection: Who sees what?** You get an information pack for the works council and a data processing agreement under Art. 28 GDPR, both before the pilot.
-
 ### How we calculate
 
 - Derived from your profile: tonnes = revenue ÷ selling price per tonne. Orders = revenue ÷ order value. Gross profit per order = order value × gross margin. Stock value = revenue × stock %. Tonnes in stock = stock value ÷ (selling price × (1 − gross margin)). Offers = orders × share with an offer ÷ win rate.

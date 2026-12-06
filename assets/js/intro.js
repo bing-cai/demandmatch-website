@@ -33,7 +33,7 @@
   poster(); window.UI?.onLang?.(poster);
   if (!has) { play.disabled = true; return; }
 
-  const SOUND = { de: 'Ton an', en: 'Sound on' };
+  const SOUND = { de: 'Ton an', en: document.documentElement.lang === 'zh' ? '开启声音' : 'Sound on' };
   const KEY = 'dm-intro-autoplay';
   let auto = null; // the pending or running autoplay: { timer, io }
   const endAuto = () => { if (!auto) return; clearTimeout(auto.timer); auto.io?.disconnect(); auto = null; };

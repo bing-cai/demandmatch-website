@@ -42,7 +42,7 @@
   const box = r => ({ left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
   // while big, one bar centred on top (Richard 2026-12-03: "bigger and in the middle"): "Press Esc to go back to the page" and,
   // while the tour runs, "Click × to try it yourself" (ends the tour, the app stays open for the visitor's own clicks)
-  const EN = () => document.documentElement.lang === 'en';
+  const EN = () => document.documentElement.lang !== 'de';
   const bar = document.createElement('div'); bar.className = 'win-bar';
   const solo = document.createElement('button'); solo.type = 'button'; solo.className = 'win-solo';
   solo.innerHTML = `<kbd aria-hidden="true">×</kbd><span>${EN() ? 'Click × to try it yourself' : '× klicken: selbst ausprobieren'}</span>`;
@@ -97,7 +97,7 @@
   }
 
   // ------------------------------------------------------------------ words (German first, one language per page)
-  const de = () => document.documentElement.lang !== 'en';
+  const de = () => document.documentElement.lang === 'de';
   const X = (d, e) => (de() ? d : e);
   const UI = {
     tabs: ['Sechs Schritte durch DemandMatch', 'Six steps through DemandMatch'],
@@ -329,7 +329,7 @@
   // step's sentence is in the picture; the bar above shows the steps, a tap on one jumps there. It plays muted and loops while
   // the screen is in view and stops when it leaves; a tap on it pauses or plays.
   function mountFeed(feed) {
-    const en = document.documentElement.lang === 'en', T = (d, e) => (en ? e : d), L = en ? 'en' : 'de', base = `${window.SHARED_BASE || 'assets/'}video/`;
+    const en = document.documentElement.lang !== 'de', T = (d, e) => (en ? e : d), L = en ? 'en' : 'de', base = `${window.SHARED_BASE || 'assets/'}video/`;
     // chapter starts in seconds (tools/product-film/enc.mjs prints them), and their names
     const AT = { de: [0, 5.06, 9.35, 14.71, 19.1, 23.6, 29.42, 33.52], en: [0, 5.06, 9.35, 14.71, 19.08, 23.56, 29.21, 33.31] }[L];
     const CH = [T('Ihr Tag', 'Your day'), T('Alle Kanäle', 'Every channel'), T('Angebot', 'Offer'), T('Marge', 'Margin'), T('Senden', 'Send'),

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="de" data-type="signal" data-de="../../vertrieb/produkt/" data-en="../../en/sales/product/" data-title="p_title" data-subject="s_mail_subject">
+<html lang="de" data-type="signal" data-de="../../vertrieb/produkt/" data-en="../../en/sales/product/" data-zh="../../zh/sales/product/" data-title="p_title" data-subject="s_mail_subject">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* language: the visitor's own choice (DE/EN buttons, or a ?lang= link for this visit; site.js) wins; otherwise the browser's: German if German comes before English in its list, English for every other language. Never for crawlers, link previews or ?lang= links. */(function(){try{var h=document.documentElement,ua=navigator.userAgent||'';if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(ua)||/[?&]lang=/.test(location.search))return;var w=null;try{w=sessionStorage.getItem('dm-lang')||localStorage.getItem('dm-lang')}catch(e){}if(w!=='de'&&w!=='en'){w='en';var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase();if(c.slice(0,2)==='de'){w='de';break}if(c.slice(0,2)==='en')break}}if(w!==h.lang&&h.dataset[w])location.replace(h.dataset[w]+location.hash)}catch(e){}})();</script>
+<script>/* language: the visitor's own choice (DE/EN buttons, or a ?lang= link for this visit; site.js) wins; otherwise the browser's: German or Chinese if it comes before English in its list, English for every other language. Never for crawlers, link previews or ?lang= links. */(function(){try{var h=document.documentElement,ua=navigator.userAgent||'';if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(ua)||/[?&]lang=/.test(location.search))return;var w=null;try{w=sessionStorage.getItem('dm-lang')||localStorage.getItem('dm-lang')}catch(e){}if(w!=='de'&&w!=='en'&&w!=='zh'){w='en';var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase();if(c.slice(0,2)==='de'){w='de';break}if(c.slice(0,2)==='zh'){w='zh';break}if(c.slice(0,2)==='en')break}}if(w!==h.lang&&h.dataset[w])location.replace(h.dataset[w]+location.hash)}catch(e){}})();</script>
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <title>DemandMatch: das Produkt zum Ausprobieren</title>
@@ -12,6 +12,7 @@
 <link rel="canonical" href="https://demandmatch.io/vertrieb/produkt/">
 <link rel="alternate" hreflang="de" href="https://demandmatch.io/vertrieb/produkt/">
 <link rel="alternate" hreflang="en" href="https://demandmatch.io/en/sales/product/">
+<link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/sales/product/">
 <link rel="alternate" hreflang="x-default" href="https://demandmatch.io/vertrieb/produkt/">
 <link rel="alternate" type="text/markdown" href="https://demandmatch.io/vertrieb/produkt/index.md" title="DemandMatch: das Produkt zum Ausprobieren (Markdown)">
 <link rel="help" type="text/plain" href="https://demandmatch.io/llms.txt" title="llms.txt">
@@ -20,6 +21,7 @@
 <meta property="og:url" content="https://demandmatch.io/vertrieb/produkt/">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="DemandMatch: das Produkt zum Ausprobieren">
 <meta property="og:description" content="Die echte DemandMatch-Oberfläche mit Beispieldaten: Heute, Posteingang, Angebot, Pipeline und Fragen. Direkt im Browser, ohne Anmeldung.">
 <meta property="og:image" content="https://demandmatch.io/assets/art/unloading.jpg">
@@ -61,7 +63,7 @@
 <link rel="stylesheet" href="../../assets/app/gantt.css?v=93a75ad0">
 <link rel="stylesheet" href="../../assets/css/site.css?v=7fdf76f5">
 <link rel="stylesheet" href="../../assets/css/monet.css?v=90b090c5">
-<link rel="stylesheet" href="../../assets/css/type.css?v=6b0c6624">
+<link rel="stylesheet" href="../../assets/css/type.css?v=933b6beb">
 <link rel="stylesheet" href="../../assets/css/mobile.css?v=16dee573">
 <link rel="stylesheet" href="../../assets/css/freight.css?v=5d3fda1b">
 <link rel="stylesheet" href="../../assets/css/product.css?v=65e813a7">
@@ -81,7 +83,7 @@
       <a href="../../vertrieb/" class="p-back"><i class="ph-light ph-arrow-left" aria-hidden="true"></i><span data-t="p_back">Zurück zur Vertriebsseite</span></a>
     </nav>
     <div class="top-r">
-      <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <div class="lang" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div>
       <a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20Fit-Check%20f%C3%BCr%20den%20Vertrieb" class="btn btn-ink btn-sm top-cta" data-mail><span data-t="cta">Fit-Check anfragen</span></a>
       <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu" data-menu-b data-ta="menu_open" aria-label="Menü öffnen"><span class="menu-ic" aria-hidden="true"><i></i><i></i></span></button>
     </div>
@@ -91,7 +93,7 @@
       <a href="../../vertrieb/"><span data-t="p_back">Zurück zur Vertriebsseite</span><i class="ph-light ph-arrow-left" aria-hidden="true"></i></a>
     </nav>
     <div class="menu-f">
-      <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <div class="lang" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div>
       <div class="menu-act"><a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20Fit-Check%20f%C3%BCr%20den%20Vertrieb" class="btn btn-ink" data-mail><span data-t="cta">Fit-Check anfragen</span></a></div>
     </div>
   </div>
@@ -136,17 +138,17 @@
     <div class="foot-c"><h3 data-t="f_product">Produkt</h3><a href="../../#value" data-t="nav_value">Nutzen</a><a href="../../#systems" data-t="nav_how">So funktioniert es</a><a href="../../#roi" data-t="nav_roi">Ihr Potenzial</a><a href="../../vertrieb/" data-t="s_nav">Für den Vertrieb</a><a href="./" data-t="p_nav" aria-current="page">Das Produkt</a></div>
     <div class="foot-c"><h3 data-t="f_company">Unternehmen</h3><a href="https://www.linkedin.com/in/bingcai/" target="_blank" rel="noopener">Bing Cai</a><a href="https://www.linkedin.com/in/richard-von-waldow/" target="_blank" rel="noopener">Richard von Waldow</a><a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20Fit-Check%20f%C3%BCr%20den%20Vertrieb" data-mail data-email>hello@demandmatch.io</a></div>
   </div>
-  <div class="wrap foot-base"><span>© 2026 DemandMatch</span><span data-t="foot_note">Alle Daten in der Demo sind Beispieldaten.</span><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+  <div class="wrap foot-base"><span>© 2026 DemandMatch</span><span data-t="foot_note">Alle Daten in der Demo sind Beispieldaten.</span><div class="lang" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div></div>
 </footer>
 
 <script>window.SHARED_BASE = '../../assets/';</script>
-<script src="../../assets/js/site.js?v=879df805"></script>
+<script src="../../assets/js/site.js?v=32f0154a"></script>
 <script src="../../assets/js/fitcheck.js?v=690865e3"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../../assets/app/engine.js?v=8505b732"></script>
 <script src="../../assets/app/sample.js?v=45050d6c"></script>
 <script src="../../assets/app/gantt.js?v=104f4347"></script>
 <script src="../../assets/app/ae.js?v=9707aadc"></script>
 <script src="../../assets/app/app.js?v=997d4c05"></script>
-<script src="../../assets/js/product.js?v=fa56b084"></script>
+<script src="../../assets/js/product.js?v=a5544a56"></script>
 </body>
 </html>

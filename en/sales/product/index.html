@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-type="signal" data-de="../../../vertrieb/produkt/" data-en="../../../en/sales/product/" data-title="p_title" data-subject="s_mail_subject">
+<html lang="en" data-type="signal" data-de="../../../vertrieb/produkt/" data-en="../../../en/sales/product/" data-zh="../../../zh/sales/product/" data-title="p_title" data-subject="s_mail_subject">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* language: the visitor's own choice (DE/EN buttons, or a ?lang= link for this visit; site.js) wins; otherwise the browser's: German if German comes before English in its list, English for every other language. Never for crawlers, link previews or ?lang= links. */(function(){try{var h=document.documentElement,ua=navigator.userAgent||'';if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(ua)||/[?&]lang=/.test(location.search))return;var w=null;try{w=sessionStorage.getItem('dm-lang')||localStorage.getItem('dm-lang')}catch(e){}if(w!=='de'&&w!=='en'){w='en';var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase();if(c.slice(0,2)==='de'){w='de';break}if(c.slice(0,2)==='en')break}}if(w!==h.lang&&h.dataset[w])location.replace(h.dataset[w]+location.hash)}catch(e){}})();</script>
+<script>/* language: the visitor's own choice (DE/EN buttons, or a ?lang= link for this visit; site.js) wins; otherwise the browser's: German or Chinese if it comes before English in its list, English for every other language. Never for crawlers, link previews or ?lang= links. */(function(){try{var h=document.documentElement,ua=navigator.userAgent||'';if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(ua)||/[?&]lang=/.test(location.search))return;var w=null;try{w=sessionStorage.getItem('dm-lang')||localStorage.getItem('dm-lang')}catch(e){}if(w!=='de'&&w!=='en'&&w!=='zh'){w='en';var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase();if(c.slice(0,2)==='de'){w='de';break}if(c.slice(0,2)==='zh'){w='zh';break}if(c.slice(0,2)==='en')break}}if(w!==h.lang&&h.dataset[w])location.replace(h.dataset[w]+location.hash)}catch(e){}})();</script>
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <title>DemandMatch: the product to try</title>
@@ -12,6 +12,7 @@
 <link rel="canonical" href="https://demandmatch.io/en/sales/product/">
 <link rel="alternate" hreflang="de" href="https://demandmatch.io/vertrieb/produkt/">
 <link rel="alternate" hreflang="en" href="https://demandmatch.io/en/sales/product/">
+<link rel="alternate" hreflang="zh-Hans" href="https://demandmatch.io/zh/sales/product/">
 <link rel="alternate" hreflang="x-default" href="https://demandmatch.io/vertrieb/produkt/">
 <link rel="alternate" type="text/markdown" href="https://demandmatch.io/en/sales/product/index.md" title="DemandMatch: the product to try (Markdown)">
 <link rel="help" type="text/plain" href="https://demandmatch.io/llms.txt" title="llms.txt">
@@ -20,6 +21,7 @@
 <meta property="og:url" content="https://demandmatch.io/en/sales/product/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="DemandMatch: the product to try">
 <meta property="og:description" content="The real DemandMatch interface with sample data: Today, Inbox, Offer, Pipeline and Ask. Right in the browser, no sign-up.">
 <meta property="og:image" content="https://demandmatch.io/assets/art/unloading.jpg">
@@ -61,7 +63,7 @@
 <link rel="stylesheet" href="../../../assets/app/gantt.css?v=93a75ad0">
 <link rel="stylesheet" href="../../../assets/css/site.css?v=7fdf76f5">
 <link rel="stylesheet" href="../../../assets/css/monet.css?v=90b090c5">
-<link rel="stylesheet" href="../../../assets/css/type.css?v=6b0c6624">
+<link rel="stylesheet" href="../../../assets/css/type.css?v=933b6beb">
 <link rel="stylesheet" href="../../../assets/css/mobile.css?v=16dee573">
 <link rel="stylesheet" href="../../../assets/css/freight.css?v=5d3fda1b">
 <link rel="stylesheet" href="../../../assets/css/product.css?v=65e813a7">
@@ -81,7 +83,7 @@
       <a href="../../../en/sales/" class="p-back"><i class="ph-light ph-arrow-left" aria-hidden="true"></i><span data-t="p_back">Back to the sales page</span></a>
     </nav>
     <div class="top-r">
-      <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
+      <div class="lang" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div>
       <a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20fit%20check%20for%20sales" class="btn btn-ink btn-sm top-cta" data-mail><span data-t="cta">Book a fit check</span></a>
       <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu" data-menu-b data-ta="menu_open" aria-label="Open menu"><span class="menu-ic" aria-hidden="true"><i></i><i></i></span></button>
     </div>
@@ -91,7 +93,7 @@
       <a href="../../../en/sales/"><span data-t="p_back">Back to the sales page</span><i class="ph-light ph-arrow-left" aria-hidden="true"></i></a>
     </nav>
     <div class="menu-f">
-      <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
+      <div class="lang" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div>
       <div class="menu-act"><a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20fit%20check%20for%20sales" class="btn btn-ink" data-mail><span data-t="cta">Book a fit check</span></a></div>
     </div>
   </div>
@@ -136,17 +138,17 @@
     <div class="foot-c"><h3 data-t="f_product">Product</h3><a href="../../../en/#value" data-t="nav_value">Value</a><a href="../../../en/#systems" data-t="nav_how">How it works</a><a href="../../../en/#roi" data-t="nav_roi">Your value</a><a href="../../../en/sales/" data-t="s_nav">For sales teams</a><a href="./" data-t="p_nav" aria-current="page">The product</a></div>
     <div class="foot-c"><h3 data-t="f_company">Company</h3><a href="https://www.linkedin.com/in/bingcai/" target="_blank" rel="noopener">Bing Cai</a><a href="https://www.linkedin.com/in/richard-von-waldow/" target="_blank" rel="noopener">Richard von Waldow</a><a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20fit%20check%20for%20sales" data-mail data-email>hello@demandmatch.io</a></div>
   </div>
-  <div class="wrap foot-base"><span>© 2026 DemandMatch</span><span data-t="foot_note">All data in the demo is sample data.</span><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div></div>
+  <div class="wrap foot-base"><span>© 2026 DemandMatch</span><span data-t="foot_note">All data in the demo is sample data.</span><div class="lang" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div></div>
 </footer>
 
 <script>window.SHARED_BASE = '../../../assets/';</script>
-<script src="../../../assets/js/site.js?v=879df805"></script>
+<script src="../../../assets/js/site.js?v=32f0154a"></script>
 <script src="../../../assets/js/fitcheck.js?v=690865e3"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../../../assets/app/engine.js?v=8505b732"></script>
 <script src="../../../assets/app/sample.js?v=45050d6c"></script>
 <script src="../../../assets/app/gantt.js?v=104f4347"></script>
 <script src="../../../assets/app/ae.js?v=9707aadc"></script>
 <script src="../../../assets/app/app.js?v=997d4c05"></script>
-<script src="../../../assets/js/product.js?v=fa56b084"></script>
+<script src="../../../assets/js/product.js?v=a5544a56"></script>
 </body>
 </html>

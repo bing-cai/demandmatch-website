@@ -104,14 +104,6 @@ Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % 
 8. Link schicken oder PDF drucken.
 9. In der Potenzialanalyse messen wir diese Zahlen mit Ihren eigenen Daten.
 
-### Was jeder am Tisch fragen wird.
-
-- **Finanzen: Ist das Geld echt?** In den Wert pro Jahr gehen nur harte Hebel ein: Marge, Rohertrag aus zusätzlichen Aufträgen, vermiedene Abschreibungen, Lagerkosten und Fracht. Jede Annahme hat einen sichtbaren Standardwert und eine Person in Ihrem Haus, die die Zahl kennt. 20 % Abschlag für Überschneidungen sind bereits abgezogen. Liquidität und frei werdende Kapazität stehen getrennt daneben. Die Potenzialanalyse ersetzt jede Annahme durch eine Zahl, die mit Ihren Daten gemessen ist.
-- **Geschäftsführung: Wo liegt das Risiko?** Nach jedem Schritt entscheiden Sie. Der Fit-Check ist kostenlos, die Potenzialanalyse hat einen Festpreis, und die Erfolgskriterien für den Pilot stehen schriftlich fest, bevor er beginnt.
-- **Vertrieb: Ändert das die Arbeit meines Teams?** DemandMatch liest, gleicht ab und bereitet vor. Ihre Leute prüfen und geben frei, und der Kunde bleibt bei ihnen. Kein Angebot geht raus, bevor sie es gesehen haben.
-- **IT: Worauf greift es zu?** Es liest aus ERP, CRM und Postfach und ändert dort nichts. Keine Migration, keine neuen Stammdaten. Zugänge und Rechte legen wir mit Ihrer IT fest.
-- **Betriebsrat und Datenschutz: Wer sieht was?** Sie bekommen ein Informationspaket für den Betriebsrat und einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO, beides vor dem Pilot.
-
 ### So rechnen wir
 
 - Aus Ihrem Profil abgeleitet: Tonnen = Umsatz ÷ Verkaufspreis pro Tonne. Aufträge = Umsatz ÷ Auftragswert. Rohertrag pro Auftrag = Auftragswert × Bruttomarge. Bestandswert = Umsatz × Lagerbestand in %. Tonnen im Bestand = Bestandswert ÷ (Verkaufspreis × (1 − Bruttomarge)). Angebote = Aufträge × Anteil mit Angebot ÷ Abschlussquote.

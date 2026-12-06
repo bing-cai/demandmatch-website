@@ -263,7 +263,7 @@
       if (ph) { li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-pressed', li.classList.contains('on')); }
       else { li.removeAttribute('tabindex'); li.removeAttribute('role'); li.removeAttribute('aria-pressed'); }
     });
-    if (ph) { lot.tabIndex = 0; lot.setAttribute('role', 'button'); lot.setAttribute('aria-label', de() ? 'Animation erneut abspielen' : 'Play the animation again'); list.dataset.hint = de() ? 'Kunden antippen' : 'Tap a customer'; }
+    if (ph) { lot.tabIndex = 0; lot.setAttribute('role', 'button'); const zh = document.documentElement.lang === 'zh'; lot.setAttribute('aria-label', de() ? 'Animation erneut abspielen' : zh ? '重新播放动画' : 'Play the animation again'); list.dataset.hint = de() ? 'Kunden antippen' : zh ? '点按一位客户' : 'Tap a customer'; }
     else { lot.removeAttribute('tabindex'); lot.removeAttribute('role'); lot.removeAttribute('aria-label'); delete list.dataset.hint; if (board.classList.contains('focus')) focus(null); }
   }
   const pick = li => { if (wide.matches || !li) return; focus(board.dataset.focus === li.dataset.k ? null : li.dataset.k); };

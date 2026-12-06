@@ -53,3 +53,22 @@ html:has(.menu:not([hidden])) .h-rail, html:has(dialog[open]) .h-rail { opacity:
 @media (min-width: 1100px) and (min-height: 620px) {
   main > section, #why .say .ln-end, #roi > #roi-app, main .sy-run-snap { scroll-snap-stop: always; }
 }
+
+/* ---------------------------------------------------------------- 2026-12-06, Richard: no grey grounds on the main page.
+   The sections stay apart by a hairline above each former band and above the section after it. The same pass evens the
+   space above the headings: on phones the board and the calculator start as low as every other screen, and on computers
+   the two founders sit in the middle of their screen instead of leaving its lower half empty. */
+@media screen {
+  html body main > section.band { background: none; border-image: none; }
+  html body main > section.band, html body main > section.band + section { border-top: 1px solid var(--line-2); }
+}
+/* the ids are doubled to outrank the per-screen rules in hf-*.css */
+@media screen and (max-width: 760px) {
+  html body main > section#board#board { padding-top: 52px; }
+  html body main > section#roi#roi { padding-top: 34px; }
+}
+@media screen and (min-width: 1100px) {
+  html body main > section#board#board, html body main > section#roi#roi { padding-top: 86px; }
+  html body main > section#team#team { justify-content: center; padding-bottom: 12vh; }
+  html body main > section#team#team .team { flex: 0 0 auto; }
+}
