@@ -123,7 +123,7 @@
     "@id": "https://demandmatch.io/#product"
    },
    "primaryImageOfPage": "https://demandmatch.io/assets/art/unloading.jpg",
-   "dateModified": "2026-12-04"
+   "dateModified": "2026-12-06"
   },
   {
    "@type": "SoftwareApplication",
@@ -280,7 +280,7 @@
      "name": "What value can a distributor with €1bn revenue expect?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.4m (expected) a year from more sales, better margin and stock sold earlier. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: at an average order of €10,000, about 1.5 extra orders per person in sales per year, €10 more margin per order, and 3.5% of stock finding a buyer earlier. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption."
+      "text": "At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.9m (expected) a year: from better margin per tonne, more orders, avoided write-downs, lower storage cost and freight. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: after a price round, prices are updated two days earlier, at an average order of €10,000 about 1.5 orders per person in sales per year are added, and 3.5% of stock finds a buyer earlier. A 20% overlap haircut is already taken off. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption."
      }
     },
     {
@@ -337,7 +337,7 @@
 }
 </script>
 <link rel="stylesheet" href="../assets/css/systems.css?v=8dcf8c38">
-<link rel="stylesheet" href="../assets/css/roi.css?v=863ba3da">
+<link rel="stylesheet" href="../assets/css/roi.css?v=3e30f0c5">
 <link rel="stylesheet" href="../assets/css/flow.css?v=cc6d1bc1">
 <link rel="stylesheet" href="../assets/css/gap.css?v=36660523">
 <link rel="stylesheet" href="../assets/css/board.css?v=8618ead9">
@@ -353,7 +353,7 @@
 <link rel="stylesheet" href="../assets/css/hf-hero.css?v=fcca2bc8">
 <link rel="stylesheet" href="../assets/css/hf-story.css?v=a3869de2">
 <link rel="stylesheet" href="../assets/css/hf-gap.css?v=906148f6">
-<link rel="stylesheet" href="../assets/css/hf-value.css?v=b64a1d4b">
+<link rel="stylesheet" href="../assets/css/hf-value.css?v=1fa5b099">
 <link rel="stylesheet" href="../assets/css/hf-end.css?v=95990716">
 <link rel="stylesheet" href="../assets/css/hf-run.css?v=62c50a6a"><!-- the phone feed and the screen-by-screen page (2026-12-03), loaded last -->
 <link rel="stylesheet" href="../assets/css/hf-why.css?v=fc7d2aec"><!-- computers that snap: the why lines set word by word, the lost revenue struck -->
@@ -497,29 +497,27 @@
       <div class="bd-ret" aria-hidden="true"><span>Counted back against the target</span></div></div>
   </section>
 
-  <!-- VALUE CALCULATOR (roi.js): what is at stake for the visitor, with no price of ours in it. Five figures about the
-       company, the effect written as what has to be true in the sales team's own terms, then the value case to print or
+  <!-- VALUE CALCULATOR (roi-model.js, roi.js): what is at stake for the visitor, with no price of ours in it. Three figures
+       about the company, then 14 levers in four groups, each with its assumptions, and the value case to print or
        share. Under it: what each person in the approval round asks. The example and the formulas are written out for
        readers without scripts -->
   <section class="roi wrap" id="roi">
     <div class="sec-h">
-      <h2 class="h2 rv" data-th="roi_h">What it is worth to you.<br><span class="mute">Your figures, counted conservatively.</span></h2>
+      <h2 class="h2 rv" data-th="roi_h">How gross profit grows.<br><span class="mute">14 levers, calculated with your figures.</span></h2>
     </div>
-    <!-- the explainer film (roi.js): under a minute, spoken, with captions in the picture; 16:9, and 4:5 on phones. Recorded from
-         the real calculator. A new take gets a new file name (v2 ...), as with the intro film. Its steps follow as text -->
-    <div class="roi-film rv" data-src="../assets/video/calc.en.v4.mp4" data-src-phone="../assets/video/calc.en.4x5.v4.mp4">
-      <button class="roi-film-b" type="button" aria-describedby="roi-film-steps">
-        <picture><source media="(max-width: 720px)" srcset="../assets/video/calc-en-4x5-v4.webp"><img src="../assets/video/calc-en-v4.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
-        <span class="roi-film-p"><i class="ph-light ph-play" aria-hidden="true"></i><span data-t="roi_film">How to read the calculator</span><small data-t="roi_film_len">0:53</small></span>
-      </button>
-      <ol class="roi-film-steps" id="roi-film-steps"><li>Enter three figures about your company.</li><li>Read your value per year, counted conservatively.</li><li>Cash from stock comes once. It is never added in.</li><li>Open “What has to be true” and ask your head of sales.</li><li>Switch to Expected to see the upside.</li><li>Open “Where the value comes from”.</li><li>Or adjust every assumption yourself.</li><li>Send the link or print the PDF.</li><li>In the value assessment we measure these numbers on your own data.</li></ol>
+    <!-- how to use the calculator, as steps. The explainer film (tools/calc-film, calc.{de,en}.v4) was recorded from the
+         calculator before the levers and no longer matches it, so it is off until a new take: put its button back before
+         the list (see git history) and drop roi-film-off -->
+    <div class="roi-film roi-film-off rv">
+      <p class="roi-film-h" data-t="roi_film">How to use the calculator</p>
+      <ol class="roi-film-steps" id="roi-film-steps"><li>Enter three figures about your company. The rest of the profile is under “More details”.</li><li>Read your value per year, counted conservatively.</li><li>Cash from stock comes once. It is never added in.</li><li>Open a lever. It names who on your team knows the number.</li><li>Switch to Expected to see the upside.</li><li>“Where the value comes from” shows the levers and the haircut.</li><li>Or adjust every assumption yourself.</li><li>Send the link or print the PDF.</li><li>In the value assessment we measure these numbers on your own data.</li></ol>
     </div>
-    <div id="roi-app"><p class="roi-static" data-t="roi_static">Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales and an average order of €10,000. Conservative: €2.4m a year, plus €5.0m of cash released from stock, once. That assumes 1.5 extra orders per person in sales per year (0.5% more revenue), €10 more margin on an average order (0.1 points) and 3.5% of stock finding a buyer earlier. Expected (1% revenue, 0.3 points, 10.5% of stock): €6.4m a year and €15.1m of cash released, once. Freed sales time of 10 to 20%, 40 to 80 full-time people, is shown separately.</p></div>
+    <div id="roi-app"><p class="roi-static" data-t="roi_static">Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales, 6,000 active accounts, an average order of €10,000 and a selling price of €1,800 per tonne. Conservative: €2.4m a year, from hard levers only. Margin per tonne €786k, more orders €924k, less a 20% overlap haircut (€342k), plus inventory €684k and freight €300k. That is roughly 0.5% more revenue and 0.05 percentage points of margin, or 1.5 extra orders per person in sales per year. Expected: €6.9m a year (roughly 1.2% more revenue and 0.25 points of margin). Beside it, never added: €5.0m to €15.1m of cash released from stock, once, €227k to €680k of interest saved per year, and 40 to 80 full-time people of freed sales time.</p></div>
     <details class="roi-asks more">
       <summary data-t="roi_asks_h">What each person at the table will ask.</summary>
-      <dl><div class="roi-ask"><dt><small>Finance</small>Is the money real?</dt><dd>Only gross profit, margin and holding cost count. Freed time is shown separately, and the cash released from stock is a one-time figure. The value assessment replaces every estimate with a number measured on your data.</dd></div><div class="roi-ask"><dt><small>Management</small>What is the risk?</dt><dd>Each step ends with your decision. The fit check is free, the value assessment has a fixed price, and the pilot has its success criteria in writing before it starts.</dd></div><div class="roi-ask"><dt><small>Sales</small>Does it change how my team works?</dt><dd>DemandMatch reads, matches and prepares. Your people review and approve, and the customer stays with them. No offer goes out before they have seen it.</dd></div><div class="roi-ask"><dt><small>IT</small>What does it touch?</dt><dd>It reads from ERP, CRM and inbox and changes nothing there. No migration and no new master data. Accounts and rights are set with your IT.</dd></div><div class="roi-ask"><dt><small>Works council and data protection</small>Who sees what?</dt><dd>You get an information pack for the works council and a data processing agreement under Art. 28 GDPR, both before the pilot.</dd></div></dl>
+      <dl><div class="roi-ask"><dt><small>Finance</small>Is the money real?</dt><dd>Only hard levers go into the value per year: margin, gross profit from extra orders, avoided write-downs, storage cost and freight. Every assumption has a visible default and a person on your team who knows the number. A 20% overlap haircut is already taken off. Cash and freed capacity are shown separately. The value assessment replaces every assumption with a number measured on your data.</dd></div><div class="roi-ask"><dt><small>Management</small>What is the risk?</dt><dd>Each step ends with your decision. The fit check is free, the value assessment has a fixed price, and the pilot has its success criteria in writing before it starts.</dd></div><div class="roi-ask"><dt><small>Sales</small>Does it change how my team works?</dt><dd>DemandMatch reads, matches and prepares. Your people review and approve, and the customer stays with them. No offer goes out before they have seen it.</dd></div><div class="roi-ask"><dt><small>IT</small>What does it touch?</dt><dd>It reads from ERP, CRM and inbox and changes nothing there. No migration and no new master data. Accounts and rights are set with your IT.</dd></div><div class="roi-ask"><dt><small>Works council and data protection</small>Who sees what?</dt><dd>You get an information pack for the works council and a data processing agreement under Art. 28 GDPR, both before the pilot.</dd></div></dl>
     </details>
-    <details class="roi-how more"><summary data-t="roi_how">How we calculate</summary><ol><li>Gross profit from captured requests = revenue × extra revenue % × gross margin.</li><li>Extra orders per person = revenue × extra revenue % ÷ average order value ÷ people in sales.</li><li>Margin uplift = revenue × margin points. Per order = average order value × margin points.</li><li>Lower holding cost = revenue × stock % × share sold earlier × holding cost per year.</li><li>Cash released from stock = revenue × stock % × share sold earlier. It comes once and is not added to the yearly value.</li><li>Value per year = (gross profit from captured requests + margin uplift + lower holding cost) × share of the business run through DemandMatch.</li><li>Cost of waiting per month = value per year ÷ 12.</li><li>Freed capacity = people × time freed × cost per person. It is shown separately. If you count it, 25% of it goes into the value.</li><li>Year 1 brings 50% of the value (ramp-up), years 2 and 3 bring 100% each.</li><li>Conservative: 0.5% more revenue, 0.1 margin points, 3.5% of stock sold earlier, 10% of sales time. Expected: 1%, 0.3 points, 10.5% and 20%.</li><li>Not counted: avoided write-downs and customers kept through faster answers.</li></ol></details>
+    <details class="roi-how more"><summary data-t="roi_how">How we calculate</summary><ol><li>Derived from your profile: tonnes = revenue ÷ selling price per tonne. Orders = revenue ÷ order value. Gross profit per order = order value × gross margin. Stock value = revenue × stock %. Tonnes in stock = stock value ÷ (selling price × (1 − gross margin)). Offers = orders × share with an offer ÷ win rate.</li><li>A Margin per tonne. Price rounds = tonnes per working day × share in open offers × days gained × increase per tonne × price increases per year.</li><li>Selling ahead of price cuts = tonnes in stock × share sold before the cut × price drop per tonne × price cuts per year.</li><li>Price floors = tonnes × share quoted below the floor × gap per tonne × share recovered.</li><li>Grade mix = orders × share switched to another grade × margin difference per order.</li><li>B More orders. Faster answers = offers × share lost to a slow answer × share of those recovered × win rate × gross profit per order.</li><li>Follow-ups = offers × share never followed up × win rate lift in points × gross profit per order.</li><li>Dormant customers = active accounts × dormant share × reactivation rate × gross profit per account.</li><li>Cross-sell = active accounts × eligible share × conversion × gross profit per new product line.</li><li>Customers kept = active accounts × share at risk × share kept × gross profit per account. Off by default.</li><li>Overlap haircut = 20% off the sum of A and B. It is its own line and can be adjusted.</li><li>C Inventory. Avoided write-downs = stock value × share older than 180 days × yearly write-down × share cleared earlier.</li><li>Lower storage cost = stock value × share sold earlier × storage cost per year (warehouse, handling and insurance only).</li><li>Cash released = stock value × share sold earlier. It comes once. Interest saved = cash released × financing rate. Both stand beside the yearly value, never inside it.</li><li>D Cost. Freight consolidation = orders × freight per order × saving. Avoided hires = planned hires avoided × fully loaded cost per person, zero by default.</li><li>Value per year = (A + B) less the haircut + avoided write-downs + storage cost + freight + avoided hires. Only hard levers count.</li><li>Hard, Cash and Soft are never mixed. Cash released and interest saved stand beside the value. Freed capacity = people × time freed × cost per person, less avoided hires. If you count it, 25% of it goes into the value.</li><li>Scope: if you calculate a pilot unit only, revenue, accounts and people shrink by that share. Every lever is then shown in pilot scope.</li><li>Year 1 brings 50% of the value (ramp-up), years 2 and 3 bring 100% each. Cost of waiting per month = value per year ÷ 12.</li><li>As a cross-check: extra revenue % = gross profit from B after the haircut ÷ gross margin ÷ revenue. Margin uplift in points = A after the haircut ÷ revenue.</li><li>Write-downs are included. Retention is included but off by default, because it cannot be measured in 30 days.</li></ol></details>
   </section>
 
   <!-- HOW IT WORKS: the systems graphic (systems.js); under it "Click to try it" opens the real app in a window over the page (stage.js) -->
@@ -610,7 +608,7 @@
       <details class="faq-i"><summary><h3>Who is DemandMatch for?</h3><i aria-hidden="true"></i></summary><p>For distributors and wholesalers of chemicals, plastics and industrial goods with at least $1bn in annual revenue, above all for heads of sales, field sales and inside sales teams who have to bring many requests and a lot of stock together.</p></details>
       <details class="faq-i"><summary><h3>What does DemandMatch bring to a sales team?</h3><i aria-hidden="true"></i></summary><p>More sales, because no request is left waiting and no customer is forgotten. Better margin, because every offer accounts for freight, storage and your pricing rules, and stock that sits gets sold instead of written off. And less manual work: reading, matching and writing the offer run automatically.</p></details>
       <details class="faq-i"><summary><h3>How is the price set?</h3><i aria-hidden="true"></i></summary><p>On the value we measure together, not from a price list. Distributors differ too much in size, systems and scope for one price to be fair to all. In the value assessment both sides write down how things run today and how we calculate, on your data. The license is then set on that measured value, so it is always a small part of it, and it is fixed for a year. At every renewal we measure again.</p></details>
-      <details class="faq-i"><summary><h3>What value can a distributor with €1bn revenue expect?</h3><i aria-hidden="true"></i></summary><p>At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.4m (expected) a year from more sales, better margin and stock sold earlier. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: at an average order of €10,000, about 1.5 extra orders per person in sales per year, €10 more margin per order, and 3.5% of stock finding a buyer earlier. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption.</p></details>
+      <details class="faq-i"><summary><h3>What value can a distributor with €1bn revenue expect?</h3><i aria-hidden="true"></i></summary><p>At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.9m (expected) a year: from better margin per tonne, more orders, avoided write-downs, lower storage cost and freight. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: after a price round, prices are updated two days earlier, at an average order of €10,000 about 1.5 orders per person in sales per year are added, and 3.5% of stock finds a buyer earlier. A 20% overlap haircut is already taken off. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption.</p></details>
       <details class="faq-i"><summary><h3>How much does DemandMatch cost?</h3><i aria-hidden="true"></i></summary><p>The fit check is free. The value assessment has a fixed price of €20,000 net (in the US $22,000) and is credited in full to the pilot. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.</p></details>
       <details class="faq-i"><summary><h3>Which systems does DemandMatch work with?</h3><i aria-hidden="true"></i></summary><p>DemandMatch reads from the systems you already run: ERP such as SAP, Oracle, Odoo or DATEV, CRM such as HubSpot, the inbox (Outlook, Gmail) and messengers such as WhatsApp or Slack. Nothing is replaced and there is no system change.</p></details>
       <details class="faq-i"><summary><h3>Does DemandMatch send offers to customers by itself?</h3><i aria-hidden="true"></i></summary><p>No. DemandMatch prepares, a person decides. No offer and no email goes out before your sales team has seen and approved it.</p></details>
@@ -655,14 +653,15 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=3f73a60b"></script>
+<script src="../assets/js/site.js?v=879df805"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=9ad3775f"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=441148a7"></script>
 <script src="../assets/js/surplus.js?v=a59037f3"></script>
 <script src="../assets/js/gap.js?v=8d927915"></script>
 <script src="../assets/js/board.js?v=62c6f80b"></script>
-<script src="../assets/js/roi.js?v=64292d73"></script>
+<script src="../assets/js/roi-model.js?v=2f988331"></script><!-- the calculator's inputs, levers and totals; roi.js draws them -->
+<script src="../assets/js/roi.js?v=77920037"></script>
 <script src="../assets/js/monet.js?v=ccdce081"></script>
 <script src="../assets/js/hero-run.js?v=c3dc5b38"></script><!-- computers: the hero as a scroll story (before home-feed.js, which counts its snap points) -->
 <script src="../assets/js/home-feed.js?v=09acb235"></script>

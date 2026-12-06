@@ -86,27 +86,27 @@ Heute holt Ihr Vertrieb den Kontext aus Outlook, Excel, SAP und dem CRM und glei
 
 Liest aus Ihren bestehenden Systemen: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail, Outlook, WhatsApp, Slack.
 
-## Potenzialrechner: Ihr Potenzial in Euro. Mit Ihren Zahlen, vorsichtig gerechnet.
+## Potenzialrechner: Wie der Rohertrag steigt. 14 Hebel, mit Ihren Zahlen gerechnet.
 
-Fünf Zahlen zu Ihrem Unternehmen genügen. Jede Annahme ist sichtbar und verstellbar, und jede steht so da, dass Ihre Vertriebsleitung sie beurteilen kann. Ohne E-Mail-Adresse.
+Drei Zahlen zu Ihrem Unternehmen genügen. Daraus rechnen 14 Hebel Ihren Wert. Jede Annahme ist sichtbar und verstellbar, mit ihrem Standardwert und mit der Person in Ihrem Haus, die die Zahl kennt. Ohne E-Mail-Adresse.
 
-Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % Lagerbestand, 400 Personen im Vertrieb und einem durchschnittlichen Auftrag von 10.000 €. Vorsichtig: 2,4 Mio. € pro Jahr, dazu einmalig 5,0 Mio. € frei werdende Liquidität aus Bestand. Das setzt voraus: 1,5 zusätzliche Aufträge pro Person im Vertrieb und Jahr (0,5 % mehr Umsatz), 10 € mehr Marge auf einen durchschnittlichen Auftrag (0,1 Prozentpunkte) und 3,5 % des Bestands, die früher einen Käufer finden. Erwartet (1 % Umsatz, 0,3 Prozentpunkte, 10,5 % des Bestands): 6,4 Mio. € pro Jahr und einmalig 15,1 Mio. € Liquidität. Frei werdende Vertriebszeit von 10 bis 20 %, das sind 40 bis 80 Vollzeitstellen, weisen wir getrennt aus.
+Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % Lagerbestand, 400 Personen im Vertrieb, 6.000 aktiven Kunden, einem durchschnittlichen Auftrag von 10.000 € und einem Verkaufspreis von 1.800 € pro Tonne. Vorsichtig: 2,4 Mio. € pro Jahr, nur aus harten Hebeln. Marge pro Tonne 786 Tsd. €, mehr Aufträge 924 Tsd. €, davon 20 % Abschlag für Überschneidungen (342 Tsd. €), dazu Bestand 684 Tsd. € und Fracht 300 Tsd. €. Das entspricht etwa 0,5 % mehr Umsatz und 0,05 Prozentpunkten Marge, also 1,5 zusätzlichen Aufträgen pro Person im Vertrieb und Jahr. Erwartet: 6,9 Mio. € pro Jahr (etwa 1,2 % mehr Umsatz und 0,25 Prozentpunkte Marge). Daneben, nie addiert: einmalig 5,0 Mio. € bis 15,1 Mio. € frei werdende Liquidität aus Bestand, 227 Tsd. € bis 680 Tsd. € Zinsersparnis pro Jahr und 40 bis 80 Vollzeitstellen frei werdende Vertriebszeit.
 
-### So lesen Sie den Rechner
+### So nutzen Sie den Rechner
 
-1. Drei Zahlen zu Ihrem Unternehmen eingeben.
+1. Drei Zahlen zu Ihrem Unternehmen eingeben. Der Rest des Profils steht unter „Mehr Angaben“.
 2. Ihren Wert pro Jahr ablesen, vorsichtig gerechnet.
 3. Liquidität aus Bestand fällt einmal an. Sie wird nie addiert.
-4. „Was dafür stimmen muss“ öffnen und die Vertriebsleitung fragen.
+4. Einen Hebel öffnen. Dort steht, wer in Ihrem Haus die Zahl kennt.
 5. Auf „Erwartet“ wechseln zeigt das Potenzial nach oben.
-6. „Woher der Wert kommt“ öffnen.
+6. „Woher der Wert kommt“ zeigt die Hebel und den Abschlag.
 7. Oder jede Annahme selbst verstellen.
 8. Link schicken oder PDF drucken.
 9. In der Potenzialanalyse messen wir diese Zahlen mit Ihren eigenen Daten.
 
 ### Was jeder am Tisch fragen wird.
 
-- **Finanzen: Ist das Geld echt?** Es zählen nur Rohertrag, Marge und Lagerkosten. Frei werdende Zeit steht getrennt daneben, und die Liquidität aus Bestand ist ein einmaliger Betrag. Die Potenzialanalyse ersetzt jede Schätzung durch eine Zahl, die mit Ihren Daten gemessen ist.
+- **Finanzen: Ist das Geld echt?** In den Wert pro Jahr gehen nur harte Hebel ein: Marge, Rohertrag aus zusätzlichen Aufträgen, vermiedene Abschreibungen, Lagerkosten und Fracht. Jede Annahme hat einen sichtbaren Standardwert und eine Person in Ihrem Haus, die die Zahl kennt. 20 % Abschlag für Überschneidungen sind bereits abgezogen. Liquidität und frei werdende Kapazität stehen getrennt daneben. Die Potenzialanalyse ersetzt jede Annahme durch eine Zahl, die mit Ihren Daten gemessen ist.
 - **Geschäftsführung: Wo liegt das Risiko?** Nach jedem Schritt entscheiden Sie. Der Fit-Check ist kostenlos, die Potenzialanalyse hat einen Festpreis, und die Erfolgskriterien für den Pilot stehen schriftlich fest, bevor er beginnt.
 - **Vertrieb: Ändert das die Arbeit meines Teams?** DemandMatch liest, gleicht ab und bereitet vor. Ihre Leute prüfen und geben frei, und der Kunde bleibt bei ihnen. Kein Angebot geht raus, bevor sie es gesehen haben.
 - **IT: Worauf greift es zu?** Es liest aus ERP, CRM und Postfach und ändert dort nichts. Keine Migration, keine neuen Stammdaten. Zugänge und Rechte legen wir mit Ihrer IT fest.
@@ -114,17 +114,27 @@ Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % 
 
 ### So rechnen wir
 
-- Rohertrag aus gewonnenen Anfragen = Umsatz × zusätzlicher Umsatz in % × Bruttomarge.
-- Zusätzliche Aufträge pro Person = Umsatz × zusätzlicher Umsatz in % ÷ durchschnittlicher Auftragswert ÷ Mitarbeitende im Vertrieb.
-- Margenplus = Umsatz × Prozentpunkte Margenplus. Pro Auftrag = durchschnittlicher Auftragswert × Prozentpunkte.
-- Geringere Lagerkosten = Umsatz × Lagerbestand in % × früher verkaufter Anteil × Lagerhaltungskosten pro Jahr.
-- Frei werdende Liquidität aus Bestand = Umsatz × Lagerbestand in % × früher verkaufter Anteil. Sie fällt einmal an und steht nicht im Jahreswert.
-- Wert pro Jahr = (Rohertrag aus gewonnenen Anfragen + Margenplus + geringere Lagerkosten) × Anteil des Geschäfts mit DemandMatch.
-- Kosten des Wartens pro Monat = Wert pro Jahr ÷ 12.
-- Frei werdende Kapazität = Mitarbeitende × frei werdende Zeit × Kosten pro Person. Sie steht getrennt daneben. Wenn Sie sie einrechnen, gehen 25 % davon in den Wert ein.
-- Jahr 1 bringt 50 % des Werts (Anlauf), Jahr 2 und 3 je 100 %.
-- Vorsichtig: 0,5 % mehr Umsatz, 0,1 Prozentpunkte Marge, 3,5 % des Bestands früher verkauft, 10 % der Vertriebszeit. Erwartet: 1 %, 0,3 Prozentpunkte, 10,5 % und 20 %.
-- Nicht eingerechnet: vermiedene Abschreibungen und Kunden, die wegen schneller Antworten bleiben.
+- Aus Ihrem Profil abgeleitet: Tonnen = Umsatz ÷ Verkaufspreis pro Tonne. Aufträge = Umsatz ÷ Auftragswert. Rohertrag pro Auftrag = Auftragswert × Bruttomarge. Bestandswert = Umsatz × Lagerbestand in %. Tonnen im Bestand = Bestandswert ÷ (Verkaufspreis × (1 − Bruttomarge)). Angebote = Aufträge × Anteil mit Angebot ÷ Abschlussquote.
+- A Marge pro Tonne. Preisrunden = Tonnen pro Arbeitstag × Anteil in offenen Angeboten × gewonnene Tage × Erhöhung pro Tonne × Preiserhöhungen pro Jahr.
+- Abverkauf vor Preissenkungen = Tonnen im Bestand × vor der Senkung verkaufter Anteil × Preisrückgang pro Tonne × Preissenkungen pro Jahr.
+- Preisuntergrenzen = Tonnen × Anteil unter der Untergrenze × Abstand pro Tonne × zurückgeholter Anteil.
+- Sortenmix = Aufträge × Anteil mit gewechselter Sorte × Margenunterschied pro Auftrag.
+- B Mehr Aufträge. Schnellere Antworten = Angebote × Anteil, der wegen später Antwort verloren geht × davon zurückgeholt × Abschlussquote × Rohertrag pro Auftrag.
+- Nachfassen = Angebote × Anteil ohne Nachfassen × Plus bei der Abschlussquote in Prozentpunkten × Rohertrag pro Auftrag.
+- Ruhende Kunden = aktive Kunden × ruhender Anteil × Reaktivierungsquote × Rohertrag pro Kunde.
+- Zusatzgeschäft = aktive Kunden × Anteil mit Potenzial × Abschlussquote × Rohertrag pro neuer Produktlinie.
+- Kunden halten = aktive Kunden × gefährdeter Anteil × davon gehalten × Rohertrag pro Kunde. Standardmäßig aus.
+- Abschlag für Überschneidungen = 20 % auf die Summe aus A und B. Er steht als eigene Zeile da und lässt sich verstellen.
+- C Bestand. Vermiedene Abschreibungen = Bestandswert × Anteil älter als 180 Tage × jährliche Abschreibung × früher abverkaufter Anteil.
+- Geringere Lagerkosten = Bestandswert × früher verkaufter Anteil × Lagerkosten pro Jahr (nur Lager, Umschlag, Versicherung).
+- Frei werdende Liquidität = Bestandswert × früher verkaufter Anteil. Sie fällt einmal an. Zinsersparnis = frei werdende Liquidität × Finanzierungszins. Beide stehen neben dem Jahreswert, nie darin.
+- D Kosten. Frachtbündelung = Aufträge × Fracht pro Auftrag × Ersparnis. Vermiedene Neueinstellungen = vermiedene geplante Einstellungen × Vollkosten pro Person, standardmäßig null.
+- Wert pro Jahr = (A + B) abzüglich Abschlag + vermiedene Abschreibungen + Lagerkosten + Fracht + vermiedene Neueinstellungen. Es zählen nur harte Hebel.
+- Hart, Liquidität und Weich werden nie vermischt. Liquidität und Zinsersparnis stehen daneben. Frei werdende Kapazität = Mitarbeitende × frei werdende Zeit × Kosten pro Person, abzüglich vermiedener Einstellungen. Wenn Sie sie einrechnen, gehen 25 % davon in den Wert ein.
+- Umfang: Rechnen Sie nur eine Pilot-Einheit, verkleinern sich Umsatz, Kunden und Mitarbeitende um diesen Anteil. Jeder Hebel steht dann im Pilotumfang.
+- Jahr 1 bringt 50 % des Werts (Anlauf), Jahr 2 und 3 je 100 %. Kosten des Wartens pro Monat = Wert pro Jahr ÷ 12.
+- Zur Gegenprobe: zusätzlicher Umsatz in % = Rohertrag aus B nach Abschlag ÷ Bruttomarge ÷ Umsatz. Margenplus in Prozentpunkten = A nach Abschlag ÷ Umsatz.
+- Abschreibungen sind enthalten. Kundenbindung ist enthalten, aber standardmäßig aus, weil sie sich in 30 Tagen nicht messen lässt.
 
 ## Nach jedem Schritt entscheiden Sie.
 
@@ -159,7 +169,7 @@ Aus dem Wert, den wir gemeinsam messen, nicht aus einer Preisliste. Distributore
 
 ### Welchen Wert kann ein Distributor mit 1 Mrd. € Umsatz erwarten?
 
-Bei 1,2 Mrd. € Umsatz, 12 % Bruttomarge und 12 % Lagerbestand rechnen wir mit 2,4 Mio. € (vorsichtig) bis 6,4 Mio. € (erwartet) pro Jahr aus mehr Umsatz, besserer Marge und früher verkauftem Bestand. Dazu kommen einmalig 5 bis 15 Mio. € frei werdende Liquidität aus Bestand. Der vorsichtige Fall setzt wenig voraus: bei einem durchschnittlichen Auftrag von 10.000 € etwa 1,5 zusätzliche Aufträge pro Person im Vertrieb und Jahr, 10 € mehr Marge pro Auftrag und 3,5 % des Bestands, die früher einen Käufer finden. Frei werdende Vertriebszeit weisen wir getrennt aus. Mit dem Rechner auf dieser Seite lassen sich alle Annahmen anpassen.
+Bei 1,2 Mrd. € Umsatz, 12 % Bruttomarge und 12 % Lagerbestand rechnen wir mit 2,4 Mio. € (vorsichtig) bis 6,9 Mio. € (erwartet) pro Jahr: aus besserer Marge pro Tonne, mehr Aufträgen, vermiedenen Abschreibungen, geringeren Lagerkosten und Fracht. Dazu kommen einmalig 5 bis 15 Mio. € frei werdende Liquidität aus Bestand. Der vorsichtige Fall setzt wenig voraus: Nach einer Preisrunde sind die Preise zwei Tage früher umgestellt, bei einem durchschnittlichen Auftrag von 10.000 € kommen etwa 1,5 Aufträge pro Person im Vertrieb und Jahr dazu, und 3,5 % des Bestands finden früher einen Käufer. 20 % Abschlag für Überschneidungen sind schon abgezogen. Frei werdende Vertriebszeit weisen wir getrennt aus. Im Rechner auf dieser Seite lässt sich jede Annahme anpassen.
 
 ### Was kostet DemandMatch?
 
