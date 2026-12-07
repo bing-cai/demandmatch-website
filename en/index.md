@@ -139,8 +139,6 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 | Step 5: License | Running, support and updates. At every renewal we measure the value again. | yearly | Follows the value (set on measured numbers, fixed for a year) |
 | Step 6: Expansion | Each further country or company with its own ERP. | per country | Same method (one country at a time) |
 
-Prices net, excl. VAT. In the US the value assessment costs $22,000, excl. sales tax. There is no price list for the license: we set it on the value we measure together on your data, so it is always a small part of that value.
-
 ## Questions and answers
 
 ### What is DemandMatch?

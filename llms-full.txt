@@ -139,8 +139,6 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 | Step 5: License | Running, support and updates. At every renewal we measure the value again. | yearly | Follows the value (set on measured numbers, fixed for a year) |
 | Step 6: Expansion | Each further country or company with its own ERP. | per country | Same method (one country at a time) |
 
-Prices net, excl. VAT. In the US the value assessment costs $22,000, excl. sales tax. There is no price list for the license: we set it on the value we measure together on your data, so it is always a small part of that value.
-
 ## Questions and answers
 
 ### What is DemandMatch?
@@ -469,8 +467,6 @@ Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % 
 | Schritt 4: Einführung | Volle Anbindung an ERP, CRM und Postfach im ersten Land, alle Produktfamilien, Schulung Ihres Teams. | 2 bis 3 Monate | Teil Ihres Angebots (einmalig) |
 | Schritt 5: Lizenz | Betrieb, Support und Updates. Bei jeder Verlängerung messen wir den Wert neu. | jährlich | Folgt dem Wert (auf gemessenen Zahlen, fest für ein Jahr) |
 | Schritt 6: Erweiterung | Jedes weitere Land oder jede weitere Gesellschaft mit eigenem ERP. | je Land | Gleiche Methode (ein Land nach dem anderen) |
-
-Preise netto zzgl. MwSt. Für die Lizenz gibt es keine Preisliste: Wir legen sie auf dem Wert fest, den wir gemeinsam mit Ihren Daten messen. Sie ist deshalb immer nur ein kleiner Teil dieses Werts.
 
 ## Fragen und Antworten
 

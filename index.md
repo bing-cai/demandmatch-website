@@ -139,8 +139,6 @@ Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % 
 | Schritt 5: Lizenz | Betrieb, Support und Updates. Bei jeder Verlängerung messen wir den Wert neu. | jährlich | Folgt dem Wert (auf gemessenen Zahlen, fest für ein Jahr) |
 | Schritt 6: Erweiterung | Jedes weitere Land oder jede weitere Gesellschaft mit eigenem ERP. | je Land | Gleiche Methode (ein Land nach dem anderen) |
 
-Preise netto zzgl. MwSt. Für die Lizenz gibt es keine Preisliste: Wir legen sie auf dem Wert fest, den wir gemeinsam mit Ihren Daten messen. Sie ist deshalb immer nur ein kleiner Teil dieses Werts.
-
 ## Fragen und Antworten
 
 ### Was ist DemandMatch?
