@@ -310,3 +310,21 @@ html body #roi .roi-film-x:focus-visible { outline: 2px solid var(--ink); outlin
   html body #roi .roi-ledger { margin-top: clamp(18px, 2.8svh, 28px); }
   html body #roi .roi-lv-p .roi-r { padding: 10px 0 4px; }
 }
+
+/* ---------------------------------------------------------------- 2026-12-07, Richard: the nine steps are too much to read
+   beside the calculator; they are folded behind one line ("collapsible, same as on the Biesterfeld page"). The film
+   stands alone at a calmer width; its steps in writing open under it, three columns wide. German and Chinese have no
+   film, so there the line stands alone above the calculator (its text says what it opens, so the small heading goes). */
+html body #roi .roi-film, html body #roi .roi-film.roi-film-off { display: block; }
+html body #roi .roi-film :is(.roi-film-b, .roi-film-v) { max-width: 860px; }
+html body #roi .roi-steps { margin-top: 14px; }
+html body #roi .roi-film-off .roi-steps { margin-top: 0; }
+html body #roi .roi-film-off .roi-film-h { display: none; }
+html body #roi .roi-steps > summary { font-weight: 400; color: var(--ink-2); }
+html body #roi .roi-steps .roi-film-steps { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px);
+  width: auto; height: auto; margin-top: 8px; overflow: visible; clip-path: none; white-space: normal; }
+html body #roi .roi-steps .roi-film-steps li { padding: 10px 0; font-size: 15px; line-height: 1.4; }
+html body #roi .roi-steps .roi-film-steps li:last-child { border-bottom: 0; }
+@media (max-width: 900px) { html body #roi .roi-steps .roi-film-steps { grid-template-columns: minmax(0, 1fr); } }
+/* phones without a film keep this block away, as before */
+@media (max-width: 760px) { html body #roi .roi-film.roi-film-off { display: none; } }

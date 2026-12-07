@@ -354,7 +354,7 @@
 <link rel="stylesheet" href="../assets/css/hf-hero.css?v=fcca2bc8">
 <link rel="stylesheet" href="../assets/css/hf-story.css?v=a3869de2">
 <link rel="stylesheet" href="../assets/css/hf-gap.css?v=906148f6">
-<link rel="stylesheet" href="../assets/css/hf-value.css?v=1fa5b099">
+<link rel="stylesheet" href="../assets/css/hf-value.css?v=f1282b00">
 <link rel="stylesheet" href="../assets/css/hf-end.css?v=95990716">
 <link rel="stylesheet" href="../assets/css/hf-run.css?v=62c50a6a"><!-- the phone feed and the screen-by-screen page (2026-12-03), loaded last -->
 <link rel="stylesheet" href="../assets/css/hf-why.css?v=fc7d2aec"><!-- computers that snap: the why lines set word by word, the lost revenue struck -->
@@ -510,7 +510,8 @@
          in front of them. The film is recorded from the calculator, so a change to the calculator needs a new take. -->
     <div class="roi-film roi-film-off rv">
       <p class="roi-film-h" data-t="roi_film">如何使用计算器</p>
-      <ol class="roi-film-steps" id="roi-film-steps"><li>输入贵公司的三个数字。其余概况在“更多明细”里。</li><li>读出保守计算的每年价值。</li><li>库存释放的现金只有一次，从不计入其中。</li><li>打开一项杠杆。它会写明您的团队里谁清楚这个数字。</li><li>切换到“预期”，看看上行空间。</li><li>“价值从哪里来”列出各项杠杆和扣减。</li><li>也可以自己调整每一项假设。</li><li>发送链接，或打印 PDF。</li><li>在价值评估中，我们用您自己的数据测量这些数字。</li></ol>
+      <!-- the steps in writing are folded away (Richard 2026-12-07: collapsible, as on the Biesterfeld page) -->
+      <details class="roi-steps more"><summary data-t="roi_steps_s">计算器的使用方法，共 9 步</summary><ol class="roi-film-steps" id="roi-film-steps"><li>输入贵公司的三个数字。其余概况在“更多明细”里。</li><li>读出保守计算的每年价值。</li><li>库存释放的现金只有一次，从不计入其中。</li><li>打开一项杠杆。它会写明您的团队里谁清楚这个数字。</li><li>切换到“预期”，看看上行空间。</li><li>“价值从哪里来”列出各项杠杆和扣减。</li><li>也可以自己调整每一项假设。</li><li>发送链接，或打印 PDF。</li><li>在价值评估中，我们用您自己的数据测量这些数字。</li></ol></details>
     </div>
     <div id="roi-app"><p class="roi-static" data-t="roi_static">示例：一家分销商，营业额 12 亿欧元，毛利率 12%，库存占营业额 12%，销售人员 400 人，活跃客户 6,000 个，平均订单 1 万欧元，每吨售价 1,800 欧元。保守：每年 240 万欧元，仅来自硬性杠杆。每吨利润 78.6 万欧元，更多订单 92.4 万欧元，减去 20% 的重叠扣减（34.2 万欧元），再加库存 68.4 万欧元和运费 30 万欧元。这大约相当于营业额增加 0.5%、利润率提高 0.05 个百分点，或每位销售人员每年多 1.5 个订单。预期：每年 690 万欧元（大约相当于营业额增加 1.2%、利润率提高 0.25 个百分点）。另行列示，从不相加：从库存一次性释放 500 万至 1,510 万欧元现金，每年节省利息 22.7 万至 68 万欧元，以及相当于 40 至 80 名全职人员的销售时间。</p></div>
     <details class="roi-how more"><summary data-t="roi_how">计算方法</summary><ol><li>由您的公司概况推导：吨数 = 营业额 ÷ 每吨售价。订单数 = 营业额 ÷ 订单金额。每单毛利 = 订单金额 × 毛利率。库存价值 = 营业额 × 库存占比。库存吨数 = 库存价值 ÷（售价 ×（1 − 毛利率））。报价数 = 订单数 × 有报价的占比 ÷ 成交率。</li><li>A 每吨利润。调价 = 每个工作日吨数 × 未成交报价中的占比 × 提前的天数 × 每吨涨幅 × 每年涨价次数。</li><li>赶在降价前售出 = 库存吨数 × 降价前售出的占比 × 每吨降幅 × 每年降价次数。</li><li>价格底线 = 吨数 × 低于底线报价的占比 × 每吨差额 × 挽回的占比。</li><li>牌号组合 = 订单数 × 改用其他牌号的占比 × 每单利润差额。</li><li>B 更多订单。更快回复 = 报价数 × 因回复慢而丢失的占比 × 其中挽回的占比 × 成交率 × 每单毛利。</li><li>跟进 = 报价数 × 从未跟进的占比 × 成交率提升的百分点 × 每单毛利。</li><li>沉睡客户 = 活跃客户数 × 沉睡占比 × 唤回率 × 每个客户的毛利。</li><li>交叉销售 = 活跃客户数 × 符合条件的占比 × 转化率 × 每条新产品线的毛利。</li><li>留住客户 = 活跃客户数 × 有流失风险的占比 × 留住的占比 × 每个客户的毛利。默认关闭。</li><li>重叠扣减 = A 与 B 之和的 20%。它单独成行，可以调整。</li><li>C 库存。避免的减值 = 库存价值 × 库龄超过 180 天的占比 × 年减值率 × 提前清出的占比。</li><li>更低的仓储成本 = 库存价值 × 提前售出的占比 × 每年仓储成本（仅含仓库、装卸和保险）。</li><li>释放的现金 = 库存价值 × 提前售出的占比。只有一次。节省的利息 = 释放的现金 × 融资利率。两者都列在每年价值旁边，从不计入其中。</li><li>D 成本。运输整合 = 订单数 × 每单运费 × 节省比例。避免的招聘 = 避免的计划内招聘人数 × 每人全额成本，默认为零。</li><li>每年价值 =（A + B）减去扣减 + 避免的减值 + 仓储成本 + 运费 + 避免的招聘。只计硬性杠杆。</li><li>硬性、现金和软性从不混在一起。释放的现金和节省的利息列在价值旁边。释放的产能 = 人数 × 释放的时间 × 每人成本，再减去避免的招聘。如果您选择计入，其中 25% 进入价值。</li><li>范围：如果只计算一个试点单元，营业额、客户数和人数按该比例缩小。每项杠杆随后都按试点范围显示。</li><li>第 1 年带来价值的 50%（上线爬坡），第 2、3 年各 100%。每月的等待成本 = 每年价值 ÷ 12。</li><li>交叉验证：新增营业额百分比 = 扣减后的 B 组毛利 ÷ 毛利率 ÷ 营业额。利润率提升的百分点 = 扣减后的 A 组 ÷ 营业额。</li><li>减值已计入。客户留存已包含但默认关闭，因为 30 天内无法测量。</li></ol></details>
@@ -648,8 +649,8 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/zh.js?v=a15054f6"></script>
-<script src="../assets/js/site.js?v=11b724d6"></script>
+<script src="../assets/js/zh.js?v=decda608"></script>
+<script src="../assets/js/site.js?v=78f0a111"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=a5c67058"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=02c52b84"></script>
