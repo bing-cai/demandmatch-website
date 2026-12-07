@@ -34,7 +34,10 @@
   // gap.js draws the pairs (DMGap.set(k): the first k matched, drawn one after the other); here the scroll picks k. Arriving
   // on screen two, the waiting picture holds for a moment, then the first pair; each further snap (half a screen) the next.
   const G = window.DMGap, gp = why && why.querySelector('.gp');
-  if (G && gp && why.querySelector('.ln-end') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // off since 2026-12-07 (Richard: "take the pinning off"): the picture is not held in place any more; gap.js plays all three
+  // pairs by itself when the picture comes into view
+  const PIN = false;
+  if (PIN && G && gp && why.querySelector('.ln-end') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     G.auto(false); G.set(0);
     why.classList.add('pr-run');
     why.insertAdjacentHTML('beforeend', [0, 1, 2].map(n => `<i class="pr-snap" aria-hidden="true" style="--n:${n}"></i>`).join(''));

@@ -145,3 +145,16 @@
   html body:not(.sales-page) #systems.sy-run :is(.sy-scene, .sy-stage) { background: none; border: 0; box-shadow: none; }
   html body:not(.sales-page) #systems.sy-run :is(.sy-head2 .sy-switch, .sy-try) { display: none !important; }
 }
+
+/* ---------------------------------------------------------------- 2026-12-07, Richard: nothing on the main page is held in
+   place while the visitor scrolls ("take the pinning off those two animations too, but ensure that the animations still
+   play"). The hero story and the systems run are one screen each and scroll like every other section; hero-run.js and
+   systems.js play them by time once they are in view. On phones the matching picture is not held either (hf-phone.js).
+   This file is loaded last on the main page only; the sales page keeps its scroll runs. */
+@media screen {
+  html body .hr-run { height: auto; scroll-snap-align: none; }
+  html body .hr-run > .hero-gallery.sail { position: relative; top: auto; }
+  html body main > section#systems#systems.sy-run { height: auto; }
+  html body main > section#systems#systems.sy-run > .wrap { position: relative; top: auto; }
+  html body main > section#systems#systems.sy-run .sy-run-snap { display: none; }
+}

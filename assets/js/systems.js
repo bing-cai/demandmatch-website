@@ -255,7 +255,16 @@
   function frame(now) {
     R.raf = 0; if (!RUN() || !host.classList.contains('sy-vis')) { R.last = 0; return; }
     const dt = R.last ? Math.min(.05, (now - R.last) / 1000) : 1 / 60; R.last = now;
-    const scr = innerHeight - 64, top = host.getBoundingClientRect().top - 64, p = clamp(-top / Math.max(1, host.offsetHeight - scr));
+    const scr = innerHeight - 64, hr = host.getBoundingClientRect(), top = hr.top - 64;
+    let p;
+    if (SALES) p = clamp(-top / Math.max(1, host.offsetHeight - scr));
+    else {
+      // the main page does not hold the scene in place (Richard 2026-12-07: "take the pinning off"): the section is one
+      // screen that scrolls like any other, and the run plays by itself once most of it is in view; it is set back when
+      // it has almost left, so it plays again on the next visit
+      const vis = (Math.min(hr.bottom, innerHeight) - Math.max(hr.top, 64)) / Math.max(1, Math.min(hr.height, scr));
+      R.go = R.go ? vis > .2 : vis > .7; p = R.go ? 1 : 0;
+    }
     // a critically damped spring follows the scroll, its speed capped: the flight in takes its time and never jerks; going back
     // up it returns quickly, so the systems are round the laptop again by the time the heading is (Richard 2026-12-03: buggy
     // when scrolling down and up again)

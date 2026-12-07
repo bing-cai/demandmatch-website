@@ -21,7 +21,6 @@
   // home-feed.js counts them, so this runs before it)
   const run = document.createElement('div'); run.className = 'hr-run';
   gal.before(run); run.append(gal);
-  run.insertAdjacentHTML('beforeend', '<i class="hr-snap" aria-hidden="true" style="--n:1"></i><i class="hr-snap" aria-hidden="true" style="--n:2"></i>');
 
   const lot = board.querySelector('.sp-lot');
   lot.insertAdjacentHTML('beforeend', '<i class="hr-scan" aria-hidden="true"><i class="hr-fill"></i><i class="hr-bar"></i></i>');
@@ -43,13 +42,19 @@
   }
 
   let on = false, ps = -1, v = 0, last = 0, raf = 0;
-  const target = () => { const r = run.getBoundingClientRect(), scr = innerHeight - 64; return clamp((64 - r.top) / Math.max(1, r.height - scr)); };
+  // the clock is time, not the scroll (Richard 2026-12-07: "take the pinning off"): the hero is one screen that scrolls like
+  // any other, and the story plays by itself while the hero is in view; once it has left the screen it is set back, so it
+  // plays again on the way back up
+  let go = false;
+  const target = () => { const r = run.getBoundingClientRect(); go = go ? r.bottom > 64 + 40 : r.top > -innerHeight * .35 && r.bottom > innerHeight * .5; return go ? 1 : 0; };
   function frame(now) {
     raf = 0; if (!on) return;
     const p = target(), dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
     // a critically damped spring follows the scroll, its speed capped: one snap plays over about half a second, so each
     // step stands finished soon after its screen arrives (2026-12-03: it used to lag a second behind and read as unfinished)
-    if (ps < 0) ps = p; else { const w = 9; v += (w * w * (p - ps) - 2 * w * v) * dt; v = clamp(v, -1.6, 1.6); ps += v * dt; if (Math.abs(p - ps) < .0005 && Math.abs(v) < .003) { ps = p; v = 0; } }
+    // going forward the story takes about four seconds; set back, it is gone at once
+    if (ps < 0) ps = 0;
+    if (p < ps) { ps = p; v = 0; } else { const w = 9; v += (w * w * (p - ps) - 2 * w * v) * dt; v = clamp(v, -1.6, .26); ps += v * dt; if (Math.abs(p - ps) < .0005 && Math.abs(v) < .003) { ps = p; v = 0; } }
     paint(ps);
     if (ps !== p || v) raf = requestAnimationFrame(frame); else last = 0;
   }
@@ -111,9 +116,9 @@
     board.classList.add('hr'); ps = -1; E = null;
     board.spDraw?.(); kick();
   }
-  board.addEventListener('sp:drawn', () => { if (!on) return; parts(); if (E) paint(ps < 0 ? target() : ps); kick(); });
+  board.addEventListener('sp:drawn', () => { if (!on) return; parts(); if (E) paint(ps < 0 ? 0 : ps); kick(); });
   // a keyboard visitor tabbing into the customers or the summary is taken to the screen where they stand
-  board.addEventListener('focusin', () => { if (on && target() < .95) run.querySelectorAll('.hr-snap')[1]?.scrollIntoView({ block: 'start' }); });
+  board.addEventListener('focusin', () => { if (on && ps < .95) { go = true; ps = 1; v = 0; paint(1); } }); // a keyboard visitor tabbing into the customers finds them standing
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
   Q.addEventListener('change', set);

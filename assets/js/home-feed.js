@@ -7,8 +7,8 @@
    - html.feed-end on the close and the footer, where the thumb bar steps aside for the big fit check button. */
 (() => {
   const phone = matchMedia('(max-width: 760px)');
-  const marks = [document.querySelector('.hr-run:not(.off)') ? null : document.querySelector('.hero-gallery > .hero'), document.getElementById('match'), ...document.querySelectorAll('.hr-run > .hr-snap'),
-    ...document.querySelectorAll('main > section, #why .ln-end' + (phone.matches ? ', #roi .roi-b, #systems.sy-run .sy-run-snap' : matchMedia('(min-width: 1100px) and (min-height: 620px)').matches ? ', #roi > #roi-app' : '')), document.querySelector('.foot')].filter(Boolean);
+  const marks = [document.querySelector('.hr-run:not(.off)') ? null : document.querySelector('.hero-gallery > .hero'), document.getElementById('match'),
+    ...document.querySelectorAll('main > section, #why .ln-end' + (phone.matches ? ', #roi .roi-b' : matchMedia('(min-width: 1100px) and (min-height: 620px)').matches ? ', #roi > #roi-app' : '')), document.querySelector('.foot')].filter(Boolean);
   if (marks.length < 3) return;
   const rail = document.createElement('div'); rail.className = 'h-rail'; rail.setAttribute('aria-hidden', 'true');
   rail.innerHTML = marks.map(() => '<i></i>').join(''); document.body.append(rail);
