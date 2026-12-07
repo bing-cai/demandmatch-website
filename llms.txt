@@ -12,10 +12,10 @@ A person in sales approves everything before it goes out. Companies start with a
 
 ## Pricing
 
-Prices net (excl. VAT in Europe, excl. sales tax in the US).
+Prices net, excl. VAT.
 
 - Fit check (1 to 2 weeks): free
-- Value assessment (3 weeks): €20,000 / $22,000, fixed price, credited in full to the pilot
+- Value assessment (3 weeks): €20,000, fixed price, credited in full to the pilot
 - Pilot (30 days): a fixed offer that depends on scope
 - License: there is no public price list. The license is set on the value measured together on the customer's data in the value assessment and the pilot.
 - Value calculator (no email needed): https://demandmatch.io/en/#roi

@@ -163,7 +163,7 @@ At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate �
 
 ### How much does DemandMatch cost?
 
-The fit check is free. The value assessment has a fixed price of €20,000 net (in the US $22,000) and is credited in full to the pilot. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.
+The fit check is free. The value assessment has a fixed price of €20,000 net and is credited in full to the pilot. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.
 
 ### Which systems does DemandMatch work with?
 

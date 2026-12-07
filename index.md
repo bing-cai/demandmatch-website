@@ -163,7 +163,7 @@ Bei 1,2 Mrd. € Umsatz, 12 % Bruttomarge und 12 % Lagerbestand rechnen wir mit 
 
 ### Was kostet DemandMatch?
 
-Der Fit-Check ist kostenlos. Die Potenzialanalyse hat einen Festpreis von 20.000 € netto (in den USA 22.000 $) und wird voll auf den Pilot angerechnet. Für den Pilot über 30 Tage bekommen Sie ein festes Angebot, das vom Umfang abhängt. Die Lizenz legen wir fest, nachdem wir den Wert mit Ihren Daten gemessen haben. Sie entscheiden also auf Zahlen, nicht auf einer Preisliste.
+Der Fit-Check ist kostenlos. Die Potenzialanalyse hat einen Festpreis von 20.000 € netto und wird voll auf den Pilot angerechnet. Für den Pilot über 30 Tage bekommen Sie ein festes Angebot, das vom Umfang abhängt. Die Lizenz legen wir fest, nachdem wir den Wert mit Ihren Daten gemessen haben. Sie entscheiden also auf Zahlen, nicht auf einer Preisliste.
 
 ### Mit welchen Systemen arbeitet DemandMatch?
 
