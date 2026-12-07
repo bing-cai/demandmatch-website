@@ -26,7 +26,7 @@ html:has(.menu:not([hidden])) .h-rail, html:has(dialog[open]) .h-rail { opacity:
 /* ------------------------------------------------------------------------------------------------ phones: the snap rhythm */
 @media (max-width: 760px) {
   :root { --bar: calc(78px + env(safe-area-inset-bottom)); }
-  html { scroll-snap-type: y mandatory; scroll-padding-top: var(--hdr); }
+  html { scroll-padding-top: var(--hdr); } /* no snap since 2026-12-07 (see the end of this file) */
   main > .hero-gallery > .hero, main > .hero-gallery > #match, main > section, body > .foot { scroll-snap-align: start; }
   /* every section is at least one screen, its content from the top down, room for the thumb bar at the bottom */
   html body main > section { box-sizing: border-box; min-height: var(--scr); }
@@ -36,7 +36,7 @@ html:has(.menu:not([hidden])) .h-rail, html:has(dialog[open]) .h-rail { opacity:
 
 /* ------------------------------------------------------------------------------------------------ computers: the snap rhythm */
 @media (min-width: 1100px) and (min-height: 620px) {
-  html { scroll-snap-type: y mandatory; scroll-padding-top: var(--hdr); }
+  html { scroll-padding-top: var(--hdr); } /* no snap since 2026-12-07 (see the end of this file) */
   main > .hero-gallery, main > section, body > .foot { scroll-snap-align: start; }
 }
 
@@ -60,7 +60,6 @@ html:has(.menu:not([hidden])) .h-rail, html:has(dialog[open]) .h-rail { opacity:
    the two founders sit in the middle of their screen instead of leaving its lower half empty. */
 @media screen {
   html body main > section.band { background: none; border-image: none; }
-  html body main > section.band, html body main > section.band + section { border-top: 1px solid var(--line-2); }
 }
 /* the ids are doubled to outrank the per-screen rules in hf-*.css */
 @media screen and (max-width: 760px) {
@@ -71,4 +70,17 @@ html:has(.menu:not([hidden])) .h-rail, html:has(dialog[open]) .h-rail { opacity:
   html body main > section#board#board, html body main > section#roi#roi { padding-top: 86px; }
   html body main > section#team#team { justify-content: center; padding-bottom: 12vh; }
   html body main > section#team#team .team { flex: 0 0 auto; }
+}
+
+/* ---------------------------------------------------------------- 2026-12-07, Richard: no hairline between the sections,
+   the page does not snap ("do not make the sections sticky"), and the sections stand clearly apart by white space alone.
+   Main page only; the sales page keeps its feed. Every section is still at least one screen, so most pairs already have
+   room; this adds it where one ran into the next (the calculator into the systems run). */
+@media screen and (min-width: 1100px) {
+  html body main > section#roi#roi { padding-bottom: clamp(110px, 16vh, 170px); }
+}
+/* phones: the board and the calculator started right under the picture before them; a margin keeps their one-screen
+   layout as it is and sets them apart */
+@media screen and (max-width: 760px) {
+  html body main > section#board#board, html body main > section#roi#roi { margin-top: 64px; }
 }
