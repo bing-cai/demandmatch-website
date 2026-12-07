@@ -159,7 +159,7 @@ More sales, because no request is left waiting and no customer is forgotten. Bet
 
 On the value we measure together, not from a price list. Distributors differ too much in size, systems and scope for one price to be fair to all. In the value assessment both sides write down how things run today and how we calculate, on your data. The license is then set on that measured value, so it is always a small part of it, and it is fixed for a year. At every renewal we measure again.
 
-### What value can a distributor with €1bn revenue expect?
+### What value can a distributor with €1.2bn revenue expect?
 
 At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.9m (upside) a year: from better margin per tonne, more orders, avoided write-downs, lower storage cost and freight. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: after a price round, prices are updated two days earlier, at an average order of €10,000 about 1.5 orders per person in sales per year are added, and 3.5% of stock finds a buyer earlier. A 20% overlap haircut is already taken off. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption.
 

@@ -276,7 +276,8 @@
     const set = (k, b, s) => { q(`.roi-f-${k} b`).textContent = b; q(`.roi-f-${k} small`).textContent = s; };
     set('val', eur(m.value), rangeS);
     set('cash', eur(m.liquidity), t('roi_cash_s'));
-    q('.roi-imp').textContent = `${fill(U.implied, { r: pct(m.implied.rev, 1), p: nf(m.implied.pts, 2) })} ${fill(U.implied2, { o: nf(m.implied.orders, 1), m: plain(Math.round(m.implied.perOrder)) })}`;
+    const gpShare = m.value / (m.d.R * m.d.gm) * 100;   // above a tenth of gross profit the page says so: the sliders allow more than anyone will measure
+    q('.roi-imp').textContent = `${fill(U.implied, { r: pct(m.implied.rev, 1), p: nf(m.implied.pts, 2) })} ${fill(U.implied2, { o: nf(m.implied.orders, 1), m: plain(Math.round(m.implied.perOrder)) })}${gpShare > 10 && U.high ? ' ' + fill(U.high, { x: pct(gpShare, 0) }) : ''}`;
     const sums = { A: m.group.A, B: m.group.B, hair: -m.haircut, C: m.group.C, D: m.group.D, hard: m.hard, liq: m.liquidity, int: m.interest };
     Object.entries(sums).forEach(([k, v]) => { q(`.roi-s-${k} b`).textContent = eur(v); });
     q('.roi-s-hair span').textContent = `${IL.haircut}, ${pct(S.haircut)}`;

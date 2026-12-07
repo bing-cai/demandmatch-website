@@ -159,7 +159,7 @@ Mehr Umsatz, weil keine Anfrage liegen bleibt und kein Kunde vergessen wird. Bes
 
 Aus dem Wert, den wir gemeinsam messen, nicht aus einer Preisliste. Distributoren unterscheiden sich zu stark in Größe, Systemen und Umfang, als dass ein Preis für alle fair wäre. In der Potenzialanalyse halten beide Seiten schriftlich fest, wie es heute läuft und wie wir rechnen, mit Ihren Daten. Auf diesem gemessenen Wert legen wir die Lizenz fest. Sie ist deshalb immer nur ein kleiner Teil davon und steht für ein Jahr fest. Bei jeder Verlängerung messen wir neu.
 
-### Welchen Wert kann ein Distributor mit 1 Mrd. € Umsatz erwarten?
+### Welchen Wert kann ein Distributor mit 1,2 Mrd. € Umsatz erwarten?
 
 Bei 1,2 Mrd. € Umsatz, 12 % Bruttomarge und 12 % Lagerbestand rechnen wir mit 2,4 Mio. € (vorsichtig) bis 6,9 Mio. € (ambitioniert) pro Jahr: aus besserer Marge pro Tonne, mehr Aufträgen, vermiedenen Abschreibungen, geringeren Lagerkosten und Fracht. Dazu kommen einmalig 5 bis 15 Mio. € frei werdende Liquidität aus Bestand. Der vorsichtige Fall setzt wenig voraus: Nach einer Preisrunde sind die Preise zwei Tage früher umgestellt, bei einem durchschnittlichen Auftrag von 10.000 € kommen etwa 1,5 Aufträge pro Person im Vertrieb und Jahr dazu, und 3,5 % des Bestands finden früher einen Käufer. 20 % Abschlag für Überschneidungen sind schon abgezogen. Frei werdende Vertriebszeit weisen wir getrennt aus. Im Rechner auf dieser Seite lässt sich jede Annahme anpassen.
 
