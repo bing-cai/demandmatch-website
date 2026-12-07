@@ -86,11 +86,11 @@ Today your sales team pulls context from Outlook, Excel, SAP and the CRM and rec
 
 Reads from the systems you already run: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail, Outlook, WhatsApp, Slack.
 
-## Value calculator: How gross profit grows. 14 levers, calculated with your figures.
+## Value calculator: What it is worth per year. 14 levers, calculated with your figures.
 
 Three figures about your company are enough. From them, 14 levers build your value. Every assumption is visible and adjustable, with its default and with the person on your team who knows the number. No email address asked for.
 
-Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales, 6,000 active accounts, an average order of €10,000 and a selling price of €1,800 per tonne. Conservative: €2.4m a year, from hard levers only. Margin per tonne €786k, more orders €924k, less a 20% overlap haircut (€342k), plus inventory €684k and freight €300k. That is roughly 0.5% more revenue and 0.05 percentage points of margin, or 1.5 extra orders per person in sales per year. Expected: €6.9m a year (roughly 1.2% more revenue and 0.25 points of margin). Beside it, never added: €5.0m to €15.1m of cash released from stock, once, €227k to €680k of interest saved per year, and 40 to 80 full-time people of freed sales time.
+Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales, 6,000 active accounts, an average order of €10,000 and a selling price of €1,800 per tonne. Conservative: €2.4m a year, from hard levers only. Margin per tonne €786k, more orders €924k, less a 20% overlap haircut (€342k), plus inventory €684k and freight €300k. That is roughly 0.5% more revenue and 0.05 percentage points of margin, or 1.5 extra orders per person in sales per year. Upside: €6.9m a year (roughly 1.2% more revenue and 0.25 points of margin). Beside it, never added: €5.0m to €15.1m of cash released from stock, once, €227k to €680k of interest saved per year, and 40 to 80 full-time people of freed sales time.
 
 ### How to use the calculator
 
@@ -98,7 +98,7 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 2. Read your value per year, counted conservatively.
 3. Cash from stock comes once. It is never added in.
 4. Open a lever. It names who on your team knows the number.
-5. Switch to Expected to see the upside.
+5. Switch to Upside to see what is possible.
 6. “Where the value comes from” shows the levers and the haircut.
 7. Or adjust every assumption yourself.
 8. Send the link or print the PDF.
@@ -107,6 +107,7 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 ### How we calculate
 
 - Derived from your profile: tonnes = revenue ÷ selling price per tonne. Orders = revenue ÷ order value. Gross profit per order = order value × gross margin. Stock value = revenue × stock %. Tonnes in stock = stock value ÷ (selling price × (1 − gross margin)). Offers = orders × share with an offer ÷ win rate.
+- People in sales and active accounts start in proportion to your revenue (400 people and 6,000 accounts at €1.2bn) until you set them.
 - A Margin per tonne. Price rounds = tonnes per working day × share in open offers × days gained × increase per tonne × price increases per year.
 - Selling ahead of price cuts = tonnes in stock × share sold before the cut × price drop per tonne × price cuts per year.
 - Price floors = tonnes × share quoted below the floor × gap per tonne × share recovered.
@@ -122,9 +123,10 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 - Cash released = stock value × share sold earlier. It comes once. Interest saved = cash released × financing rate. Both stand beside the yearly value, never inside it.
 - D Cost. Freight consolidation = orders × freight per order × saving. Avoided hires = planned hires avoided × fully loaded cost per person, zero by default.
 - Value per year = (A + B) less the haircut + avoided write-downs + storage cost + freight + avoided hires. Only hard levers count.
+- The value per year is the effect on operating profit before the cost of DemandMatch. Margin per tonne, more orders and avoided write-downs raise gross profit; storage, freight and avoided hires lower cost. Extra orders count at their gross profit; the cost of serving them is not deducted.
 - Hard, Cash and Soft are never mixed. Cash released and interest saved stand beside the value. Freed capacity = people × time freed × cost per person, less avoided hires. If you count it, 25% of it goes into the value.
 - Scope: if you calculate a pilot unit only, revenue, accounts and people shrink by that share. Every lever is then shown in pilot scope.
-- Year 1 brings 50% of the value (ramp-up), years 2 and 3 bring 100% each. Cost of waiting per month = value per year ÷ 12.
+- Year 1 brings 50% of the value (ramp-up), years 2 and 3 bring 100% each. Value per month at full run rate = value per year ÷ 12; in year 1 a month is worth half of that.
 - As a cross-check: extra revenue % = gross profit from B after the haircut ÷ gross margin ÷ revenue. Margin uplift in points = A after the haircut ÷ revenue.
 - Write-downs are included. Retention is included but off by default, because it cannot be measured in 30 days.
 
@@ -159,7 +161,7 @@ On the value we measure together, not from a price list. Distributors differ too
 
 ### What value can a distributor with €1bn revenue expect?
 
-At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.9m (expected) a year: from better margin per tonne, more orders, avoided write-downs, lower storage cost and freight. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: after a price round, prices are updated two days earlier, at an average order of €10,000 about 1.5 orders per person in sales per year are added, and 3.5% of stock finds a buyer earlier. A 20% overlap haircut is already taken off. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption.
+At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.9m (upside) a year: from better margin per tonne, more orders, avoided write-downs, lower storage cost and freight. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: after a price round, prices are updated two days earlier, at an average order of €10,000 about 1.5 orders per person in sales per year are added, and 3.5% of stock finds a buyer earlier. A 20% overlap haircut is already taken off. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption.
 
 ### How much does DemandMatch cost?
 

@@ -225,7 +225,7 @@
       el.querySelector('output').textContent = text;
       input.setAttribute('aria-valuetext', text);
       input.style.setProperty('--p', `${((input.value - input.min) / (input.max - input.min)) * 100}%`);
-      el.querySelector('.roi-d').textContent = `${fill(U.def, { v: fmt(i.k, M.def(i.k, S.preset)) })} · ${OWN[ownerOf(i.k)]}`;
+      el.querySelector('.roi-d').textContent = `${fill(U.def, { v: fmt(i.k, M.def(i.k, S.preset, S.rev)) })} · ${OWN[ownerOf(i.k)]}`;
       el.querySelector('.roi-chg').hidden = !ch; el.classList.toggle('chg', ch);
     });
     qa('[data-scope]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.scope === S.scope)));
@@ -302,11 +302,11 @@
   }
   const preset = n => { S = M.withPreset(S, n); setControls(); };
 
-  M.IN.forEach(i => rows[i.k].input.addEventListener('input', e => { const x = +e.target.value; S[i.k] = i.log ? toRev(x) : x; paint(); }));
+  M.IN.forEach(i => rows[i.k].input.addEventListener('input', e => { const x = +e.target.value; if (i.k === 'rev') { M.setRev(S, toRev(x)); M.FOLLOW.forEach(k => { rows[k].input.value = S[k]; }); } else S[i.k] = x; paint(); })); // people and accounts follow the revenue until set
   host.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !host.contains(b)) return;
     if (b.dataset.preset) preset(+b.dataset.preset);
-    else if (b.dataset.reset) { S[b.dataset.reset] = M.def(b.dataset.reset, S.preset); setControls(); rows[b.dataset.reset].input.focus(); }
+    else if (b.dataset.reset) { S[b.dataset.reset] = M.def(b.dataset.reset, S.preset, S.rev); setControls(); rows[b.dataset.reset].input.focus(); }
     else if (b.dataset.scope) { S.scope = +b.dataset.scope; setControls(); }
     else if (b.classList.contains('roi-lv-b')) fold(b.closest('.roi-lv').dataset.lv, b.getAttribute('aria-expanded') !== 'true');
     else if ('roiReset' in b.dataset) { S = M.defaults(S.preset); setControls(); }
@@ -363,12 +363,12 @@
       </table><p>${esc(q('.roi-imp').textContent)}</p><p>${esc(U.beside)}: ${esc(U.liq)}, ${esc(U.int)}, ${esc(t('roi_cap'))}.</p></div>
       <div><h2>${esc(U.p_company)}</h2><table>${co}${t('roi_dv').map(([k, n]) => tr([n, dv[k], U.derived])).join('')}</table></div></section>
       <h2>${esc(U.p_levers)}</h2><table class="lv">${th(U.p_cols)}<tbody>${lev}${tr([U.hard, eur(m.hard), '', '', ''], 'tot')}</tbody></table>
-      <h2>${esc(U.p_changed)}</h2>${ch.length + sw.length ? `<ul>${ch.map(k => `<li>${esc(IL[k])}: ${esc(fmt(k, S[k]))} (${esc(fill(U.p_was, { v: fmt(k, M.def(k, S.preset)) }))})</li>`).join('')}${sw.map(id => `<li>${esc(LV[id].n)}: ${esc(S.on[id] ? U.on : U.off)}</li>`).join('')}</ul>` : `<p>${esc(U.p_none)}</p>`}
+      <h2>${esc(U.p_changed)}</h2>${ch.length + sw.length ? `<ul>${ch.map(k => `<li>${esc(IL[k])}: ${esc(fmt(k, S[k]))} (${esc(fill(U.p_was, { v: fmt(k, M.def(k, S.preset, S.rev)) }))})</li>`).join('')}${sw.map(id => `<li>${esc(LV[id].n)}: ${esc(S.on[id] ? U.on : U.off)}</li>`).join('')}</ul>` : `<p>${esc(U.p_none)}</p>`}
       <h2>${esc(U.p_method)}</h2><ol class="how">${t('roi_formulas').map(f => `<li>${esc(f)}</li>`).join('')}</ol>${footP}`;
   }
   function sheetCheck() {
     const m = M.model(S);
-    const block = (title, sub, ins) => `<tbody><tr class="g"><th scope="rowgroup" colspan="4">${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</th></tr>${ins.map(i => tr([IL[i.k], fmt(i.k, S[i.k]), fmt(i.k, M.def(i.k, S.preset)), OWN[ownerOf(i.k)]], M.changed(S, i.k) ? 'chg' : '')).join('')}</tbody>`;
+    const block = (title, sub, ins) => `<tbody><tr class="g"><th scope="rowgroup" colspan="4">${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</th></tr>${ins.map(i => tr([IL[i.k], fmt(i.k, S[i.k]), fmt(i.k, M.def(i.k, S.preset, S.rev)), OWN[ownerOf(i.k)]], M.changed(S, i.k) ? 'chg' : '')).join('')}</tbody>`;
     return `${headP(U.check_h)}<p class="lead">${esc(U.check_s)}</p>
       <table class="ck">${th(U.c_cols)}
         ${block(U.p_company, '', inputsOf('co'))}

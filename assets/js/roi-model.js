@@ -24,10 +24,10 @@
     { k: 'rev', g: 'co', first: 1, u: 'eur', o: 'fin', v: 1.2e9, min: LOG.min, max: LOG.max, log: 1 },
     { k: 'gm', g: 'co', first: 1, u: 'pct', o: 'fin', v: 12, min: 5, max: 30, step: .5 },
     { k: 'stock', g: 'co', first: 1, u: 'pct', o: 'fin', v: 12, min: 5, max: 25, step: .5 },
-    { k: 'people', g: 'co', u: 'n', o: 'sales', v: 400, min: 20, max: 1000, step: 10 },
+    { k: 'people', g: 'co', u: 'n', o: 'sales', v: 400, min: 20, max: 7000, step: 10 },
     { k: 'order', g: 'co', u: 'eur', o: 'ctrl', v: 10000, min: 1000, max: 100000, step: 500 },
     { k: 'price', g: 'co', u: 'eurt', o: 'pricing', v: 1800, min: 500, max: 5000, step: 50 },
-    { k: 'acc', g: 'co', u: 'n', o: 'sales', v: 6000, min: 500, max: 30000, step: 100 },
+    { k: 'acc', g: 'co', u: 'n', o: 'sales', v: 6000, min: 500, max: 100000, step: 100 },
     { k: 'inq', g: 'co', u: 'pct', o: 'sales', v: 50, min: 10, max: 100, step: 5 },
     { k: 'win', g: 'co', u: 'pct', o: 'sales', v: 25, min: 5, max: 60, step: 1 },
     { k: 'wd', g: 'co', u: 'days', o: 'fixed', v: 250, min: 200, max: 260, step: 1 },
@@ -108,19 +108,33 @@
   const GROUPS = ['A', 'B', 'C', 'D'];
   const HAIRCUT_ON = ['A', 'B'];           // the groups the overlap haircut comes off
 
-  const def = (k, preset) => { const v = BY[k].v; return Array.isArray(v) ? v[preset ? 1 : 0] : v; };
+  // People in sales and active accounts follow the revenue until the visitor sets them: the page asks for three figures
+  // only, and a company four times the size does not sell with the same 400 people to the same 6,000 accounts. Their
+  // defaults are the standard company's (400 and 6,000 at €1.2bn) in proportion, rounded to the input's step.
+  const FOLLOW = ['people', 'acc'];
+  const def = (k, preset, rev) => {
+    const i = BY[k], v = i.v;
+    if (rev && FOLLOW.includes(k)) return Math.min(i.max, Math.max(i.min, Math.round(v * rev / BY.rev.v / i.step) * i.step));
+    return Array.isArray(v) ? v[preset ? 1 : 0] : v;
+  };
   function defaults(preset = 0) {
     const s = { preset: preset ? 1 : 0, cap: false, on: Object.fromEntries(LEVERS.map(l => [l.id, !!l.on])) };
     IN.forEach(i => { s[i.k] = def(i.k, preset); });
     return s;
   }
-  const changed = (s, k) => s[k] !== def(k, s.preset);
+  const changed = (s, k) => s[k] !== def(k, s.preset, s.rev);
+  // a new revenue: the figures that follow it move with it, unless the visitor has set them
+  function setRev(s, rev) {
+    const free = FOLLOW.filter(k => !changed(s, k));
+    s.rev = rev; free.forEach(k => { s[k] = def(k, s.preset, rev); });
+    return s;
+  }
   const changedKeys = s => IN.filter(i => changed(s, i.k)).map(i => i.k);
   const switched = s => LEVERS.filter(l => !!s.on[l.id] !== !!l.on).map(l => l.id);
   // the other case: every default moves, every figure the visitor set stays
   function withPreset(s, preset) {
     const n = { ...s, on: { ...s.on }, preset: preset ? 1 : 0 };
-    IN.forEach(i => { if (!changed(s, i.k)) n[i.k] = def(i.k, n.preset); });
+    IN.forEach(i => { if (!changed(s, i.k)) n[i.k] = def(i.k, n.preset, s.rev); });
     return n;
   }
   const clamp = (k, v) => Math.min(BY[k].max, Math.max(BY[k].min, v));
@@ -202,9 +216,12 @@
     const p = str.split('_');
     if (p[0] === 'v3') {
       const s = defaults(p[1] === '1' ? 1 : 0); s.cap = p[2] === '1';
-      p.slice(3).forEach(x => {
+      const pairs = p.slice(3), rv = pairs.find(x => x.startsWith('rev-'));
+      if (rv && Number.isFinite(Number(rv.slice(4)))) setRev(s, clamp('rev', Number(rv.slice(4)))); // first, so what follows the revenue does
+      pairs.forEach(x => {
         const i = x.indexOf('-'); if (i < 1) return;
         const k = x.slice(0, i), v = Number(x.slice(i + 1)); if (!Number.isFinite(v)) return;
+        if (k === 'rev') return;
         if (BY[k]) s[k] = clamp(k, v);
         else if (k.startsWith('on') && k.slice(2) in s.on) s.on[k.slice(2)] = v === 1;
       });
@@ -220,5 +237,5 @@
     return null;
   }
 
-  return { IN, BY, LEVERS, GROUPS, HAIRCUT_ON, LOG, RAMP, CAP_SHARE, PILOT_SCOPE, F, def, defaults, changed, changedKeys, switched, withPreset, clamp, derive, model, range, encode, decode };
+  return { IN, BY, LEVERS, GROUPS, HAIRCUT_ON, LOG, RAMP, CAP_SHARE, PILOT_SCOPE, FOLLOW, F, def, setRev, defaults, changed, changedKeys, switched, withPreset, clamp, derive, model, range, encode, decode };
 });
