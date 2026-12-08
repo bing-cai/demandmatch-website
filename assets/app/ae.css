@@ -573,3 +573,11 @@
 .ae-mgn .mq button { height: 28px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--a-line-2); background: var(--a-card); color: var(--a-ink-2); font: inherit; font-size: 12px; cursor: pointer; font-variant-numeric: tabular-nums; transition: background-color 160ms ease, border-color 160ms ease; }
 .ae-mgn .mq button:hover { background: var(--a-btn-hover); } .ae-mgn .mq button.on { border-color: rgb(var(--a-acc-rgb) / .6); background: rgb(var(--a-acc-rgb) / .08); color: var(--a-ink); }
 .ae-mgn .mt { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--a-line); font-size: 12.5px; color: var(--a-ink-2); } .ae-mgn .mt b { font-family: var(--mono, ui-monospace); font-weight: 500; color: var(--a-ink); }
+
+/* 2026-12-08: the day is ranked by gross profit. The figure stands out on every task (the "ok" green, medium weight),
+   and the reason, which now quotes the order history, may run to two lines instead of being cut off */
+.ae-val.ae-gp { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--a-ok) 10%, transparent); color: var(--a-ok); font-family: var(--font); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ae-val.ae-gp .ph-light { font-size: 13px; }
+.ae-tmain > .ae-why { display: flex; align-items: flex-start; white-space: normal; text-overflow: clip; line-height: 1.4; }
+.ae-tmain > .ae-why .ph-light { align-self: flex-start; margin-top: 2px; }
+.ae-nogp { color: var(--a-ink-3); }

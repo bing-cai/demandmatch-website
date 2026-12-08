@@ -345,15 +345,20 @@
     function messagesTable(list) {
       let rows = list.filter(m => (!st.fCust || m.customer === st.fCust) && (!st.fSource.size || st.fSource.has(m.channel)) && search(st.q, m.customer, subject(m), preview(m)));
       if (st.page === 'inbox' && ['open', 'done', 'drafts'].includes(st.inboxTab)) rows = rows.filter(m => st.inboxTab === 'open' ? !model.seen.has(m.id) : st.inboxTab === 'done' ? model.seen.has(m.id) : false);
-      rows = sortBy(rows, { date: m => m.at, conf: m => m.conf, name: m => m.customer, cat: m => m.cat });
+      // the inbox is ranked by gross profit (2026-12-08) until a column is clicked: a message's share of its customer's offer margin
+      const byGp = st.page === 'inbox' && AE && !st.sorted, gpM = m => { const own = D.R.matches.filter(x => m.lines.includes(x.d)).reduce((a, x) => a + (x.margin || 0), 0); if (own) return own; const o = D.offers.find(x => x.customer === m.customer); if (!o) return 0; const n = D.msgs.filter(x => x.customer === m.customer).reduce((a, x) => a + x.lines.length, 0); return n ? o.margin * m.lines.length / n : 0; };
+      rows = byGp || st.sort[0] === 'gp' ? [...rows].sort((a, b) => (gpM(b) - gpM(a)) * (byGp ? 1 : -st.sort[1])) : sortBy(rows, { date: m => m.at, conf: m => m.conf, name: m => m.customer, cat: m => m.cat });
       if (!rows.length) return `<div class="bfa-card">${empty('tray', L('Nothing here', 'Hier ist nichts'), L('New messages appear as soon as they arrive.', 'Neue Nachrichten erscheinen, sobald sie eingehen.'))}</div>`;
       return `<div class="bfa-card bfa-tablewrap"><table class="bfa-table">
-        <thead><tr>${th('subj', L('MESSAGE', 'NACHRICHT'), false)}${th('name', L('CUSTOMER', 'KUNDE'))}${th('date', L('LATEST', 'ZULETZT'))}${th('cat', AE ? L('INTENT', 'ABSICHT') : L('CATEGORY', 'KATEGORIE'))}${th('st', 'STATUS', false)}${th('conf', L('AI CONFIDENCE', 'KI-KONFIDENZ'))}<th>${L('ACTIONS', 'AKTIONEN')}</th></tr></thead>
-        <tbody>${st.page === 'inbox' && st.inboxTab === 'all' && AE ? AE.inboxRows(st.q) : ''}${rows.map((m, i) => { const o = D.offers.find(x => x.customer === m.customer); return `<tr style="--i:${i}" class="${model.seen.has(m.id) ? '' : 'unread'}">
+        <thead><tr>${th('subj', L('MESSAGE', 'NACHRICHT'), false)}${th('name', L('CUSTOMER', 'KUNDE'))}${AE ? th('gp', L('GROSS PROFIT', 'ROHERTRAG')) : ''}${th('date', L('LATEST', 'ZULETZT'))}${th('cat', AE ? L('INTENT', 'ABSICHT') : L('CATEGORY', 'KATEGORIE'))}${th('st', 'STATUS', false)}${th('conf', L('AI CONFIDENCE', 'KI-KONFIDENZ'))}<th>${L('ACTIONS', 'AKTIONEN')}</th></tr></thead>
+        <tbody>${(() => { const extra = st.page === 'inbox' && st.inboxTab === 'all' && AE ? AE.inboxList(st.q) : [];
+          const main = rows.map((m, i) => { const o = D.offers.find(x => x.customer === m.customer); return { gp: gpM(m), html: `<tr style="--i:${i}" class="${model.seen.has(m.id) ? '' : 'unread'}">
           <td class="msgcell">${ch(m.channel).icon()}<span><b>${esc(subject(m))}</b><small>${esc(preview(m))}</small></span></td>
-          <td>${esc(m.customer.replace(/ GmbH.*/, ''))}</td><td class="nowrap">${when(m.at)}</td><td>${AE ? AE.intents(m) : chip('c-cat', CAT()[m.cat])}</td>
+          <td>${esc(m.customer.replace(/ GmbH.*/, ''))}</td>${AE ? AE.gpCell(gpM(m)) : ''}<td class="nowrap">${when(m.at)}</td><td>${AE ? AE.intents(m) : chip('c-cat', CAT()[m.cat])}</td>
           <td>${o ? statusChip(o.status) : chip('c-warn', L('Gap', 'Lücke'))}</td><td>${conf(m.conf)}</td>
-          <td><button class="bfa-btn sm" data-act="msg" data-id="${m.id}">${L('View', 'Ansehen')}</button></td></tr>`; }).join('')}</tbody></table></div>${pager(rows.length)}`;
+          <td><button class="bfa-btn sm" data-act="msg" data-id="${m.id}">${L('View', 'Ansehen')}</button></td></tr>` }; });
+          // ranked by gross profit: the requests answered without an offer take their place in the same order; otherwise they stay on top
+          return (byGp ? [...extra, ...main].sort((a, b) => b.gp - a.gp) : [...extra, ...main]).map(x => x.html).join(''); })()}</tbody></table></div>${pager(rows.length)}`;
     }
 
     function inbox() {
@@ -364,7 +369,7 @@
       if (st.inboxTab === 'calls') return bar + calls();
       if (st.inboxTab === 'lines') return bar + demandLines();
       return `${bar}
-        ${tiles([[D.msgs.length + (AE?.noOfferCount() || 0), L('Messages', 'Nachrichten')], [D.msgs.reduce((a, m) => a + m.lines.length, 0), L('Demand lines extracted', 'Bedarfe extrahiert')], AE ? [AE.noOfferCount(), L('Answered without an offer', 'Ohne Angebot beantwortet'), L('documents, delivery, technical', 'Dokumente, Lieferung, Technik')] : [nf(D.msgs.reduce((a, m) => a + m.conf, 0) / D.msgs.length, 0) + '\u202f%', L('Avg. AI confidence', 'Ø KI-Konfidenz')], [D.msgs.filter(m => m.conf < 85).length, L('Below 85 %, check', 'Unter 85 %, prüfen')]])}
+        ${tiles([[D.msgs.length + (AE?.noOfferCount() || 0), L('Messages', 'Nachrichten')], AE ? [eurK(D.offers.reduce((a, o) => a + (o.margin || 0), 0)), L('Gross profit in the inbox', 'Rohertrag im Posteingang'), L('ranked by it, from SAP and CRM history', 'danach sortiert, aus SAP- und CRM-Historie')] : [D.msgs.reduce((a, m) => a + m.lines.length, 0), L('Demand lines extracted', 'Bedarfe extrahiert')], AE ? [AE.noOfferCount(), L('Answered without an offer', 'Ohne Angebot beantwortet'), L('documents, delivery, technical', 'Dokumente, Lieferung, Technik')] : [nf(D.msgs.reduce((a, m) => a + m.conf, 0) / D.msgs.length, 0) + '\u202f%', L('Avg. AI confidence', 'Ø KI-Konfidenz')], [D.msgs.filter(m => m.conf < 85).length, L('Below 85 %, check', 'Unter 85 %, prüfen')]])}
         ${filters(L('Search messages', 'Nachrichten durchsuchen'))}${messagesTable(D.msgs)}`;
     }
 
@@ -921,7 +926,7 @@
         case 'fseg': st.fSeg = el.dataset.v; st.menu = null; render(); break;
         case 'fstatus': { const v = el.dataset.v; st.fStatus.has(v) ? st.fStatus.delete(v) : st.fStatus.add(v); render(); break; }
         case 'fsrc': { const v = el.dataset.v; st.fSource.has(v) ? st.fSource.delete(v) : st.fSource.add(v); render(); break; }
-        case 'sort': st.sort = [id, st.sort[0] === id ? -st.sort[1] : -1]; render(); break;
+        case 'sort': st.sorted = true; st.sort = [id, st.sort[0] === id ? -st.sort[1] : -1]; render(); break;
         case 'lines': st.linesFor = id; st.drawer = null; render(true); break;
         case 'offer': st.offer = id; st.oTab = 'details'; st.drawer = null; st.tour = -1; render(true); break;
         case 'back': if (st.offer) st.offer = null; else if (st.case) st.case = null; else if (st.cust) st.cust = null; else if (st.push) st.push = null; else st.linesFor = null; render(true); break;
