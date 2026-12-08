@@ -84,3 +84,7 @@ html:has(.menu:not([hidden])) .h-rail, html:has(dialog[open]) .h-rail { opacity:
 @media screen and (max-width: 760px) {
   html body main > section#board#board, html body main > section#roi#roi { margin-top: 64px; }
 }
+
+/* the product demo under #systems (2026-12-08, copied from the sales page): on white like the rest of the main page,
+   which has no grey bands (Richard 2026-12-06) */
+html #product.p-play { background: transparent; }

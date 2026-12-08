@@ -125,7 +125,7 @@
     "@id": "https://demandmatch.io/#product"
    },
    "primaryImageOfPage": "https://demandmatch.io/assets/art/unloading.jpg",
-   "dateModified": "2026-12-07"
+   "dateModified": "2026-12-08"
   },
   {
    "@type": "SoftwareApplication",
@@ -184,12 +184,12 @@
      "url": "https://demandmatch.io/en/#pilot",
      "name": "DemandMatch Value assessment",
      "description": "3 weeks. From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case.",
-     "price": 20000,
+     "price": 0,
      "priceSpecification": {
       "@type": "UnitPriceSpecification",
       "priceCurrency": "EUR",
       "valueAddedTaxIncluded": false,
-      "price": 20000
+      "price": 0
      }
     }
    ]
@@ -248,7 +248,7 @@
      "name": "How much does DemandMatch cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The fit check is free. The value assessment has a fixed price of €20,000 net and is credited in full to the pilot. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list."
+      "text": "The fit check and the value assessment cost you nothing. The three weeks of the value assessment are our investment; from you we need only a read-only data extract. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list."
      }
     },
     {
@@ -309,7 +309,7 @@
 <link rel="stylesheet" href="../assets/css/rail.css?v=15b54042">
 <link rel="stylesheet" href="../assets/css/hero.css?v=a4d17fa6">
 <link rel="stylesheet" href="../assets/css/freight.css?v=5d3fda1b">
-<link rel="stylesheet" href="../assets/css/home-feed.css?v=54de15ec">
+<link rel="stylesheet" href="../assets/css/home-feed.css?v=fdb5607a">
 <link rel="stylesheet" href="../assets/css/hf-hero.css?v=fcca2bc8">
 <link rel="stylesheet" href="../assets/css/hf-story.css?v=a3869de2">
 <link rel="stylesheet" href="../assets/css/hf-gap.css?v=906148f6">
@@ -319,6 +319,7 @@
 <link rel="stylesheet" href="../assets/css/hf-why.css?v=fc7d2aec"><!-- computers that snap: the why lines set word by word, the lost revenue struck -->
 <link rel="stylesheet" href="../assets/css/hf-phone.css?v=f64860a9"><!-- phones only: the picture peeking into the first screen, the why lines set word by word -->
 <link rel="stylesheet" href="../assets/css/hf-desk-run.css?v=dc585555"><!-- computers: the systems run, as on the sales page -->
+<link rel="stylesheet" href="../assets/css/product.css?v=65e813a7"><!-- the product demo under #systems, as on the sales page -->
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -481,6 +482,29 @@
 
   <!-- HOW IT WORKS: the systems graphic (systems.js); under it "Click to try it" opens the real app in a window over the page (stage.js) -->
   <section class="sec-systems band" id="systems" data-demo="../en/sales/#product" data-run><div class="wrap"><h2 class="h2">Three systems.<br><span class="mute">One list.</span></h2><p><a href="sales/">For sales teams: your day with DemandMatch</a></p></div></section>
+
+  <!-- TRY THE PRODUCT (2026-12-08, Richard: "put the product demo on the main page under One system for all, just copy it over"):
+       the sales page's #product section as it is, the real app with sample data, in the page (product.js) -->
+  <section class="p-play s-play" id="product">
+    <div class="wrap">
+      <!-- the full program as it is live (sixth round, Richard 2026-12-02: "the style as it was before and is live was better,
+           but shown more"): every menu point, "Ask the AI", and the program's own tour (small pop-ups with Next), which
+           starts by itself when the window is in view on a computer (product.js, data-autotour). Phones: a film of the tour. -->
+      <div class="pt s-try">
+        <div class="pt-head rv">
+          <h2 class="p-h" data-t="p_h1">Try our product.</h2>
+          <p class="pt-note" data-t="s_try_note">Sample data. Right in the browser, no sign-up.</p>
+        </div>
+        <div class="win p-app s-app rv" data-inline-app data-autotour>
+          <div class="win-app"></div>
+          <button class="win-try" type="button"><span><i class="ph-light ph-cursor-click" aria-hidden="true"></i><b data-t="try">Click to try it</b></span></button>
+          <button class="win-full" type="button" data-ta="full" aria-label="Fullscreen"><i class="ph-light ph-corners-out" aria-hidden="true"></i></button>
+        </div>
+        <div class="s-feed" data-feed hidden></div><!-- phones: the feed of product clips (product.js mountFeed) -->
+      </div>
+    </div>
+  </section>
+
   <!-- PILOT: every step from the fit check to expansion, each ending with the customer's decision. Only the value
        assessment names a price (rendered by the build from T.st_rows) -->
   <section class="pilot wrap" id="pilot">
@@ -492,7 +516,7 @@
       <div class="pl-grp"><p class="pl-ph">Getting started</p>
         <ol class="pl-st" data-rail>
           <li style="--i:0"><div class="pl-top"><span class="pl-n" aria-hidden="true">1</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>1 to 2 weeks</p></div><small class="pl-k">Step 1</small><h3>Fit check</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">A call about your key facts: industry, revenue, ERP and sales team. Then a proposal with the scope.</p></details><p class="pl-pr"><b>Free</b><small>no obligation</small></p></li>
-          <li style="--i:1"><div class="pl-top"><span class="pl-n" aria-hidden="true">2</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>3 weeks</p></div><small class="pl-k">Step 2</small><h3>Value assessment</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case.</p></details><p class="pl-pr"><b>€20,000</b><small>fixed price, credited in full to the pilot</small></p></li>
+          <li style="--i:1"><div class="pl-top"><span class="pl-n" aria-hidden="true">2</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>3 weeks</p></div><small class="pl-k">Step 2</small><h3>Value assessment</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case.</p></details><p class="pl-pr"><b>No charge</b><small>our investment: three weeks of our time</small></p></li>
           <li style="--i:2"><div class="pl-top"><span class="pl-n" aria-hidden="true">3</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>30 days</p></div><small class="pl-k">Step 3</small><h3>Pilot</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">One product family, one team, one country. Success criteria in writing upfront, then you decide.</p></details><p class="pl-pr"><b>Fixed offer</b><small>by scope, agreed before the start</small></p></li>
           <li style="--i:3"><div class="pl-top"><span class="pl-n" aria-hidden="true">4</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>2 to 3 months</p></div><small class="pl-k">Step 4</small><h3>Implementation</h3><details class="more pl-d"><summary>What happens</summary><p class="pl-what">Full connection to ERP, CRM and inbox in the first country, every product family, training for your team.</p></details><p class="pl-pr"><b>In your offer</b><small>one-time</small></p></li>
         </ol></div>
@@ -567,7 +591,7 @@
       <details class="faq-i"><summary><h3>What does DemandMatch bring to a sales team?</h3><i aria-hidden="true"></i></summary><p>More sales, because no request is left waiting and no customer is forgotten. Better margin, because every offer accounts for freight, storage and your pricing rules, and stock that sits gets sold instead of written off. And less manual work: reading, matching and writing the offer run automatically.</p></details>
       <details class="faq-i"><summary><h3>How is the price set?</h3><i aria-hidden="true"></i></summary><p>On the value we measure together, not from a price list. Distributors differ too much in size, systems and scope for one price to be fair to all. In the value assessment both sides write down how things run today and how we calculate, on your data. The license is then set on that measured value, so it is always a small part of it, and it is fixed for a year. At every renewal we measure again.</p></details>
       <details class="faq-i"><summary><h3>What value can a distributor with €1.2bn revenue expect?</h3><i aria-hidden="true"></i></summary><p>At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.9m (upside) a year: from better margin per tonne, more orders, avoided write-downs, lower storage cost and freight. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: after a price round, prices are updated two days earlier, at an average order of €10,000 about 1.5 orders per person in sales per year are added, and 3.5% of stock finds a buyer earlier. A 20% overlap haircut is already taken off. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption.</p></details>
-      <details class="faq-i"><summary><h3>How much does DemandMatch cost?</h3><i aria-hidden="true"></i></summary><p>The fit check is free. The value assessment has a fixed price of €20,000 net and is credited in full to the pilot. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.</p></details>
+      <details class="faq-i"><summary><h3>How much does DemandMatch cost?</h3><i aria-hidden="true"></i></summary><p>The fit check and the value assessment cost you nothing. The three weeks of the value assessment are our investment; from you we need only a read-only data extract. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.</p></details>
       <details class="faq-i"><summary><h3>Which systems does DemandMatch work with?</h3><i aria-hidden="true"></i></summary><p>DemandMatch reads from the systems you already run: ERP such as SAP, Oracle, Odoo or DATEV, CRM such as HubSpot, the inbox (Outlook, Gmail) and messengers such as WhatsApp or Slack. Nothing is replaced and there is no system change.</p></details>
       <details class="faq-i"><summary><h3>Does DemandMatch send offers to customers by itself?</h3><i aria-hidden="true"></i></summary><p>No. DemandMatch prepares, a person decides. No offer and no email goes out before your sales team has seen and approved it.</p></details>
       <details class="faq-i"><summary><h3>What happens to our data?</h3><i aria-hidden="true"></i></summary><p>No system change, no big project. DemandMatch has read-only access to ERP, CRM and inbox and changes nothing there. Your data stays where it is. We set up the connection and access rights together with your IT.</p></details>
@@ -611,7 +635,7 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=ef5cac91"></script>
+<script src="../assets/js/site.js?v=51e2a18e"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=a5c67058"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=02c52b84"></script>
@@ -625,5 +649,11 @@
 <script src="../assets/js/home-feed.js?v=34a380b9"></script>
 <script src="../assets/js/hf-phone.js?v=f5a0f1c8"></script>
 <script src="../assets/js/hf-why.js?v=a04fd46d"></script>
+<!-- the real app (assets/app, about 430 KB) is not loaded with the page: product.js fetches it when the demo window comes near
+     on a computer, stage.js when someone opens it; phones see films instead (audit 2026-12-02) -->
+<script>window.DMLoadApp = (() => { let p; const one = n => new Promise((ok, no) => { const s = document.createElement('script'); s.src = window.SHARED_BASE + 'app/' + n + '.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const css = n => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = window.SHARED_BASE + 'app/' + n + '.css'; l.onload = l.onerror = ok; document.head.append(l); });
+  return () => p || (p = Promise.all([css('app'), css('ae')]).then(() => ['engine', 'sample', 'gantt', 'ae', 'app'].reduce((q, n) => q.then(() => one(n)), Promise.resolve()))); })();</script>
+<script src="../assets/js/product.js?v=a5544a56"></script><!-- the product demo under #systems, as on the sales page -->
 </body>
 </html>

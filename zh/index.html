@@ -124,7 +124,7 @@
     "@id": "https://demandmatch.io/#product"
    },
    "primaryImageOfPage": "https://demandmatch.io/assets/art/unloading.jpg",
-   "dateModified": "2026-12-07"
+   "dateModified": "2026-12-08"
   },
   {
    "@type": "SoftwareApplication",
@@ -183,12 +183,12 @@
      "url": "https://demandmatch.io/zh/#pilot",
      "name": "DemandMatch 价值评估",
      "description": "3 周. 基于只读的数据提取，我们用金额算出今天流失了多少。成果：基线和商业论证。",
-     "price": 20000,
+     "price": 0,
      "priceSpecification": {
       "@type": "UnitPriceSpecification",
       "priceCurrency": "EUR",
       "valueAddedTaxIncluded": false,
-      "price": 20000
+      "price": 0
      }
     }
    ]
@@ -247,7 +247,7 @@
      "name": "DemandMatch 的费用是多少？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "初谈免费。价值评估为固定价格 €20,000（净价），并全额抵扣试点费用。30 天试点按范围给出固定报价。许可费在我们用您的数据测得价值之后确定，因此您依据数字做决定，而不是依据价目表。"
+      "text": "初谈和价值评估都不向您收费。价值评估的三周时间由我们投入；您只需提供一份只读数据提取。30 天试点按范围给出固定报价。许可费在我们用您的数据测得价值之后确定，因此您依据数字做决定，而不是依据价目表。"
      }
     },
     {
@@ -308,7 +308,7 @@
 <link rel="stylesheet" href="../assets/css/rail.css?v=15b54042">
 <link rel="stylesheet" href="../assets/css/hero.css?v=a4d17fa6">
 <link rel="stylesheet" href="../assets/css/freight.css?v=5d3fda1b">
-<link rel="stylesheet" href="../assets/css/home-feed.css?v=54de15ec">
+<link rel="stylesheet" href="../assets/css/home-feed.css?v=fdb5607a">
 <link rel="stylesheet" href="../assets/css/hf-hero.css?v=fcca2bc8">
 <link rel="stylesheet" href="../assets/css/hf-story.css?v=a3869de2">
 <link rel="stylesheet" href="../assets/css/hf-gap.css?v=906148f6">
@@ -318,6 +318,7 @@
 <link rel="stylesheet" href="../assets/css/hf-why.css?v=fc7d2aec"><!-- computers that snap: the why lines set word by word, the lost revenue struck -->
 <link rel="stylesheet" href="../assets/css/hf-phone.css?v=f64860a9"><!-- phones only: the picture peeking into the first screen, the why lines set word by word -->
 <link rel="stylesheet" href="../assets/css/hf-desk-run.css?v=dc585555"><!-- computers: the systems run, as on the sales page -->
+<link rel="stylesheet" href="../assets/css/product.css?v=65e813a7"><!-- the product demo under #systems, as on the sales page -->
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">跳到正文</a>
@@ -477,6 +478,29 @@
 
   <!-- HOW IT WORKS: the systems graphic (systems.js); under it "Click to try it" opens the real app in a window over the page (stage.js) -->
   <section class="sec-systems band" id="systems" data-demo="../zh/sales/#product" data-run><div class="wrap"><h2 class="h2">三类系统。<br><span class="mute">一张清单。</span></h2><p><a href="sales/">销售团队：您与 DemandMatch 的一天</a></p></div></section>
+
+  <!-- TRY THE PRODUCT (2026-12-08, Richard: "put the product demo on the main page under One system for all, just copy it over"):
+       the sales page's #product section as it is, the real app with sample data, in the page (product.js) -->
+  <section class="p-play s-play" id="product">
+    <div class="wrap">
+      <!-- the full program as it is live (sixth round, Richard 2026-12-02: "the style as it was before and is live was better,
+           but shown more"): every menu point, "Ask the AI", and the program's own tour (small pop-ups with Next), which
+           starts by itself when the window is in view on a computer (product.js, data-autotour). Phones: a film of the tour. -->
+      <div class="pt s-try">
+        <div class="pt-head rv">
+          <h2 class="p-h" data-t="p_h1">试用我们的产品。</h2>
+          <p class="pt-note" data-t="s_try_note">示例数据。直接在浏览器中使用，无需注册。</p>
+        </div>
+        <div class="win p-app s-app rv" data-inline-app data-autotour>
+          <div class="win-app"></div>
+          <button class="win-try" type="button"><span><i class="ph-light ph-cursor-click" aria-hidden="true"></i><b data-t="try">点击试用</b></span></button>
+          <button class="win-full" type="button" data-ta="full" aria-label="全屏"><i class="ph-light ph-corners-out" aria-hidden="true"></i></button>
+        </div>
+        <div class="s-feed" data-feed hidden></div><!-- phones: the feed of product clips (product.js mountFeed) -->
+      </div>
+    </div>
+  </section>
+
   <!-- PILOT: every step from the fit check to expansion, each ending with the customer's decision. Only the value
        assessment names a price (rendered by the build from T.st_rows) -->
   <section class="pilot wrap" id="pilot">
@@ -488,7 +512,7 @@
       <div class="pl-grp"><p class="pl-ph">起步</p>
         <ol class="pl-st" data-rail>
           <li style="--i:0"><div class="pl-top"><span class="pl-n" aria-hidden="true">1</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>1 至 2 周</p></div><small class="pl-k">步骤 1</small><h3>初谈</h3><details class="more pl-d"><summary>具体内容</summary><p class="pl-what">一次通话，了解您的基本情况：行业、营业额、ERP 和销售团队。随后给出一份含范围的方案。</p></details><p class="pl-pr"><b>免费</b><small>不承担任何义务</small></p></li>
-          <li style="--i:1"><div class="pl-top"><span class="pl-n" aria-hidden="true">2</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>3 周</p></div><small class="pl-k">步骤 2</small><h3>价值评估</h3><details class="more pl-d"><summary>具体内容</summary><p class="pl-what">基于只读的数据提取，我们用金额算出今天流失了多少。成果：基线和商业论证。</p></details><p class="pl-pr"><b>€20,000</b><small>固定价格，全额抵扣试点费用</small></p></li>
+          <li style="--i:1"><div class="pl-top"><span class="pl-n" aria-hidden="true">2</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>3 周</p></div><small class="pl-k">步骤 2</small><h3>价值评估</h3><details class="more pl-d"><summary>具体内容</summary><p class="pl-what">基于只读的数据提取，我们用金额算出今天流失了多少。成果：基线和商业论证。</p></details><p class="pl-pr"><b>免费</b><small>由我们投入三周时间</small></p></li>
           <li style="--i:2"><div class="pl-top"><span class="pl-n" aria-hidden="true">3</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>30 天</p></div><small class="pl-k">步骤 3</small><h3>试点</h3><details class="more pl-d"><summary>具体内容</summary><p class="pl-what">一个产品系列，一个团队，一个国家。成功标准事先书面确定，然后由您决定。</p></details><p class="pl-pr"><b>固定报价</b><small>按范围确定，开始前商定</small></p></li>
           <li style="--i:3"><div class="pl-top"><span class="pl-n" aria-hidden="true">4</span><p class="pl-dur"><i class="ph-light ph-clock" aria-hidden="true"></i>2 至 3 个月</p></div><small class="pl-k">步骤 4</small><h3>实施</h3><details class="more pl-d"><summary>具体内容</summary><p class="pl-what">在第一个国家完整连接 ERP、CRM 和收件箱，覆盖所有产品系列，并为您的团队提供培训。</p></details><p class="pl-pr"><b>见您的报价</b><small>一次性</small></p></li>
         </ol></div>
@@ -563,7 +587,7 @@
       <details class="faq-i"><summary><h3>DemandMatch 能为销售团队带来什么？</h3><i aria-hidden="true"></i></summary><p>销售更多，因为没有询盘被搁置，没有客户被遗忘。利润更好，因为每份报价都算进运费、仓储和您的定价规则，积压的库存被卖掉而不是被减值。人工更少：阅读、匹配和撰写报价都自动完成。</p></details>
       <details class="faq-i"><summary><h3>价格如何确定？</h3><i aria-hidden="true"></i></summary><p>根据我们共同测得的价值，而不是价目表。分销商在规模、系统和范围上差别太大，一个价格无法对所有人都公平。在价值评估中，双方在您的数据上写明现状和计算方法。许可费随后基于这份实测价值确定，因此始终只占其中一小部分，并且一年内不变。每次续约时我们重新测量。</p></details>
       <details class="faq-i"><summary><h3>营业额 12 亿欧元的分销商可以期待多少价值？</h3><i aria-hidden="true"></i></summary><p>按营业额 12 亿欧元、毛利率 12%、库存占营业额 12% 计算，每年为 240 万欧元（保守）至 690 万欧元（乐观）：来自每吨更高的利润、更多订单、避免的减值、更低的仓储成本和运费。此外，库存可一次性释放 500 万至 1500 万欧元现金。保守情形的假设很少：一轮调价后，价格提前两天更新；平均订单 1 万欧元时，每位销售人员每年多出约 1.5 个订单；3.5% 的库存更早找到买家。已扣除 20% 的重叠扣减。释放出的销售时间单独列示。您可以在本页的计算器中调整每一项假设。</p></details>
-      <details class="faq-i"><summary><h3>DemandMatch 的费用是多少？</h3><i aria-hidden="true"></i></summary><p>初谈免费。价值评估为固定价格 €20,000（净价），并全额抵扣试点费用。30 天试点按范围给出固定报价。许可费在我们用您的数据测得价值之后确定，因此您依据数字做决定，而不是依据价目表。</p></details>
+      <details class="faq-i"><summary><h3>DemandMatch 的费用是多少？</h3><i aria-hidden="true"></i></summary><p>初谈和价值评估都不向您收费。价值评估的三周时间由我们投入；您只需提供一份只读数据提取。30 天试点按范围给出固定报价。许可费在我们用您的数据测得价值之后确定，因此您依据数字做决定，而不是依据价目表。</p></details>
       <details class="faq-i"><summary><h3>DemandMatch 支持哪些系统？</h3><i aria-hidden="true"></i></summary><p>DemandMatch 从您已在使用的系统中读取：SAP、Oracle、Odoo 或 DATEV 等 ERP，HubSpot 等 CRM，收件箱（Outlook、Gmail），以及 WhatsApp 或 Slack 等即时通讯工具。不替换任何系统，也无需更换系统。</p></details>
       <details class="faq-i"><summary><h3>DemandMatch 会自己把报价发给客户吗？</h3><i aria-hidden="true"></i></summary><p>不会。DemandMatch 负责准备，由人来决定。在您的销售团队看过并批准之前，任何报价和邮件都不会发出。</p></details>
       <details class="faq-i"><summary><h3>我们的数据会怎样？</h3><i aria-hidden="true"></i></summary><p>不更换系统，不是大项目。DemandMatch 对 ERP、CRM 和收件箱只有只读权限，不做任何改动。您的数据留在原处。连接和访问权限由我们与您的 IT 部门一起设置。</p></details>
@@ -607,8 +631,8 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/zh.js?v=9d288fd5"></script>
-<script src="../assets/js/site.js?v=ef5cac91"></script>
+<script src="../assets/js/zh.js?v=7407caf9"></script>
+<script src="../assets/js/site.js?v=51e2a18e"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=a5c67058"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=02c52b84"></script>
@@ -622,5 +646,11 @@
 <script src="../assets/js/home-feed.js?v=34a380b9"></script>
 <script src="../assets/js/hf-phone.js?v=f5a0f1c8"></script>
 <script src="../assets/js/hf-why.js?v=a04fd46d"></script>
+<!-- the real app (assets/app, about 430 KB) is not loaded with the page: product.js fetches it when the demo window comes near
+     on a computer, stage.js when someone opens it; phones see films instead (audit 2026-12-02) -->
+<script>window.DMLoadApp = (() => { let p; const one = n => new Promise((ok, no) => { const s = document.createElement('script'); s.src = window.SHARED_BASE + 'app/' + n + '.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const css = n => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = window.SHARED_BASE + 'app/' + n + '.css'; l.onload = l.onerror = ok; document.head.append(l); });
+  return () => p || (p = Promise.all([css('app'), css('ae')]).then(() => ['engine', 'sample', 'gantt', 'ae', 'app'].reduce((q, n) => q.then(() => one(n)), Promise.resolve()))); })();</script>
+<script src="../assets/js/product.js?v=a5544a56"></script><!-- the product demo under #systems, as on the sales page -->
 </body>
 </html>

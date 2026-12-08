@@ -135,7 +135,7 @@ Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % 
 | Schritt | Was passiert | Dauer | Preis |
 | --- | --- | --- | --- |
 | Schritt 1: Fit-Check | Ein Gespräch über Ihre Eckdaten: Branche, Umsatz, ERP und Vertrieb. Danach ein Vorschlag mit Umfang. | 1 bis 2 Wochen | Kostenlos (unverbindlich) |
-| Schritt 2: Potenzialanalyse | Aus einem lesenden Datenauszug rechnen wir in Euro, was heute verloren geht. Ergebnis: Ausgangslage und Business Case. | 3 Wochen | 20.000 € (Festpreis, voll angerechnet auf den Pilot) |
+| Schritt 2: Potenzialanalyse | Aus einem lesenden Datenauszug rechnen wir in Euro, was heute verloren geht. Ergebnis: Ausgangslage und Business Case. | 3 Wochen | Kostenlos (unsere Investition: drei Wochen unserer Zeit) |
 | Schritt 3: Pilot | Eine Produktfamilie, ein Team, ein Land. Erfolgskriterien vorher schriftlich, danach entscheiden Sie. | 30 Tage | Festes Angebot (nach Umfang, vor dem Start vereinbart) |
 | Schritt 4: Einführung | Volle Anbindung an ERP, CRM und Postfach im ersten Land, alle Produktfamilien, Schulung Ihres Teams. | 2 bis 3 Monate | Teil Ihres Angebots (einmalig) |
 | Schritt 5: Lizenz | Betrieb, Support und Updates. Bei jeder Verlängerung messen wir den Wert neu. | jährlich | Folgt dem Wert (auf gemessenen Zahlen, fest für ein Jahr) |
@@ -165,7 +165,7 @@ Bei 1,2 Mrd. € Umsatz, 12 % Bruttomarge und 12 % Lagerbestand rechnen wir mit 
 
 ### Was kostet DemandMatch?
 
-Der Fit-Check ist kostenlos. Die Potenzialanalyse hat einen Festpreis von 20.000 € netto und wird voll auf den Pilot angerechnet. Für den Pilot über 30 Tage bekommen Sie ein festes Angebot, das vom Umfang abhängt. Die Lizenz legen wir fest, nachdem wir den Wert mit Ihren Daten gemessen haben. Sie entscheiden also auf Zahlen, nicht auf einer Preisliste.
+Fit-Check und Potenzialanalyse kosten Sie nichts. Die drei Wochen der Potenzialanalyse sind unsere Investition; von Ihnen brauchen wir nur einen lesenden Datenauszug. Für den Pilot über 30 Tage bekommen Sie ein festes Angebot, das vom Umfang abhängt. Die Lizenz legen wir fest, nachdem wir den Wert mit Ihren Daten gemessen haben. Sie entscheiden also auf Zahlen, nicht auf einer Preisliste.
 
 ### Mit welchen Systemen arbeitet DemandMatch?
 

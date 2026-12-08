@@ -135,7 +135,7 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 | Step | What happens | Duration | Price |
 | --- | --- | --- | --- |
 | Step 1: Fit check | A call about your key facts: industry, revenue, ERP and sales team. Then a proposal with the scope. | 1 to 2 weeks | Free (no obligation) |
-| Step 2: Value assessment | From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case. | 3 weeks | €20,000 (fixed price, credited in full to the pilot) |
+| Step 2: Value assessment | From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case. | 3 weeks | No charge (our investment: three weeks of our time) |
 | Step 3: Pilot | One product family, one team, one country. Success criteria in writing upfront, then you decide. | 30 days | Fixed offer (by scope, agreed before the start) |
 | Step 4: Implementation | Full connection to ERP, CRM and inbox in the first country, every product family, training for your team. | 2 to 3 months | In your offer (one-time) |
 | Step 5: License | Running, support and updates. At every renewal we measure the value again. | yearly | Follows the value (set on measured numbers, fixed for a year) |
@@ -165,7 +165,7 @@ At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate �
 
 ### How much does DemandMatch cost?
 
-The fit check is free. The value assessment has a fixed price of €20,000 net and is credited in full to the pilot. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.
+The fit check and the value assessment cost you nothing. The three weeks of the value assessment are our investment; from you we need only a read-only data extract. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.
 
 ### Which systems does DemandMatch work with?
 

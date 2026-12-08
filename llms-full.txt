@@ -135,7 +135,7 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 | Step | What happens | Duration | Price |
 | --- | --- | --- | --- |
 | Step 1: Fit check | A call about your key facts: industry, revenue, ERP and sales team. Then a proposal with the scope. | 1 to 2 weeks | Free (no obligation) |
-| Step 2: Value assessment | From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case. | 3 weeks | €20,000 (fixed price, credited in full to the pilot) |
+| Step 2: Value assessment | From a read-only data extract we calculate, in money, what is lost today. Result: the baseline and the business case. | 3 weeks | No charge (our investment: three weeks of our time) |
 | Step 3: Pilot | One product family, one team, one country. Success criteria in writing upfront, then you decide. | 30 days | Fixed offer (by scope, agreed before the start) |
 | Step 4: Implementation | Full connection to ERP, CRM and inbox in the first country, every product family, training for your team. | 2 to 3 months | In your offer (one-time) |
 | Step 5: License | Running, support and updates. At every renewal we measure the value again. | yearly | Follows the value (set on measured numbers, fixed for a year) |
@@ -165,7 +165,7 @@ At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate �
 
 ### How much does DemandMatch cost?
 
-The fit check is free. The value assessment has a fixed price of €20,000 net and is credited in full to the pilot. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.
+The fit check and the value assessment cost you nothing. The three weeks of the value assessment are our investment; from you we need only a read-only data extract. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.
 
 ### Which systems does DemandMatch work with?
 
@@ -466,7 +466,7 @@ Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % 
 | Schritt | Was passiert | Dauer | Preis |
 | --- | --- | --- | --- |
 | Schritt 1: Fit-Check | Ein Gespräch über Ihre Eckdaten: Branche, Umsatz, ERP und Vertrieb. Danach ein Vorschlag mit Umfang. | 1 bis 2 Wochen | Kostenlos (unverbindlich) |
-| Schritt 2: Potenzialanalyse | Aus einem lesenden Datenauszug rechnen wir in Euro, was heute verloren geht. Ergebnis: Ausgangslage und Business Case. | 3 Wochen | 20.000 € (Festpreis, voll angerechnet auf den Pilot) |
+| Schritt 2: Potenzialanalyse | Aus einem lesenden Datenauszug rechnen wir in Euro, was heute verloren geht. Ergebnis: Ausgangslage und Business Case. | 3 Wochen | Kostenlos (unsere Investition: drei Wochen unserer Zeit) |
 | Schritt 3: Pilot | Eine Produktfamilie, ein Team, ein Land. Erfolgskriterien vorher schriftlich, danach entscheiden Sie. | 30 Tage | Festes Angebot (nach Umfang, vor dem Start vereinbart) |
 | Schritt 4: Einführung | Volle Anbindung an ERP, CRM und Postfach im ersten Land, alle Produktfamilien, Schulung Ihres Teams. | 2 bis 3 Monate | Teil Ihres Angebots (einmalig) |
 | Schritt 5: Lizenz | Betrieb, Support und Updates. Bei jeder Verlängerung messen wir den Wert neu. | jährlich | Folgt dem Wert (auf gemessenen Zahlen, fest für ein Jahr) |
@@ -496,7 +496,7 @@ Bei 1,2 Mrd. € Umsatz, 12 % Bruttomarge und 12 % Lagerbestand rechnen wir mit 
 
 ### Was kostet DemandMatch?
 
-Der Fit-Check ist kostenlos. Die Potenzialanalyse hat einen Festpreis von 20.000 € netto und wird voll auf den Pilot angerechnet. Für den Pilot über 30 Tage bekommen Sie ein festes Angebot, das vom Umfang abhängt. Die Lizenz legen wir fest, nachdem wir den Wert mit Ihren Daten gemessen haben. Sie entscheiden also auf Zahlen, nicht auf einer Preisliste.
+Fit-Check und Potenzialanalyse kosten Sie nichts. Die drei Wochen der Potenzialanalyse sind unsere Investition; von Ihnen brauchen wir nur einen lesenden Datenauszug. Für den Pilot über 30 Tage bekommen Sie ein festes Angebot, das vom Umfang abhängt. Die Lizenz legen wir fest, nachdem wir den Wert mit Ihren Daten gemessen haben. Sie entscheiden also auf Zahlen, nicht auf einer Preisliste.
 
 ### Mit welchen Systemen arbeitet DemandMatch?
 
