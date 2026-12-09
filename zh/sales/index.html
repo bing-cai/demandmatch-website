@@ -56,7 +56,7 @@
     "audienceType": "面向 B2B 批发的销售负责人和销售代表。"
    },
    "primaryImageOfPage": "https://demandmatch.io/assets/art/river-port-1536.webp",
-   "dateModified": "2026-12-08"
+   "dateModified": "2026-12-09"
   },
   {
    "@type": "FAQPage",
@@ -130,11 +130,14 @@
 <link rel="stylesheet" href="../../assets/css/mobile.css?v=16dee573">
 <link rel="stylesheet" href="../../assets/css/rail.css?v=15b54042">
 <link rel="stylesheet" href="../../assets/css/film.css?v=c145a610">
-<link rel="stylesheet" href="../../assets/css/sales.css?v=70f30a34">
+<link rel="stylesheet" href="../../assets/css/sales.css?v=a3d2a4cb">
 <link rel="stylesheet" href="../../assets/css/freight.css?v=5d3fda1b">
 <link rel="stylesheet" href="../../assets/css/product.css?v=65e813a7">
 <link rel="stylesheet" href="../../assets/css/feed.css?v=024c1b22"><!-- phones: the snap feed (loaded last) -->
-<link rel="stylesheet" href="../../assets/css/desk-run.css?v=9fbdd114"><!-- computers: the systems run (02) -->
+<link rel="stylesheet" href="../../assets/css/desk-run.css?v=3dbfc79d"><!-- computers: the systems run (02) -->
+<link rel="stylesheet" href="../../assets/css/cases.css?v=9b986b24"><!-- the use cases (#cases) -->
+<link rel="stylesheet" href="../../assets/css/sales-flow.css?v=2ef9b5f0"><!-- nothing snaps or sticks; the runs play by time -->
+<link rel="stylesheet" href="../../assets/css/demo-modern.css?v=5e040ffb"><!-- the demo, modern (loaded last) -->
 </head>
 <body class="sales-page">
 <a class="skip" href="#main" data-t="skip">跳到正文</a>
@@ -224,28 +227,16 @@
   </section>
   </div>
 
-  <!-- 05 TRUST: the offer screen with its checks; change a number in the draft and approval locks (sales.js) -->
-  <section class="s-trust-sec wrap band" id="trust">
-    <div class="sec-h">
-      
-      <h2 class="h2 rv" data-th="s_trust_h">不报错价。<br><span class="mute">尤其是对您最好的客户。</span></h2>
-    </div>
-    <div class="s-trust">
-      <ol class="s-trust-l"><li class="rv" style="--d:0"><h3>AI 写文字，不写数字。</h3><p>价格、数量、仓库和周次来自代码和您的规则。AI 只负责写它们周围的文字。</p></li><li class="rv" style="--d:1"><h3>有任何不符，批准就被锁定。</h3><p>如果草稿里有报价中没有的数字，或报价没有做出的承诺，就无法批准。原因显示在旁边。</p></li><li class="rv" style="--d:2"><h3>利润率低于价格区间？由您的团队主管决定。</h3><p>低于区间，由团队主管批准；低于底线，由产品经理批准。您一眼就能看到需要谁来批准。</p></li></ol>
-      <div class="s-offer-wrap rv" data-offer>
-        <div class="s-offer" data-slide>
-          <div class="s-of s-of-msg"><p class="s-of-k">来信</p><b>Sandra Brandt，Novaform GmbH</b><p>Weber 先生早上好，我们需要 3 吨 PP 7032E3，第 4 周前送到吕登沙伊德。可以安排吗？此致，Sandra Brandt</p></div>
-          <div class="s-of s-of-rep"><p class="s-of-k">我们的回复</p><p>尊敬的 Brandt 女士，我们很乐意在第 4 周从汉堡仓库向吕登沙伊德交付 3 吨 PP 7032E3，到货价 <mark data-price>1.38 欧元/公斤</mark>。报价见附件。此致，Thomas Weber</p></div>
-          <div class="s-of s-of-dec"><p class="s-of-k">决定</p><dl><div><dt>总金额</dt><dd>4,140 欧元</dd></div><div><dt>利润率</dt><dd>11.4%</dd></div><div><dt>仓库</dt><dd>汉堡，现货</dd></div><div><dt>批准人</dt><dd>销售</dd></div></dl>
-            <p class="s-of-k">发送前的核对</p><p class="s-chk" data-chk role="status"><i class="ph-light ph-check-circle" aria-hidden="true"></i><span>每个数字和每条规则都已核对。</span></p>
-            <button class="s-approve" type="button" data-approve-demo><span>批准</span></button><p class="s-why-not" data-why hidden>批准已锁定：核对发现了问题。</p></div>
-        </div>
-        <div class="s-break-row"><p>试一试：改动草稿里的一个数字。</p><button class="s-break" type="button" data-break aria-pressed="false"><i class="ph-light ph-hand-tap" aria-hidden="true"></i><span>改动草稿里的一个数字</span></button></div>
-      </div>
-    </div>
-  </section>
+  <!-- 05 TRUST ("No wrong price") taken out for now (Richard 2026-12-09: "I don't like it, take it out for now"); it is in git history before this change -->
 
   <!-- 01 TRY THE PRODUCT: the real app with sample data, in the page (product.js) -->
+
+  <!-- THE PROBLEM: the systems graphic (systems.js, sales variant): ten apps on the left, the laptop on the right, the
+       heading on the painting, and the switch DemandMatch OFF / ON that turns today's desktop into one screen -->
+  <section class="sec-systems s-systems band" id="systems" data-product="../../zh/sales/product/"><div class="wrap"><h2 class="h2" data-th="s_sy_h">销售团队的统一工作台。<br><span class="mute">不必同时开着十个应用。</span></h2><p data-t="s_sy_sub">Outlook、WhatsApp、Teams、Excel、数据表、SAP 和 CRM：DemandMatch 读取所有这些系统，把一切汇成一张清单。不替换任何系统。</p></div></section>
+
+  <!-- 2026-12-08 (Richard, local try): the product right after "Everything on one list": on black, the window grows from
+       the laptop's size to the full width like the hero desk (sales.js, by time once in view); one click starts the demo -->
   <section class="p-play s-play" id="product">
     <div class="wrap">
       
@@ -266,10 +257,22 @@
       </div>
     </div>
   </section>
-
-  <!-- THE PROBLEM: the systems graphic (systems.js, sales variant): ten apps on the left, the laptop on the right, the
-       heading on the painting, and the switch DemandMatch OFF / ON that turns today's desktop into one screen -->
-  <section class="sec-systems s-systems band" id="systems" data-product="../../zh/sales/product/"><div class="wrap"><h2 class="h2" data-th="s_sy_h">销售团队的统一工作台。<br><span class="mute">不必同时开着十个应用。</span></h2><p data-t="s_sy_sub">Outlook、WhatsApp、Teams、Excel、数据表、SAP 和 CRM：DemandMatch 读取所有这些系统，把一切汇成一张清单。不替换任何系统。</p></div></section>
+  <!-- THE USE CASES (Richard 2026-12-08, in place of the request rack "Not only quotes", after mercura.ai's platform carousel): Inbound and
+       Outbound as tabs over a row of cards, each a screen of the real product; it moves on by itself while in view, and
+       "Open in the product" opens the demo on that page (cases.js). The rack's request types sit on the cards as tags. -->
+  <section class="s-uc-sec wrap" id="cases">
+    <div class="s-uc-head">
+      <div class="sec-h"><h2 class="h2 rv" data-th="s_uc_h">内勤销售的每一步。<span class="mute">都在一个产品里。</span></h2></div>
+      <div class="s-uc-tabs" role="tablist" aria-label="产品之中"><div class="s-uc-g in" style="--c:var(--navy)"><span class="s-uc-gk"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M7 9v8h8"/></svg>Inbound</span><div class="s-uc-gt"><button class="s-uc-t" type="button" role="tab" id="uct-inbox" aria-controls="uc-inbox" aria-selected="true" tabindex="0" data-k="0"><span>收件箱</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-pq-create" aria-controls="uc-pq-create" aria-selected="false" tabindex="-1" data-k="1"><span>报价</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-pq-out" aria-controls="uc-pq-out" aria-selected="false" tabindex="-1" data-k="2"><span>跟进</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-pq-order" aria-controls="uc-pq-order" aria-selected="false" tabindex="-1" data-k="3"><span>订单</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-service" aria-controls="uc-service" aria-selected="false" tabindex="-1" data-k="4"><span>信息咨询</span><i aria-hidden="true"></i></button></div></div><div class="s-uc-g out" style="--c:var(--bordeaux)"><span class="s-uc-gk"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Outbound</span><div class="s-uc-gt"><button class="s-uc-t" type="button" role="tab" id="uct-outbound" aria-controls="uc-outbound" aria-selected="false" tabindex="-1" data-k="5"><span>Demand Match</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-checkin" aria-controls="uc-checkin" aria-selected="false" tabindex="-1" data-k="6"><span>定期问候</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-push" aria-controls="uc-push" aria-selected="false" tabindex="-1" data-k="7"><span>主推产品</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-scarce" aria-controls="uc-scarce" aria-selected="false" tabindex="-1" data-k="8"><span>紧缺库存</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-gpt" aria-controls="uc-gpt" aria-selected="false" tabindex="-1" data-k="9"><span>问 AI</span><i aria-hidden="true"></i></button></div></div></div>
+    </div>
+    <div class="s-uc" data-uc>
+      <div class="s-uc-view">
+        <div class="s-uc-track" data-uc-track><article class="s-uc-card in on" id="uc-inbox" role="tabpanel" aria-labelledby="uct-inbox" data-k="0" data-page="inbox" data-act="[data-act=&quot;msg&quot;]" data-nth="0" data-wait="1600" style="--c:var(--navy); --fx:100%"><div class="s-uc-txt"><p class="s-uc-n"><b>01</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M7 9v8h8"/></svg>Inbound</span></p><h3>收件箱</h3><p class="s-uc-p">来自 Outlook 的产品询价、文件请求和交货问询汇成一张列表，每条都已读懂，并按涉及的毛利排序。</p><ul class="s-uc-tags"><li>价格与报价</li><li>文件</li><li>交付</li><li>售后</li></ul></div><figure class="s-uc-shot"><img src="../../assets/art/uc/inbox-en.webp" srcset="../../assets/art/uc/inbox-en-s.webp 800w, ../../assets/art/uc/inbox-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：收件箱" loading="lazy" decoding="async"></figure></article><article class="s-uc-card in" id="uc-pq-create" role="tabpanel" aria-labelledby="uct-pq-create" data-k="1" data-page="pq-create" data-act="[data-act=&quot;offer&quot;]" data-nth="0" data-wait="1600" style="--c:var(--navy); --fx:64%"><div class="s-uc-txt"><p class="s-uc-n"><b>02</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M7 9v8h8"/></svg>Inbound</span></p><h3>报价</h3><p class="s-uc-p">根据库存和在途货物起草。数字来自您的规则，从不来自 AI；只要有一个数字不对，批准按钮就保持锁定。</p><ul class="s-uc-tags"><li>询价</li><li>运费与贸易术语</li><li>样品请求</li><li>替代牌号</li></ul></div><figure class="s-uc-shot"><img src="../../assets/art/uc/pq-create-en.webp" srcset="../../assets/art/uc/pq-create-en-s.webp 800w, ../../assets/art/uc/pq-create-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：报价" loading="lazy" decoding="async"></figure></article><article class="s-uc-card in" id="uc-pq-out" role="tabpanel" aria-labelledby="uct-pq-out" data-k="2" data-page="pq-out" data-act="[data-act=&quot;offer&quot;]" data-nth="0" data-wait="1600" style="--c:var(--navy); --fx:64%"><div class="s-uc-txt"><p class="s-uc-n"><b>03</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M7 9v8h8"/></svg>Inbound</span></p><h3>跟进</h3><p class="s-uc-p">客户手中的报价在到期当天自动提醒：通过邮件或电话跟进。</p><ul class="s-uc-tags"><li>跟进</li></ul></div><figure class="s-uc-shot"><img src="../../assets/art/uc/pq-out-en.webp" srcset="../../assets/art/uc/pq-out-en-s.webp 800w, ../../assets/art/uc/pq-out-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：跟进" loading="lazy" decoding="async"></figure></article><article class="s-uc-card in" id="uc-pq-order" role="tabpanel" aria-labelledby="uct-pq-order" data-k="3" data-page="pq-order" data-act="[data-act=&quot;offer&quot;]" data-nth="0" data-wait="1600" style="--c:var(--navy); --fx:64%"><div class="s-uc-txt"><p class="s-uc-n"><b>04</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M7 9v8h8"/></svg>Inbound</span></p><h3>订单</h3><p class="s-uc-p">框架合同的调货和已接受的报价经过核对，在 SAP 中创建订单，确认函发给客户。</p><ul class="s-uc-tags"><li>重复订单</li><li>合同项下要货</li><li>订单确认</li><li>更改日期或数量</li></ul></div><figure class="s-uc-shot"><img src="../../assets/art/uc/pq-order-en.webp" srcset="../../assets/art/uc/pq-order-en-s.webp 800w, ../../assets/art/uc/pq-order-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：订单" loading="lazy" decoding="async"></figure></article><article class="s-uc-card in" id="uc-service" role="tabpanel" aria-labelledby="uct-service" data-k="4" data-page="service" data-act="[data-act=&quot;ae-case&quot;]" data-nth="0" data-wait="1600" style="--c:var(--navy); --fx:100%"><div class="s-uc-txt"><p class="s-uc-n"><b>05</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M7 9v8h8"/></svg>Inbound</span></p><h3>信息咨询</h3><p class="s-uc-p">数据表、交货日期和技术问题，直接用您系统中的信息回答。到货时间一变，就生成一条更新。</p><ul class="s-uc-tags"><li>分析证书（CoA）</li><li>技术数据表</li><li>安全数据表</li><li>可供货量与交期</li><li>我的订单到哪了？</li><li class="more">+6</li></ul></div><figure class="s-uc-shot"><img src="../../assets/art/uc/service-en.webp" srcset="../../assets/art/uc/service-en-s.webp 800w, ../../assets/art/uc/service-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：信息咨询" loading="lazy" decoding="async"></figure></article><article class="s-uc-card out" id="uc-outbound" role="tabpanel" aria-labelledby="uct-outbound" data-k="5" data-page="outbound" data-act="[data-act=&quot;ae-cmp&quot;]" data-nth="0" data-wait="1600" style="--c:var(--bordeaux); --fx:100%"><div class="s-uc-txt"><p class="s-uc-n"><b>06</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Outbound</span></p><h3>Demand Match</h3><p class="s-uc-p">每位客户都对照其在 SAP 中的采购节奏。谁已逾期，今天就值得打个电话。</p></div><figure class="s-uc-shot"><img src="../../assets/art/uc/outbound-en.webp" srcset="../../assets/art/uc/outbound-en-s.webp 800w, ../../assets/art/uc/outbound-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：Demand Match" loading="lazy" decoding="async"></figure></article><article class="s-uc-card out" id="uc-checkin" role="tabpanel" aria-labelledby="uct-checkin" data-k="6" data-page="checkin" data-act="[data-act=&quot;ae-cmp&quot;][data-v=&quot;email&quot;]" data-nth="0" data-wait="1600" style="--c:var(--bordeaux); --fx:100%"><div class="s-uc-txt"><p class="s-uc-n"><b>07</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Outbound</span></p><h3>定期问候</h3><p class="s-uc-p">几周没有联系的客户，会收到一通简短的电话或邮件，并附上聊天的由头。</p></div><figure class="s-uc-shot"><img src="../../assets/art/uc/checkin-en.webp" srcset="../../assets/art/uc/checkin-en-s.webp 800w, ../../assets/art/uc/checkin-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：定期问候" loading="lazy" decoding="async"></figure></article><article class="s-uc-card out" id="uc-push" role="tabpanel" aria-labelledby="uct-push" data-k="7" data-page="push" data-act="[data-act=&quot;ae-pp&quot;]" data-nth="0" data-wait="1600" style="--c:var(--bordeaux); --fx:40%"><div class="s-uc-txt"><p class="s-uc-n"><b>08</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Outbound</span></p><h3>主推产品</h3><p class="s-uc-p">过剩库存和积压太久的货物，各自配上合适的客户和一封个性化邮件。</p></div><figure class="s-uc-shot"><img src="../../assets/art/uc/push-en.webp" srcset="../../assets/art/uc/push-en-s.webp 800w, ../../assets/art/uc/push-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：主推产品" loading="lazy" decoding="async"></figure></article><article class="s-uc-card out" id="uc-scarce" role="tabpanel" aria-labelledby="uct-scarce" data-k="8" data-page="scarce" data-act="[data-act=&quot;ae-bulk&quot;]" data-nth="0" data-wait="1600" style="--c:var(--bordeaux); --fx:100%"><div class="s-uc-txt"><p class="s-uc-n"><b>09</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Outbound</span></p><h3>紧缺库存</h3><p class="s-uc-p">需求超过供应时：锁定已覆盖的部分，坦诚说明缺口，推荐下一批货。</p></div><figure class="s-uc-shot"><img src="../../assets/art/uc/scarce-en.webp" srcset="../../assets/art/uc/scarce-en-s.webp 800w, ../../assets/art/uc/scarce-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：紧缺库存" loading="lazy" decoding="async"></figure></article><article class="s-uc-card out" id="uc-gpt" role="tabpanel" aria-labelledby="uct-gpt" data-k="9" data-page="gpt" data-act="[data-act=&quot;ae-chip&quot;]" data-nth="0" data-wait="7000" style="--c:var(--bordeaux); --fx:100%"><div class="s-uc-txt"><p class="s-uc-n"><b>10</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Outbound</span></p><h3>问 AI</h3><p class="s-uc-p">关于库存、价格、客户和通话的问题，用 SAP 和 CRM 的数据回答，每个答案都注明来源。</p></div><figure class="s-uc-shot"><img src="../../assets/art/uc/gpt-en.webp" srcset="../../assets/art/uc/gpt-en-s.webp 800w, ../../assets/art/uc/gpt-en.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="DemandMatch 界面：问 AI" loading="lazy" decoding="async"></figure></article></div>
+        <button class="s-uc-arr s-uc-prev" type="button" data-uc-step="-1" aria-label="上一个场景"><i class="ph-light ph-arrow-left" aria-hidden="true"></i></button>
+        <button class="s-uc-arr s-uc-next" type="button" data-uc-step="1" aria-label="下一个场景"><i class="ph-light ph-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </section>
 
 
   <!-- 02 THE ONE-MINUTE FILM, as on the main page (intro.js): Richard in German, Bing in English -->
@@ -308,19 +311,6 @@
     </figure>
   </section>
 
-  <!-- 04 REQUESTS: not only quotes. The twenty kinds of mail that land in a sales inbox on a sorting rack of four rows;
-       the label beside it shows what DemandMatch prepares for the one picked (build S_REQ, sales.js; Codex comp 04) -->
-  <section class="s-req-sec wrap" id="requests">
-    <div class="sec-h s-req-h">
-      
-      <h2 class="h2 rv" data-th="s_req_h">不只是报价。<br><span class="mute">销售收件箱里的一切。</span></h2>
-      <p class="s-req-hint rv"><i class="ph-light ph-hand-tap" aria-hidden="true"></i><span data-t="s_req_hint">选一条询盘，看看 DemandMatch 准备了什么。</span></p>
-    </div>
-    <div class="s-rack rv" data-rack>
-      <div class="s-rack-rows" data-slide><div class="s-rr" style="--c:var(--navy)"><p class="s-rr-t"><b>01</b><span>价格与报价</span></p><div class="s-rr-c"><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="01 价格与报价" data-c="navy" data-h="询价" data-p="按您的价格规则、运费和利润做好的报价，可以直接发送。" data-a="Offer_AN-2026-4738.pdf"><i aria-hidden="true"></i>询价</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="01 价格与报价" data-c="navy" data-h="运费与贸易术语" data-p="DAP 华沙或 FCA 汉堡的价格，来自您的运费表。" data-a="2026 运费表 · DAP 华沙"><i aria-hidden="true"></i>运费与贸易术语</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="01 价格与报价" data-c="navy" data-h="重复订单" data-p="“和上次一样”：上一单的品项和数量，按今天的价格。" data-a="订单 A-88412 · 3 行"><i aria-hidden="true"></i>重复订单</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="01 价格与报价" data-c="navy" data-h="合同项下要货" data-p="核对合同剩余数量，并按合同价确认。" data-a="框架合同 RV-07 · 剩余 38 吨"><i aria-hidden="true"></i>合同项下要货</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="01 价格与报价" data-c="navy" data-h="样品请求" data-p="含批次、数量和收货地址的样品订单，可以直接放行。" data-a="Sample_order_M-1182.pdf"><i aria-hidden="true"></i>样品请求</button></div></div><div class="s-rr" style="--c:var(--racing)"><p class="s-rr-t"><b>02</b><span>文件</span></p><div class="s-rr-c"><button class="s-tag2" type="button" aria-pressed="true" aria-controls="s-rd" data-tab="02 文件" data-c="racing" data-h="分析证书（CoA）" data-p="找到所交付批次对应的证书并附上。" data-a="CoA_batch_4471.pdf"><i aria-hidden="true"></i>分析证书（CoA）</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="02 文件" data-c="racing" data-h="技术数据表" data-p="客户所指牌号的最新版本。" data-a="TDS_PA6-GF30_EN.pdf"><i aria-hidden="true"></i>技术数据表</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="02 文件" data-c="racing" data-h="安全数据表" data-p="客户所用语言的最新 SDS。" data-a="SDS_PP-H-7032_EN.pdf"><i aria-hidden="true"></i>安全数据表</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="02 文件" data-c="racing" data-h="合规声明" data-p="REACH、RoHS、食品接触、清真或犹太洁食：与产品对应的声明。" data-a="Compliance_REACH_RoHS.pdf"><i aria-hidden="true"></i>合规声明</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="02 文件" data-c="racing" data-h="原产地与海关" data-p="供应商声明、原产地证书和海关税则号。" data-a="Certificate_of_origin_EUR1.pdf"><i aria-hidden="true"></i>原产地与海关</button></div></div><div class="s-rr" style="--c:var(--bordeaux)"><p class="s-rr-t"><b>03</b><span>交付</span></p><div class="s-rr-c"><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="03 交付" data-c="bordeaux" data-h="可供货量与交期" data-p="来自 ERP 的库存、在途和交期，汇成一个客户可以据此安排的日期。" data-a="ERP · 在库 18 吨，第 3 周还有到货"><i aria-hidden="true"></i>可供货量与交期</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="03 交付" data-c="bordeaux" data-h="我的订单到哪了？" data-p="订单状态、承运商和到货日期，来自订单和运输单据。" data-a="DSV 运单 4471 · 周四到"><i aria-hidden="true"></i>我的订单到哪了？</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="03 交付" data-c="bordeaux" data-h="订单确认" data-p="含价格、数量和日期的确认书，已与订单核对。" data-a="OC_A-88412.pdf"><i aria-hidden="true"></i>订单确认</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="03 交付" data-c="bordeaux" data-h="更改日期或数量" data-p="核对新日期是否可行，并准备好变更后的确认书。" data-a="OC_A-88412_new.pdf"><i aria-hidden="true"></i>更改日期或数量</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="03 交付" data-c="bordeaux" data-h="包装与装载" data-p="袋装、八角箱或散装，托盘码放方式，装载重量：来自主数据。" data-a="主数据 · 八角箱 1,000 公斤"><i aria-hidden="true"></i>包装与装载</button></div></div><div class="s-rr" style="--c:var(--navy)"><p class="s-rr-t"><b>04</b><span>售后</span></p><div class="s-rr-c"><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="04 售后" data-c="navy" data-h="跟进" data-p="九天没有回音的报价，会得到一份简短的跟进草稿。" data-a="草稿 · 跟进 AN-4690"><i aria-hidden="true"></i>跟进</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="04 售后" data-c="navy" data-h="投诉" data-p="连同订单和批次登记在案，附上 CoA，并起草第一封回复。之后由质量部门接手。" data-a="CoA_batch_4471.pdf"><i aria-hidden="true"></i>投诉</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="04 售后" data-c="navy" data-h="替代牌号" data-p="缺货或停产：推荐一个有货的等效牌号。" data-a="PP-H 7035 · 在库 42 吨"><i aria-hidden="true"></i>替代牌号</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="04 售后" data-c="navy" data-h="发票副本" data-p="在 ERP 中找到发票或送货单并附上。" data-a="Invoice_R-2026-1193.pdf"><i aria-hidden="true"></i>发票副本</button><button class="s-tag2" type="button" aria-pressed="false" aria-controls="s-rd" data-tab="04 售后" data-c="navy" data-h="新的联系人或地址" data-p="在 CRM 中准备好变更。由您批准。" data-a="CRM · 待批准的变更"><i aria-hidden="true"></i>新的联系人或地址</button></div></div></div>
-      <div class="s-rd" id="s-rd" role="region" aria-live="polite" aria-label="由 DemandMatch 准备" style="--c:var(--racing)"><h3 data-rd-h>分析证书（CoA）</h3><p class="s-rd-k"><i aria-hidden="true"></i>由 DemandMatch 准备</p><p class="s-rd-p" data-rd-p>找到所交付批次对应的证书并附上。</p><p class="s-rd-att" title="附件或来源"><i class="ph-light ph-file-pdf" aria-hidden="true"></i><span data-rd-a>CoA_batch_4471.pdf</span></p><p class="s-rd-note">每一封回复都是草稿。您阅读，想改就改，然后自己发送。</p><a href="mailto:hello@demandmatch.io?subject=DemandMatch%EF%BC%9A%E9%94%80%E5%94%AE%E5%9B%A2%E9%98%9F%E9%A2%84%E7%BA%A6%E5%88%9D%E8%B0%88" class="btn btn-ink btn-sm" data-mail><span>预约初谈</span></a></div>
-    </div>
-  </section>
 
   <!-- 06 WHAT IT BRINGS: head of sales and sales rep side by side; the calculator stays on the main page
        (Richard 2026-12-02: every section on one screen) -->
@@ -398,19 +388,20 @@
 </div>
 
 <script>window.SHARED_BASE = '../../assets/';</script>
-<script src="../../assets/js/zh.js?v=7407caf9"></script>
-<script src="../../assets/js/site.js?v=51e2a18e"></script>
+<script src="../../assets/js/zh.js?v=9ac950af"></script>
+<script src="../../assets/js/site.js?v=eab02b44"></script>
 <script src="../../assets/js/fitcheck.js?v=690865e3"></script><!-- the fit check request form behind every "Book a fit check" -->
 <!-- the real app (assets/app, about 430 KB) is not loaded with the page: product.js fetches it when the demo window comes near
      on a computer, stage.js when someone opens it; phones see films instead (audit 2026-12-02) -->
 <script>window.DMLoadApp = (() => { let p; const one = n => new Promise((ok, no) => { const s = document.createElement('script'); s.src = window.SHARED_BASE + 'app/' + n + '.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
   const css = n => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = window.SHARED_BASE + 'app/' + n + '.css'; l.onload = l.onerror = ok; document.head.append(l); });
   return () => p || (p = Promise.all([css('app'), css('ae')]).then(() => ['engine', 'sample', 'gantt', 'ae', 'app'].reduce((q, n) => q.then(() => one(n)), Promise.resolve()))); })();</script>
-<script src="../../assets/js/systems.js?v=02c52b84"></script>
+<script src="../../assets/js/systems.js?v=87e1f1c0"></script>
 <script src="../../assets/js/stage.js?v=d3193b24"></script>
 <script src="../../assets/js/film.js?v=da603cb3"></script>
 <script src="../../assets/js/intro.js?v=a5c67058"></script>
-<script src="../../assets/js/sales.js?v=f20ec1b2"></script>
-<script src="../../assets/js/product.js?v=a5544a56"></script><!-- 01: the app in the page -->
+<script src="../../assets/js/sales.js?v=9db9ad13"></script>
+<script src="../../assets/js/product.js?v=c126c23d"></script>
+<script src="../../assets/js/cases.js?v=cba1a876"></script><!-- the use cases: tabs, cards, open in the product --><!-- 01: the app in the page -->
 </body>
 </html>

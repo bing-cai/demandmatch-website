@@ -1,0 +1,141 @@
+/* THE DEMO, MODERN (Richard 2026-12-08: "make the demo Apple-like and design it better, everything", then "not exactly
+   Apple, but more modern", "only for the demo"). A layer over the
+   app's own styles (assets/app/*.css) and the site's demo theme (site.css, product.css), loaded last on the sales page.
+   What changes, with macOS as the model but our own colour:
+   - quiet surfaces: white content, a light translucent sidebar, hairlines instead of boxes, fills instead of borders
+   - our navy for selection and the one primary action, nothing else coloured but status
+   - capsule buttons, a segmented control for the tabs, search fields as soft grey fields
+   - figures in tiles bigger and lighter (like widgets), tables airier, the drawer a floating sheet with round corners
+   The selector carries .bfa twice so it outranks ".s-try .win .bfa" and "html .s-try .win .bfa" in product.css. */
+
+html body .win .bfa.bfa {
+  --a-bg: #ffffff; --a-side: rgb(245 245 247 / .88); --a-card: #ffffff; --a-card-2: #f5f5f7; --a-th: #ffffff; --a-pop: #ffffff;
+  --a-hover: rgb(0 0 0 / .035); --a-soft: rgb(0 0 0 / .055); --a-faint: rgb(0 0 0 / .03);
+  --a-line: rgb(0 0 0 / .07); --a-line-2: rgb(0 0 0 / .1); --a-line-hover: rgb(0 0 0 / .2);
+  --a-ink: #1d1d1f; --a-ink-2: #424245; --a-ink-3: #616166; /* audit: 4.5:1 also on the grey panels */
+  --a-acc: #2f4c6c; --a-acc-hover: #3a5c80; --a-acc-ink: #2f4c6c; --a-on-acc: #ffffff; --a-acc-rgb: 47 76 108;
+  --a-ok: #248a3d; --a-warn: #a05a00; --a-bad: #d70015; --a-bad-ink: #c1000f; --a-info: #2f4c6c;
+  --a-btn-hover: rgb(0 0 0 / .08); --a-docbg: #f5f5f7; --a-scrim: rgb(0 0 0 / .18); --a-shadow: rgb(0 0 0 / .18);
+  --gx-ink-3: #6e6e73;
+  --navy: #2f4c6c;
+  font-size: 13px; letter-spacing: -.003em; background: var(--a-bg);
+}
+
+/* sidebar: translucent light grey, no rule beside it, items as soft rounded rows, counts as plain grey numbers */
+html body .win .bfa.bfa .bfa-side { background: var(--a-side); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+  border-right: 1px solid rgb(0 0 0 / .05); padding: 16px 10px 10px; }
+html body .win .bfa.bfa .bfa-brand { padding: 2px 10px 18px; font-size: 14px; font-weight: 600; letter-spacing: -.015em; }
+html body .win .bfa.bfa :is(.bfa-brand, .bfa-dmlogo) .bfa-logo { --c: var(--navy) !important; }
+html body .win .bfa.bfa :is(.bfa-brand, .bfa-dmlogo) b { color: var(--navy); font-weight: inherit; }
+html body .win .bfa.bfa .bfa-grp-h { padding: 6px 10px 4px; margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: var(--a-ink-3); border-radius: 6px; }
+html body .win .bfa.bfa .bfa-grp-h > .ph-light:first-child { display: none; } /* Apple's sidebar sections carry no icon */
+html body .win .bfa.bfa .bfa-grp-h:hover { background: transparent; color: var(--a-ink-2); }
+html body .win .bfa.bfa .bfa-grp-h .car { font-size: 11px; opacity: 0; transition: opacity 160ms ease, transform 250ms cubic-bezier(.16, 1, .3, 1); }
+html body .win .bfa.bfa .bfa-grp-h:hover .car { opacity: 1; }
+html body .win .bfa.bfa .bfa-grp-i { border-left: 0 !important; margin-left: 0 !important; padding-left: 0 !important; }
+html body .win .bfa.bfa .bfa-item { height: 30px; padding: 0 10px; border-radius: 7px; font-size: 13px; color: var(--a-ink); }
+html body .win .bfa.bfa .bfa-item:hover { background: rgb(0 0 0 / .04); }
+html body .win .bfa.bfa .bfa-item.on { background: rgb(0 0 0 / .075); font-weight: 600; }
+html body .win .bfa.bfa .bfa-item em { min-width: 0; padding: 0; background: none; color: var(--a-ink-3); font-size: 12px; font-weight: 400; }
+html body .win .bfa.bfa .bfa-user { border-top: 0; margin-top: auto; padding: 10px; border-radius: 10px; }
+html body .win .bfa.bfa .bfa-user .av { width: 30px; height: 30px; border: 0; background: linear-gradient(180deg, #a1a1a6, #8e8e93); color: #fff; font-weight: 600; }
+html body .win .bfa.bfa .bfa-user b { font-weight: 600; }
+
+/* the bar on top: no rule, the title in semibold, controls as capsules */
+html body .win .bfa.bfa .bfa-top { height: 52px; padding: 0 16px 0 12px; border-bottom: 1px solid rgb(0 0 0 / .05); background: rgb(255 255 255 / .82);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+html body .win .bfa.bfa .bfa-top h3 { font-size: 15px; font-weight: 600; letter-spacing: -.015em; }
+html body .win .bfa.bfa .bfa-crumbs { font-size: 13px; color: var(--a-ink-3); } html body .win .bfa.bfa .bfa-crumbs b { color: var(--a-ink); font-weight: 600; }
+html body .win .bfa.bfa .bfa-ic { border-radius: 8px; }
+html body .win .bfa.bfa .bfa-content { padding: 20px 22px 16px; }
+html body .win .bfa.bfa .bfa-content > .bfa-dh { margin: -20px -22px 18px; }
+
+/* buttons: capsules; quiet ones a grey fill, the primary one in blue */
+html body .win .bfa.bfa .bfa-btn { height: 30px; padding: 0 14px; border-radius: 999px; border: 0 !important; background: rgb(0 0 0 / .055) !important; color: var(--a-ink);
+  font-size: 13px; font-weight: 500; transition: background-color 160ms ease, transform 120ms ease; }
+html body .win .bfa.bfa .bfa-btn.sm { height: 26px; padding: 0 11px; font-size: 12px; }
+html body .win .bfa.bfa .bfa-btn:hover { background: rgb(0 0 0 / .085) !important; }
+html body .win .bfa.bfa .bfa-btn:active { transform: scale(.97); }
+html body .win .bfa.bfa .bfa-btn.primary { background: var(--a-acc) !important; color: #fff !important; box-shadow: 0 1px 2px rgb(var(--a-acc-rgb) / .3); }
+html body .win .bfa.bfa .bfa-btn.primary:hover { background: var(--a-acc-hover) !important; }
+html body .win .bfa.bfa .bfa-btn.accent { background: rgb(var(--a-acc-rgb) / .1) !important; color: var(--a-acc-ink) !important; }
+html body .win .bfa.bfa .bfa-btn.accent:hover { background: rgb(var(--a-acc-rgb) / .16) !important; }
+html body .win .bfa.bfa .bfa-btn.ghost { background: transparent !important; }
+html body .win .bfa.bfa .bfa-btn.danger { background: rgb(215 0 21 / .08) !important; color: var(--a-bad-ink) !important; }
+html body .win .bfa.bfa .bfa-sel { height: 28px; padding: 0 11px; border: 0; border-radius: 999px; background: rgb(0 0 0 / .055); font-size: 12.5px; }
+html body .win .bfa.bfa .bfa-sel:hover { background: rgb(0 0 0 / .085); }
+html body .win .bfa.bfa .bfa-sel.act { background: rgb(var(--a-acc-rgb) / .1); color: var(--a-acc-ink); }
+html body .win .bfa.bfa .bfa-sel .n { border-radius: 999px; }
+html body .win .bfa.bfa .bfa-search { height: 30px; border: 0; border-radius: 8px; background: rgb(118 118 128 / .12); }
+html body .win .bfa.bfa .bfa-search:focus-within { box-shadow: 0 0 0 3px rgb(var(--a-acc-rgb) / .3); }
+
+/* the tabs: a segmented control */
+html body .win .bfa.bfa .bfa-tabs { gap: 2px; padding: 2px; border-radius: 9px; background: rgb(118 118 128 / .12); }
+html body .win .bfa.bfa .bfa-tabsbar { align-items: center; border-bottom: 0 !important; padding-bottom: 4px; }
+html body .win .bfa.bfa .bfa-tabs button { height: 28px; padding: 0 12px; border-radius: 7px; font-size: 12.5px; font-weight: 500; color: var(--a-ink-2);
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease; }
+html body .win .bfa.bfa .bfa-tabs button.on { background: #fff; color: var(--a-ink); box-shadow: 0 1px 3px rgb(0 0 0 / .12), 0 0 0 .5px rgb(0 0 0 / .04); }
+html body .win .bfa.bfa .bfa-tabs button.on::after { display: none; }
+html body .win .bfa.bfa :is(.bfa-tabs, .bfa-ptabs) em { padding: 0; background: none !important; color: var(--a-ink-3) !important; font-size: 12px; }
+
+/* tiles: like widgets, a soft grey field and a big light figure */
+html body .win .bfa.bfa .bfa-tile { padding: 14px 16px; border: 0; border-radius: 14px; background: var(--a-card-2); gap: 4px; }
+html body .win .bfa.bfa .bfa-tile b { font-size: 26px; font-weight: 600; letter-spacing: -.03em; color: var(--a-ink); }
+html body .win .bfa.bfa .bfa-tile span { font-size: 12.5px; color: var(--a-ink-2); }
+html body .win .bfa.bfa .bfa-tile em { font-size: 11px; color: var(--a-ink-3); }
+
+/* cards and tables: one hairline around, airy rows, quiet column heads */
+html body .win .bfa.bfa .bfa-card { border: 1px solid rgb(0 0 0 / .07); border-radius: 14px; box-shadow: 0 1px 2px rgb(0 0 0 / .03); }
+html body .win .bfa.bfa .bfa-table { font-size: 13px; }
+html body .win .bfa.bfa .bfa-table th { background: rgb(255 255 255 / .92); font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--a-ink-3); padding: 10px 14px;
+  border-bottom: 1px solid rgb(0 0 0 / .07); }
+html body .win .bfa.bfa .bfa-table td { padding: 12px 14px; border-bottom: 1px solid rgb(0 0 0 / .05); }
+html body .win .bfa.bfa .bfa-table tbody tr:hover { background: rgb(0 0 0 / .025); }
+html body .win .bfa.bfa .bfa-table .cname, html body .win .bfa.bfa .bfa-table tr.unread .msgcell b { font-weight: 600; }
+html body .win .bfa.bfa .bfa-table tr.unread .msgcell { position: relative; }
+html body .win .bfa.bfa .bfa-table tr.unread .msgcell::before { content: ""; position: absolute; left: -9px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--a-acc); } /* unread: a small navy dot */
+html body .win .bfa.bfa .bfa-table .num.mg { color: var(--a-ok); }
+
+/* chips: small rounded labels, colour only where it means something */
+html body .win .bfa.bfa .bfa-chip { height: 22px; padding: 0 9px; border-radius: 6px; font-size: 11.5px; font-weight: 500; }
+html body .win .bfa.bfa .bfa-chip.c-review, html body .win .bfa.bfa .bfa-chip.c-warn { background: rgb(255 149 0 / .13); color: #9a4f00; }
+html body .win .bfa.bfa .bfa-chip.c-ready, html body .win .bfa.bfa .bfa-chip.c-ok { background: rgb(52 199 89 / .14); color: #1d7a35; }
+html body .win .bfa.bfa .bfa-chip.c-sent { background: rgb(var(--a-acc-rgb) / .1); color: var(--a-acc); }
+html body .win .bfa.bfa .bfa-chip.c-rej { background: rgb(255 59 48 / .1); color: #c1000f; }
+html body .win .bfa.bfa .bfa-chip.c-ai, html body .win .bfa.bfa .bfa-chip.c-lock { background: rgb(var(--a-acc-rgb) / .1); color: var(--a-acc); }
+html body .win .bfa.bfa .bfa-chip.c-src { border-color: rgb(0 0 0 / .1); }
+
+/* the drawer: a floating sheet with round corners and a soft shadow, inset from the window's edges */
+html body .win .bfa.bfa .bfa-drawer { top: 8px; right: 8px; bottom: 8px; border: 0; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 0 0 .5px rgb(0 0 0 / .08), 0 24px 60px -12px rgb(0 0 0 / .28), 0 8px 20px -8px rgb(0 0 0 / .12); }
+html body .win .bfa.bfa .bfa-drawer .dh { padding: 18px 20px 12px; }
+html body .win .bfa.bfa .bfa-drawer h4 { font-size: 16px; font-weight: 600; letter-spacing: -.015em; }
+html body .win .bfa.bfa .bfa-drawer .db { padding: 14px 20px; gap: 12px; }
+html body .win .bfa.bfa .bfa-drawer .df { padding: 12px 20px; border-top: 1px solid rgb(0 0 0 / .06); background: rgb(250 250 252 / .9); }
+
+/* menus and pop-overs: rounded, soft shadow */
+html body .win .bfa.bfa .bfa-menu { border: 0; border-radius: 12px; box-shadow: 0 0 0 .5px rgb(0 0 0 / .1), 0 12px 32px -8px rgb(0 0 0 / .22); }
+
+/* the AI summary and the other panels inside an offer: grouped like Settings, no blue frame */
+html body .win .bfa.bfa :is(.bfa-ai, .bfa-sec, .bfa-dcard) { border-radius: 14px; }
+
+@media (prefers-reduced-transparency: reduce) {
+  html body .win .bfa.bfa :is(.bfa-side, .bfa-top) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html body .win .bfa.bfa .bfa-side { background: #f5f5f7; } html body .win .bfa.bfa .bfa-top { background: #fff; }
+}
+
+/* sidebar, Codex-clean (Richard 2026-12-08): grey glyph rows, small grey section labels with the inbound/outbound arrows, caret on hover */
+html body .win .bfa.bfa .bfa-side.cx .bfa-grp-h { gap: 6px; margin-top: 14px; }
+html body .win .bfa.bfa .bfa-side.cx .bfa-grp-h .bfa-g { display: inline-block; }
+html body .win .bfa.bfa .bfa-side.cx .bfa-grp-h .car { margin-left: auto; }
+html body .win .bfa.bfa .bfa-side.cx .bfa-grp.shut .bfa-grp-h .car { opacity: 1; transform: rotate(-90deg); }
+html body .win .bfa.bfa .bfa-side.cx .bfa-item { gap: 10px; font-weight: 400; }
+html body .win .bfa.bfa .bfa-side.cx .bfa-item.on { font-weight: 500; }
+html body .win .bfa.bfa .bfa-side.cx .cx-top .bfa-item { font-weight: 500; }
+/* audit 2026-12-09: no text below 11px; the user's initials readable */
+html body .win .bfa.bfa :is(.ae-eyebrow, .ae-band h5 em, .bfa-tabs em, .bfa-tabs button em, .bfa-chtag, .ae-cnt, .ae-sub, .gx-today em, .msgcell small, td small) { font-size: 11px; }
+html body .win .bfa.bfa .ae-pcard .avs i { font-size: 11px; width: 26px; height: 26px; }
+html body .win .bfa.bfa .bfa-user .av { background: #636366; }
+/* product.css sets this grey on every element of the demo; outrank it so small grey text keeps 4.5:1 on the grey panels too */
+html body .win .bfa.bfa, html body .win .bfa.bfa * { --a-ink-3: #5c5c61; }
+html body .win .bfa.bfa .bfa-content button > em { font-size: 11px; }

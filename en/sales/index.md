@@ -67,6 +67,31 @@ And Friday is month end.
 - **Approve is locked while anything is off.** If the draft holds a number that is not in the offer, or a promise the offer does not make, it cannot be approved. The reason is shown next to it.
 - **Margin below the price band? Your team lead decides.** Below the band, approval goes to the team lead; below the floor, to the product manager. You see at once who needs to approve.
 
+## Every step of inside sales. In one product.
+
+### Inbound
+
+- **Inbox** Product requests, document requests and delivery questions from Outlook in one list, each one read and ranked by the gross profit at stake.
+- **Offers** Drafted from stock and inbound. The numbers come from your rules, never from the AI, and Approve stays locked while one is off.
+- **Follow-ups** Offers with the customer come back on the day they are due: by email or phone.
+- **Orders** Call-offs and accepted offers checked and created in SAP. The confirmation goes to the customer.
+- **Info requests** Data sheets, delivery dates and technical questions answered from your systems. An ETA change becomes one update.
+
+### Outbound
+
+- **Demand Match** Every customer against their own buying rhythm from SAP. Whoever is overdue is worth a call today.
+- **Check-ins** Whoever has not heard from you in weeks gets a short call or email, with a reason to talk.
+- **Push products** Surplus stock and material that has sat too long, each with the customers who fit and a personal email ready.
+- **Scarce supply** When demand outruns supply: lock in what is covered, be open about the rest, offer the next lot.
+- **Ask the AI** Questions about stock, prices, customers and calls, answered from SAP and the CRM, every answer with its source.
+
+### Not only quotes. Everything that lands in a sales inbox.
+
+- Prices and offers: Price request, Freight and Incoterms, Repeat order, Call-off from a contract, Sample request
+- Documents: Certificate of analysis (CoA), Technical data sheet, Safety data sheet, Compliance declarations, Origin and customs
+- Delivery: Availability and lead time, Where is my order?, Order confirmation, Change of date or quantity, Packaging and loading
+- After the sale: Follow-up, Complaint, Substitute grade, Invoice copy, New contact or address
+
 ## What’s in it for you. Role by role.
 
 ### Head of sales: Your team makes the number without you chasing every request.

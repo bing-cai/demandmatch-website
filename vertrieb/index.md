@@ -67,6 +67,31 @@ Und Freitag ist Monatsende.
 - **Freigabe gesperrt, solange etwas nicht stimmt.** Steht im Entwurf eine Zahl, die nicht im Angebot steht, oder ein Versprechen, das es nicht gibt, lässt er sich nicht freigeben. Der Grund steht daneben.
 - **Marge unter dem Preisband? Dann entscheidet die Teamleitung.** Unter dem Band geht die Freigabe an die Teamleitung, unter der Untergrenze an das Produktmanagement. Sie sehen sofort, wer freigeben muss.
 
+## Jeder Schritt im Innendienst. In einem Produkt.
+
+### Inbound
+
+- **Posteingang** Produktanfragen, Dokumentanfragen und Lieferfragen aus Outlook in einer Liste, jede gelesen und nach dem Rohertrag sortiert, um den es geht.
+- **Angebote** Entworfen aus Lager und Zulauf. Die Zahlen kommen aus Ihren Regeln, nie aus der KI, und Freigeben bleibt gesperrt, solange eine nicht stimmt.
+- **Nachfassen** Angebote beim Kunden melden sich an dem Tag, an dem sie fällig sind: per E-Mail oder Anruf.
+- **Aufträge** Abrufe und angenommene Angebote geprüft und in SAP angelegt. Die Bestätigung geht an den Kunden.
+- **Info-Anfragen** Datenblätter, Liefertermine und technische Fragen aus Ihren Systemen beantwortet. Aus einer ETA-Änderung wird ein Update.
+
+### Outbound
+
+- **Demand Match** Jeder Kunde gegen seinen eigenen Bestellrhythmus aus SAP. Wer überfällig ist, ist heute einen Anruf wert.
+- **Check-ins** Wer seit Wochen nichts von Ihnen gehört hat, bekommt einen kurzen Anruf oder eine E-Mail, mit einem Anlass zum Reden.
+- **Push-Produkte** Überbestand und Ware, die zu lange liegt, jeweils mit den Kunden, die passen, und einer persönlichen E-Mail.
+- **Knappes Inventar** Wenn die Nachfrage das Angebot übersteigt: Gedecktes sichern, offen sagen, was fehlt, die nächste Charge anbieten.
+- **Frag die KI** Fragen zu Lager, Preisen, Kunden und Gesprächen, beantwortet aus SAP und CRM, jede Antwort mit Quelle.
+
+### Nicht nur Angebote. Alles, was im Vertriebspostfach landet.
+
+- Preise und Angebote: Preisanfrage, Fracht und Incoterms, Nachbestellung, Abruf aus dem Rahmenvertrag, Musteranfrage
+- Dokumente: Analysenzertifikat (CoA), Technisches Datenblatt, Sicherheitsdatenblatt, Konformitätserklärungen, Ursprung und Zoll
+- Lieferung: Verfügbarkeit und Lieferzeit, Wo ist meine Ware?, Auftragsbestätigung, Termin- oder Mengenänderung, Verpackung und Verladung
+- Nach dem Verkauf: Nachfassen, Reklamation, Ersatztype, Rechnungskopie, Neuer Kontakt, neue Adresse
+
 ## Was Sie davon haben. Je nach Rolle.
 
 ### Head of Sales: Das Team trifft die Zahl, ohne dass Sie jeder Anfrage hinterherlaufen.

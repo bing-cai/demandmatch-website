@@ -88,6 +88,11 @@
     // (2026-12-03; until then the tour started by itself when the window came into view)
     const go = async () => { if (win.classList.contains('live')) return; win.classList.add('live'); const g = grows ? grow() : null; await ready(); await g; setTimeout(() => app.startTour(), grows ? 120 : 250); };
     win.querySelector('.win-try').addEventListener('click', go);
+    // the use cases (cases.js, 2026-12-08): "Open in the product" grows the window to the screen and opens the app on that
+    // page, without the tour; the visitor clicks around from there, Esc goes back to the page
+    window.DMOpenAt = async (page, sel, nth = 0) => { win.classList.add('live'); const g = grows ? grow() : null; await ready(); await g; app.open({ page });
+      // the same request the card showed: open it here too
+      if (sel) setTimeout(() => root.querySelectorAll(`.bfa-main ${sel}`)[nth]?.click(), 260); };
     // phones (Richard 2026-12-03: "a computer view, in TikTok format, quick, always saying what is happening; scroll down and
     // there is a new page each time"): a feed of short 9:16 clips of the real program on a computer, one per screen, between
     // the header and the button bar. The clip in view plays, the others wait; only the one in view and the next are loaded.
@@ -135,7 +140,7 @@
     { c: 'bordeaux', go: () => { app.open({ page: 'pq-create' }); clickIn('.ae-pqt tbody tr', 'Sauerland', '[data-act="offer"]'); }, spot: ['.bfa-pane .bfa-pbody', '.bfa-pane'],
       m: ['Angebot', 'Offer'], t: ['Das Angebot ist vorbereitet', 'The offer is prepared'],
       p: ['Ware aus Lager und Zulauf, Preis aus Ihrer Staffel, Marge geprüft. Offene Punkte stehen oben. Nichts geht ohne Ihre Freigabe raus.', 'Stock and inbound matched, priced from your scale, margin checked. Open points on top. Nothing goes out without your approval.'] },
-    { c: 'navy', go: () => app.open({ page: 'push', push: 'hdpe' }), spot: ['.ae-prows'],
+    { c: 'navy', go: () => app.open({ page: 'push', push: 'hdpe' }), spot: ['.ae-pgrp', '.ae-prows'],
       m: ['Ware → Kunde', 'Stock → buyer'], t: ['Freie Ware findet Käufer', 'Free stock finds its buyers'],
       p: ['Überbestand oder Zulauf ohne Käufer: DemandMatch nennt die Kunden, die genau das kaufen, jeweils mit Grund, und entwirft jedem eine Nachricht.', 'Surplus or inbound without a buyer: DemandMatch names the customers who buy exactly that, each with a reason, and drafts a message for each.'] },
     { c: 'racing', go: () => app.open({ page: 'customers' }), spot: ['.bfa-tablewrap', '.ae-ctable'],
@@ -324,18 +329,20 @@
   window.DMDemo = { n: N, go: i => { setAuto(false); show(Math.max(0, Math.min(N, Math.floor(+i) || 0))); }, auto: setAuto, next, back, app, step: () => cur,
     rect() { const s = spot.getBoundingClientRect(); return spot.classList.contains('on') ? { x: s.left, y: s.top, w: s.width, h: s.height } : null; } };
 
-  // phones: the product plays by itself, one take of about 40 s in eight steps, instead of nine clips to swipe (Richard
+  // phones (v3, Richard 2026-12-09: "wie so ein Animations-Werbevideo ... schnell ... nicht zu klein"): a 30 s motion film made in
+  // Remotion (13_DemandMatch_Intro_Video, src/promo/), seven steps from the inbox to the overstock, one thing at a time, large.
+  // Before (v2): the product plays by itself, one take of about 40 s in eight steps, instead of nine clips to swipe (Richard
   // 2026-12-03: "one thing that plays, short, no voice, with what belongs to each step"). tools/product-film/ records it; each
   // step's sentence is in the picture; the bar above shows the steps, a tap on one jumps there. It plays muted and loops while
   // the screen is in view and stops when it leaves; a tap on it pauses or plays.
   function mountFeed(feed) {
     const en = document.documentElement.lang !== 'de', T = (d, e) => (en ? e : d), L = en ? 'en' : 'de', base = `${window.SHARED_BASE || 'assets/'}video/`;
     // chapter starts in seconds (tools/product-film/enc.mjs prints them), and their names
-    const AT = { de: [0, 5.06, 9.35, 14.71, 19.1, 23.6, 29.42, 33.52], en: [0, 5.06, 9.35, 14.71, 19.08, 23.56, 29.21, 33.31] }[L];
-    const CH = [T('Ihr Tag', 'Your day'), T('Alle Kanäle', 'Every channel'), T('Angebot', 'Offer'), T('Marge', 'Margin'), T('Senden', 'Send'),
-      T('Auftrag', 'Order'), T('Nachbestellung', 'Reorders'), T('Frag die KI', 'Ask AI')];
-    feed.innerHTML = `<div class="s-feed-in"><figure class="s-fd s-fd-one"><video muted playsinline loop preload="none" poster="${base}product-${L}-v2.webp" data-src="${base}product.${L}.v2.mp4" aria-hidden="true"></video>
-        <figcaption class="sr">${T('DemandMatch in 40 Sekunden, acht Schritte: ', 'DemandMatch in 40 seconds, eight steps: ')}${CH.join(', ')}.</figcaption>
+    const AT = [0, 2.8, 6.2, 10.4, 14.0, 18.0, 21.6]; // scene starts, src/promo/Promo.tsx SC
+    const CH = [T('Posteingang', 'Inbox'), T('Sortieren', 'Sort'), T('Verstehen', 'Understand'), T('Prüfen', 'Check'), T('Antwort', 'Answer'),
+      T('Verhandeln', 'Negotiate'), T('Überbestand', 'Overstock')];
+    feed.innerHTML = `<div class="s-feed-in"><figure class="s-fd s-fd-one"><video muted playsinline loop preload="none" poster="${base}product-${L}-v3.webp" data-src="${base}product.${L}.v3.mp4" aria-hidden="true"></video>
+        <figcaption class="sr">${T('DemandMatch in 30 Sekunden, sieben Schritte: ', 'DemandMatch in 30 seconds, seven steps: ')}${CH.join(', ')}.</figcaption>
         <button class="s-fd-play" type="button" aria-label="${T('Anhalten oder abspielen', 'Pause or play')}" aria-pressed="false"><i class="ph-light ph-play" aria-hidden="true"></i></button></figure></div>
       <div class="s-fd-bar s-fd-chs" role="group" aria-label="${T('Kapitel', 'Chapters')}">${CH.map((c, i) => `<button type="button" aria-label="${i + 1}. ${c}"><i></i></button>`).join('')}</div>`;
     feed.hidden = false;

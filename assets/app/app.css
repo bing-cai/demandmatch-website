@@ -9,6 +9,10 @@
   --a-soft: rgb(17 20 26 / .06); --a-faint: rgb(17 20 26 / .03); --a-track: rgb(17 20 26 / .16); --a-knob: #ffffff;
   --a-pop: #ffffff; --a-th: #f3f4f7; --a-docbg: #e6e8ec; --a-btn-hover: #eceef2; --a-scrim: rgb(18 20 26 / .32); --a-shadow: rgb(18 20 26 / .2);
   --a-seg-mix: #000; --a-seg-amt: 48%;
+  /* status and surface tokens for the request, check-in and supply cards (audit 2026-12-09: no literal hex in ae.css) */
+  --a-bg-2: #f4f4f6; --a-chip: #eef0f3; --a-ring: #d9dbe0; --a-avatar: #e9ebef; --a-sheet: #ffffff;
+  --a-st-ok: #1c8752; --a-st-mid: #d98a1c; --a-st-bad: #c2413a; --a-st-mid-ink: #9a4f00; --a-st-mid-dot: #d39a2c; --a-brand: #8b1e2d; --a-pdf: #c2382f;
+  --a-ci-from: #2f8a9c;
   position: relative; display: grid; grid-template-columns: 236px minmax(0, 1fr); height: 100%; min-height: 0; background: var(--a-bg); color: var(--a-ink);
   font-family: var(--font, system-ui); font-size: 13px; line-height: 1.4; overflow: hidden; text-align: left; isolation: isolate;
 }
@@ -23,6 +27,9 @@
   --a-soft: rgb(255 255 255 / .07); --a-faint: rgb(255 255 255 / .03); --a-track: rgb(255 255 255 / .14); --a-knob: #d9dbdf;
   --a-pop: #1b1f26; --a-th: #15181d; --a-docbg: #0b0c0f; --a-btn-hover: #20242b; --a-scrim: rgb(5 6 8 / .55); --a-shadow: rgb(0 0 0 / .8);
   --a-seg-mix: #fff; --a-seg-amt: 0%;
+  --a-bg-2: #1b1e24; --a-chip: #20242b; --a-ring: #3a3f48; --a-avatar: #262a31; --a-sheet: #13161b;
+  --a-st-ok: #7fd1a3; --a-st-mid: #f0b25a; --a-st-bad: #f07a6a; --a-st-mid-ink: #f0c062; --a-st-mid-dot: #f0c062; --a-brand: #f08a98; --a-pdf: #f07a6a;
+  --a-ci-from: #6cc3d3;
 }
 
 .bfa *, .bfa *::before, .bfa *::after { box-sizing: border-box; }
@@ -407,7 +414,11 @@
   .bfa-top-r .bfa-sel:not([data-act="tour"]), .bfa-top-r .bfa-ic:not(.bell) { display: none; }
   .bfa-drawer { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .bfa *, .bfa *::before, .bfa *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+/* reduced motion: nothing moves or slides, but state changes still read: colour and opacity fade over 150 ms, loops stop on their end frame */
+@media (prefers-reduced-motion: reduce) {
+  .bfa *, .bfa *::before, .bfa *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow !important; transition-duration: 150ms !important; transition-delay: 0ms !important; }
+}
 
 /* 2026 value modules: price changes, allocation, subsidiaries */
 .bfa-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

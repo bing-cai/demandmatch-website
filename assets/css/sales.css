@@ -160,8 +160,8 @@ html .s-video .in-frame { max-width: min(100%, calc((100svh - 240px) * 16 / 9));
 .s-ch-x[aria-expanded="false"] i::after { transform: rotate(90deg); }
 @media (hover: hover) and (pointer: fine) { .s-ch-x:hover { background: var(--band, #f3f3f1); } }
 html .sales-page main > section.shut { min-height: 0 !important; padding-block: 18px !important; }
-.shut :is(.wrap, .sec-h) > :not(.s-ch), .shut > :not(.s-ch, .wrap, .sec-h) { display: none !important; }
-.shut .s-ch { margin-bottom: 0 !important; }
+main > section.shut :is(.wrap, .sec-h) > :not(.s-ch), main > section.shut > :not(.s-ch, .wrap, .sec-h) { display: none !important; } /* page sections only: the demo's sidebar groups use .shut too */
+main > section.shut .s-ch { margin-bottom: 0 !important; }
 
 /* FLOOR STRIPS (Richard 2026-12-02: paintings only along the bottom edge, used less): a low strip, edge to edge */
 body.sales-page { overflow-x: clip; }

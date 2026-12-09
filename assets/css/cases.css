@@ -1,0 +1,177 @@
+/* THE USE CASES (#cases, Richard 2026-12-08: "build something like mercura.ai's platform section, with all the use cases,
+   follow-ups and so on, and our Demand Match use cases too: Inbound, Outbound, push products; and they are in our demo").
+   In place of "No wrong price". The heading and a line on the left, the tabs in two groups on the right (Inbound, Outbound),
+   under them a row of cards: the one in front centred, its neighbours peeking in faded at the sides. Each card: number,
+   title, one sentence, "Open in the product", and the real screen (tools/usecase-shots) running off its foot. cases.js
+   moves on by itself while the section is in view (the tab's bar fills), stops for good once the visitor picks a card.
+   Phones: the tabs as one sideways row, the cards as a sideways slider. */
+
+.s-uc-sec { --gap: clamp(16px, 2vw, 28px); --w: min(1240px, 82vw); position: relative; background: #fff; }
+.s-uc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px clamp(24px, 4vw, 72px); }
+.s-uc-head .sec-h { margin: 0; max-width: none; }
+.s-uc-k { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 clamp(12px, 1.8svh, 20px); font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.s-uc-k::before { content: ""; width: 9px; height: 9px; background: var(--bordeaux); }
+html body.sales-page #cases .h2 { margin: 0; max-width: none; font-size: clamp(34px, 3.6vw, 58px); line-height: 1.02; }
+
+/* the tabs: two labelled rows, the one in front in ink with a bar that fills while it waits for the next */
+.s-uc-tabs { display: grid; gap: 10px; margin: 0; }
+.s-uc-g { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; }
+.s-uc-gk { display: inline-flex; align-items: center; gap: 8px; font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.s-uc-gk::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--c); }
+.s-uc-gt { display: flex; flex-wrap: wrap; gap: 8px; }
+.s-uc-t { position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 15px; overflow: hidden; border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 2px;
+  background: #fff; color: var(--ink); font: 500 14.5px/1 var(--font); letter-spacing: -.005em; white-space: nowrap; cursor: pointer;
+  transition: border-color 160ms ease, background-color 200ms ease, color 200ms ease, transform 160ms ease; }
+.s-uc-t > i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; }
+@media (hover: hover) and (pointer: fine) { .s-uc-t:hover { border-color: var(--ink); } }
+.s-uc-t:active { transform: scale(.97); }
+.s-uc-t:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.s-uc-t[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.s-uc-t[aria-selected="true"] > i { transform: scaleX(1); background: color-mix(in srgb, var(--c) 35%, #fff); } /* light on the ink tab, so the bar reads */
+.s-uc-sec.auto .s-uc-t[aria-selected="true"] > i { animation: s-uc-fill var(--dwell, 6500ms) linear both; }
+.s-uc-sec.auto.hold .s-uc-t[aria-selected="true"] > i { animation-play-state: paused; }
+@keyframes s-uc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* the row of cards, across the whole width of the window */
+.s-uc-view { position: relative; margin: clamp(22px, 3.4svh, 40px) calc(50% - 50vw) 0; overflow: hidden; overscroll-behavior-x: contain; user-select: none; } /* swiped and dragged sideways (cases.js) */
+.s-uc-view img { -webkit-user-drag: none; }
+.s-uc-track { --k: 0; display: flex; gap: var(--gap); transform: translate3d(calc(50% - var(--w) / 2 - var(--k) * (var(--w) + var(--gap))), 0, 0);
+  transition: transform 820ms cubic-bezier(.16, 1, .3, 1); }
+.s-uc-card { position: relative; flex: 0 0 var(--w); box-sizing: border-box; overflow: hidden;
+  padding: clamp(28px, 3.4vw, 48px) clamp(24px, 3.4vw, 52px) 0; background: #f5f3ee; border-radius: 3px; cursor: pointer;
+  opacity: .38; transition: opacity 520ms ease; }
+.s-uc-card.on { opacity: 1; cursor: default; } /* the card in front is a film to watch, nothing to click */
+.s-uc-txt { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "n" "h" "p" "g"; align-items: start; }
+.s-uc-n { grid-area: n; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 clamp(10px, 1.6svh, 16px); font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.s-uc-n i { width: 9px; height: 9px; background: var(--c); }
+.s-uc-n b { font-weight: 600; color: var(--ink); }
+.s-uc-n span::before { content: "·"; margin-right: 10px; color: var(--ink-3); }
+.s-uc-card h3 { grid-area: h; margin: 0; font: 600 clamp(26px, 2.3vw, 38px)/1.05 var(--font); letter-spacing: -.025em; color: var(--ink); }
+.s-uc-p { grid-area: p; max-width: 60ch; margin: 10px 0 0; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+/* the screen: framed like a window, running off the card's foot */
+.s-uc-shot { position: relative; aspect-ratio: 16 / 9; margin: clamp(22px, 2.6vw, 36px) 0 0; border: 1.5px solid color-mix(in srgb, var(--ink) 14%, transparent); border-bottom: 0;
+  border-radius: 10px 10px 0 0; overflow: hidden; background: #fff; box-shadow: 0 24px 60px -32px rgb(20 20 20 / .35); }
+.s-uc-shot img { display: block; width: 100%; height: auto; transform: translateY(8px); transition: transform 900ms cubic-bezier(.16, 1, .3, 1), opacity 300ms ease; }
+.s-uc-card.on .s-uc-shot img { transform: none; }
+
+/* the arrows: at the edges of the card in front */
+.s-uc-arr { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; padding: 0; border: 2px solid var(--ink); border-radius: 2px;
+  background: #fff; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; transition: transform 160ms ease; }
+.s-uc-arr i { font-size: 20px; }
+.s-uc-prev { left: calc(50% - var(--w) / 2 - 24px); }
+.s-uc-next { right: calc(50% - var(--w) / 2 - 24px); }
+.s-uc-arr:active { transform: scale(.94); }
+.s-uc-arr:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.s-uc-arr[disabled] { opacity: 0; pointer-events: none; }
+
+/* computers: one screen, heading and tabs at the top, the cards under them */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html body.sales-page main > section#cases { justify-content: flex-start; padding-top: clamp(56px, 9svh, 120px) !important; padding-bottom: clamp(56px, 9svh, 120px) !important; }
+  .s-uc-head { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+  .s-uc-head { row-gap: clamp(16px, 2.6svh, 28px); }
+}
+@media (min-width: 761px) and (max-width: 1099px), (min-width: 761px) and (max-height: 619px) {
+  .s-uc-head { grid-template-columns: 1fr; }
+  .s-uc-sec { --w: 84vw; }
+}
+/* the tabs beside the heading and its line on computers, under them on narrower screens */
+.s-uc-head > .sec-h { grid-column: 1; grid-row: 1; }
+.s-uc-head > .s-uc-tabs { grid-column: 2; grid-row: 1; align-self: end; }
+@media (max-width: 1099px), (max-height: 619px) { .s-uc-head > .s-uc-tabs { grid-column: 1; grid-row: 2; } }
+
+/* phones: the tabs as one sideways row, the cards as a slider (swipe sideways, up and down moves the page) */
+@media (max-width: 760px) {
+  html body.sales-page #cases .h2 { font-size: clamp(30px, 8.6vw, 38px) !important; }
+  .s-uc-head { display: block; }
+  .s-uc-head > .s-uc-tabs, .s-uc-tabs { display: flex; gap: 8px; margin: 14px calc(-1 * clamp(16px, 4vw, 40px)) 0; padding: 2px clamp(16px, 4vw, 40px) 4px; overflow-x: auto; scrollbar-width: none; }
+  .s-uc-tabs::-webkit-scrollbar { display: none; }
+  .s-uc-g { display: flex; gap: 8px; }
+  .s-uc-gk { flex: none; padding-left: 4px; font-size: 11px; }
+  .s-uc-gt { flex-wrap: nowrap; gap: 6px; }
+  .s-uc-t { height: 36px; padding: 0 12px; font-size: 14px; }
+  .s-uc-view { margin: 12px calc(-1 * clamp(16px, 4vw, 40px)) 0; overflow: visible; flex: 1; display: flex; min-height: 0; }
+  .s-uc-track { flex: 1; gap: 10px; padding: 0 clamp(16px, 4vw, 40px); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(16px, 4vw, 40px);
+    overscroll-behavior-x: contain; scrollbar-width: none; transform: none; transition: none; }
+  .s-uc-track::-webkit-scrollbar { display: none; }
+  .s-uc-card { flex: 0 0 86%; height: auto; min-height: 0; display: flex; flex-direction: column; padding: 16px 16px 0; scroll-snap-align: start; opacity: 1; cursor: default; }
+  .s-uc-txt { display: block; }
+  .s-uc-card h3 { font-size: 24px; }
+  .s-uc-p { margin-top: 6px; font-size: 14.5px; line-height: 1.45; }
+  .s-uc-shot { flex: 1 1 0; min-height: 150px; margin-top: 14px; border-radius: 8px 8px 0 0; }
+  .s-uc-shot { aspect-ratio: auto; }
+  .s-uc-shot img { height: 100%; object-fit: cover; object-position: var(--fx, 0) 0; transform: none; } /* the part of the screen that matters (the drawer, the offer) */
+  .s-uc-arr { display: none; }
+  html body.sales-page main > section#cases { padding-bottom: var(--bar) !important; }
+  html body.sales-page main > section#cases > .s-uc { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-uc-track, .s-uc-card, .s-uc-shot img { transition: none; }
+  .s-uc-shot img { transform: none; }
+}
+
+/* the request rack's kinds of mail ("Not only quotes"), as tags on the card that handles them */
+.s-uc-tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.s-uc-tags li { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 2px;
+  background: #fff; font: 500 13px/1 var(--font); color: var(--ink); white-space: nowrap; }
+.s-uc-tags li::before { content: ""; width: 7px; height: 7px; background: var(--t, var(--c)); }
+.s-uc-tags li.more { color: var(--ink-2); }
+.s-uc-tags li.more::before { display: none; }
+.s-uc-tags { grid-area: g; }
+
+/* THE LIVE DEMO in the card in front (computers, cases.js): the real app at 1280 x 800, scaled to the window, playing its scene
+   (page opens, the pointer goes to the request, clicks, the request opens). A film to watch, nothing to click (Richard
+   2026-12-08: "only videos"). The poster stays underneath until the app is there. */
+.s-uc-live { position: absolute; inset: 0; z-index: 1; overflow: hidden; opacity: 0; transition: opacity 400ms ease; }
+.s-uc-live.on { opacity: 1; }
+.s-uc-live > .win { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+  transform: scale(var(--s, .9)); transform-origin: 0 0; pointer-events: none; background: #fff; }
+.s-uc-live > .win > .win-app { position: absolute; inset: 0; }
+.s-uc-cur { position: absolute; z-index: 3; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; opacity: 0;
+  transform: translate3d(var(--cx, 70%), var(--cy, 80%), 0); transition: transform 1000ms cubic-bezier(.65, 0, .35, 1), opacity 240ms ease; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .3)); }
+.s-uc-cur.on { opacity: 1; }
+.s-uc-cur svg { display: block; width: 100%; height: 100%; }
+.s-uc-cur::after { content: ""; position: absolute; left: -11px; top: -11px; width: 26px; height: 26px; border: 2px solid var(--navy); border-radius: 50%; opacity: 0; transform: scale(.3); }
+.s-uc-cur.tap::after { animation: s-uc-tap 520ms cubic-bezier(.16, 1, .3, 1); }
+@keyframes s-uc-tap { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.6); } }
+@media (max-width: 899px), (prefers-reduced-motion: reduce) { .s-uc-live, .s-uc-cur { display: none; } }
+
+/* MERCURA'S MEASURE (Richard 2026-12-08: "the heading on top, the tabs below as one row, the size of Mercura"). Measured on
+   mercura.ai at 1440 px: heading 44 px on one line, one row of small tabs (14 px), cards 880 px with 24 px between them and
+   48 px inside, the screen 784 px, the neighbours peeking about 250 px on each side. */
+@media (min-width: 761px) {
+  .s-uc-head { display: block; }
+  html body.sales-page #cases .h2 { font-size: clamp(30px, 3.05vw, 46px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+  .s-uc-tabs, .s-uc-head > .s-uc-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: clamp(22px, 3svh, 32px); }
+  .s-uc-g { display: flex; align-items: center; gap: 8px; }
+  .s-uc-gt { flex-wrap: nowrap; gap: 8px; }
+  .s-uc-g + .s-uc-g { margin-left: 6px; padding-left: 14px; border-left: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent); } /* inbound | outbound */
+  .s-uc-gk { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* read out, not shown: the card says it */
+  .s-uc-t { height: 36px; padding: 0 13px; font-size: 14px; }
+  .s-uc-view { margin-top: clamp(28px, 4svh, 48px); }
+  .s-uc-card { padding: 48px 48px 0; }
+  .s-uc-card h3 { font-size: clamp(24px, 1.95vw, 30px); }
+  .s-uc-p { font-size: 15.5px; }
+  .s-uc-shot { margin-top: 32px; }
+}
+@media (min-width: 1100px) and (min-height: 620px) { .s-uc-sec { --w: min(880px, 62vw); --gap: 24px; } }
+
+/* INBOUND AND OUTBOUND, told apart (Richard 2026-12-09: "inbound and outbound in different greys and colours, so you can tell
+   them apart"). Inbound: a cool blue-grey card, navy, the arrow coming in (↙). Outbound: a warm sand-grey card, bordeaux, the
+   arrow going out (↗); the same arrows as the demo's sidebar. The label is a small filled chip in the group's colour. */
+.s-uc-card.in { --bg: #eaeef3; }
+.s-uc-card.out { --bg: #f3eee6; }
+.s-uc-card.in, .s-uc-card.out { background: var(--bg); }
+.s-uc-arw { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.s-uc-n .s-uc-dir { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 7px; background: var(--c); color: #fff; border-radius: 2px; font-weight: 600; }
+.s-uc-n span.s-uc-dir::before { content: none; }
+.s-uc-gk::before { content: none; }
+.s-uc-gk { gap: 6px; color: var(--c); font-weight: 600; }
+.s-uc-tags li::before { background: var(--c); }
+.s-uc-card.in .s-uc-tags li { border-color: color-mix(in srgb, var(--navy) 22%, transparent); }
+.s-uc-card.out .s-uc-tags li { border-color: color-mix(in srgb, var(--bordeaux) 22%, transparent); }
+/* the tabs carry the same greys: Inbound's on the cool grey, Outbound's on the warm one; the one in front in its group's colour */
+.s-uc-g.in .s-uc-t { background: #eaeef3; border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
+.s-uc-g.out .s-uc-t { background: #f3eee6; border-color: color-mix(in srgb, var(--bordeaux) 18%, transparent); }
+@media (hover: hover) and (pointer: fine) { .s-uc-g :is(.s-uc-t):hover { border-color: var(--c); } }
+.s-uc-g .s-uc-t[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #fff; }

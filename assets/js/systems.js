@@ -241,10 +241,15 @@
     R.geo = { W: w.width, H: w.height, cx: sc.left - w.left + sc.width / 2, cy: sc.top - w.top + sc.height / 2, sx: sc.left - w.left, sy: sc.top - w.top, k: sc.width / 1280, sh: sc.height,
       top: hd.bottom - w.top, bottom: w.height - bar, L: Math.min(ld.left, dk.left) - w.left, R: Math.max(ld.right, dk.right) - w.left, T: ld.top - w.top, B: dk.bottom - w.top,
       tw: R.tiles[0]?.el.offsetWidth || 44, desk: matchMedia(DESK).matches };
+    // the calm ring: computers, and phones on the sales page (Richard 2026-12-09: the phone swirl "doesn't look good yet")
+    R.geo.ringy = R.geo.desk || SALES;
     R.lines.setAttribute('viewBox', `0 0 ${w.width} ${w.height}`);
     // computers: the ring round the laptop, sampled at equal steps along its length so the systems keep equal gaps
-    const g = R.geo; if (!g.desk) return;
-    const tw = g.tw, lcx = (g.L + g.R) / 2, lcy = (g.T + g.B) / 2, rx = (g.R - g.L) / 2 + tw * .95 + 26, ry = Math.min((g.B - g.T) / 2 + tw * .8 + 18, lcy - g.top - tw * .55, g.bottom - lcy - tw * .55);
+    const g = R.geo; if (!g.ringy) return;
+    const tw = g.tw, lcx = (g.L + g.R) / 2, lcy = (g.T + g.B) / 2, ry = Math.min((g.B - g.T) / 2 + tw * .8 + 18, lcy - g.top - tw * .55 - (SALES && g.desk ? 56 : 0), g.bottom - lcy - tw * .55);
+    // phones: the ring keeps inside the screen's edges, in the gutter beside the laptop
+    const rx = g.desk ? (g.R - g.L) / 2 + tw * .95 + 26 : Math.min((g.R - g.L) / 2 + tw * .5 + 22, g.W / 2 - tw / 2 - 6);
+    g.lcx = lcx; g.lcy = lcy;
     const raw = Array.from({ length: 721 }, (_, j) => { const a = -Math.PI / 2 + j / 720 * Math.PI * 2; return [lcx + sq(Math.cos(a), .55) * rx, lcy + sq(Math.sin(a), .55) * ry]; });
     const acc = [0]; for (let j = 1; j < raw.length; j++) acc.push(acc[j - 1] + Math.hypot(raw[j][0] - raw[j - 1][0], raw[j][1] - raw[j - 1][1]));
     const len = acc[acc.length - 1], ring = []; let j = 0;
@@ -255,33 +260,46 @@
   function frame(now) {
     R.raf = 0; if (!RUN() || !host.classList.contains('sy-vis')) { R.last = 0; return; }
     const dt = R.last ? Math.min(.05, (now - R.last) / 1000) : 1 / 60; R.last = now;
-    const scr = innerHeight - 64, hr = host.getBoundingClientRect(), top = hr.top - 64;
+    const scr = innerHeight - 64, hr = host.getBoundingClientRect();
+    // neither page holds the scene in place (main page: Richard 2026-12-07, "take the pinning off"; sales page: 2026-12-08,
+    // "make nothing stick anymore, all the animation should run by themselves"): the section is one screen that scrolls
+    // like any other, and the run plays by itself once most of it is in view; it is set back when it has almost left, so
+    // it plays again on the next visit
+    const vis = (Math.min(hr.bottom, innerHeight) - Math.max(hr.top, 64)) / Math.max(1, Math.min(hr.height, scr));
     let p;
-    if (SALES) p = clamp(-top / Math.max(1, host.offsetHeight - scr));
-    else {
-      // the main page does not hold the scene in place (Richard 2026-12-07: "take the pinning off"): the section is one
-      // screen that scrolls like any other, and the run plays by itself once most of it is in view; it is set back when
-      // it has almost left, so it plays again on the next visit
-      const vis = (Math.min(hr.bottom, innerHeight) - Math.max(hr.top, 64)) / Math.max(1, Math.min(hr.height, scr));
+    if (SALES) {
+      // the sales page (Richard 2026-12-09: "not sticky, but when you are on it the animation starts"): the scroll starts it, it
+      // never scrubs it, so no half-merged state is ever left standing (Richard: a scrubbed half state "is a total disaster").
+      // Mostly in view for half a second: the merge plays through by itself. Scrolled back up until the section is mostly
+      // below the window: it plays back the same way. Leaving upward it stays merged.
+      R.gs = 1;
+      // (Richard 2026-12-09 later: "let it run by itself, and faster, so you really see it"): it starts as soon as nearly all
+      // of it is in view, after a short beat to see today's desk, and the flight in is about twice as quick
+      if (!R.go && vis > .8) R.in ||= now; else if (!R.go) R.in = 0;
+      R.go = R.go ? !(hr.top > 64 && vis < .45) : vis > .8 && now - R.in >= 300;
+      p = R.go ? 1 : 0;
+    } else {
+      R.gs = 1;
+      if (!R.go && vis > .7) R.in ||= now; else if (!R.go) R.in = 0;
       R.go = R.go ? vis > .2 : vis > .7; p = R.go ? 1 : 0;
     }
     // a critically damped spring follows the scroll, its speed capped: the flight in takes its time and never jerks; going back
     // up it returns quickly, so the systems are round the laptop again by the time the heading is (Richard 2026-12-03: buggy
     // when scrolling down and up again)
-    if (R.ps < 0) R.ps = p; else { const w = 2.2; R.v += (w * w * (p - R.ps) - 2 * w * R.v) * dt; R.v = clamp(R.v, -1.2, .38); R.ps += R.v * dt; if (Math.abs(p - R.ps) < .0004 && Math.abs(R.v) < .002) { R.ps = p; R.v = 0; } }
+    if (R.ps < 0) R.ps = p; else { const w = SALES ? 4 : 2.2; R.v += (w * w * (p - R.ps) - 2 * w * R.v) * dt; R.v = clamp(R.v, SALES ? -1.6 : -1.2, SALES ? 1.1 : .38); R.ps += R.v * dt; if (Math.abs(p - R.ps) < .0004 && Math.abs(R.v) < .002) { R.ps = p; R.v = 0; } }
     const ps = R.ps, t = now / 1000, g = R.geo || (geometry(), R.geo);
     if (!on && ps > .6) { set(true); R.tOn = now; } else if (on && ps < .56) set(false);
     // the count runs once the merge has made way for the screen
-    const n = on ? Math.round(128 * outc(clamp((now - R.tOn - 2700) / 1100))) : 0;
+    const n = on ? Math.round(128 * outc(clamp((now - R.tOn - (SALES ? 1900 : 2700)) / 1100))) : 0;
     if (n !== R.n) { R.n = n; if (n) R.cnt.textContent = n; R.badge.classList.toggle('on', n > 0); }
-    const desk = g.desk, tw = g.tw || 44, s0 = 84 * g.k / tw;
+    const desk = g.desk, ringy = g.ringy, tw = g.tw || 44, s0 = 84 * g.k / tw;
     // computers, today: the windows on the screen take turns in front, as on a busy morning
     if (desk && !on && R.wins.length && now - R.tw0 > 1500) { R.tw0 = now; const w = R.wins[R.wi++ % R.wins.length]; w.style.zIndex = ++R.z; w.classList.remove('sy-up'); void w.offsetWidth; w.classList.add('sy-up'); }
     // phones: a wide, loose swirl. Computers: one calm, even ring round the laptop, no wobble, no tilt (Richard: "it looks cheap")
     const rx = g.W * .41, up = Math.max(40, g.cy - g.top - tw * .78), down = Math.max(40, g.bottom - tw * .78 - g.cy), ry = g.sh / 2 + 150;
     NK && R.tiles.forEach((o, i) => {
       let ox, oy, e;
-      if (desk) {
+      if (ringy) {
         [ox, oy] = along(g.ring, i / NK + t * .016); // once round in about a minute
         e = inout(clamp((ps - .06 - i / NK * .3) / .3)); // one after the other, round the ring
       } else {
@@ -290,18 +308,18 @@
         e = inout(clamp((ps - .06 - o.delay * .25) / .28));
       }
       const [px, py] = SPOT(i), tx = g.sx + px * g.k, ty = g.sy + py * g.k;
-      const mx = (ox + tx) / 2, my = desk ? (oy + ty) / 2 : Math.min(oy, g.T) - 70;
+      const mx = (ox + tx) / 2, my = ringy ? (oy + ty) / 2 : Math.min(oy, g.T) - 70;
       const x = (1 - e) * (1 - e) * ox + 2 * (1 - e) * e * mx + e * e * tx, y = (1 - e) * (1 - e) * oy + 2 * (1 - e) * e * my + e * e * ty;
-      const s = 1 + (s0 - 1) * e, rot = desk ? 0 : Math.sin(t * .9 + o.ph) * 11 * (1 - e);
+      const s = 1 + (s0 - 1) * e, rot = ringy ? 0 : Math.sin(t * .9 + o.ph) * 11 * (1 - e);
       o.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)})${rot ? ` rotate(${rot.toFixed(1)}deg)` : ''}`;
       o.el.style.opacity = on ? 0 : 1; // landed, the screen's own ring takes over in the same places
-      if (desk) { o.line.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}L${g.cx.toFixed(1)} ${g.cy.toFixed(1)}`); o.line.style.opacity = (1 - clamp(e * 2.5)).toFixed(3); }
+      if (ringy) { o.line.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}L${g.cx.toFixed(1)} ${g.cy.toFixed(1)}`); o.line.style.opacity = (1 - clamp(e * 2.5)).toFixed(3); }
     });
     R.raf = requestAnimationFrame(frame);
   }
   function kick() { if (R && !R.raf && RUN() && host.classList.contains('sy-vis')) R.raf = requestAnimationFrame(frame); }
   // out of view the run forgets where it was: back in view it starts where the scroll is, with no catching up from before
-  new IntersectionObserver(([e]) => { host.classList.toggle('sy-vis', e.isIntersecting); if (R) { R.ps = -1; R.v = 0; } if (e.isIntersecting) { R && (R.geo = null); kick(); } }, { rootMargin: '10% 0px' }).observe(host);
+  new IntersectionObserver(([e]) => { host.classList.toggle('sy-vis', e.isIntersecting); if (R) { R.ps = -1; R.v = 0; if (!e.isIntersecting) { R.go = false; R.in = 0; R.gs = null; } } if (e.isIntersecting) { R && (R.geo = null); kick(); } }, { rootMargin: '10% 0px' }).observe(host);
   addEventListener('resize', () => { if (!R) return; R.geo = null; host.classList.toggle('sy-run', RUN()); kick(); });
   function sparkle() { return `<svg viewBox="0 0 24 24"><path d="M10 3l1.9 5.6L17.5 10.5l-5.6 1.9L10 18l-1.9-5.6L2.5 10.5l5.6-1.9z" fill="currentColor"/><path d="M18.5 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/></svg>`; }
   function set(v) {

@@ -9,7 +9,7 @@
    results land beside each other under the laptop. Tablets and short windows keep the OFF / ON switch. */
 @media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   html body.sales-page #systems.sy-run { --scr: calc(100svh - 64px); --bar: 0px; }
-  html body.sales-page #systems.sy-run > .wrap { padding-top: clamp(20px, 4svh, 48px); padding-bottom: clamp(18px, 3svh, 36px); width: min(1640px, 94vw); max-width: none; margin-inline: auto; }
+  html body.sales-page #systems.sy-run > .wrap { padding-top: clamp(28px, 5.5svh, 64px); padding-bottom: clamp(18px, 3svh, 36px); width: min(1640px, 94vw); max-width: none; margin-inline: auto; }
   html body.sales-page #systems.sy-run .sy-scene { display: flex; flex: 1; flex-direction: column; min-height: 0; margin: 0; padding: 0; }
   html body.sales-page #systems.sy-run .sy-head2 { gap: 0; }
 
@@ -20,7 +20,7 @@
 
   /* the laptop alone, centred, with room round it for the ring */
   html body.sales-page #systems.sy-run :is(.sy-groups, .sy-wires) { display: none !important; }
-  html body.sales-page #systems.sy-run .sy-stage { display: flex; flex: 1; flex-direction: column; justify-content: center; min-height: 0; max-width: none; margin: clamp(14px, 3svh, 36px) 0 0; padding: 0; overflow: visible; }
+  html body.sales-page #systems.sy-run .sy-stage { display: flex; flex: 1; flex-direction: column; justify-content: center; min-height: 0; max-width: none; margin: clamp(52px, 9svh, 104px) 0 0; padding: 0; overflow: visible; }
   html body.sales-page #systems.sy-run .sy-lap { width: min(50%, calc((100svh - 64px - 400px) * 1.5)); margin: 0 auto; }
 
   /* the systems: bigger tiles for the bigger stage, steady (no tilt); pointed at, a tile lifts and shows its name */
@@ -98,3 +98,10 @@
 #systems.is-on .sy-flip > .old { opacity: 0; transition: opacity 120ms linear calc(3000ms + var(--i) * 260ms); }
 #systems.is-on .sy-flip > .new { transition: opacity 140ms ease calc(3000ms + var(--i) * 260ms), transform 460ms cubic-bezier(.34, 1.56, .64, 1) calc(3000ms + var(--i) * 260ms); }
 @media (prefers-reduced-motion: reduce) { #systems .sy-flip > * { transition: none !important; } }
+
+/* the sales page (Richard 2026-12-09: "faster, so you really see it"): the merge on the screen plays in about two thirds of the time */
+html body.sales-page #systems.sy-run.is-on .sy-one { animation-delay: 1700ms; }
+html body.sales-page #systems.sy-run.is-on .sy-mini { animation-duration: 650ms; animation-delay: calc(150ms + var(--i) * 16ms); }
+html body.sales-page #systems.sy-run.is-on .sy-one-logo { animation-delay: 650ms; }
+html body.sales-page #systems.sy-run.is-on .sy-one-c b { animation-delay: 850ms; }
+html body.sales-page #systems.sy-run.is-on .sy-tbl tbody tr { transition-delay: calc(1850ms + var(--i) * 60ms); }

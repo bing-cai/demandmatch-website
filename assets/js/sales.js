@@ -1,6 +1,6 @@
 /* The sales page: three small pieces of the product to touch.
    0. The laptop film (hero): a pause button for film.js.
-   4. The request rack (#requests): pick a tag; the label beside the rack shows what DemandMatch prepares.
+   4. The request rack (#requests, now gone: its kinds of mail sit as tags on the use-case cards, #cases); kept for safety.
    1. The day (#day): a short film of a full wholesale day on a laptop; DemandMatch prepares 16 of 20, 4 stay with you.
    2. The offer screen (#trust): "Change a number in the draft" swaps the price in our reply for one the offer does not
       contain; the check fails and approval locks, as in the product. Pressed again, it is undone.
@@ -11,32 +11,53 @@
   // ---------------------------------------------------------------- the desk under the promise (fifth round, after vesence.com):
   // between the first screen and the desk's own snap point, --p runs from 0 to 1 and the desktop grows to the full width;
   // on phones (feed.css, 2026-12-03) the same run opens the desk from a card in the first screen to the full screen
-  const run = document.querySelector('.s-desk-run'), snapEl = run?.querySelector('.s-desk-snap');
-  if (run && snapEl) {
-    const big = matchMedia('(min-width: 1100px) and (min-height: 620px), (max-width: 760px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
-    let q = 0;
-    const set = () => { q = 0;
-      if (!big.matches || still.matches) { run.style.setProperty('--p', 1); return; }
-      const end = snapEl.getBoundingClientRect().top + scrollY - 64;
-      run.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / Math.max(1, end))).toFixed(4)); };
-    addEventListener('scroll', () => { q ||= requestAnimationFrame(set); }, { passive: true });
-    addEventListener('resize', set); big.addEventListener?.('change', set); set();
-  }
+  // 2026-12-08 (Richard, local try: "make nothing stick anymore, all the animation should run by themselves"): the desk is
+  // no longer held under the header and --p no longer follows the scroll. Once most of the desk is in view it opens by
+  // itself (about 1.4 s); when it has almost left the screen it closes again, so it opens again on the next visit.
+  // grow(el, prop, media): prop runs from 0 to 1 on el by time (about 1.4 s) once most of el is in view, and back to 0
+  // (quicker) when it has almost left or, coming back up, its top sits in the lower half of the screen; outside media or
+  // with reduced motion it simply stands at 1
+  const grow = (el, prop, media) => {
+    const big = matchMedia(media), still = matchMedia('(prefers-reduced-motion: reduce)');
+    const ease = x => 1 - Math.pow(1 - x, 4);
+    let p = 0, from = 0, goal = 0, t0 = 0, raf = 0, q = 0;
+    const paint = v => el.style.setProperty(prop, v.toFixed(4));
+    const step = now => { raf = 0;
+      const dur = goal ? 1400 : 500, k = Math.min(1, (now - t0) / dur);
+      p = from + (goal - from) * ease(k); paint(p);
+      if (k < 1) raf = requestAnimationFrame(step); };
+    const to = g => { if (g === goal) return; goal = g; from = p; t0 = performance.now(); raf ||= requestAnimationFrame(step); };
+    const check = () => { q = 0;
+      if (!big.matches || still.matches) { cancelAnimationFrame(raf); raf = 0; goal = p = 1; paint(1); return; }
+      const r = el.getBoundingClientRect(), scr = innerHeight - 64;
+      const vis = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 64)) / Math.max(1, Math.min(r.height, scr));
+      to(goal ? (vis > .2 && r.top < 64 + scr * .5 ? 1 : 0) : (vis > .6 ? 1 : 0)); };
+    paint(0);
+    addEventListener('scroll', () => { q ||= requestAnimationFrame(check); }, { passive: true });
+    addEventListener('resize', check); big.addEventListener?.('change', check); still.addEventListener?.('change', check); check();
+  };
+  const run = document.querySelector('.s-desk-run');
+  if (run) grow(run, '--p', '(min-width: 1100px) and (min-height: 620px), (max-width: 760px)');
+  // the product after "Everything on one list" (Richard 2026-12-08: "the screen gets big like in the hero, the background
+  // black, click and try our product; scroll on and it goes on"): --g grows the window from the laptop's size to the full
+  // width and turns the section black (sales-flow.css); computers only, phones show the film on black
+  const prod = document.getElementById('product');
+  if (prod) grow(prod, '--g', '(min-width: 1100px) and (min-height: 620px)');
 
   // ---------------------------------------------------------------- phones (feed.css, 2026-12-03): the page as a feed of screens.
   // The screen in view gets .here (its parts lift in), and a thin rail at the right edge shows which of the screens it is.
   {
     const phone = matchMedia('(max-width: 760px)');
-    const marks = [document.querySelector('.s-hero > .hero'), document.querySelector('.s-desk-snap'), ...document.querySelectorAll('main > section:not(.s-desk-run)'), document.querySelector('.foot')].filter(Boolean);
+    const marks = [document.querySelector('.s-hero > .hero'), document.querySelector('.s-desk-run'), ...document.querySelectorAll('main > section:not(.s-desk-run)'), document.querySelector('.foot')].filter(Boolean);
     const secs = [...document.querySelectorAll('main > section:not(.s-desk-run)')];
     // computers (Richard 2026-12-03: "make the side bar, and let it roll better"): the rail is a small navigation. Each
     // tick is a button to its screen with the screen's name beside it on hover, and an ink thumb rolls along the ticks
     // with the scroll itself instead of jumping from one to the next. On phones it stays a quiet indicator.
-    const KEY = { systems: 's_nav_before', product: 's_nav_product', video: 's_nav_video', day: 's_nav_day', requests: 's_nav_req', value: 's_nav_value', faq: 's_nav_faq' };
+    const KEY = { cases: 's_nav_cases', systems: 's_nav_before', product: 's_nav_product', video: 's_nav_video', day: 's_nav_day', requests: 's_nav_req', value: 's_nav_value', faq: 's_nav_faq' };
     const lg = () => window.UI?.lang || document.documentElement.lang || 'de', de = () => lg() === 'de', W3 = (d, e, z) => (lg() === 'de' ? d : lg() === 'zh' ? z : e);
     const name = m => {
       if (m.matches('.s-hero > .hero')) return 'Start';
-      if (m.matches('.s-desk-snap')) return W3('Ihr Morgen', 'Your morning', '您的上午');
+      if (m.matches('.s-desk-run')) return W3('Ihr Morgen', 'Your morning', '您的上午');
       if (m.matches('.foot')) return W3('Ende', 'End', '结尾');
       if (KEY[m.id] && window.UI?.t) return window.UI.t(KEY[m.id]);
       if (m.id === 'contact') return W3('Fit-Check', 'Fit check', '初谈');
@@ -69,10 +90,12 @@
       roll();
       const line = 64 + innerHeight * .45;
       let i = 0; marks.forEach((m, k) => { if (m.getBoundingClientRect().top <= line) i = k; });
+      // nothing snaps now (2026-12-08), so two screens can share the view: every section on screen is .here (its parts lift
+      // in as it enters), and it lets go only once it is out of view, so the lift plays again on the next visit
+      if (phone.matches) secs.forEach(s => { const r = s.getBoundingClientRect(); s.classList.toggle('here', r.top < innerHeight * .85 && r.bottom > 64 + 40); });
       if (i === cur) return; cur = i;
       ticks.forEach((t, k) => { t.classList.toggle('on', k === i); t.firstChild.classList.toggle('on', k === i); if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); }); // the rail: on phones and computers (Richard 2026-12-03)
       if (!phone.matches) return;
-      secs.forEach(s => s.classList.toggle('here', s === marks[i]));
       document.documentElement.classList.toggle('feed-end', i >= marks.length - 2); // the close and the footer: no thumb bar
     };
     addEventListener('scroll', () => { q ||= requestAnimationFrame(set); }, { passive: true });
