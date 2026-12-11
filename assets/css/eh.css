@@ -416,7 +416,7 @@ html body.home-eh #cases .s-uc-steps li.on { background: var(--ink); border-colo
    - type: Archivo, wide for headings (lettering on cranes and containers), normal width for text; IBM Plex Mono for figures,
      in normal case (no shouting uppercase)
    - the header is a label, not a pill: square, 2px ink, the hard 4px shadow
-   - every section after the engine is a numbered sheet: a full-width ink rule with "01 / 07" above its heading */
+   - (numbered sheets removed) */
 html[data-type="werk"] body.home-eh :is(.h1, .h2) { font-weight: 600; }
 html[data-type="werk"] body.home-eh .h1 { letter-spacing: -.04em; }
 html[data-type="werk"] body.home-eh :is(.em-k b, .s-uc-card h3, .mc-w, .em-name b) { font-stretch: 112%; letter-spacing: -.03em; }
@@ -425,12 +425,7 @@ html[data-type="werk"] body.home-eh :is(.em-k b, .s-uc-card h3, .mc-w, .em-name 
   html[data-type="werk"] body.home-eh .top.scrolled .top-in { box-shadow: 4px 4px 0 var(--ink); }
 }
 @media (max-width: 760px) { html[data-type="werk"] body.home-eh :is(.eh .h1, .h2) { font-stretch: 108%; overflow-wrap: break-word; hyphens: auto; } html[data-type="werk"] body.home-eh .eh .h1 { font-size: clamp(26px, 8vw, 40px); } }
-html[data-type="werk"] body.home-eh main { counter-reset: sheet; }
-html[data-type="werk"] body.home-eh main > section:is(#cases, #roi, #pilot, #team, #germany, #faq, #contact) { counter-increment: sheet; }
-html[data-type="werk"] body.home-eh main > section:is(#cases, #roi, #pilot, #team, #germany, #faq, #contact) h2.h2::before {
-  content: counter(sheet, decimal-leading-zero) " / 07"; display: block; box-sizing: border-box;
-  width: min(calc(100vw - 2 * var(--gut)), calc(var(--max) - 2 * var(--gut))); margin-bottom: clamp(22px, 2.4vw, 32px); padding-top: 12px;
-  border-top: 1.5px solid var(--ink); font: 500 13px/1 var(--mono); font-stretch: 100%; letter-spacing: .02em; color: var(--ink-3); }
+/* the numbered sheets ("01 / 07" over a rule) were removed 2026-12-11 (Richard: "mach diese Dinger überall weg") */
 
 /* ---------------------------------------------------------------- 18. TEST: our own signs instead of brand logos (html.dm-own-ic, eh.js).
    The tile is a small data-sheet box: white, 1.5px in the colour of its side, square; the sign is drawn in that colour.
