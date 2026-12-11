@@ -1,0 +1,471 @@
+/* THE HERO AND THE ENGINE (2026-12-11, Richard).
+   1. The hero is the promise only: "Automatically match inventory with demand", the growth line, the two buttons; the top of the
+      picture shows at the bottom of the first screen.
+   2. One scroll down, the picture, with room: requests keep coming in from the left (Demand, navy as Inbound everywhere on the
+      site), the stock from the right (Supply, Bordeaux), and in the middle the matching engine (the logo's two arcs) brings each
+      request together with the stock of the same word; one match leaves below and the count goes up. "As simple as possible":
+      one word per item, three labels, one count. eh.js plays it by time while in view; never pinned, never scrubbed.
+   Loaded last; "html" outranks the older hero rules that still match a section called .hero. */
+
+/* ---------------------------------------------------------------- 00. three colours (2026-12-11, Richard): ink, white and one accent,
+   Bordeaux, on the main page. Navy (Inbound) becomes ink, racing green (the match) becomes the accent; Inbound and Outbound now
+   differ by their arrow and word only. The grey bands go white: one calm background. The product itself (the app in its window)
+   keeps its own colours, it sets them on its own root. */
+html body.home-eh { --navy: var(--ink); --navy-ink: var(--ink); --racing: var(--bordeaux); --racing-ink: var(--bordeaux-ink); --band: #fff; }
+
+/* ---------------------------------------------------------------- 1. the hero */
+html main > section.eh { padding-top: clamp(72px, 15svh, 168px); padding-bottom: clamp(40px, 8svh, 96px); text-align: center; }
+html .eh .h1 { max-width: 24ch; margin-inline: auto; font-size: clamp(46px, min(5.6vw, 9.4svh), 92px); line-height: .98; letter-spacing: -.03em; }
+html .eh .lead { max-width: none; margin: clamp(18px, 2.6svh, 28px) auto 0; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.35; letter-spacing: -.01em; color: var(--ink-2); }
+html .eh .cta-row { justify-content: center; margin-top: clamp(24px, 4svh, 40px); }
+
+/* ---------------------------------------------------------------- 0. the header: "Calculate your ROI" next to the fit check
+   (2026-12-11, Richard, after platoapp.ai: "Calculate ROI" beside "Book a demo"); paper with an ink edge, so the fit check stays first */
+html .top-roi { gap: 8px; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+html .top-roi i { font-size: 15px; transition: transform 160ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  html .top-roi:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  html .top-roi:hover i { transform: translateX(2px); }
+}
+html .top-roi:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+@media (max-width: 1199px) { html .top-roi i { display: none; } }
+/* the second button takes room: the language buttons never wrap, the links close up a little on narrower computers */
+html .top-r .lang { flex: none; } html .top-r .lang button { white-space: nowrap; }
+html .top-r .btn { white-space: nowrap; }
+@media (max-width: 1599px) { html .top .nav { gap: 22px; } }
+@media (max-width: 1365px) { html .top .nav { gap: 16px; font-size: 13.5px; } }
+@media (max-width: 1023px) { html .top-roi { display: none; } }
+
+/* ---------------------------------------------------------------- 2. the engine: the whole width, one screen of room */
+html main > section.em { position: relative; overflow: hidden; padding: 0; }
+.em-stage { position: relative; height: clamp(600px, 90svh, 860px); }
+.em-lanes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.em-lanes path { fill: none; stroke-width: 1.25; stroke-dasharray: 2 6; }
+.em-lanes path.d { stroke: color-mix(in srgb, var(--navy) 26%, transparent); }
+.em-lanes path.o { stroke: color-mix(in srgb, var(--racing) 40%, transparent); }
+
+/* the three labels that carry it */
+.em-k { position: absolute; top: clamp(28px, 6svh, 64px); z-index: 2; display: grid; gap: 8px; margin: 0; }
+.em-k b { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(28px, 2.6vw, 40px); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.em-k b::before { content: ''; width: 12px; height: 12px; background: var(--c); }
+.em-k span { font-size: clamp(14px, 1.1vw, 16px); line-height: 1.4; color: var(--ink-2); }
+.em-k-d { left: max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); --c: var(--navy); }
+.em-k-s { right: max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); --c: var(--bordeaux); text-align: right; justify-items: end; }
+.em-k-s b { flex-direction: row-reverse; }
+
+.em-core { position: absolute; z-index: 2; left: 50%; top: 40%; width: var(--ring, 300px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.em-core svg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; overflow: visible; transition: transform 800ms var(--ease-io); }
+/* the inside of the ring is paper: the items go in through the gaps and are gone */
+.em-core::before { content: ''; position: absolute; inset: 19.5%; border-radius: 50%; background: #fff; }
+.em-core path { fill: var(--ink); }
+.em-core::after { content: ''; position: absolute; z-index: 1; inset: 20%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--racing) 16%, transparent), transparent 70%);
+  opacity: 0; transition: opacity 600ms ease; pointer-events: none; }
+.em-core.hit::after { opacity: 1; transition-duration: 140ms; }
+.em-name { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; margin: 0; text-align: center; }
+.em-name b { font-size: calc(var(--ring, 300px) * .078); margin-top: 18px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.em-name span { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* the work: a progress circle inside the ring (it does not turn with the arcs) and the step under the name */
+.em-core .em-proc { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; transform: rotate(-90deg); transition: none; }
+.em-proc circle { fill: none; stroke: var(--racing); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+.em-step { display: block; min-height: 1em; margin-top: 4px; font: 500 min(11px, calc(var(--ring, 300px) * .038))/1 var(--mono); white-space: nowrap; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--racing); }
+.em-lanes path.d.pull { stroke: var(--navy); stroke-dasharray: none; stroke-width: 1.75; }
+.em-lanes path { transition: stroke 300ms ease, stroke-width 300ms ease; }
+
+/* the matches that leave below, newest on top, and the count */
+.em-out { position: absolute; z-index: 2; left: 50%; top: calc(40% + var(--ring, 300px) / 2 + 34px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.em-out-k { order: 2; margin-top: 6px !important; display: flex; align-items: baseline; gap: 10px; margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.em-n { font: 600 18px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.em-done { display: grid; justify-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+/* an item: one word on a small label, the colour of its side */
+.em-fly { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.em-i { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px 10px 12px; white-space: nowrap;
+  background: #fff; border: 1.5px solid var(--c); border-radius: 2px; box-shadow: 3px 3px 0 var(--c);
+  font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: -.01em; will-change: transform, opacity; }
+.em-i::before { content: ''; width: 8px; height: 8px; background: var(--c); }
+.em-i.d { --c: var(--navy); }
+.em-done li { --c: var(--racing); }
+
+/* the logos: one in front of each item's word (its source), a row under each side's label */
+.em-i.ic::before { display: none; }
+.em-src { display: block; width: 22px; height: 22px; margin: -3px 0; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgb(20 20 20 / .08); }
+.em-src > svg, .em-src > .fm-ic-wrap, .em-logos i > svg, .em-logos i > .fm-ic-wrap { display: grid; place-items: center; width: 100%; height: 100%; }
+.em-src .fm-mask, .em-logos .fm-mask { display: block; width: 70%; height: 70%; }
+.em-logos { display: flex; gap: 8px; margin-top: 8px; }
+.em-logos i { display: block; width: 30px; height: 30px; border-radius: 7px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(20 20 20 / .1), 0 1px 3px rgb(20 20 20 / .06); }
+
+/* the card in front: the next step, big; the request above it, the answer under it with the sources it came from */
+.em-out { gap: 14px; }
+.em-out-k { order: 0; margin-top: 0 !important; }
+.em-done { display: grid; }
+.em-done li { grid-area: 1 / 1; display: grid; justify-items: center; gap: 12px; min-width: 380px; max-width: 520px; padding: 18px 26px 18px; border: 2px solid var(--racing);
+  box-shadow: 5px 5px 0 var(--racing); background: #fff; font-size: inherit; }
+.em-done li.gone { opacity: 0; transform: translateY(14px); transition: opacity 160ms ease, transform 200ms ease; }
+.mc-k { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--racing); }
+.mc-k i { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--racing); color: #fff; font: 700 12px/1 var(--mono); font-style: normal; }
+.mc-w { font-size: clamp(24px, 2.1vw, 32px); font-weight: 650; line-height: 1.1; letter-spacing: -.015em; color: var(--ink); text-align: center; text-wrap: balance; }
+.mc-d { display: inline-flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1.5px solid color-mix(in srgb, var(--racing) 30%, transparent); align-self: stretch; justify-content: center;
+  font: 500 14px/1.2 var(--mono); color: var(--ink-2); }
+.mc-d i { display: block; flex: none; width: 22px; height: 22px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgb(20 20 20 / .1); }
+.mc-d i > svg, .mc-d i > .fm-ic-wrap, .em-ti > svg, .em-ti > .fm-ic-wrap { display: grid; place-items: center; width: 100%; height: 100%; }
+.mc-d .fm-mask, .em-ti .fm-mask { display: block; width: 70%; height: 70%; }
+.mc-d span { margin-left: 4px; }
+
+/* a request: two lines, the kind small, the product */
+.em-i.d::before { display: none; }
+.em-i.d { gap: 11px; padding: 9px 16px 10px 11px; }
+.em-i.d > span { display: grid; gap: 5px; }
+.em-i.d small { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+.em-i.d .em-src { width: 28px; height: 28px; margin: 0; border-radius: 6px; }
+
+/* the sources on the right: fixed, they light up when the engine reaches into them */
+.em-srcs { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.em-t { position: absolute; right: max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); display: flex; align-items: center; gap: 14px; width: 270px; padding: 12px 16px;
+  background: #fff; border: 1.5px solid color-mix(in srgb, var(--bordeaux) 45%, transparent); border-radius: 2px; box-shadow: 3px 3px 0 color-mix(in srgb, var(--bordeaux) 25%, transparent);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms var(--ease-out); }
+.em-t.on { border-color: var(--bordeaux); box-shadow: 5px 5px 0 var(--bordeaux); transform: translateX(-4px); }
+.em-ti { display: block; flex: none; width: 38px; height: 38px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgb(20 20 20 / .1); }
+.em-t > span { display: grid; gap: 5px; }
+.em-t b { font-size: 17px; font-weight: 600; line-height: 1; letter-spacing: -.01em; }
+.em-t small { font-size: 13px; line-height: 1.2; color: var(--ink-3); }
+.em-lanes path.sp { stroke: color-mix(in srgb, var(--bordeaux) 26%, transparent); }
+.em-lanes path.sp.on { stroke: var(--bordeaux); stroke-dasharray: none; stroke-width: 1.75; }
+.em-dot { fill: var(--navy); opacity: 0; }
+.em-dot.back { fill: var(--racing); }
+
+/* ---------------------------------------------------------------- 3. the pilot: four steps, no painting, room around it
+   (2026-12-11, Richard: "nur noch 4 Steps ... dieses Bild davor muss einfach weg ... genügend Abstand"). Three steps getting
+   started, the license running; the heading, the track and the price line each get air. */
+@media (min-width: 761px) {
+  html body main > section#pilot { min-height: 0; grid-template-rows: auto auto; row-gap: clamp(56px, 8svh, 96px); padding-top: clamp(96px, 14svh, 160px); padding-bottom: clamp(72px, 10svh, 120px); }
+  html body #pilot .pilot-h .h2 { max-width: 20ch; }
+  html body #pilot .pl-path { grid-area: 2 / 1; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: clamp(20px, 2vw, 32px); }
+  html body #pilot .pl-grp:first-child .pl-st { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body #pilot .pl-grp + .pl-grp .pl-st { grid-template-columns: minmax(0, 1fr); }
+  html body #pilot .pl-path .pl-st li, html body #pilot .pl-path.in .pl-st li { padding: clamp(28px, 3.6svh, 40px) clamp(24px, 2vw, 36px) clamp(28px, 3.4svh, 36px); }
+}
+
+/* ---------------------------------------------------------------- 4. the product on black, as on the sales page
+   (2026-12-11, Richard: "take the Try our product animation from the sales page"); copied from sales-flow.css with the
+   page's own class (eh-grow.js sets --g by time) */
+html body.home-eh main > section#product#product { overflow: clip; /* the window's shadow stays on the black, no grey band on the use cases below */ --g: 1; --black: #0b0c0e;
+  background: color-mix(in srgb, var(--black) calc(var(--g) * 100%), #f4f4f6); color: #fff; }
+/* no white strip between "Everything on one list" and the product (Richard 2026-12-08: "remove this gap, make it the same
+   colour as below"): the product starts right where the systems' grey ends */
+/* on the main page it follows the video (Richard 2026-12-11), so it keeps the room the other sections have */
+html body.home-eh #product .p-h { color: color-mix(in srgb, #fff calc(var(--g) * 100%), var(--ink)); }
+html body.home-eh #product .pt-note { color: color-mix(in srgb, rgb(255 255 255 / .62) calc(var(--g) * 100%), var(--ink-2)); }
+@media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  html body.home-eh #product .pt-head { display: block; text-align: center; opacity: calc(var(--g) * 1.6 - .3); transform: translateY(calc((1 - var(--g)) * 18px)); }
+  html body.home-eh #product .pt .p-h { text-align: center; font-size: clamp(40px, 4.4vw, 72px); }
+  html body.home-eh #product .pt-note { margin-top: 10px; }
+  /* the window: from the laptop's screen (about 56 % wide) to the full width, its corners and the light round it following */
+  html body.home-eh #product .win.s-app { transform: scale(calc(.56 + var(--g) * .44)); transform-origin: 50% 0;
+    border-radius: calc(14px + (1 - var(--g)) * 10px); box-shadow: 0 40px 120px -40px rgb(0 0 0 / calc(var(--g) * .9)), 0 0 0 1px rgb(255 255 255 / calc(var(--g) * .08)); }
+  /* "Click to try it": in the middle of the grown window, big, a white label on a light veil, so it reads as the one thing to do */
+  html body.home-eh #product .win.s-app .win-try { align-items: center; padding: 0; background: rgb(11 12 14 / .32); opacity: clamp(0, calc(var(--g) * 3 - 2), 1);
+    transition: background-color 200ms ease; }
+  html body.home-eh #product .win.s-app .win-try span { gap: 12px; height: 68px; padding: 0 30px 0 24px; background: #fff; color: var(--ink); border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--bordeaux); font-size: 21px; transform: scale(calc(.9 + var(--g) * .1)); transition: transform 240ms cubic-bezier(.16, 1, .3, 1); }
+  html body.home-eh #product .win.s-app .win-try span .ph-light { font-size: 24px; }
+  @media (hover: hover) and (pointer: fine) { html body.home-eh #product .win.s-app .win-try:hover { background: rgb(11 12 14 / .2); } html body.home-eh #product .win.s-app .win-try:hover span { transform: translateY(-3px); } }
+}
+/* ---------------------------------------------------------------- 5. room between the sections (2026-12-11, Richard: "lass da ein
+   bisschen mehr Platz"): every section after the engine stands clear of the one before; the product, now under the video, too */
+@media (min-width: 761px) {
+  html body.home-eh main > section:is(#intro, #product, #cases, #roi, #systems, #pilot, #team, #germany, #faq, #contact) { margin-top: clamp(80px, 12svh, 160px); }
+  html body.home-eh main > section#cases { padding-bottom: clamp(24px, 4svh, 48px); }
+}
+
+/* ---------------------------------------------------------------- 6. the four use cases (2026-12-11, Richard: "fewer, simpler,
+   but still showing things"): each card's steps in a row, joined by arrows; the one playing filled in its colour */
+.s-uc-steps { grid-area: g; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: st; }
+.s-uc-steps li { counter-increment: st; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1.5px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-radius: 2px; background: #fff; font: 500 14px/1 var(--font); color: var(--ink-2); white-space: nowrap; transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease; }
+.s-uc-steps li::before { content: counter(st); font: 500 11px/1 var(--mono); color: color-mix(in srgb, var(--c) 70%, transparent); }
+.s-uc-steps li + li { position: relative; margin-left: 22px; }
+.s-uc-steps li + li::after { content: "→"; position: absolute; left: -24px; top: 50%; transform: translateY(-50%); font: 400 15px/1 var(--font); color: var(--ink-3); }
+.s-uc-steps li.on { background: var(--c); border-color: var(--c); color: #fff; }
+.s-uc-steps li.on::before { color: rgb(255 255 255 / .7); }
+/* between two screens of one card: a short dip, so the change reads as the next step */
+.s-uc-live.swap { opacity: .25; transition-duration: 220ms; }
+@media (prefers-reduced-motion: reduce) { .s-uc-steps li { transition: none; } }
+
+/* ---------------------------------------------------------------- 7. the calculator (2026-12-11, Richard: "kleiner, besser designen,
+   keine Bilder"): two plain cards side by side, inputs with an ink shadow, the memo with a bordeaux one; no painting; tighter */
+@media (min-width: 1001px) {
+  html body.home-eh #roi .roi-sheet { gap: 28px; margin-top: clamp(28px, 3.4vw, 44px); align-items: start; }
+  html body.home-eh #roi .roi-in { padding: clamp(22px, 2.2vw, 30px); border: 1.5px solid var(--ink); border-radius: 2px; background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  html body.home-eh #roi .roi-out { padding: 0; overflow: visible; background: none; border: 0; box-shadow: none; }
+  html body.home-eh #roi .roi-memo { padding: clamp(22px, 2.2vw, 30px); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--bordeaux); }
+  html body.home-eh #roi .roi-ledger { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+  html body.home-eh #roi .roi-grp { margin-top: 6px; }
+}
+@media (max-width: 1000px) { html body.home-eh #roi .roi-out { padding: 0; background: none; } }
+
+/* ---------------------------------------------------------------- 8. no paintings (2026-12-11, Richard: "keine Bilder"). Germany:
+   the panel of the chosen point fills its stage, no grey frame waiting for a picture. The close: no quay, so the section is only
+   as tall as its words, and like the hero it reads from the left */
+@media (min-width: 1001px) {
+  html body.home-eh #germany .ge.js .ge-stage { min-height: 0; display: grid; overflow: visible; background: none; border: 0; box-shadow: none; }
+  html body.home-eh #germany .ge.js .ge-ps { display: grid; }
+  html body.home-eh #germany .ge.js .ge-p { grid-area: 1 / 1; position: relative; inset: auto; max-width: none; align-self: center; }
+}
+@media (min-width: 761px) {
+  html body.home-eh main > section#contact { min-height: 0; padding-bottom: clamp(80px, 12svh, 140px); text-align: left; }
+  html body.home-eh #contact .close-in { align-items: flex-start; padding-left: 0; padding-right: 0; }
+  html body.home-eh #contact .cta-row { justify-content: flex-start; }
+}
+
+/* ---------------------------------------------------------------- 9. the engine in colour, two sides (2026-12-11, Richard: "Farben in
+   den Hero", demand and supply more distinct, "das Grüne beim Matching war schon geil"). The engine keeps the site's three meanings
+   even when the rest of the page runs on three colours: the demand side navy, the supply side Bordeaux, on white (the tinted
+   halves are off, Richard: "sieht scheiße aus"); a request arriving lights the ring navy, the match answers in green, with one ring of green going out */
+html body.home-eh #engine { --navy: #1d3461; --navy-ink: #16284b; --racing: #2c5a3f; --racing-ink: #234a33; }
+.em-k-d b { color: var(--navy); }
+.em-k-s b { color: var(--bordeaux); }
+.em-k b::before { display: none; }   /* no squares before Demand and after Supply (Richard 2026-12-11): the colour says it */
+.em-n { display: inline-block; transform-origin: 50% 60%; }
+.em-core.hit::after { background: radial-gradient(circle, color-mix(in srgb, var(--navy) 20%, transparent), transparent 70%); }
+.em-rip { position: absolute; z-index: 0; inset: 2%; border-radius: 50%; border: 3px solid var(--racing); opacity: 0; pointer-events: none; }
+.em-rip.go { animation: em-rip 1000ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes em-rip { 0% { opacity: .6; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .em-rip.go { animation: none; } }
+
+/* ---------------------------------------------------------------- 10. the real logos (eh.js): every logo on the same rounded tile with
+   one hairline; Apple's app icons fill their tile, the brand marks sit inside it with even room, a wide mark (SAP, Salesforce)
+   a little narrower so all read the same size */
+:is(.em-logos i, .em-src, .em-ti, .mc-d i):has(> img) { display: grid; place-items: center; background: #fff; }
+:is(.em-logos i, .em-src, .em-ti, .mc-d i) > img { display: block; max-width: none; }
+:is(.em-logos i, .em-src, .em-ti, .mc-d i) > .lg-app { width: 100%; height: 100%; object-fit: cover; }
+:is(.em-logos i, .em-src, .em-ti, .mc-d i) > .lg-mark { width: 72%; height: 72%; object-fit: contain; }
+:is(.em-logos i, .em-src, .em-ti, .mc-d i) > :is(.lg-sap, .lg-salesforce) { width: 82%; }
+
+/* ---------------------------------------------------------------- 11. the header floats (2026-12-11, Richard, after platoapp.ai): on
+   computers the bar is a white card with round corners, held a little off the top and the sides, and the page runs past behind it.
+   Its content lines up with the page's own edges. Phones keep their full-width bar (the menu opens under it) */
+@media (min-width: 1100px) {
+  html body.home-eh { --hdr: 96px; }
+  html body.home-eh .top { padding: 20px 16px 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; pointer-events: none; }
+  html body.home-eh .top-in { pointer-events: auto; max-width: calc(var(--max) - 2 * var(--gut) + 48px); height: 64px; padding: 0 24px; box-sizing: border-box;
+    border-radius: 12px; background: rgb(255 255 255 / .9); -webkit-backdrop-filter: saturate(1.4) blur(18px); backdrop-filter: saturate(1.4) blur(18px);
+    box-shadow: 0 0 0 1px rgb(20 20 20 / .07), 0 8px 28px -10px rgb(20 20 20 / .14); transition: box-shadow 300ms ease; }
+  html body.home-eh .top.scrolled .top-in { box-shadow: 0 0 0 1px rgb(20 20 20 / .09), 0 12px 32px -12px rgb(20 20 20 / .22); }
+  /* narrower computers: the card is a little closer to the edges; below 1240px the ROI button gives way ("Ihr Potenzial" in the menu
+     goes to the same place) */
+}
+@media (min-width: 1100px) and (max-width: 1239px) {
+  html body.home-eh .top { padding: 16px 10px 0; }
+  html body.home-eh .top-in { max-width: none; padding: 0 18px; }
+  html body.home-eh .top-roi { display: none; }
+}
+
+/* ---------------------------------------------------------------- 12. the engine, one colour scheme (2026-12-11, Richard: "Demand rot,
+   Supply blau, in der Mitte grün"; "dicker, stimmiger, so perfekt wie es geht"). Three tokens carry it: --dem (Bordeaux red) for
+   everything that comes in, --sup (navy blue) for everything the company already has, --ok (green) for the match. One stroke
+   weight for every card (2px), one hard shadow (4px, the side's colour), lanes as round dots that turn solid when they carry
+   something. No channel logos under Demand. */
+html body.home-eh #engine { --dem: #8b1e2d; --sup: #1d3461; --ok: #2c5a3f; }
+.em-k b { font-size: clamp(32px, 3vw, 48px); font-weight: 650; letter-spacing: -.025em; }
+.em-k span { font-size: clamp(15px, 1.15vw, 17px); }
+.em-k-d b { color: var(--dem); }
+.em-k-s b { color: var(--sup); }
+.em-logos { display: none; }
+/* lanes and spokes: round dots, a little heavier; solid in their colour while they carry */
+.em-lanes path { stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0 9; }
+.em-lanes path.d { stroke: color-mix(in srgb, var(--dem) 32%, transparent); }
+.em-lanes path.d.pull { stroke: var(--dem); stroke-dasharray: none; stroke-width: 2.5; }
+.em-lanes path.sp { stroke: color-mix(in srgb, var(--sup) 30%, transparent); }
+.em-lanes path.sp.on { stroke: var(--sup); stroke-dasharray: none; stroke-width: 2.5; }
+.em-lanes path.o { stroke: color-mix(in srgb, var(--ok) 45%, transparent); }
+.em-dot { fill: var(--sup); }
+.em-dot.back { fill: var(--ok); }
+/* a request: 2px in red, its hard shadow red */
+.em-i.d { --c: var(--dem); border-width: 2px; box-shadow: 4px 4px 0 var(--dem); }
+.em-i.d small { color: var(--dem); font-weight: 600; }
+/* a source: 2px in blue, a pale shadow at rest, the full one when the engine reaches into it */
+.em-t { border: 2px solid var(--sup); box-shadow: 4px 4px 0 color-mix(in srgb, var(--sup) 22%, transparent); }
+.em-t.on { border-color: var(--sup); box-shadow: 4px 4px 0 var(--sup); transform: translateX(-4px); }
+.em-t b { font-size: 18px; }
+/* the engine: a request arriving lights it red, the work in progress is a green line, the match goes out green */
+.em-core.hit::after { background: radial-gradient(circle, color-mix(in srgb, var(--dem) 18%, transparent), transparent 70%); }
+.em-proc circle { stroke: var(--ok); stroke-width: 2; }
+.em-step { color: var(--sup); }   /* the sources it is reading, in their own colour */
+.em-rip { border-color: var(--ok); }
+/* the match: the same 2px card language, green, the shadow a touch larger as the one result that counts */
+.em-done li { --c: var(--ok); border: 2px solid var(--ok); box-shadow: 6px 6px 0 var(--ok); }
+.mc-k { color: var(--ok); }
+.mc-k i { background: var(--ok); }
+.mc-d { border-top-color: color-mix(in srgb, var(--ok) 30%, transparent); }
+
+/* the engine's name sits inside the ring with air on both sides (it touched the arcs at the gaps) */
+.em-name b { font-size: calc(var(--ring, 300px) * .068); }
+
+/* ---------------------------------------------------------------- 13. the calculator folds into itself (2026-12-11, Richard: "mehr
+   kollapsen ... sehr groß alles"). The input card shows the three numbers that matter and one line, "All 14 levers in detail"
+   with the yearly value, which opens the ledger; the default notes under the sliders show only once a number is changed;
+   tighter rows; the memo's long sentence is smaller. */
+html body.home-eh #roi .roi-ledger-w { margin-top: 18px; border-top: 1px solid var(--line-2); }
+html body.home-eh #roi .roi-ledger-w > summary { display: flex; align-items: baseline; gap: 12px; padding: 16px 0 2px; cursor: pointer; list-style: none;
+  font-size: 16px; font-weight: 600; }
+html body.home-eh #roi .roi-ledger-w > summary::-webkit-details-marker { display: none; }
+html body.home-eh #roi .roi-ledger-w > summary b { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+html body.home-eh #roi .roi-ledger-w > summary::after { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--ink);
+  font: 500 15px/1 var(--mono); align-self: center; }
+html body.home-eh #roi .roi-ledger-w[open] > summary::after { content: '−'; }
+html body.home-eh #roi .roi-ledger-w > summary:hover span { text-decoration: underline; text-underline-offset: 3px; }
+html body.home-eh #roi .roi-ledger-w .roi-ledger { margin-top: 10px; padding-top: 0; border-top: 0; }
+html body.home-eh #roi .roi-ledger-w .roi-lead { font-size: 14px; color: var(--ink-3); }
+html body.home-eh #roi .roi-in .roi-g .roi-r:not(.chg) > small { display: none; }
+/* the section is only as tall as the calculator (it was held at two screens for the old pinned run) */
+html body.home-eh main > section#roi:has(.roi-b) { min-height: 0; }
+/* less air between the guide line and the cards; "More inputs" is a quiet line, not a second big button */
+html body.home-eh section#roi #roi-app#roi-app { margin-top: 0; }
+html body.home-eh #roi .roi-sheet.roi-sheet { margin-top: 28px; }
+html body.home-eh #roi .roi-in .roi-more { height: 40px; border: 1.5px solid var(--line-2); box-shadow: none; font-size: 15px; }
+html body.home-eh #roi .roi-in .roi-more:hover { border-color: var(--ink); }
+html body.home-eh #roi .roi-r { padding-block: 8px 10px; }
+html body.home-eh #roi .roi-more { height: 42px; margin-top: 14px; }
+html body.home-eh #roi .roi-imp { font-size: 13.5px; line-height: 1.45; color: var(--ink-3); }
+html body.home-eh #roi .roi-verdict { font-size: clamp(20px, 1.7vw, 24px); }
+
+/* ---------------------------------------------------------------- 14. the calculator's film folds too (2026-12-11, Richard: "dass auch
+   dieses Video sich aufklappt"): no big poster any more, one white button "How to use the calculator 0:50" next to the steps
+   fold; a press opens the film under them (roi.js puts it in the button's place), the close button folds it back. */
+html body.home-eh #roi .roi-film:not(.roi-film-off) { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(20px, 2.4vw, 30px); }
+html body.home-eh #roi .roi-film-b { width: auto; height: 44px; aspect-ratio: auto; overflow: visible; border: 2px solid var(--ink); border-radius: 2px;
+  background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+html body.home-eh #roi .roi-film-b picture { display: none; }
+html body.home-eh #roi .roi-film-b .roi-film-p { position: static; transform: none; min-height: 0; height: 100%; padding: 0 16px 0 12px; gap: 10px;
+  background: none; color: var(--ink); box-shadow: none; font-size: 15px; }
+html body.home-eh #roi .roi-film-b .roi-film-p i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--bordeaux); color: #fff; font-size: 12px; }
+html body.home-eh #roi .roi-film-b .roi-film-p small { color: var(--ink-3); }
+html body.home-eh #roi .roi-film .roi-steps { margin: 0; }
+html body.home-eh #roi .roi-film:not(.roi-film-off)::after { content: ''; flex-basis: 100%; order: 2; height: 0; }   /* the film always starts its own line */
+html body.home-eh #roi .roi-film-v { flex: 0 1 920px; order: 3; max-width: 920px; animation: eh-unfold 280ms cubic-bezier(.23, 1, .32, 1) both; transform-origin: 0 0; }
+@keyframes eh-unfold { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+
+/* ---------------------------------------------------------------- 15. buttons that invite (2026-12-11, Richard: "Buttons bisschen
+   animierter ... die können ja gar nichts ... aber nicht zu aufdringlich"). After Emil Kowalski's rules: motion only as an answer
+   to the pointer, nothing that moves on its own; under 200ms, a strong ease-out; hover only with a mouse.
+   - hover: the button lifts off its hard shadow (the shadow grows from 4 to 6px) instead of sinking into it, so it reads "press me";
+   - press: it goes down onto the paper (shadow 0) in 90ms, the answer is instant;
+   - the main call ("Book a fit check") gains a small arrow that slides in; arrows on the other buttons nudge their way;
+   - the fold "+" boxes fill black on hover. */
+html body.home-eh .btn { --lift: cubic-bezier(.23, 1, .32, 1); transition: transform 180ms var(--lift), box-shadow 180ms var(--lift), background-color 180ms ease; }
+html body.home-eh .btn-ink::after { content: ''; width: 0; height: 14px; margin-left: -12px; background: currentColor; opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+  transform: translateX(-6px); transition: width 200ms var(--lift), margin 200ms var(--lift), opacity 160ms ease, transform 200ms var(--lift); }
+html body.home-eh .btn .ph-light, html body.home-eh .btn .btn-ic { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  html body.home-eh .btn-ink:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--bordeaux); background: var(--ink); }
+  html body.home-eh .btn-soft:hover, html body.home-eh .btn.top-roi:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
+  html body.home-eh .btn-sm.btn-ink:hover { box-shadow: 5px 5px 0 var(--bordeaux); }
+  html body.home-eh .btn-sm.top-roi:hover { box-shadow: 5px 5px 0 var(--ink); }
+  html body.home-eh .btn-ink:hover::after { width: 14px; margin-left: 0; opacity: 1; transform: none; }
+  html body.home-eh .btn:hover .ph-arrow-right { transform: translateX(3px); }
+  html body.home-eh .btn:hover .ph-arrow-down { transform: translateY(3px); }
+  html body.home-eh .btn-soft:hover .btn-ic { transform: none; }
+  html body.home-eh #roi .roi-film-b:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  html body.home-eh #roi .roi-film-b:hover .roi-film-p { transform: none; box-shadow: none; }
+  html body.home-eh #roi .roi-film-b:hover .roi-film-p i { transform: scale(1.12); }
+  html body.home-eh .more > summary:hover::after, html body.home-eh #roi .roi-ledger-w > summary:hover::after { background: var(--ink); color: #fff; }
+}
+html body.home-eh .btn:active, html body.home-eh #roi .roi-film-b:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); transition-duration: 90ms; }
+html body.home-eh .btn-ink:active { box-shadow: 0 0 0 var(--bordeaux); }
+html body.home-eh #roi .roi-film-b { transition: transform 180ms cubic-bezier(.23, 1, .32, 1), box-shadow 180ms cubic-bezier(.23, 1, .32, 1); }
+html body.home-eh #roi .roi-film-b .roi-film-p i { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
+html body.home-eh .more > summary::after, html body.home-eh #roi .roi-ledger-w > summary::after { transition: background-color 160ms ease, color 160ms ease, transform 220ms cubic-bezier(.23, 1, .32, 1); }
+html body.home-eh :is(.btn, .roi-film-b):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html body.home-eh .btn, html body.home-eh .btn::after, html body.home-eh #roi .roi-film-b, html body.home-eh #roi .roi-film-v { transition: background-color 160ms ease, opacity 160ms ease; animation: none; }
+  html body.home-eh .btn:hover, html body.home-eh .btn:active, html body.home-eh #roi .roi-film-b:hover { transform: none; }
+}
+
+/* ---------------------------------------------------------------- 16. TEST: one box system (2026-12-11, Richard: "verschiedene Arten
+   von Boxen ... die Farben nicht so perfekt"). The page had about 25 box styles (borders 1/1.5/2/3px, corners 0 to 24px, hard
+   shadows 2 to 6px, soft shadows, five shadow colours, beige and blue-grey fills). Now three kinds and the buttons:
+   A card   white, 2px ink, corner 2px, hard shadow 4px ink: what you read or work with (calculator, pilot, intro film, Germany, engine)
+   B panel  white, 1.5px line, corner 2px, no shadow: what holds something else (use case cards, app screenshots, quiet buttons)
+   C chip   1.5px line, corner 2px, active = ink fill: tabs and steps
+   Colour: no tinted fills; Bordeaux only on the main call to action and on the demand side; the engine keeps its three colours. */
+html body.home-eh { --line-b: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+/* A */
+html body.home-eh :is(#roi .roi-in, #roi .roi-memo, #germany .ge-p, #intro .in-frame) { border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); }
+html body.home-eh #pilot .pl-st { border-width: 2px; border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); }
+html body.home-eh #pilot .pl-st li { border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
+html body.home-eh #intro .in-play { box-shadow: 4px 4px 0 var(--ink); }
+html body.home-eh #engine .em-done li { border-radius: 2px; box-shadow: 4px 4px 0 var(--ok); }
+html body.home-eh #product .win.s-app .win-try span { box-shadow: 4px 4px 0 var(--bordeaux); }
+html body.home-eh #contact .cta-row a[data-mail] { box-shadow: 4px 4px 0 var(--bordeaux); }
+html body.home-eh #roi .roi-in .roi-more { border: var(--line-b); }
+/* B */
+html body.home-eh #cases .s-uc-card { background: #fff; border: var(--line-b); border-radius: 2px; }
+html body.home-eh #cases .s-uc-shot { border: var(--line-b); border-bottom: 0; border-radius: 2px 2px 0 0; box-shadow: none; }
+html body.home-eh #roi .roi-all { border: var(--line-b); box-shadow: none; }
+/* C */
+html body.home-eh #cases .s-uc-t:not([aria-selected="true"]) { background: #fff; border: var(--line-b); }
+html body.home-eh #cases .s-uc-steps li { --c: var(--ink); border: var(--line-b); }
+html body.home-eh #cases .s-uc-steps li.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------------------------------------------------------------- 17. TEST "Datenblatt" (2026-12-11, Richard: "mach was eigenes",
+   after looking at platoapp.ai: grey, blue gradients, round white cards, a round floating header, uppercase mono). Ours is the
+   paper the customers already trust: data sheets, delivery notes, test certificates.
+   - type: Archivo, wide for headings (lettering on cranes and containers), normal width for text; IBM Plex Mono for figures,
+     in normal case (no shouting uppercase)
+   - the header is a label, not a pill: square, 2px ink, the hard 4px shadow
+   - every section after the engine is a numbered sheet: a full-width ink rule with "01 / 07" above its heading */
+html[data-type="werk"] body.home-eh :is(.h1, .h2) { font-weight: 600; }
+html[data-type="werk"] body.home-eh .h1 { letter-spacing: -.04em; }
+html[data-type="werk"] body.home-eh :is(.em-k b, .s-uc-card h3, .mc-w, .em-name b) { font-stretch: 112%; letter-spacing: -.03em; }
+@media (min-width: 1100px) {
+  html[data-type="werk"] body.home-eh .top-in { border-radius: 2px; background: #fff; box-shadow: none; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  html[data-type="werk"] body.home-eh .top.scrolled .top-in { box-shadow: 4px 4px 0 var(--ink); }
+}
+@media (max-width: 760px) { html[data-type="werk"] body.home-eh :is(.eh .h1, .h2) { font-stretch: 108%; overflow-wrap: break-word; hyphens: auto; } html[data-type="werk"] body.home-eh .eh .h1 { font-size: clamp(26px, 8vw, 40px); } }
+html[data-type="werk"] body.home-eh main { counter-reset: sheet; }
+html[data-type="werk"] body.home-eh main > section:is(#cases, #roi, #pilot, #team, #germany, #faq, #contact) { counter-increment: sheet; }
+html[data-type="werk"] body.home-eh main > section:is(#cases, #roi, #pilot, #team, #germany, #faq, #contact) h2.h2::before {
+  content: counter(sheet, decimal-leading-zero) " / 07"; display: block; box-sizing: border-box;
+  width: min(calc(100vw - 2 * var(--gut)), calc(var(--max) - 2 * var(--gut))); margin-bottom: clamp(22px, 2.4vw, 32px); padding-top: 12px;
+  border-top: 1.5px solid var(--ink); font: 500 13px/1 var(--mono); font-stretch: 100%; letter-spacing: .02em; color: var(--ink-3); }
+
+/* ---------------------------------------------------------------- 18. TEST: our own signs instead of brand logos (html.dm-own-ic, eh.js).
+   The tile is a small data-sheet box: white, 1.5px in the colour of its side, square; the sign is drawn in that colour.
+   A request (demand) is Bordeaux, a source and what the match used (inventory) are navy. */
+html.dm-own-ic :is(.em-src, .em-ti, .mc-d i) { display: grid; place-items: center; background: #fff; border-radius: 2px; box-shadow: none; overflow: visible; }
+html.dm-own-ic .em-i.d .em-src { width: 30px; height: 30px; border: 1.5px solid var(--dem); color: var(--dem); }
+html.dm-own-ic .em-ti { width: 40px; height: 40px; border: 1.5px solid var(--sup); color: var(--sup); }
+html.dm-own-ic .mc-d i { width: 24px; height: 24px; border: 1.5px solid var(--sup); color: var(--sup); }
+html.dm-own-ic .em-src .dm-ic { width: 18px; height: 18px; }
+html.dm-own-ic .em-ti .dm-ic { width: 26px; height: 26px; }
+html.dm-own-ic .mc-d i .dm-ic { width: 15px; height: 15px; }
+html.dm-own-ic .em-t.on .em-ti { background: var(--sup); color: #fff; }
+
+/* ---------------------------------------------------------------- narrower screens */
+@media (max-width: 1099px) {
+  .em-stage { height: 620px; }
+  .em-k b { font-size: 24px; }
+  .em-k span { display: none; }
+}
+@media (max-width: 760px) {
+  /* phones: the sources are their logos only, a column at the right edge; the match card fits the screen */
+  .em-t { width: auto; padding: 8px; gap: 0; }
+  .em-t > span { display: none; }
+  .em-ti { width: 34px; height: 34px; }
+  html.dm-own-ic .em-t { padding: 5px; }
+  html.dm-own-ic .em-ti { width: 34px; height: 34px; }
+  html.dm-own-ic .em-ti .dm-ic { width: 22px; height: 22px; }
+  .em-done li { min-width: 0; width: calc(100vw - 2 * var(--gut)); max-width: 420px; box-sizing: border-box; padding: 14px 16px; }
+  .mc-w { font-size: 22px; }
+  html main > section.eh { padding-top: 48px; padding-bottom: 32px; }
+  html .eh .h1 { max-width: 12ch; font-size: clamp(32px, 9.4vw, 46px); letter-spacing: -.028em; }
+  html .eh .lead { max-width: 24ch; font-size: 18px; }
+  html .eh .cta-row { flex-direction: column; align-items: stretch; gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .em-core svg, .em-done li { transition: none; }
+}

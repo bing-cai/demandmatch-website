@@ -11,7 +11,7 @@
    when the stage is well in view, and never flips back by itself; a click always works and ends the automatic part.
    Once the section has left the screen entirely it goes back to off unseen, so the flip plays again next time. */
 (() => {
-  const host = document.getElementById('systems'); if (!host) return;
+  const host = document.getElementById('systems'); // none on the main page since 2026-12-11: only the icon table below is wanted there (eh.js)
   const lang = () => window.UI?.lang || document.documentElement.lang || 'de';
   const L = (en, de) => { const l = lang(); return l === 'de' ? de : l === 'zh' ? (window.ZH_UI?.[en] ?? en) : en; };
   const ph = n => `<i class="ph-light ph-${n}" aria-hidden="true"></i>`;
@@ -54,6 +54,7 @@
   const LOGO = (n, c) => `<span class="fm-ic-wrap" style="background:#fff">${mask(n, c)}</span>`;
   OWN.whatsapp = LOGO('whatsapp', '#25d366'); OWN.sap = LOGO('sap', '#0a6ed1');
   window.SY_ICON = OWN;
+  if (!host) return;
   const art = k => OWN[k] || '';
   // [label, three big icons, the folder of nine small ones]
   const GROUPS = () => [

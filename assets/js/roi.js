@@ -130,7 +130,7 @@
   const lever = l => line(l.id, { name: LV[l.id].n, tag: l.t, sw: true, x: LV[l.id].x, inputs: inputsOf(l.id),
     pairs: [[U.formula, LV[l.id].f], [U.calc, '', 'roi-calc'], [U.owner, OWN[l.o]], [U.metric, LV[l.id].m]] });
   const group = g => `
-    <details class="roi-grp" data-g="${g}" open>
+    <details class="roi-grp" data-g="${g}">
       <summary><b>${g}</b><span>${esc(GRP[g])}</span><output></output></summary>
       ${M.LEVERS.filter(l => l.grp === g).map(lever).join('')}
     </details>`;
@@ -152,8 +152,9 @@
             <dl>${t('roi_dv').map(([k, n, f]) => `<div data-dv="${k}"><dt>${esc(n)}<small>${esc(f)}</small></dt><dd></dd></div>`).join('')}</dl></div>
         </fieldset>
         <button class="roi-more" type="button" aria-expanded="false" data-roi-more><span>${esc(U.more)}</span><i class="ph-light ph-caret-down" aria-hidden="true"></i></button>
+        <details class="roi-ledger-w"><summary><span>${esc(U.ledger || t('roi_levers'))}</span><b class="roi-lw-v"></b></summary>
         <div class="roi-ledger">
-          <p class="roi-lead">${esc(U.lead)}</p>
+          <div class="roi-lead-r"><p class="roi-lead">${esc(U.lead)}</p><button type="button" class="roi-all" data-roi-all aria-expanded="false"><span></span><i class="ph-light ph-caret-up-down" aria-hidden="true"></i></button></div>
           <p class="roi-bar2" aria-hidden="true"><span>${esc(t('roi_mini')[0])}</span><b></b></p>
           ${group('A')}${group('B')}
           ${line('hair', { name: IL.haircut, x: U.hair_tip, inputs: inputsOf('hair'), pairs: [[U.calc, '', 'roi-calc']] })}
@@ -163,9 +164,9 @@
           <p class="roi-liq"><span>${esc(U.liq)}</span><b></b>${chip('cash')}</p>
           ${line('cap', { name: t('roi_cap'), tag: 'soft', x: '', inputs: inputsOf('cap'), pairs: [[U.calc, '', 'roi-calc'], [U.owner, OWN.sales]] })}
         </div>
+        </details>
       </div>
       <div class="roi-side"><button class="roi-case" type="button" aria-expanded="false" aria-controls="roi-out"><span>${esc(t('roi_memo'))}</span><span class="roi-memo-c"></span></button><aside class="roi-out" id="roi-out">
-        <img class="roi-art" src="${window.SHARED_BASE || 'assets/'}art/roi-silos-1536.webp" alt="" loading="lazy" decoding="async">
         <div class="roi-memo">
         <p class="roi-memo-h"><span>${esc(t('roi_memo'))}</span><span class="roi-memo-c"></span></p>
         <p class="roi-verdict" aria-live="polite"></p>
@@ -210,7 +211,11 @@
   const rows = Object.fromEntries(M.IN.map(i => [i.k, { i, el: q(`.roi-r[data-k="${i.k}"]`), input: q(`#roi-${i.k}`) }]));
   const lines = Object.fromEntries(qa('.roi-lv').map(el => [el.dataset.lv, el]));
   const box = q('.roi-in'), more = q('[data-roi-more]');
-  if (matchMedia('(min-width: 1001px)').matches) q('.roi-fold-src').open = true;   // beside the ledger the sums are always in view
+  // (2026-12-11, Richard: "alles kollapsen") every fold starts closed; one button opens or closes them all
+  const folds = () => qa('.roi-ledger-w, .roi-grp, .roi-fold-src'), allB = q('[data-roi-all]');
+  const allSync = () => { const o = folds().every(d => d.open); allB.setAttribute('aria-expanded', String(o)); allB.querySelector('span').textContent = o ? U.fold_close : U.fold_open; };
+  allB.addEventListener('click', () => { const o = !folds().every(d => d.open); folds().forEach(d => { d.open = o; }); allSync(); });
+  folds().forEach(d => d.addEventListener('toggle', allSync)); allSync();
 
   // ------------------------------------------------------------------ state <-> controls
   function setControls() {
@@ -255,7 +260,7 @@
     hair.querySelector('.roi-lv-k').textContent = fill(U.hair_s, { p: pct(S.haircut) });
     hair.querySelector('.roi-calc').textContent = `(${eur(m.group.A)} + ${eur(m.group.B)}) × ${pct(S.haircut)} = ${eur(m.haircut)}`;
     hair.classList.toggle('chg', M.changed(S, 'haircut'));
-    q('.roi-total b').textContent = eur(m.hard);
+    q('.roi-total b').textContent = eur(m.hard); q('.roi-lw-v').textContent = eur(m.hard);
     q('.roi-bar2 b').textContent = eur(m.value);
     q('.roi-liq b').textContent = eur(m.liquidity);
     const cap = lines.cap, capS = fill(t('roi_cap_s'), { f: nf(Math.round(m.capFte)), v: eur(m.capEur) });

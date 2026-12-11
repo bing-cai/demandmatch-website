@@ -12,7 +12,7 @@
     cur = i;
     tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     panels.forEach((p, k) => p.classList.toggle('on', k === i));
-    art.style.setProperty('--pan', PAN[i][0]); art.style.setProperty('--zoom', PAN[i][1]);
+    art?.style.setProperty('--pan', PAN[i][0]); art?.style.setProperty('--zoom', PAN[i][1]);   // no painting since 2026-12-11
     if (focus) tabs[i].focus();
   }
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -26,6 +26,6 @@
       e.preventDefault(); show((k + n) % n, true);
     });
   });
-  art.style.setProperty('--pan', PAN[0][0]); art.style.setProperty('--zoom', PAN[0][1]);
+  art?.style.setProperty('--pan', PAN[0][0]); art?.style.setProperty('--zoom', PAN[0][1]);
   ge.classList.add('js');
 })();

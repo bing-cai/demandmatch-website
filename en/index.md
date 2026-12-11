@@ -1,8 +1,8 @@
-# DemandMatch: Enable exponential sales and margin growth.
+# DemandMatch: Automatically match inventory with demand.
 
 > Enable exponential sales and margin growth: DemandMatch matches your inventory with your customers' demand, automatically. Software for distributors of chemicals, plastics and industrial goods with $1bn+ in revenue.
 
-DemandMatch matches your inventory with your customers' demand, automatically.
+Enable exponential margin and sales growth.
 For chemical, plastics and industrial distributors with $1bn+ revenue.
 
 Website: https://demandmatch.io/en/ · Deutsch: https://demandmatch.io/ · Contact: hello@demandmatch.io
@@ -56,19 +56,9 @@ Every offer accounts for freight, storage and your pricing rules. And stock that
 
 Reading, matching, writing the offer: it runs by itself, on the systems you already have. Your team only approves.
 
-## Example: stock finds its customers
+## How DemandMatch works
 
-Your product (Not sold yet). Inbound week 49 and Hamburg stock.
-
-- Customer 1: Fits. Buys this product regularly. The next order is due soon. ()
-- Customer 2: Fits. Ordered the same product before. ()
-- Customer 3: Maybe. Asked about it on the phone. ()
-- Customer 4: Left out. Needs a different specification. ()
-- Customer 5: Left out. This product does not fit. ()
-
-Your stock to 3 customers, 2 left out on purpose. Three personal emails wait for approval.
-
-All data in the example is sample data.
+On the left, your customers' requests keep coming in: prices, datasheets, delivery dates, reorders. On the right is what you already have: stock in the ERP, datasheets, price lists, customer history in the CRM. In the middle, DemandMatch's matching engine takes the answer to each request from the right sources and puts the next step in front of you: send the quote, send the datasheet, confirm the date, follow up.
 
 ## Try it yourself. The real product, with sample data.
 

@@ -41,24 +41,34 @@
     await load(); if (!app || !alive()) return;
     const shot = card.querySelector('.s-uc-shot');
     shot.append(live, cur); fit(); live.classList.remove('on'); cur.classList.remove('on', 'tap');
-    app.open({ page: card.dataset.page }); live.querySelectorAll('.bfa-tour').forEach(t => t.remove());
-    const w = shot.clientWidth, h = shot.clientHeight; point(shot, w * .72, h * .9, 0);
-    await wait(80); if (!alive()) return;
-    live.classList.add('on'); await wait(700); if (!alive()) return;
-    const el = live.querySelectorAll(`.bfa-main ${card.dataset.act}`)[+card.dataset.nth || 0];
-    if (el) {
-      cur.classList.add('on');
-      // the pointer's tip on the button; when the button sits beyond the window's edge (a "View" at the end of a table row),
-      // on the request's own line instead
-      const s = shot.getBoundingClientRect(); let r = el.getBoundingClientRect();
-      if (r.right > s.right - 8 || r.bottom > s.bottom - 8) { const line = el.closest('tr, li, [class*="row"]')?.querySelector('td, b, strong, span'); if (line) r = line.getBoundingClientRect(); }
-      point(shot, Math.max(12, Math.min(w - 30, r.left - s.left + Math.min(r.width * .5, 60))), Math.max(12, Math.min(h - 30, r.top - s.top + r.height * .55)), 1000);
-      await wait(1150); if (!alive()) return;
-      cur.classList.remove('tap'); void cur.offsetWidth; cur.classList.add('tap'); el.click();
-      live.querySelectorAll('.bfa-tour').forEach(t => t.remove());
-      await wait(500); cur.classList.remove('on');
+    // one scene, or (main page, 2026-12-11) several one after another: [page, button, which of them, how long], the steps
+    // under the card's text marking the one that plays
+    let scenes = [[card.dataset.page, card.dataset.act, +card.dataset.nth || 0, +card.dataset.wait || 1600]];
+    try { if (card.dataset.scenes) scenes = JSON.parse(card.dataset.scenes); } catch (e) {}
+    const steps = [...card.querySelectorAll('.s-uc-steps li')];
+    for (let n = 0; n < scenes.length; n++) {
+      const [page, act, nth, hold] = scenes[n];
+      steps.forEach((x, j) => x.classList.toggle('on', j === n));
+      if (n) { live.classList.add('swap'); await wait(260); if (!alive()) return; }
+      app.open({ page }); live.querySelectorAll('.bfa-tour').forEach(t => t.remove());
+      const w = shot.clientWidth, h = shot.clientHeight; point(shot, w * .72, h * .9, n ? 600 : 0);
+      if (n) { live.classList.remove('swap'); await wait(500); } else { await wait(80); if (!alive()) return; live.classList.add('on'); await wait(700); }
+      if (!alive()) return;
+      const el = live.querySelectorAll(`.bfa-main ${act}`)[+nth || 0];
+      if (el) {
+        cur.classList.add('on');
+        // the pointer's tip on the button; when the button sits beyond the window's edge (a "View" at the end of a table row),
+        // on the request's own line instead
+        const s = shot.getBoundingClientRect(); let r = el.getBoundingClientRect();
+        if (r.right > s.right - 8 || r.bottom > s.bottom - 8) { const line = el.closest('tr, li, [class*="row"]')?.querySelector('td, b, strong, span'); if (line) r = line.getBoundingClientRect(); }
+        point(shot, Math.max(12, Math.min(w - 30, r.left - s.left + Math.min(r.width * .5, 60))), Math.max(12, Math.min(h - 30, r.top - s.top + r.height * .55)), 1000);
+        await wait(1150); if (!alive()) return;
+        cur.classList.remove('tap'); void cur.offsetWidth; cur.classList.add('tap'); el.click();
+        live.querySelectorAll('.bfa-tour').forEach(t => t.remove());
+        await wait(500); cur.classList.remove('on');
+      }
+      await wait(+hold || 1600); if (!alive()) return;
     }
-    await wait(+card.dataset.wait || 1600); if (!alive()) return;
     bar();
   }
 

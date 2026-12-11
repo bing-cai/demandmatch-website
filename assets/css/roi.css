@@ -342,3 +342,20 @@
 /* lining figures in the serif (the font shorthands above reset font-variant): proportional in the sentence, tabular in the figures */
 #roi .roi-verdict { font-variant-numeric: lining-nums proportional-nums; }
 #roi .roi-f b { font-variant-numeric: lining-nums tabular-nums; }
+
+/* ------------------------------------------------------------------ 2026-12-11 (Richard: "collapsible, kleiner, besser designen,
+   keine Bilder"): no painting behind the memo; every group and the memo's detail start folded, one "Open all" opens them
+   together. The cards themselves: eh.css (html body.home-eh #roi …, to beat the feed's own rules) */
+.roi-art { display: none; }
+.roi-lead-r { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.roi-all { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1.5px solid var(--ink); border-radius: 2px;
+  background: #fff; font: 500 13px/1 var(--font); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .roi-all:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); } }
+.roi-all:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.roi-all:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (pointer: coarse) { .roi-all { min-height: 44px; } }
+.roi-grp > summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-46%); font: 400 18px/1 var(--mono); color: var(--ink-2); }
+.roi-grp[open] > summary::after { content: "\2212"; }
+.roi-grp > summary { position: relative; }
+@media (prefers-reduced-motion: reduce) { .roi-all { transition: none; } }

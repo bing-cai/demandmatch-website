@@ -1,8 +1,8 @@
-# DemandMatch: Ermöglichen Sie exponentielles Wachstum bei Umsatz und Marge.
+# DemandMatch: Bestand automatisch mit der Nachfrage zusammenbringen.
 
 > Exponentielles Wachstum bei Umsatz und Marge: DemandMatch gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab. Software für Distributoren von Chemie, Kunststoffen und Industriebedarf ab 1 Mrd. € Umsatz.
 
-DemandMatch gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab.
+Ermöglichen Sie exponentielles Wachstum bei Marge und Umsatz.
 Für Chemie-, Kunststoff- und Industriedistributoren ab 1 Mrd. € Umsatz.
 
 Website: https://demandmatch.io/ · English: https://demandmatch.io/en/ · Kontakt: hello@demandmatch.io
@@ -56,19 +56,9 @@ Jedes Angebot rechnet mit Fracht, Lager und Ihren Preisregeln. Und Ware, die lie
 
 Lesen, abgleichen, Angebot schreiben: das läuft von selbst, auf Ihren bestehenden Systemen. Ihr Team gibt nur frei.
 
-## Beispiel: Ware findet ihre Kunden
+## So funktioniert DemandMatch
 
-Ihr Produkt (Noch nicht verkauft). Zulauf KW 49 und Lager Hamburg.
-
-- Kunde 1: Passt. Kauft dieses Produkt regelmäßig. Die nächste Bestellung steht bald an. ()
-- Kunde 2: Passt. Hat dasselbe Produkt schon bestellt. ()
-- Kunde 3: Vielleicht. Hat am Telefon danach gefragt. ()
-- Kunde 4: Ausgelassen. Braucht eine andere Spezifikation. ()
-- Kunde 5: Ausgelassen. Dieses Produkt passt nicht. ()
-
-Ihr Bestand an 3 Kunden, 2 bewusst ausgelassen. Drei persönliche E-Mails warten auf Freigabe.
-
-Alle Daten im Beispiel sind Beispieldaten.
+Links kommen laufend Anfragen Ihrer Kunden herein: Preise, Datenblätter, Liefertermine, Nachbestellungen. Rechts liegt, was Sie schon haben: Bestand im ERP, Datenblätter, Preislisten, Kundenhistorie im CRM. In der Mitte holt die Matching Engine von DemandMatch zu jeder Anfrage die Antwort aus den richtigen Quellen und legt den nächsten Schritt vor: Angebot senden, Datenblatt senden, Liefertermin bestätigen, nachfassen.
 
 ## Probieren Sie es selbst. Das echte Produkt, mit Beispieldaten.
 

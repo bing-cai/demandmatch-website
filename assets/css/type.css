@@ -48,6 +48,21 @@ html[data-type="signal"] :is(.sp-k, .pl-dur, .lang button) { font-size: .92em; }
 /* Simplified Chinese (2026-12-06): Latin and figures stay in the brand faces, Chinese falls to the system's Simplified face.
    Tightened tracking is for Latin; on Chinese it makes the characters touch. Lines may break between any two characters,
    but not before closing punctuation. */
+/* schibsted (2026-12-11, TEST, Richard: "one font family, away from the AI defaults"): Schibsted Grotesk, a newspaper grotesk
+   (sturdy, plain, a little warm), for everything: headings, text and the former mono labels. ?type=signal shows the old set */
+html[data-type="schibsted"] {
+  --serif: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+html[data-type="schibsted"] :is(.h1, .h2, .say) { font-weight: 600; }
+html[data-type="schibsted"] .h1 { letter-spacing: -.025em; line-height: 1; }
+html[data-type="schibsted"] :is(.h2, .say) { letter-spacing: -.02em; line-height: 1.05; }
+html[data-type="schibsted"] :is(.card-h h3, .pl-st h3, .ge-p h3, .faq-i h3) { font-weight: 600; letter-spacing: -.012em; }
+html[data-type="schibsted"] body { letter-spacing: -.003em; }
+/* Schibsted's tabular figures give the comma and the point a full digit's width ("2 , 4 Mio . €"): proportional figures everywhere */
+html[data-type="schibsted"] body * { font-variant-numeric: lining-nums proportional-nums !important; }
+
 html:lang(zh)[data-type] {
   --serif: 'Bricolage Grotesque', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
   --font: 'Bricolage Grotesque', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
