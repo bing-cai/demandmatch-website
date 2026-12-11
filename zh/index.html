@@ -320,6 +320,7 @@
 <link rel="stylesheet" href="../assets/css/product.css?v=65e813a7"><!-- the product demo under #systems, as on the sales page -->
 <link rel="stylesheet" href="../assets/css/cases.css?v=9b986b24"><!-- the use cases (#cases), as on the sales page -->
 <link rel="stylesheet" href="../assets/css/eh.css?v=12f8ce73"><!-- the hero engine (2026-12-11), loaded last -->
+<link rel="stylesheet" href="../assets/css/vt.css?v=3995b212"><!-- the value tree (2026-12-12) -->
 </head>
 <body class="home-eh">
 <a class="skip" href="#main" data-t="skip">跳到正文</a>
@@ -454,21 +455,15 @@
 
   <!-- BOARD taken out 2026-12-11 (Richard: "das hier raus"); it is in git history before this change -->
 
-  <!-- VALUE CALCULATOR (roi-model.js, roi.js): what is at stake for the visitor, with no price of ours in it. Three figures
-       about the company, then 14 levers in four groups, each with its assumptions, and the value case to print or
-       share. Under it: what each person in the approval round asks. The example and the formulas are written out for
-       readers without scripts -->
+  <!-- VALUE CALCULATOR (roi-model.js, vt.js, 2026-12-12): what is at stake for the visitor, with no price of ours in it.
+       A driver tree: 14 drivers, each with one slider, flow into revenue, margin, stock and cost, and from there into the
+       value per year. The company is one sentence that opens to its sliders. The example and the formulas are written
+       out for readers without scripts -->
   <section class="roi wrap" id="roi">
     <div class="sec-h">
-      <h2 class="h2 rv" data-th="roi_h">每年值多少。<br><span class="mute">14 项杠杆，用您的数字计算。</span></h2>
+      <h2 class="h2 rv" data-th="roi_h">每年值多少。<br><span class="mute">14 个驱动因素推动营收、毛利和库存。</span></h2>
     </div>
-    <!-- how to use the calculator: as steps here; on the English page the build puts the explainer film (calc.en.v6, tools/calc-film)
-         in front of them. The film is recorded from the calculator, so a change to the calculator needs a new take. -->
-    <div class="roi-film roi-film-off rv">
-      <p class="roi-film-h" data-t="roi_film">如何使用计算器</p>
-      <!-- the steps in writing are folded away (Richard 2026-12-07: collapsible, as on the Biesterfeld page) -->
-      <details class="roi-steps more"><summary data-t="roi_steps_s">计算器的使用方法，共 9 步</summary><ol class="roi-film-steps" id="roi-film-steps"><li>输入贵公司的三个数字。其余概况在“更多明细”里。</li><li>读出保守计算的每年价值。</li><li>库存释放的现金只有一次，从不计入其中。</li><li>打开一项杠杆。它会写明您的团队里谁清楚这个数字。</li><li>切换到“乐观”，看看可能达到的水平。</li><li>“价值从哪里来”列出各项杠杆和扣减。</li><li>也可以自己调整每一项假设。</li><li>发送链接，或打印 PDF。</li><li>在价值评估中，我们用您自己的数据测量这些数字。</li></ol></details>
-    </div>
+    <!-- (2026-12-12) the explainer film and its steps are off: they were recorded from the old ledger UI (calc.en.v6). The value tree explains itself; a new take would follow it -->
     <div id="roi-app"><p class="roi-static" data-t="roi_static">示例：一家分销商，营业额 12 亿欧元，毛利率 12%，库存占营业额 12%，销售人员 400 人，活跃客户 6,000 个，平均订单 1 万欧元，每吨售价 1,800 欧元。保守：每年 240 万欧元，仅来自硬性杠杆。每吨利润 78.6 万欧元，更多订单 92.4 万欧元，减去 20% 的重叠扣减（34.2 万欧元），再加库存 68.4 万欧元和运费 30 万欧元。这大约相当于营业额增加 0.5%、利润率提高 0.05 个百分点，或每位销售人员每年多 1.5 个订单。乐观：每年 690 万欧元（大约相当于营业额增加 1.2%、利润率提高 0.25 个百分点）。另行列示，从不相加：从库存一次性释放 500 万至 1,510 万欧元现金，每年节省利息 22.7 万至 68 万欧元，以及相当于 40 至 80 名全职人员的销售时间。</p></div>
     <details class="roi-how more"><summary data-t="roi_how">计算方法</summary><ol><li>由您的公司概况推导：吨数 = 营业额 ÷ 每吨售价。订单数 = 营业额 ÷ 订单金额。每单毛利 = 订单金额 × 毛利率。库存价值 = 营业额 × 库存占比。库存吨数 = 库存价值 ÷（售价 ×（1 − 毛利率））。报价数 = 订单数 × 有报价的占比 ÷ 成交率。</li><li>销售人数和活跃客户数起初按营业额同比例设定（营业额 12 亿欧元时为 400 人和 6,000 个客户），直到您自行设定。</li><li>A 每吨利润。调价 = 每个工作日吨数 × 未成交报价中的占比 × 提前的天数 × 每吨涨幅 × 每年涨价次数。</li><li>赶在降价前售出 = 库存吨数 × 降价前售出的占比 × 每吨降幅 × 每年降价次数。</li><li>价格底线 = 吨数 × 低于底线报价的占比 × 每吨差额 × 挽回的占比。</li><li>牌号组合 = 订单数 × 改用其他牌号的占比 × 每单利润差额。</li><li>B 更多订单。更快回复 = 报价数 × 因回复慢而丢失的占比 × 其中挽回的占比 × 成交率 × 每单毛利。</li><li>跟进 = 报价数 × 从未跟进的占比 × 成交率提升的百分点 × 每单毛利。</li><li>沉睡客户 = 活跃客户数 × 沉睡占比 × 唤回率 × 每个客户的毛利。</li><li>交叉销售 = 活跃客户数 × 符合条件的占比 × 转化率 × 每条新产品线的毛利。</li><li>留住客户 = 活跃客户数 × 有流失风险的占比 × 留住的占比 × 每个客户的毛利。默认关闭。</li><li>重叠扣减 = A 与 B 之和的 20%。它单独成行，可以调整。</li><li>C 库存。避免的减值 = 库存价值 × 库龄超过 180 天的占比 × 年减值率 × 提前清出的占比。</li><li>更低的仓储成本 = 库存价值 × 提前售出的占比 × 每年仓储成本（仅含仓库、装卸和保险）。</li><li>释放的现金 = 库存价值 × 提前售出的占比。只有一次。节省的利息 = 释放的现金 × 融资利率。两者都列在每年价值旁边，从不计入其中。</li><li>D 成本。运输整合 = 订单数 × 每单运费 × 节省比例。避免的招聘 = 避免的计划内招聘人数 × 每人全额成本，默认为零。</li><li>每年价值 =（A + B）减去扣减 + 避免的减值 + 仓储成本 + 运费 + 避免的招聘。只计硬性杠杆。</li><li>每年价值是扣除 DemandMatch 费用之前对营业利润的影响。每吨利润、更多订单和避免的减值提高毛利；仓储、运费和避免的招聘降低成本。新增订单按其毛利计入，未扣除履约成本。</li><li>硬性、现金和软性从不混在一起。释放的现金和节省的利息列在价值旁边。释放的产能 = 人数 × 释放的时间 × 每人成本，再减去避免的招聘。如果您选择计入，其中 25% 进入价值。</li><li>范围：如果只计算一个试点单元，营业额、客户数和人数按该比例缩小。每项杠杆随后都按试点范围显示。</li><li>第 1 年带来价值的 50%（上线爬坡），第 2、3 年各 100%。全面运行后的每月价值 = 每年价值 ÷ 12；第 1 年每月只有一半。</li><li>交叉验证：新增营业额百分比 = 扣减后的 B 组毛利 ÷ 毛利率 ÷ 营业额。利润率提升的百分点 = 扣减后的 A 组 ÷ 营业额。</li><li>减值已计入。客户留存已包含但默认关闭，因为 30 天内无法测量。</li></ol></details>
   </section>
@@ -602,13 +597,13 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/zh.js?v=17c12369"></script>
-<script src="../assets/js/site.js?v=06c40727"></script>
+<script src="../assets/js/zh.js?v=773e4995"></script>
+<script src="../assets/js/site.js?v=2dfcaeba"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=a5c67058"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=77c3bfd5"></script>
 <script src="../assets/js/roi-model.js?v=16f4d9e2"></script><!-- the calculator's inputs, levers and totals; roi.js draws them -->
-<script src="../assets/js/roi.js?v=190d9bd4"></script>
+<script src="../assets/js/vt.js?v=e27b261d"></script><!-- the value tree (2026-12-12): drivers -> revenue, margin, stock, cost -> value per year -->
 <script src="../assets/js/monet.js?v=47706ae0"></script>
 <script src="../assets/js/eh.js?v=41666afc"></script><!-- the hero engine: demand and supply into the sales team, a match out -->
 <script src="../assets/js/home-feed.js?v=34a380b9"></script>

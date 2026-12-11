@@ -76,23 +76,11 @@ Heute holt Ihr Vertrieb den Kontext aus Outlook, Excel, SAP und dem CRM und glei
 
 Liest aus Ihren bestehenden Systemen: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail, Outlook, WhatsApp, Slack.
 
-## Potenzialrechner: Was es pro Jahr wert ist. 14 Hebel, mit Ihren Zahlen gerechnet.
+## Potenzialrechner: Was es pro Jahr wert ist. 14 Hebel bewegen Umsatz, Marge und Bestand.
 
-Drei Zahlen zu Ihrem Unternehmen genügen. Daraus rechnen 14 Hebel Ihren Wert. Jede Annahme ist sichtbar und verstellbar, mit ihrem Standardwert und mit der Person in Ihrem Haus, die die Zahl kennt. Ohne E-Mail-Adresse.
+Umsatz, Marge und Bestand sind das Ergebnis. Was sie bewegt, sind 14 Hebel: schneller antworten, jedes Angebot nachfassen, Bestand vor der Abschreibung verkaufen und mehr. Jeder Hebel hat einen Regler, nach Wert sortiert, mit seinem Standardwert und mit der Person in Ihrem Haus, die die Zahl kennt. Ohne E-Mail-Adresse.
 
 Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % Lagerbestand, 400 Personen im Vertrieb, 6.000 aktiven Kunden, einem durchschnittlichen Auftrag von 10.000 € und einem Verkaufspreis von 1.800 € pro Tonne. Vorsichtig: 2,4 Mio. € pro Jahr, nur aus harten Hebeln. Marge pro Tonne 786 Tsd. €, mehr Aufträge 924 Tsd. €, davon 20 % Abschlag für Überschneidungen (342 Tsd. €), dazu Bestand 684 Tsd. € und Fracht 300 Tsd. €. Das entspricht etwa 0,5 % mehr Umsatz und 0,05 Prozentpunkten Marge, also 1,5 zusätzlichen Aufträgen pro Person im Vertrieb und Jahr. Ambitioniert: 6,9 Mio. € pro Jahr (etwa 1,2 % mehr Umsatz und 0,25 Prozentpunkte Marge). Daneben, nie addiert: einmalig 5,0 Mio. € bis 15,1 Mio. € frei werdende Liquidität aus Bestand, 227 Tsd. € bis 680 Tsd. € Zinsersparnis pro Jahr und 40 bis 80 Vollzeitstellen frei werdende Vertriebszeit.
-
-### So nutzen Sie den Rechner
-
-1. Drei Zahlen zu Ihrem Unternehmen eingeben. Der Rest des Profils steht unter „Mehr Angaben“.
-2. Ihren Wert pro Jahr ablesen, vorsichtig gerechnet.
-3. Liquidität aus Bestand fällt einmal an. Sie wird nie addiert.
-4. Einen Hebel öffnen. Dort steht, wer in Ihrem Haus die Zahl kennt.
-5. Auf „Ambitioniert“ wechseln zeigt, was möglich ist.
-6. „Woher der Wert kommt“ zeigt die Hebel und den Abschlag.
-7. Oder jede Annahme selbst verstellen.
-8. Link schicken oder PDF drucken.
-9. In der Potenzialanalyse messen wir diese Zahlen mit Ihren eigenen Daten.
 
 ### So rechnen wir
 

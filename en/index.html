@@ -321,6 +321,7 @@
 <link rel="stylesheet" href="../assets/css/product.css?v=65e813a7"><!-- the product demo under #systems, as on the sales page -->
 <link rel="stylesheet" href="../assets/css/cases.css?v=9b986b24"><!-- the use cases (#cases), as on the sales page -->
 <link rel="stylesheet" href="../assets/css/eh.css?v=12f8ce73"><!-- the hero engine (2026-12-11), loaded last -->
+<link rel="stylesheet" href="../assets/css/vt.css?v=3995b212"><!-- the value tree (2026-12-12) -->
 </head>
 <body class="home-eh">
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -455,24 +456,15 @@
 
   <!-- BOARD taken out 2026-12-11 (Richard: "das hier raus"); it is in git history before this change -->
 
-  <!-- VALUE CALCULATOR (roi-model.js, roi.js): what is at stake for the visitor, with no price of ours in it. Three figures
-       about the company, then 14 levers in four groups, each with its assumptions, and the value case to print or
-       share. Under it: what each person in the approval round asks. The example and the formulas are written out for
-       readers without scripts -->
+  <!-- VALUE CALCULATOR (roi-model.js, vt.js, 2026-12-12): what is at stake for the visitor, with no price of ours in it.
+       A driver tree: 14 drivers, each with one slider, flow into revenue, margin, stock and cost, and from there into the
+       value per year. The company is one sentence that opens to its sliders. The example and the formulas are written
+       out for readers without scripts -->
   <section class="roi wrap" id="roi">
     <div class="sec-h">
-      <h2 class="h2 rv" data-th="roi_h">What it is worth per year.<br><span class="mute">14 levers, calculated with your figures.</span></h2>
+      <h2 class="h2 rv" data-th="roi_h">What it is worth per year.<br><span class="mute">14 drivers move your revenue, margin and stock.</span></h2>
     </div>
-    <!-- how to use the calculator: as steps here; on the English page the build puts the explainer film (calc.en.v6, tools/calc-film)
-         in front of them. The film is recorded from the calculator, so a change to the calculator needs a new take. -->
-    <div class="roi-film rv" data-src="../assets/video/calc.en.v6.mp4" data-src-phone="../assets/video/calc.en.4x5.v6.mp4">
-      <button class="roi-film-b" type="button" aria-describedby="roi-film-steps">
-        <picture><source media="(max-width: 720px)" srcset="../assets/video/calc-en-4x5-v6.webp"><img src="../assets/video/calc-en-v6.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
-        <span class="roi-film-p"><i class="ph-light ph-play" aria-hidden="true"></i><span data-t="roi_film">How to use the calculator</span><small data-t="roi_film_len">0:50</small></span>
-      </button>
-      <!-- the steps in writing are folded away (Richard 2026-12-07: collapsible, as on the Biesterfeld page) -->
-      <details class="roi-steps more"><summary data-t="roi_steps_s">The 9 steps in writing</summary><ol class="roi-film-steps" id="roi-film-steps"><li>Enter three figures about your company. The rest of the profile is under “More details”.</li><li>Read your value per year, counted conservatively.</li><li>Cash from stock comes once. It is never added in.</li><li>Open a lever. It names who on your team knows the number.</li><li>Switch to Upside to see what is possible.</li><li>“Where the value comes from” shows the levers and the haircut.</li><li>Or adjust every assumption yourself.</li><li>Send the link or print the PDF.</li><li>In the value assessment we measure these numbers on your own data.</li></ol></details>
-    </div>
+    <!-- (2026-12-12) the explainer film and its steps are off: they were recorded from the old ledger UI (calc.en.v6). The value tree explains itself; a new take would follow it -->
     <div id="roi-app"><p class="roi-static" data-t="roi_static">Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales, 6,000 active accounts, an average order of €10,000 and a selling price of €1,800 per tonne. Conservative: €2.4m a year, from hard levers only. Margin per tonne €786k, more orders €924k, less a 20% overlap haircut (€342k), plus inventory €684k and freight €300k. That is roughly 0.5% more revenue and 0.05 percentage points of margin, or 1.5 extra orders per person in sales per year. Upside: €6.9m a year (roughly 1.2% more revenue and 0.25 points of margin). Beside it, never added: €5.0m to €15.1m of cash released from stock, once, €227k to €680k of interest saved per year, and 40 to 80 full-time people of freed sales time.</p></div>
     <details class="roi-how more"><summary data-t="roi_how">How we calculate</summary><ol><li>Derived from your profile: tonnes = revenue ÷ selling price per tonne. Orders = revenue ÷ order value. Gross profit per order = order value × gross margin. Stock value = revenue × stock %. Tonnes in stock = stock value ÷ (selling price × (1 − gross margin)). Offers = orders × share with an offer ÷ win rate.</li><li>People in sales and active accounts start in proportion to your revenue (400 people and 6,000 accounts at €1.2bn) until you set them.</li><li>A Margin per tonne. Price rounds = tonnes per working day × share in open offers × days gained × increase per tonne × price increases per year.</li><li>Selling ahead of price cuts = tonnes in stock × share sold before the cut × price drop per tonne × price cuts per year.</li><li>Price floors = tonnes × share quoted below the floor × gap per tonne × share recovered.</li><li>Grade mix = orders × share switched to another grade × margin difference per order.</li><li>B More orders. Faster answers = offers × share lost to a slow answer × share of those recovered × win rate × gross profit per order.</li><li>Follow-ups = offers × share never followed up × win rate lift in points × gross profit per order.</li><li>Dormant customers = active accounts × dormant share × reactivation rate × gross profit per account.</li><li>Cross-sell = active accounts × eligible share × conversion × gross profit per new product line.</li><li>Customers kept = active accounts × share at risk × share kept × gross profit per account. Off by default.</li><li>Overlap haircut = 20% off the sum of A and B. It is its own line and can be adjusted.</li><li>C Inventory. Avoided write-downs = stock value × share older than 180 days × yearly write-down × share cleared earlier.</li><li>Lower storage cost = stock value × share sold earlier × storage cost per year (warehouse, handling and insurance only).</li><li>Cash released = stock value × share sold earlier. It comes once. Interest saved = cash released × financing rate. Both stand beside the yearly value, never inside it.</li><li>D Cost. Freight consolidation = orders × freight per order × saving. Avoided hires = planned hires avoided × fully loaded cost per person, zero by default.</li><li>Value per year = (A + B) less the haircut + avoided write-downs + storage cost + freight + avoided hires. Only hard levers count.</li><li>The value per year is the effect on operating profit before the cost of DemandMatch. Margin per tonne, more orders and avoided write-downs raise gross profit; storage, freight and avoided hires lower cost. Extra orders count at their gross profit; the cost of serving them is not deducted.</li><li>Hard, Cash and Soft are never mixed. Cash released and interest saved stand beside the value. Freed capacity = people × time freed × cost per person, less avoided hires. If you count it, 25% of it goes into the value.</li><li>Scope: if you calculate a pilot unit only, revenue, accounts and people shrink by that share. Every lever is then shown in pilot scope.</li><li>Year 1 brings 50% of the value (ramp-up), years 2 and 3 bring 100% each. Value per month at full run rate = value per year ÷ 12; in year 1 a month is worth half of that.</li><li>As a cross-check: extra revenue % = gross profit from B after the haircut ÷ gross margin ÷ revenue. Margin uplift in points = A after the haircut ÷ revenue.</li><li>Write-downs are included. Retention is included but off by default, because it cannot be measured in 30 days.</li></ol></details>
   </section>
@@ -606,12 +598,12 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=06c40727"></script>
+<script src="../assets/js/site.js?v=2dfcaeba"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=a5c67058"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=77c3bfd5"></script>
 <script src="../assets/js/roi-model.js?v=16f4d9e2"></script><!-- the calculator's inputs, levers and totals; roi.js draws them -->
-<script src="../assets/js/roi.js?v=190d9bd4"></script>
+<script src="../assets/js/vt.js?v=e27b261d"></script><!-- the value tree (2026-12-12): drivers -> revenue, margin, stock, cost -> value per year -->
 <script src="../assets/js/monet.js?v=47706ae0"></script>
 <script src="../assets/js/eh.js?v=41666afc"></script><!-- the hero engine: demand and supply into the sales team, a match out -->
 <script src="../assets/js/home-feed.js?v=34a380b9"></script>

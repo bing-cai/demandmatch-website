@@ -1,0 +1,208 @@
+/* #roi, the value tree (vt.js, 2026-12-12). Drivers -> what they move -> the value per year.
+   Four outcome colours, used for bars, lines and the stack only, never for text:
+   revenue navy, margin bordeaux, stock green, cost ochre. Square cards with an offset shadow, as the rest of the page. */
+#roi .vt { --vt-B: #1d3461; --vt-A: #8b1e2d; --vt-C: #2c5a3f; --vt-D: #a26a12; --vt-cap: #8a8a92;
+  --vt-rule: rgb(20 20 20 / .1); --vt-track: #dedee2; margin-top: clamp(28px, 4vw, 48px); color: var(--ink); }
+#roi .vt [data-g="B"] { --c: var(--vt-B); } #roi .vt [data-g="A"] { --c: var(--vt-A); }
+#roi .vt [data-g="C"] { --c: var(--vt-C); } #roi .vt [data-g="D"] { --c: var(--vt-D); } #roi .vt [data-g="cap"] { --c: var(--vt-cap); }
+#roi .vt :is(b, output, .vt-v) { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- the company sentence and the case */
+.vt-top { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap;
+  padding: 14px 18px; border: 1.5px solid var(--ink); background: #fff; }
+.vt-co { margin: 0; max-width: 84ch; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.vt-co-b { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; padding: 3px 9px; border: 1.5px solid var(--ink); border-radius: 2px;
+  background: #fff; font: 500 14px/1.2 var(--font); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: transform 120ms ease, box-shadow 120ms ease; }
+.vt-co-b:active { transform: translate(2px, 2px); box-shadow: none; }
+.vt-case { display: inline-flex; padding: 3px; gap: 3px; border: 1.5px solid var(--ink); background: #fff; }
+.vt-case button { padding: 8px 16px; border: 0; border-radius: 1px; background: transparent; font: 500 15px/1 var(--font); color: var(--ink-2); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.vt-case button[aria-checked="true"] { background: var(--ink); color: #fff; }
+.vt-co-p { margin-top: -1.5px; padding: 18px 18px 8px; border: 1.5px solid var(--ink); border-top-style: dashed; background: #fff; }
+.vt-co-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 32px; }
+.vt-co-x { margin: 6px 0 10px; }
+.vt-co-x summary { cursor: pointer; padding: 8px 0; font-size: 14px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- one slider with its label (company, details, overlap) */
+.vt-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; padding: 8px 0; }
+.vt-in label { font-size: 14px; line-height: 1.3; color: var(--ink-2); }
+.vt-in output { font: 600 14px/1.3 var(--mono); color: var(--ink); white-space: nowrap; }
+.vt-in input { grid-column: 1 / -1; }
+.vt-in small { grid-column: 1 / -1; display: flex; gap: 10px; font-size: 12px; color: var(--ink-3); }
+.vt-in.chg output { color: var(--vt-A); }
+.vt-rst { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+/* the range: a thin track filled to the value, a tick at the default, a square knob */
+#roi .vt input[type="range"] { --c2: var(--c, var(--ink)); -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background:
+  linear-gradient(90deg, transparent calc(8px + (100% - 16px) * var(--df, 0) - 1px), var(--ink-3) 0, var(--ink-3) calc(8px + (100% - 16px) * var(--df, 0) + 1px), transparent 0) center / 100% 12px no-repeat;
+  cursor: pointer; touch-action: pan-y; }
+#roi .vt input[type="range"]::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(90deg, var(--c2) 0 calc(8px + (100% - 16px) * var(--pf, 0)), var(--vt-track) 0); }
+#roi .vt input[type="range"]::-moz-range-track { height: 4px; background: var(--vt-track); }
+#roi .vt input[type="range"]::-moz-range-progress { height: 4px; background: var(--c2); }
+#roi .vt input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border: 2px solid #fff; border-radius: 2px;
+  background: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); transition: transform 120ms ease; }
+#roi .vt input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid #fff; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+#roi .vt input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
+#roi .vt input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- the tree: drivers | lines | outcomes | lines | value */
+.vt-heads, .vt-tree { display: grid; grid-template-columns: minmax(0, 1fr) 56px 228px 48px 300px; }
+.vt-heads { margin-top: clamp(28px, 3vw, 40px); padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
+.vt-heads p { margin: 0; display: grid; gap: 3px; }
+.vt-heads p:nth-child(2) { grid-column: 3; } .vt-heads p:nth-child(3) { grid-column: 5; }
+.vt-heads b { font-size: 17px; font-weight: 600; letter-spacing: -.005em; }
+.vt-heads span { font-size: 14px; color: var(--ink-3); }
+.vt-heads .vt-sort { justify-self: start; display: inline-flex; gap: 3px; margin-top: 8px; padding: 3px; border: 1.5px solid var(--ink); background: #fff; }
+.vt-sort button { padding: 6px 12px; border: 0; border-radius: 1px; background: transparent; font: 500 13.5px/1 var(--font); color: var(--ink-2); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.vt-sort button[aria-checked="true"] { background: var(--ink); color: #fff; }
+.vt-sort button:focus-visible, .vt-case button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* by value: one ranked list, no lines; the outcome cards stack as a summary */
+.vt-flat { display: none; }
+.vt.rank .vt-flat { display: block; padding: 6px 0 14px; }
+.vt.rank .vt-flat > .vt-r:first-child { border-top: 0; }
+.vt.rank .vt-grp { display: none; }
+.vt.rank .vt-outs .vt-o { position: static; margin-bottom: 14px; }
+.vt-tree { position: relative; padding-top: 10px; }
+.vt-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.vt-drv, .vt-outs, .vt-tot { position: relative; z-index: 1; }
+.vt-drv { grid-column: 1; container-type: inline-size; }
+/* a narrow driver column: the sentence over its slider */
+@container (max-width: 600px) { .vt-ctl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .vt-ctl input { order: 2; max-width: 260px; } }
+.vt-outs { grid-column: 3; }
+.vt-tot { grid-column: 5; align-self: start; position: sticky; top: calc(var(--hdr, 88px) + 16px); }
+
+/* the lines: thin, in the outcome's colour; the one under the pointer goes solid */
+.vt-l { fill: none; stroke: var(--c); stroke-width: 1.5px; stroke-opacity: .38; transition: stroke-opacity 160ms ease; }
+.vt-l.off { stroke-dasharray: 2 4; stroke-opacity: .25; }
+.vt-l2 { stroke-opacity: .5; }
+.vt-l.hl { stroke-opacity: 1; }
+
+/* one group of drivers per outcome */
+.vt-grp { padding: 6px 0 14px; }
+.vt-grp + .vt-grp { border-top: 1.5px solid var(--ink); padding-top: 10px; }
+.vt-o-in { display: none; }
+
+/* one driver: rank | name, value | slider with its sentence, bar | details */
+.vt-r { display: grid; grid-template-columns: 26px minmax(0, 1fr) 150px; grid-template-areas: "rk n v" "rk ctl bar" "rk sw sw" "rk p p";
+  column-gap: 16px; align-items: center; padding: 9px 0 10px; border-top: 1px solid var(--vt-rule); background: #fff; }
+.vt-grp > .vt-r:first-of-type { border-top: 0; }
+.vt-rk { grid-area: rk; align-self: start; padding-top: 3px; font: 500 13px/1 var(--mono); color: var(--ink-3); text-align: right; }
+.vt-n { grid-area: n; justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none;
+  font: 600 16px/1.25 var(--font); letter-spacing: -.005em; color: var(--ink); text-align: left; cursor: pointer; }
+.vt-n i { font-size: 13px; color: var(--ink-3); transition: transform 200ms ease; }
+.vt-n[aria-expanded="true"] i { transform: rotate(180deg); }
+@media (hover: hover) { .vt-n:hover span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } }
+.vt-v { grid-area: v; justify-self: start; font: 600 16px/1 var(--mono); color: var(--ink); }
+.vt-ctl { grid-area: ctl; display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 14px; min-width: 0; margin-top: 4px; }
+.vt-say { font-size: 14px; line-height: 1.3; color: var(--ink-2); }
+.vt-say b { font-weight: 600; color: var(--ink); }
+.vt-bar { grid-area: bar; height: 12px; margin-top: 4px; background: rgb(20 20 20 / .045); }
+.vt-bar i { display: block; height: 100%; width: var(--w, 0%); background: var(--c); transition: width 220ms cubic-bezier(.2, .8, .2, 1); }
+.vt-r.off .vt-v { font: 500 13px/1 var(--font); color: var(--ink-3); }
+.vt-r.cash .vt-v { font: 500 13px/1 var(--mono); color: var(--ink-2); }
+.vt-r.cash .vt-bar i { background: repeating-linear-gradient(135deg, var(--c) 0 3px, transparent 3px 6px); }
+.vt-r.cash .vt-n { color: var(--ink-2); }
+.vt-r.off .vt-n { color: var(--ink-2); }
+.vt-r .vt-sw { grid-area: sw; justify-self: start; margin-top: 6px; }
+.vt-r.chg .vt-say b { color: var(--vt-A); }
+
+/* a driver's details: what happens, the other inputs, the formula in words and in your numbers, who knows, what we measure */
+.vt-p { grid-area: p; margin: 12px 0 4px; padding: 14px 16px 6px; border-left: 3px solid var(--c); background: rgb(20 20 20 / .025); }
+.vt-x { margin: 0 0 6px; max-width: 66ch; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.vt-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 10px 0 8px; }
+.vt-meta div { display: grid; gap: 2px; }
+.vt-meta dt { font-size: 12px; color: var(--ink-3); }
+.vt-meta dd { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--ink); }
+.vt-meta .vt-calc { font-family: var(--mono); font-size: 12.5px; }
+
+/* the switch (b5, d2, freed time) */
+.vt-sw { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+.vt-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.vt-sw span { position: relative; width: 30px; height: 16px; border: 1.5px solid var(--ink); border-radius: 2px; background: #fff; transition: background-color 160ms ease; }
+.vt-sw span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 9px; height: 9px; background: var(--ink); transition: transform 160ms ease; }
+.vt-sw input:checked + span { background: var(--ink); }
+.vt-sw input:checked + span::after { background: #fff; transform: translateX(13px); }
+.vt-sw input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- what it moves: one card per outcome, level with its drivers */
+.vt-outs .vt-o { position: absolute; left: 0; right: 0; }
+.vt-o { padding: 14px 16px 15px; border: 1.5px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--c); transition: transform 160ms ease, box-shadow 160ms ease; }
+.vt-o.hl { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--c); }
+.vt-o-k { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 600; }
+.vt-o-k::before { content: ""; width: 10px; height: 10px; background: var(--c); }
+.vt-o-v { display: block; margin-top: 8px; font: 600 28px/1 var(--mono); letter-spacing: -.02em; }
+.vt-o-pre { display: block; margin-top: 5px; font-size: 12px; color: var(--ink-3); }
+.vt-o-bar { display: block; height: 6px; margin-top: 10px; background: rgb(20 20 20 / .05); }
+.vt-o-bar i { display: block; height: 100%; width: var(--w, 0%); background: var(--c); transition: width 220ms cubic-bezier(.2, .8, .2, 1); }
+.vt-o-s { display: block; margin-top: 9px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- what it is worth */
+.vt-tot { padding: 22px 22px 18px; border: 2px solid var(--ink); background: #fff; box-shadow: 6px 6px 0 var(--ink); }
+.vt-t-k { margin: 0; font-size: 15px; font-weight: 600; }
+.vt-t-v { margin: 6px 0 0; }
+.vt-t-v b { font: 600 clamp(40px, 3.6vw, 52px)/1 var(--font); font-stretch: 104%; letter-spacing: -.03em; white-space: nowrap; }
+.vt-t-r { display: block; margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
+.vt-stack { display: flex; gap: 2px; height: 16px; margin-top: 16px; }
+.vt-stack i { flex: 0 0 0; flex-basis: 0; min-width: 0; background: var(--c); transition: flex-grow 220ms cubic-bezier(.2, .8, .2, 1); }
+.vt-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 12px; color: var(--ink-2); }
+.vt-key span { display: inline-flex; align-items: center; gap: 6px; }
+.vt-key span::before { content: ""; width: 8px; height: 8px; background: var(--c); }
+.vt-hair { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.vt-hair b { font: 500 13px/1.35 var(--mono); color: var(--ink); white-space: nowrap; }
+.vt-yrs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; height: 84px; margin-top: 20px; padding-top: 4px; border-top: 1px solid var(--vt-rule); }
+.vt-yrs div { display: grid; grid-template-rows: 1fr auto auto; height: 100%; }
+.vt-yrs i { align-self: end; width: 18px; height: var(--h, 0%); min-height: 2px; background: var(--ink); transition: height 220ms cubic-bezier(.2, .8, .2, 1); }
+.vt-yrs b { margin-top: 6px; font: 600 12px/1 var(--mono); white-space: nowrap; }
+.vt-yrs span { margin-top: 3px; font-size: 12px; color: var(--ink-3); }
+.vt-yrs-s { margin: 8px 0 0; font-size: 12px; color: var(--ink-3); }
+.vt-bes-h { margin: 16px 0 6px; padding-top: 12px; border-top: 1px solid var(--vt-rule); font-size: 13px; font-weight: 600; }
+.vt-bes { margin: 0; display: grid; gap: 6px; }
+.vt-bes div { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-2); }
+.vt-bes dd { margin: 0; font: 600 13px/1.3 var(--mono); color: var(--ink); white-space: nowrap; }
+.vt-more { margin-top: 12px; border-top: 1px solid var(--vt-rule); }
+.vt-more summary { cursor: pointer; padding: 10px 0 4px; font-size: 13px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.vt-capb { display: grid; gap: 6px; padding: 8px 0; }
+.vt-cap-s { margin: 0; font-size: 13px; color: var(--ink-2); }
+.vt-act { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--vt-rule); }
+.vt-act button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; border: 0; background: none; font: 400 13px/1.2 var(--font); color: var(--ink-2); cursor: pointer; }
+@media (hover: hover) { .vt-act button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
+.vt-note { margin: 28px 0 0; font-size: 13.5px; color: var(--ink-3); }
+
+/* ---------------------------------------------------------------- first sight: bars grow, lines draw, once, by time */
+@media (prefers-reduced-motion: no-preference) {
+  .vt:not(.in) .vt-bar i, .vt:not(.in) .vt-o-bar i { width: 0; }
+  .vt:not(.in) .vt-stack i { flex-grow: 0 !important; }
+  .vt.in .vt-bar i { transition: width 700ms cubic-bezier(.2, .8, .2, 1) calc(var(--n, 0) * 40ms); }
+  .vt:not(.in) .vt-lines { opacity: 0; }
+  .vt .vt-lines { transition: opacity 600ms ease 500ms; }
+}
+@media (prefers-reduced-motion: reduce) { .vt * { transition: none !important; } }
+
+@media (min-width: 1100px) and (max-width: 1299px) {
+  .vt-heads, .vt-tree { grid-template-columns: minmax(0, 1fr) 36px 204px 32px 264px; }
+  .vt-r { grid-template-columns: 24px minmax(0, 1fr) 120px; column-gap: 12px; }
+}
+/* ---------------------------------------------------------------- under 1100px: one column. The value first, then each outcome heads its drivers */
+@media (max-width: 1099px) {
+  .vt-heads { display: none; }
+  .vt-tree { display: flex; flex-direction: column; gap: 24px; padding-top: 24px; }
+  .vt-lines, .vt-outs { display: none; }
+  .vt-tot { order: 0; position: static; }
+  .vt-drv { order: 1; }
+  .vt-o-in { display: block; margin: 8px 0 6px; box-shadow: 3px 3px 0 var(--c); }
+  .vt-heads { display: block; border: 0; padding: 0; } .vt-heads p:not(:first-child) { display: none; } .vt-heads p:first-child > :not(.vt-sort) { display: none; }
+  .vt-grp + .vt-grp { border-top: 0; padding-top: 18px; }
+  .vt-co-g { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .vt-top { padding: 12px 14px; }
+  .vt-co { font-size: 15px; }
+  .vt-r { grid-template-columns: 20px minmax(0, 1fr) auto; grid-template-areas: "rk n v" "rk ctl ctl" "rk bar bar" "rk sw sw" "rk p p"; column-gap: 10px; }
+  .vt-v { justify-self: end; }
+  .vt-ctl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .vt-ctl input { order: 2; }
+  .vt-bar { height: 8px; margin-top: 6px; }
+  .vt-meta { grid-template-columns: minmax(0, 1fr); }
+  .vt-tot { padding: 18px 16px 14px; box-shadow: 4px 4px 0 var(--ink); }
+}
+/* Chinese numbers carry the unit as two characters: a smaller value so it stays inside the card */
+html[lang="zh"] #roi .vt-t-v b { font-size: clamp(34px, 3vw, 44px); }

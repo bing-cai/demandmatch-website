@@ -76,23 +76,11 @@ Today your sales team pulls context from Outlook, Excel, SAP and the CRM and rec
 
 Reads from the systems you already run: SAP, Oracle, Odoo, DATEV, HubSpot, Gmail, Outlook, WhatsApp, Slack.
 
-## Value calculator: What it is worth per year. 14 levers, calculated with your figures.
+## Value calculator: What it is worth per year. 14 drivers move your revenue, margin and stock.
 
-Three figures about your company are enough. From them, 14 levers build your value. Every assumption is visible and adjustable, with its default and with the person on your team who knows the number. No email address asked for.
+Revenue, margin and stock are the result. What moves them are 14 drivers: answering faster, following up every offer, selling stock before it is written down, and more. Each driver has one slider, ranked by value, with its default and the person on your team who knows the number. No email address asked for.
 
 Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% of revenue, 400 people in sales, 6,000 active accounts, an average order of €10,000 and a selling price of €1,800 per tonne. Conservative: €2.4m a year, from hard levers only. Margin per tonne €786k, more orders €924k, less a 20% overlap haircut (€342k), plus inventory €684k and freight €300k. That is roughly 0.5% more revenue and 0.05 percentage points of margin, or 1.5 extra orders per person in sales per year. Upside: €6.9m a year (roughly 1.2% more revenue and 0.25 points of margin). Beside it, never added: €5.0m to €15.1m of cash released from stock, once, €227k to €680k of interest saved per year, and 40 to 80 full-time people of freed sales time.
-
-### How to use the calculator
-
-1. Enter three figures about your company. The rest of the profile is under “More details”.
-2. Read your value per year, counted conservatively.
-3. Cash from stock comes once. It is never added in.
-4. Open a lever. It names who on your team knows the number.
-5. Switch to Upside to see what is possible.
-6. “Where the value comes from” shows the levers and the haircut.
-7. Or adjust every assumption yourself.
-8. Send the link or print the PDF.
-9. In the value assessment we measure these numbers on your own data.
 
 ### How we calculate
 

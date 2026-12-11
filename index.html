@@ -321,6 +321,7 @@
 <link rel="stylesheet" href="assets/css/product.css?v=65e813a7"><!-- the product demo under #systems, as on the sales page -->
 <link rel="stylesheet" href="assets/css/cases.css?v=9b986b24"><!-- the use cases (#cases), as on the sales page -->
 <link rel="stylesheet" href="assets/css/eh.css?v=12f8ce73"><!-- the hero engine (2026-12-11), loaded last -->
+<link rel="stylesheet" href="assets/css/vt.css?v=3995b212"><!-- the value tree (2026-12-12) -->
 </head>
 <body class="home-eh">
 <a class="skip" href="#main" data-t="skip">Zum Inhalt</a>
@@ -455,24 +456,15 @@
 
   <!-- BOARD taken out 2026-12-11 (Richard: "das hier raus"); it is in git history before this change -->
 
-  <!-- VALUE CALCULATOR (roi-model.js, roi.js): what is at stake for the visitor, with no price of ours in it. Three figures
-       about the company, then 14 levers in four groups, each with its assumptions, and the value case to print or
-       share. Under it: what each person in the approval round asks. The example and the formulas are written out for
-       readers without scripts -->
+  <!-- VALUE CALCULATOR (roi-model.js, vt.js, 2026-12-12): what is at stake for the visitor, with no price of ours in it.
+       A driver tree: 14 drivers, each with one slider, flow into revenue, margin, stock and cost, and from there into the
+       value per year. The company is one sentence that opens to its sliders. The example and the formulas are written
+       out for readers without scripts -->
   <section class="roi wrap" id="roi">
     <div class="sec-h">
-      <h2 class="h2 rv" data-th="roi_h">Was es pro Jahr wert ist.<br><span class="mute">14 Hebel, mit Ihren Zahlen gerechnet.</span></h2>
+      <h2 class="h2 rv" data-th="roi_h">Was es pro Jahr wert ist.<br><span class="mute">14 Hebel bewegen Umsatz, Marge und Bestand.</span></h2>
     </div>
-    <!-- how to use the calculator: as steps here; on the English page the build puts the explainer film (calc.en.v6, tools/calc-film)
-         in front of them. The film is recorded from the calculator, so a change to the calculator needs a new take. -->
-    <div class="roi-film rv" data-src="assets/video/calc.en.v6.mp4" data-src-phone="assets/video/calc.en.4x5.v6.mp4">
-      <button class="roi-film-b" type="button" aria-describedby="roi-film-steps">
-        <picture><source media="(max-width: 720px)" srcset="assets/video/calc-en-4x5-v6.webp"><img src="assets/video/calc-en-v6.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
-        <span class="roi-film-p"><i class="ph-light ph-play" aria-hidden="true"></i><span data-t="roi_film">So nutzen Sie den Rechner</span><small data-t="roi_film_len">0:50 · Englisch</small></span>
-      </button>
-      <!-- the steps in writing are folded away (Richard 2026-12-07: collapsible, as on the Biesterfeld page) -->
-      <details class="roi-steps more"><summary data-t="roi_steps_s">Die 9 Schritte zum Nachlesen</summary><ol class="roi-film-steps" id="roi-film-steps"><li>Drei Zahlen zu Ihrem Unternehmen eingeben. Der Rest des Profils steht unter „Mehr Angaben“.</li><li>Ihren Wert pro Jahr ablesen, vorsichtig gerechnet.</li><li>Liquidität aus Bestand fällt einmal an. Sie wird nie addiert.</li><li>Einen Hebel öffnen. Dort steht, wer in Ihrem Haus die Zahl kennt.</li><li>Auf „Ambitioniert“ wechseln zeigt, was möglich ist.</li><li>„Woher der Wert kommt“ zeigt die Hebel und den Abschlag.</li><li>Oder jede Annahme selbst verstellen.</li><li>Link schicken oder PDF drucken.</li><li>In der Potenzialanalyse messen wir diese Zahlen mit Ihren eigenen Daten.</li></ol></details>
-    </div>
+    <!-- (2026-12-12) the explainer film and its steps are off: they were recorded from the old ledger UI (calc.en.v6). The value tree explains itself; a new take would follow it -->
     <div id="roi-app"><p class="roi-static" data-t="roi_static">Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % Lagerbestand, 400 Personen im Vertrieb, 6.000 aktiven Kunden, einem durchschnittlichen Auftrag von 10.000 € und einem Verkaufspreis von 1.800 € pro Tonne. Vorsichtig: 2,4 Mio. € pro Jahr, nur aus harten Hebeln. Marge pro Tonne 786 Tsd. €, mehr Aufträge 924 Tsd. €, davon 20 % Abschlag für Überschneidungen (342 Tsd. €), dazu Bestand 684 Tsd. € und Fracht 300 Tsd. €. Das entspricht etwa 0,5 % mehr Umsatz und 0,05 Prozentpunkten Marge, also 1,5 zusätzlichen Aufträgen pro Person im Vertrieb und Jahr. Ambitioniert: 6,9 Mio. € pro Jahr (etwa 1,2 % mehr Umsatz und 0,25 Prozentpunkte Marge). Daneben, nie addiert: einmalig 5,0 Mio. € bis 15,1 Mio. € frei werdende Liquidität aus Bestand, 227 Tsd. € bis 680 Tsd. € Zinsersparnis pro Jahr und 40 bis 80 Vollzeitstellen frei werdende Vertriebszeit.</p></div>
     <details class="roi-how more"><summary data-t="roi_how">So rechnen wir</summary><ol><li>Aus Ihrem Profil abgeleitet: Tonnen = Umsatz ÷ Verkaufspreis pro Tonne. Aufträge = Umsatz ÷ Auftragswert. Rohertrag pro Auftrag = Auftragswert × Bruttomarge. Bestandswert = Umsatz × Lagerbestand in %. Tonnen im Bestand = Bestandswert ÷ (Verkaufspreis × (1 − Bruttomarge)). Angebote = Aufträge × Anteil mit Angebot ÷ Abschlussquote.</li><li>Personen im Vertrieb und aktive Kunden starten im Verhältnis zu Ihrem Umsatz (400 Personen und 6.000 Kunden bei 1,2 Mrd. €), bis Sie sie selbst setzen.</li><li>A Marge pro Tonne. Preisrunden = Tonnen pro Arbeitstag × Anteil in offenen Angeboten × gewonnene Tage × Erhöhung pro Tonne × Preiserhöhungen pro Jahr.</li><li>Abverkauf vor Preissenkungen = Tonnen im Bestand × vor der Senkung verkaufter Anteil × Preisrückgang pro Tonne × Preissenkungen pro Jahr.</li><li>Preisuntergrenzen = Tonnen × Anteil unter der Untergrenze × Abstand pro Tonne × zurückgeholter Anteil.</li><li>Sortenmix = Aufträge × Anteil mit gewechselter Sorte × Margenunterschied pro Auftrag.</li><li>B Mehr Aufträge. Schnellere Antworten = Angebote × Anteil, der wegen später Antwort verloren geht × davon zurückgeholt × Abschlussquote × Rohertrag pro Auftrag.</li><li>Nachfassen = Angebote × Anteil ohne Nachfassen × Plus bei der Abschlussquote in Prozentpunkten × Rohertrag pro Auftrag.</li><li>Ruhende Kunden = aktive Kunden × ruhender Anteil × Reaktivierungsquote × Rohertrag pro Kunde.</li><li>Zusatzgeschäft = aktive Kunden × Anteil mit Potenzial × Abschlussquote × Rohertrag pro neuer Produktlinie.</li><li>Kunden halten = aktive Kunden × gefährdeter Anteil × davon gehalten × Rohertrag pro Kunde. Standardmäßig aus.</li><li>Abschlag für Überschneidungen = 20 % auf die Summe aus A und B. Er steht als eigene Zeile da und lässt sich verstellen.</li><li>C Bestand. Vermiedene Abschreibungen = Bestandswert × Anteil älter als 180 Tage × jährliche Abschreibung × früher abverkaufter Anteil.</li><li>Geringere Lagerkosten = Bestandswert × früher verkaufter Anteil × Lagerkosten pro Jahr (nur Lager, Umschlag, Versicherung).</li><li>Frei werdende Liquidität = Bestandswert × früher verkaufter Anteil. Sie fällt einmal an. Zinsersparnis = frei werdende Liquidität × Finanzierungszins. Beide stehen neben dem Jahreswert, nie darin.</li><li>D Kosten. Frachtbündelung = Aufträge × Fracht pro Auftrag × Ersparnis. Vermiedene Neueinstellungen = vermiedene geplante Einstellungen × Vollkosten pro Person, standardmäßig null.</li><li>Wert pro Jahr = (A + B) abzüglich Abschlag + vermiedene Abschreibungen + Lagerkosten + Fracht + vermiedene Neueinstellungen. Es zählen nur harte Hebel.</li><li>Der Wert pro Jahr ist die Wirkung auf das Betriebsergebnis vor den Kosten für DemandMatch. Marge pro Tonne, mehr Aufträge und vermiedene Abschreibungen erhöhen den Rohertrag; Lager, Fracht und vermiedene Einstellungen senken Kosten. Zusätzliche Aufträge zählen mit ihrem Rohertrag; die Kosten, sie abzuwickeln, sind nicht abgezogen.</li><li>Hart, Liquidität und Weich werden nie vermischt. Liquidität und Zinsersparnis stehen daneben. Frei werdende Kapazität = Mitarbeitende × frei werdende Zeit × Kosten pro Person, abzüglich vermiedener Einstellungen. Wenn Sie sie einrechnen, gehen 25 % davon in den Wert ein.</li><li>Umfang: Rechnen Sie nur eine Pilot-Einheit, verkleinern sich Umsatz, Kunden und Mitarbeitende um diesen Anteil. Jeder Hebel steht dann im Pilotumfang.</li><li>Jahr 1 bringt 50 % des Werts (Anlauf), Jahr 2 und 3 je 100 %. Wert pro Monat, voll angelaufen = Wert pro Jahr ÷ 12; in Jahr 1 ist ein Monat halb so viel wert.</li><li>Zur Gegenprobe: zusätzlicher Umsatz in % = Rohertrag aus B nach Abschlag ÷ Bruttomarge ÷ Umsatz. Margenplus in Prozentpunkten = A nach Abschlag ÷ Umsatz.</li><li>Abschreibungen sind enthalten. Kundenbindung ist enthalten, aber standardmäßig aus, weil sie sich in 30 Tagen nicht messen lässt.</li></ol></details>
   </section>
@@ -606,12 +598,12 @@
 </div>
 
 <script>window.SHARED_BASE = 'assets/';</script>
-<script src="assets/js/site.js?v=06c40727"></script>
+<script src="assets/js/site.js?v=2dfcaeba"></script>
 <script src="assets/js/fitcheck.js?v=690865e3"></script>
 <script src="assets/js/intro.js?v=a5c67058"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="assets/js/systems.js?v=77c3bfd5"></script>
 <script src="assets/js/roi-model.js?v=16f4d9e2"></script><!-- the calculator's inputs, levers and totals; roi.js draws them -->
-<script src="assets/js/roi.js?v=190d9bd4"></script>
+<script src="assets/js/vt.js?v=e27b261d"></script><!-- the value tree (2026-12-12): drivers -> revenue, margin, stock, cost -> value per year -->
 <script src="assets/js/monet.js?v=47706ae0"></script>
 <script src="assets/js/eh.js?v=41666afc"></script><!-- the hero engine: demand and supply into the sales team, a match out -->
 <script src="assets/js/home-feed.js?v=34a380b9"></script>
