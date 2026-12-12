@@ -1,0 +1,111 @@
+/* THE HERO PICTURE: THE MATCH IN THE OVERLAP (2026-12-12, Richard: "build this into the hero").
+   Two circles, Demand (Bordeaux) and Inventory (navy). Press "Match": three customers and three boxes meet in the overlap,
+   two customers are left out, and the drafts wait for a person. vn.js plays it by time while in view and sizes the stage;
+   never scroll-driven. Without the script, and with reduced motion, the finished picture stands still. */
+html .eh.eh-vn { padding-top: clamp(28px, 5svh, 64px); padding-bottom: clamp(32px, 6svh, 72px); }
+html .eh.eh-vn .h1 { max-width: none; font-size: clamp(34px, min(4vw, 7svh), 60px); }
+html .eh.eh-vn .lead { margin-top: clamp(12px, 1.8svh, 20px); font-size: clamp(17px, 1.5vw, 21px); }
+
+.vn { --dem: #8b1e2d; --sup: #1d3461; --ok: #2c5a3f; --vs: 1; position: relative; margin-top: clamp(18px, 3svh, 30px); text-align: left; }
+.vn-go { position: relative; z-index: 3; display: flex; justify-content: center; }
+.vn-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 180px; height: 52px; padding: 0 26px;
+  border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); background: var(--ok); color: #fff;
+  font: 600 22px/1 var(--font); font-stretch: 125%; letter-spacing: -.03em; cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease; }
+.vn-btn i { font-style: normal; font-size: 18px; }
+.vn-btn::after { content: ''; position: absolute; inset: -2px; border: 2px solid var(--ok); border-radius: 2px; opacity: 0; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .vn-btn:hover { filter: brightness(1.12); } }
+.vn-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+.vn-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.vn-hint { position: absolute; left: calc(50% + 116px); top: 18px; font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.vn-cur { position: absolute; left: calc(50% + 40px); top: 30px; width: 22px; height: 28px; opacity: 0; pointer-events: none; }
+
+.vn-mid { position: relative; margin-top: 8px; }
+.vn-k { margin: 0; display: grid; gap: 4px; justify-items: start; }
+.vn-k b { font: 600 34px/1.05 var(--font); font-stretch: 125%; letter-spacing: -.04em; }
+.vn-k span { font-size: 15px; line-height: 1.35; color: var(--ink-2); }
+.vn-k svg { width: 152px; height: 30px; margin-top: 10px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.vn-k svg circle { fill: currentColor; stroke: none; }
+.vn-k-d { color: var(--dem); }
+.vn-k-s { color: var(--sup); text-align: right; justify-items: end; }
+@media (min-width: 1100px) {
+  .vn-k { position: absolute; top: calc(22px * var(--vs)); width: 290px; z-index: 2; }
+  .vn-k-d { left: max(0px, calc(50% - 570px)); }
+  .vn-k-s { right: max(0px, calc(50% - 570px)); }
+}
+@media (max-width: 1099.98px) {
+  .vn-mid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 22px; }
+  .vn-box { grid-column: 1 / -1; }
+  .vn-k b { font-size: clamp(22px, 6.4vw, 30px); }
+  .vn-k span { font-size: 14px; }
+  .vn-k svg { width: 110px; height: 22px; margin-top: 6px; }
+}
+
+/* the stage is drawn at 660 x 450 and scaled as one piece (--vs, set by vn.js) */
+.vn-box { position: relative; height: calc(450px * var(--vs)); }
+.vn-stage { position: absolute; left: 50%; top: 0; width: 660px; height: 450px; margin-left: -330px; transform: scale(var(--vs)); transform-origin: 50% 0;
+  font-family: var(--font); color: var(--ink); transition: opacity 450ms ease; }
+.vn-rings { position: absolute; inset: 0; width: 660px; height: 450px; overflow: visible; fill: none; stroke-width: 2; }
+.vn-lens { fill: var(--ok); fill-opacity: .1; stroke: none; }
+.vn-chip { position: absolute; display: flex; align-items: center; height: 30px; padding: 0 10px 0 5px; border: 1.5px solid var(--dem); border-radius: 2px; background: #fff;
+  font-size: 14px; font-weight: 500; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.vn-chip > i { display: grid; place-items: end center; width: 20px; height: 20px; margin-right: 7px; border-radius: 50%; background: var(--dem); overflow: hidden; }
+.vn-chip > i svg { width: 16px; height: 16px; fill: #fff; }
+.vn-chip.is-out { color: #636369; border-color: #c9c8c4; }
+.vn-chip.is-out > i { background: #c9c8c4; }
+.vn-chip.is-out::after { content: ''; position: absolute; left: 30px; right: 6px; top: 13px; height: 1.5px; background: var(--dem); transform-origin: left; }
+.vn-out { position: absolute; margin: 0; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dem); white-space: nowrap; }
+.vn-bx { position: absolute; width: 44px; height: 40px; }
+.vn-pair { position: absolute; left: 237px; width: 186px; height: 50px; border: 2px solid var(--ok); border-radius: 2px; box-shadow: 3px 3px 0 var(--ok); background: #fff; }
+
+.vn-sum { position: relative; z-index: 2; display: grid; gap: 4px; width: fit-content; max-width: 100%; margin: calc(18px * var(--vs)) auto 0; padding: 12px 22px;
+  border: 2px solid var(--ok); border-radius: 2px; box-shadow: 4px 4px 0 var(--ok); background: #fff; text-align: center; transition: opacity 450ms ease; }
+.vn-sum span { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ok); }
+.vn-sum b { font: 600 20px/1.15 var(--font); font-stretch: 125%; letter-spacing: -.03em; }
+.vn.out :is(.vn-stage, .vn-sum) { opacity: 0; }
+
+/* phones: the circles run off both edges, so the overlap and its pairs stay large enough to read */
+@media (max-width: 760px) {
+  .vn-box { margin-inline: calc(var(--gut, 20px) * -1); overflow: hidden; }
+  .vn-hint, .vn-cur { display: none; }
+  .vn-chip.is-out, .vn-out { margin-left: 52px; }
+  .vn-bx.is-free { margin-left: -58px; }
+  .vn-sum b { font-size: 18px; }
+}
+
+/* ---- the run: one pass, started by vn.js (class .run); times are seconds from the start */
+@media (prefers-reduced-motion: no-preference) {
+  .vn { --skip: 0s; }
+  .vn.now { --skip: 3.4s; } /* after a real press the pairs move at once */
+  .vn.run .vn-k { animation: vn-up .5s cubic-bezier(.23, 1, .32, 1) calc(.2s - var(--skip)) both; }
+  .vn.run .vn-k path { stroke-dasharray: 1000; animation: vn-draw 1.4s cubic-bezier(.23, 1, .32, 1) calc(.8s - var(--skip)) both; }
+  .vn.run .vn-k circle { animation: vn-in .3s calc(2.1s - var(--skip)) both, vn-blink 1.2s 2.4s infinite; }
+  .vn.run .vn-ring { stroke-dasharray: 1000; animation: vn-draw 1.2s cubic-bezier(.23, 1, .32, 1) both; }
+  .vn.run .vn-ring-d { animation-delay: calc(.3s - var(--skip)); }
+  .vn.run .vn-ring-s { animation-delay: calc(.55s - var(--skip)); }
+  .vn.run :is(.vn-chip, .vn-bx) { animation: vn-in .4s ease-out both; animation-delay: calc(var(--t, 1.5s) - var(--skip)); }
+  .vn.run .vn-btn { animation: vn-pop .4s cubic-bezier(.23, 1, .32, 1) calc(1.8s - var(--skip)) both; }
+  .vn.run.auto .vn-btn { animation: vn-pop .4s cubic-bezier(.23, 1, .32, 1) 1.8s both, vn-press .4s ease 3.1s; }
+  .vn.run.auto .vn-btn::after { animation: vn-pulse 1.8s ease-out 2.2s 4; }
+  .vn.run .vn-hint { animation: vn-wipe .7s ease-out calc(2.1s - var(--skip)) both; }
+  .vn.run.auto .vn-cur { animation: vn-cur 1.1s cubic-bezier(.4, 0, .2, 1) 2.2s both, vn-gone .4s 4.6s forwards; }
+  .vn.run .vn-lens { animation: vn-wipe .9s ease-out calc(3.4s - var(--skip)) both; }
+  .vn.run .vn-pm { animation: vn-in .4s ease-out both, vn-move 1.1s cubic-bezier(.6, 0, .2, 1) both; animation-delay: calc(var(--t, 1.4s) - var(--skip)), calc(var(--m, 3.8s) - var(--skip)); }
+  .vn.run .vn-pair { animation: vn-pop .4s cubic-bezier(.23, 1, .32, 1) both; animation-delay: calc(var(--t) - var(--skip)); }
+  .vn.run .vn-chip.is-out::after { animation: vn-strike .35s ease-out both; animation-delay: calc(var(--x) - var(--skip)); }
+  .vn.run .vn-out { animation: vn-wipe .7s ease-out both; animation-delay: calc(var(--t) - var(--skip)); }
+  .vn.run .vn-sum { animation: vn-up .5s cubic-bezier(.23, 1, .32, 1) calc(8.3s - var(--skip)) both; }
+}
+@media (prefers-reduced-motion: reduce) { .vn-stage, .vn-sum, .vn-btn { transition: none; } }
+@keyframes vn-up { from { opacity: 0; transform: translateY(8px); } }
+@keyframes vn-in { from { opacity: 0; } }
+@keyframes vn-pop { from { opacity: 0; transform: scale(.85); } }
+@keyframes vn-draw { from { stroke-dashoffset: 1000; } }
+@keyframes vn-wipe { from { clip-path: inset(0 100% 0 0); } }
+@keyframes vn-strike { from { transform: scaleX(0); } }
+@keyframes vn-move { from { transform: translate(var(--fx, 0), var(--fy, 0)); } }
+@keyframes vn-press { 50% { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); } }
+@keyframes vn-pulse { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.16, 1.6); } }
+@keyframes vn-cur { 0% { opacity: 0; transform: translate(220px, 90px); } 20% { opacity: 1; } 75% { opacity: 1; transform: none; } 88% { opacity: 1; transform: scale(.82); } 100% { opacity: 1; } }
+@keyframes vn-gone { to { opacity: 0; } }
+@keyframes vn-blink { 50% { opacity: .25; } }
