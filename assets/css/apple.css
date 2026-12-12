@@ -28,7 +28,7 @@ html :is(.btn-ink, .vn-btn) { background: var(--dm-accent) !important; color: #f
 html .btn-soft { background: var(--dm-mist) !important; color: var(--dm-ink) !important; border: 0 !important; }
 html .vn-btn { font-size: 17px; height: 46px; min-width: 140px; }
 @media (hover: hover) and (pointer: fine) {
-  html :is(.btn-ink, .vn-btn):hover { background: color-mix(in srgb, var(--dm-accent) 86%, #fff) !important; transform: none; }
+  html :is(.btn-ink, .vn-btn):hover { background: color-mix(in srgb, var(--dm-accent) 88%, #000) !important; transform: none; }
   html .btn-soft:hover { background: #e8e8ed !important; transform: none; }
 }
 html :is(.btn, .vn-btn):active { transform: scale(.97); transition: transform 100ms ease-out; }
@@ -89,3 +89,34 @@ html .eh.eh-vn { background:
 html :is(.vt-t-v b, .em-out-k b) { background: var(--dm-match); -webkit-background-clip: text; background-clip: text; color: transparent; }
 html .s-uc-t[aria-selected="true"], html .s-uc-t.on { background: var(--dm-accent); border-color: var(--dm-accent) !important; }
 @media (prefers-contrast: more) { html :is(.h1 mark.dm-mark, .vt-t-v b, .em-out-k b) { background: none; color: var(--dm-accent-ink); } }
+
+/* AURORA THROUGH THE WHOLE SITE (2026-12-12, Richard: "do the same Apple design Aurora throughout the rest of the website").
+   The two sides keep their meaning everywhere: demand / inbound = blue, inventory / outbound = violet, the system = indigo.
+   The darker shades carry white text at 4.5:1 or better. */
+html, html body.home-eh #engine, html body #engine {
+  --navy: #0071e3; --navy-ink: #0066cc;
+  --bordeaux: #9b44d0; --bordeaux-ink: #8e3fc4;
+  --racing: #5e5ce6; --racing-ink: #5149d6;
+}
+.vn-gc { stop-color: var(--dm-aurora-3); }
+/* the engine's ring is the match: the Aurora gradient instead of solid black */
+html .em-core svg:not(.em-proc) path { fill: url(#em-grad); }
+html .em-core .em-proc circle { stroke: var(--dm-accent); }
+
+/* hero and closing moments: a soft glow of both colours that fades out before any edge */
+html :is(.sales-page .hero, #contact.close) { position: relative; isolation: isolate; }
+html :is(.sales-page .hero, #contact.close)::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(32% 46% at 30% 55%, rgb(10 132 255 / .12), transparent 72%),
+    radial-gradient(32% 46% at 70% 55%, rgb(191 90 242 / .12), transparent 72%),
+    radial-gradient(22% 30% at 50% 70%, rgb(255 100 130 / .07), transparent 72%); }
+
+/* the product in its window floats a little above the page, like a Mac window */
+html .win.p-app { box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 30px 80px -28px rgb(0 0 0 / .24) !important; border-radius: var(--dm-r-card) !important; }
+
+/* the pilot's step numbers and the team photos */
+html :is(.pl-n, .pl-st li:nth-child(n+5) .pl-n, .pl-grp + .pl-grp .pl-n) { background: var(--dm-match); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html .team .ph { border: 0 !important; border-radius: 50% !important; box-shadow: none !important; }
+html .team a:hover .ph { transform: none; }
+
+@media (prefers-contrast: more) { html .pl-n { background: none; color: var(--dm-ink); } html .em-core svg:not(.em-proc) path { fill: var(--dm-ink); } }
