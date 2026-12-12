@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup · DemandMatch</title>
+<meta name="description" content="How DemandMatch connects to your systems, in two stages, and the details your IT sends us.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/setup.css">
+</head>
+<!-- THE SETUP PAGE (setup/), 2026-12-12: what a client's IT does to connect DemandMatch, in two stages, and a sheet for the
+     details that are not secret. One file, English only, not built by tools/build.mjs. No password and no data file ever goes
+     through this page: the site has no server. -->
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../en/" aria-label="DemandMatch, main page">
+      <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M8.0835 30A24 24 0 0 1 55.9165 30H47.8745A16 16 0 0 0 16.1255 30Z M55.9165 34A24 24 0 0 1 8.0835 34H16.1255A16 16 0 0 0 47.8745 34Z"/></svg>
+      <span>DemandMatch</span>
+    </a>
+    <nav class="top-nav" aria-label="On this page">
+      <a href="#stage-1">Stage 1</a>
+      <a href="#stage-2">Stage 2</a>
+      <a href="#sheet">Your setup sheet</a>
+    </nav>
+    <a class="top-mail" href="mailto:hello@demandmatch.io?subject=DemandMatch%20setup">hello@demandmatch.io</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ------------------------------------------------------------ intro -->
+<section class="wrap intro">
+  <h1>Connect DemandMatch to your systems.</h1>
+  <p class="lead">Two stages. First you send us files, so we can show the value on your own numbers. Only then do you open a live connection.</p>
+  <ul class="facts">
+    <li><b>Nothing to install</b><span>We connect from our side to a door you open.</span></li>
+    <li><b>Read-only by default</b><span>We read your data and place email drafts. We never send an email.</span></li>
+    <li><b>No passwords for the main connections</b><span>Mailbox and data log in with a key pair. You only get the public half.</span></li>
+  </ul>
+</section>
+
+<!-- ------------------------------------------------------------ the picture -->
+<section class="wrap" aria-labelledby="map-h">
+  <h2 class="vh" id="map-h">The two stages at a glance</h2>
+  <div class="map">
+    <div class="map-col map-you">
+      <p class="tag">Your systems</p>
+      <div class="node">SAP</div>
+      <div class="node">Microsoft 365 mailbox</div>
+      <div class="node">CRM</div>
+    </div>
+    <div class="map-mid">
+      <div class="lane lane-1">
+        <b>Stage 1: files</b>
+        <span>CSV exports, uploaded in our console</span>
+        <i class="arrow" aria-hidden="true"></i>
+      </div>
+      <div class="lane lane-2">
+        <b>Stage 2: live connection</b>
+        <span>Read-only views, one mailbox, a daily export</span>
+        <i class="arrow" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="map-col map-us">
+      <p class="tag">DemandMatch</p>
+      <div class="node node-us">Your own deployment<small>One server and one database per client</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------ stage 1 -->
+<section class="wrap stage" id="stage-1" aria-labelledby="s1-h">
+  <div class="stage-h">
+    <h2 id="s1-h"><span class="st st-1">Stage 1</span> Send us files.</h2>
+    <p class="sub">No access to your systems yet. One product family, one country. Enough to replay a past quarter and show what DemandMatch would have done.</p>
+  </div>
+
+  <ol class="steps">
+    <li><span class="step-n">1</span><b>We send the list</b><p>About 15 tables, with the columns we need and where each sits in SAP.</p></li>
+    <li><span class="step-n">2</span><b>You export</b><p>CSV files with a header row. Keep your own column names; we map them.</p></li>
+    <li><span class="step-n">3</span><b>You upload</b><p>On the import page of our console, one file at a time. Your login comes with the invitation.</p></li>
+    <li><span class="step-n">4</span><b>You get a report</b><p>The same day: rows we couldn't read and what would change. Nothing is saved until you accept it.</p></li>
+  </ol>
+
+  <details class="fold">
+    <summary>The files we ask for</summary>
+    <div class="tbl-w">
+      <table>
+        <thead><tr><th scope="col">File</th><th scope="col">Period</th><th scope="col">What it holds</th></tr></thead>
+        <tbody>
+          <tr><td>warehouses</td><td>now</td><td>Plants and storage locations</td></tr>
+          <tr><td>customers</td><td>now</td><td>Everyone who bought in the last 24 months</td></tr>
+          <tr><td>ship_tos</td><td>now</td><td>Delivery addresses per customer</td></tr>
+          <tr><td>products</td><td>now</td><td>The materials of the product family</td></tr>
+          <tr><td>costs</td><td>24 months</td><td>Replacement and average cost, every change</td></tr>
+          <tr><td>prices</td><td>24 months</td><td>List, customer and contract prices, every change</td></tr>
+          <tr><td>sales_history</td><td>24 months</td><td>Invoice items</td></tr>
+          <tr><td>stock</td><td>now</td><td>Stock by lot and warehouse</td></tr>
+          <tr><td>inbound</td><td>open now</td><td>Open purchase order items</td></tr>
+          <tr><td>freight</td><td>now</td><td>Freight zones and rates</td></tr>
+          <tr><td>quotations</td><td>one quarter</td><td>Quotation items</td></tr>
+          <tr><td>requests</td><td>one quarter</td><td>The requests to replay</td></tr>
+          <tr><td>approvals</td><td>now</td><td>Which customer has approved which material</td></tr>
+          <tr><td>contacts</td><td>now</td><td>Contacts per customer, from the CRM</td></tr>
+          <tr><td>stock_snapshots</td><td>one quarter</td><td>Daily or weekly stock history, if you keep it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Keys are SAP's own numbers. Quantities in kg or with a unit column, prices in EUR with their pricing unit. The full column list comes with our kickoff mail.</p>
+  </details>
+
+  <form class="card" id="f-1" autocomplete="off" novalidate>
+    <div class="card-h">
+      <h3>Tell us who and what</h3>
+      <span class="pill">Not secret</span>
+    </div>
+    <div class="grid">
+      <label>Company<input name="company" type="text" data-k="Company"></label>
+      <label>IT contact, name<input name="it_name" type="text" data-k="IT contact"></label>
+      <label>IT contact, email<input name="it_mail" type="email" data-k="IT contact email" inputmode="email"></label>
+      <label>Product family for the start<input name="family" type="text" data-k="Product family" placeholder="e.g. engineering plastics"></label>
+      <label>Country<input name="country" type="text" data-k="Country" placeholder="e.g. Germany"></label>
+      <label>Do you keep daily or weekly stock history?
+        <select name="history" data-k="Stock history">
+          <option value="">Please choose</option>
+          <option>Yes, in SAP BW</option>
+          <option>Yes, in Snowflake</option>
+          <option>Yes, somewhere else</option>
+          <option>No</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+    </div>
+    <p class="note">Without stock history we can only replay from today's stock forward, not over a past quarter. Worth asking early.</p>
+  </form>
+</section>
+
+<!-- ------------------------------------------------------------ stage 2 -->
+<section class="wrap stage" id="stage-2" aria-labelledby="s2-h">
+  <div class="stage-h">
+    <h2 id="s2-h"><span class="st st-2">Stage 2</span> Open the live connection.</h2>
+    <p class="sub">For the pilot. Three people on your side, each with one small task. Every value we ask for here is an address or a name, never a secret.</p>
+  </div>
+
+  <div class="who">
+
+    <!-- mailbox -->
+    <form class="card" id="f-mail" autocomplete="off" novalidate>
+      <div class="card-h">
+        <div><h3>The shared sales mailbox</h3><p class="role">For your Microsoft 365 admin</p></div>
+        <span class="pill">Not secret</span>
+      </div>
+      <dl class="flow">
+        <div><dt>We send you</dt><dd>Our public certificate and the exact steps.</dd></div>
+        <div><dt>You do</dt><dd>Register an app for the one shared mailbox and upload the certificate to it.</dd></div>
+        <div><dt>We can then</dt><dd>Read new mail and place drafts. Never send.</dd></div>
+      </dl>
+      <div class="grid">
+        <label class="wide">Tenant ID<input name="tenant" type="text" data-k="Tenant ID" data-guid placeholder="00000000-0000-0000-0000-000000000000" spellcheck="false"><small class="err" hidden>This should look like 8-4-4-4-12 characters.</small></label>
+        <label class="wide">Application (client) ID<input name="client" type="text" data-k="Application (client) ID" data-guid placeholder="00000000-0000-0000-0000-000000000000" spellcheck="false"><small class="err" hidden>This should look like 8-4-4-4-12 characters.</small></label>
+        <label>Mailbox address<input name="mailbox" type="email" data-k="Shared mailbox" inputmode="email" placeholder="sales@yourcompany.com"></label>
+        <label>Your name and email<input name="mail_who" type="text" data-k="Microsoft 365 admin"></label>
+      </div>
+    </form>
+
+    <!-- data -->
+    <form class="card" id="f-data" autocomplete="off" novalidate>
+      <div class="card-h">
+        <div><h3>SAP data through Snowflake</h3><p class="role">For your data engineer</p></div>
+        <span class="pill">Not secret</span>
+      </div>
+      <dl class="flow">
+        <div><dt>We send you</dt><dd>The column list for 10 views and our public key.</dd></div>
+        <div><dt>You do</dt><dd>Create the views and a service user with a read-only role. Set our public key on that user.</dd></div>
+        <div><dt>We can then</dt><dd>Run one SELECT per view. Nothing else.</dd></div>
+      </dl>
+      <details class="fold fold-in">
+        <summary>The 10 views</summary>
+        <p class="views">DM_WAREHOUSES · DM_CUSTOMERS · DM_SHIP_TOS · DM_MATERIALS · DM_COSTS · DM_PRICE_CONDITIONS · DM_INVOICES · DM_QUOTATIONS · DM_STOCK_BY_LOT · DM_OPEN_PO_ITEMS</p>
+        <p class="note">No Snowflake? Then the same tables arrive as regular file uploads, as in stage 1.</p>
+      </details>
+      <div class="grid">
+        <label>Account identifier<input name="sf_account" type="text" data-k="Snowflake account" placeholder="orgname-accountname" spellcheck="false"></label>
+        <label>Service user<input name="sf_user" type="text" data-k="Snowflake user" spellcheck="false"></label>
+        <label>Role<input name="sf_role" type="text" data-k="Snowflake role" spellcheck="false"></label>
+        <label>Warehouse<input name="sf_wh" type="text" data-k="Snowflake warehouse" spellcheck="false"></label>
+        <label>Database<input name="sf_db" type="text" data-k="Snowflake database" spellcheck="false"></label>
+        <label>Schema<input name="sf_schema" type="text" data-k="Snowflake schema" spellcheck="false"></label>
+        <label class="wide">Your name and email<input name="sf_who" type="text" data-k="Data engineer"></label>
+      </div>
+    </form>
+
+    <!-- crm -->
+    <form class="card" id="f-crm" autocomplete="off" novalidate>
+      <div class="card-h">
+        <div><h3>Contacts and visit notes</h3><p class="role">For your CRM owner</p></div>
+        <span class="pill">Not secret</span>
+      </div>
+      <dl class="flow">
+        <div><dt>We send you</dt><dd>The two file layouts: contacts and visit notes.</dd></div>
+        <div><dt>You do</dt><dd>Set up a daily CSV export.</dd></div>
+        <div><dt>We can then</dt><dd>Read the files. We never write to your CRM.</dd></div>
+      </dl>
+      <div class="grid">
+        <label>Which CRM do you use?<input name="crm" type="text" data-k="CRM" placeholder="e.g. Salesforce"></label>
+        <label>Your name and email<input name="crm_who" type="text" data-k="CRM owner"></label>
+      </div>
+    </form>
+
+    <!-- sap write-back -->
+    <form class="card card-opt" id="f-sap" autocomplete="off" novalidate>
+      <div class="card-h">
+        <div><h3>Quotations and orders back into SAP</h3><p class="role">For your SAP team · optional, later</p></div>
+        <span class="pill">Not secret</span>
+      </div>
+      <dl class="flow">
+        <div><dt>We send you</dt><dd>The list of settings to confirm.</dd></div>
+        <div><dt>You do</dt><dd>Release the two standard sales APIs and create a technical user for these two documents only.</dd></div>
+        <div><dt>We can then</dt><dd>Create a quotation or order after a person approved it.</dd></div>
+      </dl>
+      <div class="grid">
+        <label class="wide">OData address<input name="sap_url" type="url" data-k="SAP OData address" placeholder="https://…/sap/opu/odata/sap" spellcheck="false"></label>
+        <label>Sales organization<input name="sap_org" type="text" data-k="Sales organization" spellcheck="false"></label>
+        <label>Distribution channel<input name="sap_ch" type="text" data-k="Distribution channel" spellcheck="false"></label>
+        <label>Division<input name="sap_div" type="text" data-k="Division" spellcheck="false"></label>
+        <label>Your name and email<input name="sap_who" type="text" data-k="SAP contact"></label>
+      </div>
+      <p class="warn"><b>The technical user's password does not go here.</b> We agree at kickoff how it reaches us, or you give us a certificate instead and there is no password at all.</p>
+    </form>
+
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------ never here -->
+<section class="wrap never" aria-labelledby="never-h">
+  <h2 id="never-h">What never goes through this page</h2>
+  <ul>
+    <li><b>Passwords and private keys</b><span>This page asks for none. If a field seems to want one, leave it empty.</span></li>
+    <li><b>Your data files</b><span>They go straight into our console over an encrypted connection.</span></li>
+    <li><b>Email attachments and share links</b><span>Never send exports that way, to us or anyone.</span></li>
+  </ul>
+</section>
+
+<!-- ------------------------------------------------------------ the sheet -->
+<section class="wrap sheet" id="sheet" aria-labelledby="sheet-h">
+  <div class="sheet-l">
+    <h2 id="sheet-h">Send us what you filled in.</h2>
+    <p class="sub">Your entries stay in this browser tab. Nothing leaves it until you press a button, and then it goes from your own mail app.</p>
+    <p class="count"><b id="n-done">0</b> of <span id="n-all">0</span> fields filled. Send what you have; the rest can follow.</p>
+    <div class="acts">
+      <a class="btn btn-ink" id="b-mail" href="mailto:hello@demandmatch.io">Send by email</a>
+      <button class="btn" type="button" id="b-copy">Copy</button>
+      <button class="btn" type="button" id="b-save">Download as text</button>
+    </div>
+    <p class="said" id="said" role="status"></p>
+  </div>
+  <pre class="sheet-r" id="out" tabindex="0" role="region" aria-label="Your setup sheet as text"></pre>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>DemandMatch · Berlin</span>
+    <a href="mailto:hello@demandmatch.io?subject=DemandMatch%20setup">Questions? hello@demandmatch.io</a>
+  </div>
+</footer>
+
+<script src="../assets/js/setup.js"></script>
+</body>
+</html>
