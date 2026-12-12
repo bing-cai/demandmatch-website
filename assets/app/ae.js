@@ -537,7 +537,7 @@
     const plusEur = v => `+ ${ctx.eur(v)}`;
     const firstName = () => USERS()[W.role][0].split(' ')[0];
     const lower1 = s => (ctx.lang() === 'de' ? s : s.charAt(0).toLowerCase() + s.slice(1));
-    const taskMeta = t => { const s = taskSrc(t)[0]; return [dirOf(t) === 'in' ? 'INBOUND' : 'OUTBOUND', t.cust ? nm(t.cust) : L('Several customers', 'Mehrere Kunden'), ...(s ? [srcLabel(s.k), s.who ? s.who.replace(/^Dr\. /, '') : null, ago(s.at)] : [])].filter(Boolean).join(' · '); };
+    const taskMeta = t => { const s = taskSrc(t)[0]; return [dirOf(t) === 'in' ? 'Inbound' : 'Outbound', t.cust ? nm(t.cust) : L('Several customers', 'Mehrere Kunden'), ...(s ? [srcLabel(s.k), s.who ? s.who.replace(/^Dr\. /, '') : null, ago(s.at)] : [])].filter(Boolean).join(' · '); };
     function runRow(t, i, cls = '') {
       return `<div class="rn-task ${cls}" style="--i:${i}" data-act="ae-match" data-id="${t.id}">
         <button class="rn-tick" data-act="ae-tdone" data-id="${t.id}" aria-label="${esc(L('Mark done', 'Erledigt'))}: ${esc(T(t.act))}" title="${esc(L('Mark done', 'Erledigt'))}">${ph('check')}</button>
@@ -561,17 +561,17 @@
       const pips = Array.from({ length: R.days }, (_, i) => `<i class="${i < R.day - 1 ? 'on' : i === R.day - 1 ? 'today' : ''}"></i>`).join('');
       const n = done.length + all.length;
       return `<section class="rn ${fx ? 'fx' : ''}">
-        <header class="rn-head"><div><small class="rn-lab">${L('MY RUN', 'MEIN LAUF')} · ${esc(date)}</small><h2>${esc(L(`${firstName()}'s ${month} run`, `${firstName()}s ${month}-Lauf`))}</h2>
+        <header class="rn-head"><div><small class="rn-lab">${L('My run', 'Mein Lauf')} · ${esc(date)}</small><h2>${esc(L(`${firstName()}'s ${month} run`, `${firstName()}s ${month}-Lauf`))}</h2>
           <p>${all.length ? L(`${all.length} things to do today, ranked by gross profit.`, `Heute zu erledigen: ${all.length} Aufgaben, nach Rohertrag sortiert.`) : L('Everything for today is done.', 'Für heute ist alles erledigt.')}${gpSum ? ` ${L(`${eurK(gpSum)} at stake today.`, `Heute geht es um ${eurK(gpSum)}.`)}` : ''}</p></div>
-          <dl class="rn-nums"><div><dt class="rn-lab">${L('BOOKED THIS MONTH', 'GEBUCHT IM MONAT')}</dt><dd>${ctx.eur(R.booked)}</dd></div>
-            <div><dt class="rn-lab">${L('IN PLAY · OFFERS OUT', 'IM SPIEL · ANGEBOTE DRAUSSEN')}</dt><dd class="rn-play">${fx ? `<span class="a">${ctx.eur(R.play - fx.gp)}</span>` : ''}<span class="b">${ctx.eur(R.play)}</span></dd></div></dl></header>
+          <dl class="rn-nums"><div><dt class="rn-lab">${L('Booked this month', 'Gebucht im Monat')}</dt><dd>${ctx.eur(R.booked)}</dd></div>
+            <div><dt class="rn-lab">${L('In play · Offers out', 'Im Spiel · Angebote draußen')}</dt><dd class="rn-play">${fx ? `<span class="a">${ctx.eur(R.play - fx.gp)}</span>` : ''}<span class="b">${ctx.eur(R.play)}</span></dd></div></dl></header>
         <div class="rn-race" data-tour="trace" style="--pace:${fr(R.pace)};--booked:${fr(R.booked)};--tot:${fr(R.tot)};--from:${fr(fx ? R.tot - fx.gp : R.tot)}">
-          <div class="rn-lab rn-ends"><span>${esc(month.toUpperCase())} · ${L(`SELLING DAY ${R.day} OF ${R.days} · ${R.days - R.day} DAYS LEFT`, `VERKAUFSTAG ${R.day} VON ${R.days} · NOCH ${R.days - R.day} TAGE`)}</span><span>${L('QUOTA', 'ZIEL')} ${ctx.eur(R.Q)} · ${L('SAMPLE NUMBERS', 'BEISPIELZAHLEN')}</span></div>
+          <div class="rn-lab rn-ends"><span>${esc(month)} · ${L(`Selling day ${R.day} of ${R.days} · ${R.days - R.day} days left`, `Verkaufstag ${R.day} von ${R.days} · Noch ${R.days - R.day} Tage`)}</span><span>${L('Quota', 'Ziel')} ${ctx.eur(R.Q)} · ${L('Sample numbers', 'Beispielzahlen')}</span></div>
           <div class="rn-pips" style="--n:${R.days}" aria-hidden="true">${pips}</div>
           <div class="rn-track" role="img" aria-label="${esc(L(`Booked and in play: ${ctx.eur(R.tot)} of ${ctx.eur(R.Q)}. Pace for today: ${ctx.eur(Math.round(R.pace))}.`, `Gebucht und im Spiel: ${ctx.eur(R.tot)} von ${ctx.eur(R.Q)}. Soll für heute: ${ctx.eur(Math.round(R.pace))}.`))}">
             <i class="rn-lane"></i><i class="rn-flag"></i>
-            <span class="rn-lab l1">${L('PACE · WHERE YOU SHOULD BE TODAY', 'SOLL · WO SIE HEUTE STEHEN SOLLTEN')}</span><span class="rn-lab l2">${L('YOU · BOOKED + IN PLAY', 'SIE · GEBUCHT + IM SPIEL')}</span>
-            <b class="rn-ghost">${L('PACE', 'SOLL')}</b><i class="rn-bar play"></i><i class="rn-bar booked"></i>
+            <span class="rn-lab l1">${L('Pace · Where you should be today', 'Soll · Wo Sie heute stehen sollten')}</span><span class="rn-lab l2">${L('You · Booked + in play', 'Sie · Gebucht + im Spiel')}</span>
+            <b class="rn-ghost">${L('Pace', 'Soll')}</b><i class="rn-bar play"></i><i class="rn-bar booked"></i>
             <span class="rn-tok"><img src="${IMG}lena.webp" alt="" width="52" height="52">${fx ? `<em class="rn-plus">${plusEur(fx.gp)}</em>` : ''}</span>
           </div>
           <div class="rn-lab rn-scale" aria-hidden="true">${[0, .25, .5, .75, 1].map(f => `<span>${ctx.eur(R.Q * f)}</span>`).join('')}</div>
@@ -579,7 +579,7 @@
             <p><b>${L(`Booked is ${ctx.eur(ahead)} ahead of pace`, `Gebucht liegt ${ctx.eur(ahead)} über dem Soll`)}</b>. ${early > 0 ? L(`At this speed you cross the line on selling day ${R.cross}, ${nDays} early.`, `In diesem Tempo ist das Ziel am Verkaufstag ${R.cross} erreicht, ${nDays} früher.`) : L('At this speed you cross the line on the last selling day.', 'In diesem Tempo ist das Ziel am letzten Verkaufstag erreicht.')}
               ${top ? `<br><span>${L('Next match', 'Nächster Match')}: ${esc(lower1(T(top.act)))}. ${L('It opens as a draft you approve; nothing goes out on its own.', 'Er öffnet sich als Entwurf, den Sie freigeben; nichts geht von selbst raus.')}</span>` : ''}</p></div>
         </div>
-        <div class="rn-lab rn-ends rn-lh"><span>${L('NEXT BOOSTS · RANKED BY GROSS PROFIT', 'NÄCHSTE SCHRITTE · NACH ROHERTRAG')}</span><span>${done.length} ${L('of', 'von')} ${n} ${L('done', 'erledigt')}</span></div>
+        <div class="rn-lab rn-ends rn-lh"><span>${L('Next boosts · Ranked by gross profit', 'Nächste Schritte · Nach Rohertrag')}</span><span>${done.length} ${L('of', 'von')} ${n} ${L('done', 'erledigt')}</span></div>
         <div class="rn-list" data-tour="tlist">${rows.join('')}
           ${!all.length && !fx ? `<div class="rn-task rn-none">${L('Nothing left for today. New tasks appear as messages and signals come in.', 'Für heute ist nichts mehr offen. Neue Aufgaben erscheinen, sobald Nachrichten und Signale eingehen.')}</div>` : ''}</div>
         ${done.length ? `<details class="ae-donelist rn-donelist"><summary>${ph('check-circle')}${L('Done today', 'Heute erledigt')}<em>${done.length}</em>${ph('caret-down')}</summary>${done.map(t => `<div class="ae-dn"><s>${esc(T(t.act))}</s><span>${esc(nm(t.cust))}</span></div>`).join('')}</details>` : ''}
@@ -588,10 +588,10 @@
     // what the match panel shows for a task: left what is asked (or what sits in stock), right what answers it
     function matchOf(t) {
       const c = t.c, doc = c && isOpenCase(c) ? docOf(c) : null, o = doc || (c?.offer && D().offers.find(x => x.id === c.offer)) || null, s0 = taskSrc(t)[0];
-      const short1 = c => nm(c).split(' ')[0], who = t.cust ? short1(t.cust).toUpperCase() : '';
+      const short1 = c => nm(c).split(' ')[0], who = t.cust ? short1(t.cust) : '';
       const src = s0 ? [s0.who ? s0.who.replace(/^Dr\. /, '') : null, srcLabel(s0.k), ago(s0.at)].filter(Boolean).join(' · ') : '';
       const M = { cust: t.cust ? nm(t.cust) : T(t.act), src: [c ? T(c.title) : null, src].filter(Boolean).join(' · '), pairs: [], stats: [], send: false,
-        hl: L(`DEMAND · WHAT ${who} NEEDS`, `NACHFRAGE · WAS ${who} BRAUCHT`), hr: L('INVENTORY · WHAT WE HAVE', 'INVENTAR · WAS WIR HABEN'), open: L('Open the request', 'Anfrage öffnen'), go: c?.act ? T(c.act[1]) : T(t.act) };
+        hl: L(`Demand · What ${who} needs`, `Nachfrage · Was ${who} braucht`), hr: L('Inventory · What we have', 'Inventar · Was wir haben'), open: L('Open the request', 'Anfrage öffnen'), go: c?.act ? T(c.act[1]) : T(t.act) };
       if (o && o.ms.length) {
         M.pairs = o.ms.slice(0, 4).map(m => [`${tons(m.qty)} ${m.d.material}`, `${L('needed', 'Bedarf')} ${wk(m.d.week)}${m.d.approved ? ` · ${L('approved grade only', 'nur freigegebene Type')}` : m.grade === 'alt' ? ` · ${L('equivalent OK', 'gleichwertig OK')}` : ''}`,
           `${m.s.producer ? `${m.s.producer} ` : ''}${m.s.grade}`, `${tons(m.qty)} · ${m.s.week > 0 ? `${L('inbound', 'Zulauf')} ${wk(m.s.week)}` : L('in stock · Hamburg', 'auf Lager · Hamburg')}${m.d.approved ? ` · ${L('approved', 'freigegeben')}` : ''}`, m.onTime ? 'ok' : 'late']);
@@ -602,14 +602,14 @@
         M.open = o.kind === 'order' ? L('Open the order', 'Auftrag öffnen') : L('Open the offer', 'Angebot öffnen'); M.doc = doc || null;
       } else if (t.nav === 'push') {
         const P = PUSH().find(x => x.id === t.push) || PUSH()[0];
-        M.hl = L('INVENTORY · WHAT HAS TO MOVE', 'INVENTAR · WAS RAUS MUSS'); M.hr = L('DEMAND · WHO BOUGHT IT', 'NACHFRAGE · WER ES GEKAUFT HAT');
+        M.hl = L('Inventory · What has to move', 'Inventar · Was raus muss'); M.hr = L('Demand · Who bought it', 'Nachfrage · Wer es gekauft hat');
         M.cust = P.grade; M.src = [T(P.mat), P.prod].join(' · ');
         M.pairs = P.fits.slice(0, 3).map((f, i) => [i === 0 ? `${tons(P.qty)} ${P.grade}` : i === 1 ? L(`Special price ${nf(P.special, 2)} €/kg`, `Sonderpreis ${nf(P.special, 2)} €/kg`) : L('Personal email per customer', 'Persönliche E-Mail je Kunde'),
           i === 0 ? T(P.where) : i === 1 ? L(`until ${short(P.until)} · margin above the floor`, `bis ${short(P.until)} · Marge über der Untergrenze`) : L('drafted, you read and send', 'entworfen, Sie lesen und senden'), nm(f[0]), T(f[2]), 'ok']);
         M.stats = [[tons(P.qty), L('to place', 'zu platzieren')], [L(`${P.fits.length} customers`, `${P.fits.length} Kunden`), L('bought this grade before · SAP', 'haben diese Type schon gekauft · SAP')]];
         M.go = L('Read the emails', 'E-Mails lesen'); M.open = L('Open the product', 'Produkt öffnen'); M.leave = true;
       } else if (c) {
-        M.hl = c.channel ? L(`WHAT ${who} ASKED`, `WAS ${who} GEFRAGT HAT`) : L('WHAT HAPPENED', 'WAS PASSIERT IST'); M.hr = L('WHAT IS READY', 'WAS BEREIT IST');
+        M.hl = c.channel ? L(`What ${who} asked`, `Was ${who} gefragt hat`) : L('What happened', 'Was passiert ist'); M.hr = L('What is ready', 'Was bereit ist');
         const did = c.steps.filter((s, i) => i < c.cur).slice(-2).map(s => T([s[1], s[2]])), QL = { product: L('product', 'Produkt'), qty: L('quantity', 'Menge'), delivery: L('delivery', 'Lieferung') };
         const facts = Object.entries(c.qual || {}).filter(([k, v]) => QL[k] && v?.[1]).map(([k, v]) => [T(v[1]), QL[k]]);
         M.pairs = [[T(c.title), src, T(c.act?.[1] || t.act), c.mail ? L('email drafted, you read and send', 'E-Mail entworfen, Sie lesen und senden') : L('prepared for you', 'für Sie vorbereitet'), 'ok'],
@@ -617,7 +617,7 @@
         M.stats = [[t.cust ? T([acc(t.cust).c2?.[0] || nm(t.cust), acc(t.cust).c2?.[0] || nm(t.cust)]) : '', L('also decides', 'entscheidet mit')], [T(GOAL()[t.goal] ? [GOAL()[t.goal][0], GOAL()[t.goal][0]] : ['', '']), L('one step, then it is with them', 'ein Schritt, dann liegt es bei ihnen')]].filter(x => x[0]);
       } else {
         const a = acc(t.cust || ''), wks = Math.round((a.contact || 0) / 7);
-        M.hl = L('WHAT IS OPEN', 'WAS OFFEN IST'); M.hr = L('WHAT IS READY', 'WAS BEREIT IST');
+        M.hl = L('What is open', 'Was offen ist'); M.hr = L('What is ready', 'Was bereit ist');
         M.pairs = [[L(`No contact for ${wks} weeks`, `Seit ${wks} Wochen kein Kontakt`), L(`usual rhythm: every ${a.rhythm || 2} weeks · CRM`, `üblicher Rhythmus: alle ${a.rhythm || 2} Wochen · CRM`), T(t.act), L('talking points from the last orders', 'Gesprächspunkte aus den letzten Aufträgen'), 'ok'],
           ...(a.buys?.length ? [[L('What they buy', 'Was sie kaufen'), 'SAP', a.buys.slice(0, 2).join(', '), L('in stock today', 'heute auf Lager'), 'ok']] : [])];
         M.stats = [[nm(t.cust), L(a.pref === 'phone' ? 'prefers a call' : 'prefers email', a.pref === 'phone' ? 'bevorzugt einen Anruf' : 'bevorzugt E-Mail')]];
@@ -633,14 +633,14 @@
       const pair = (p, k) => `<div class="rn-pair" style="--d:${(.15 + k * .22).toFixed(2)}s"><div class="l"><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div><span class="rn-link ${p[4]}"><i>${ph(p[4] === 'ok' ? 'check' : 'clock')}</i></span><div class="r"><b>${esc(p[2])}</b><small>${esc(p[3])}</small></div></div>`;
       return `<div class="bfa-scrim rn-scrim" data-act="ae-match-x"></div>
       <aside class="rn-panel ${st.matchFresh ? 'enter' : ''}" role="dialog" aria-modal="true" aria-labelledby="rn-mt">
-        <div class="rn-ph"><div><small class="rn-k">${L(`MATCH ${i + 1} OF ${all.length}`, `MATCH ${i + 1} VON ${all.length}`)}${i === 0 ? ` · ${L('HIGHEST GROSS PROFIT', 'HÖCHSTER ROHERTRAG')}` : ''}</small><h4 id="rn-mt">${esc(M.cust)}</h4><p>${esc(M.src)}</p></div>
+        <div class="rn-ph"><div><small class="rn-k">${L(`Match ${i + 1} of ${all.length}`, `Match ${i + 1} von ${all.length}`)}${i === 0 ? ` · ${L('Highest gross profit', 'Höchster Rohertrag')}` : ''}</small><h4 id="rn-mt">${esc(M.cust)}</h4><p>${esc(M.src)}</p></div>
           <button class="rn-x" data-act="ae-match-x" aria-label="${esc(L('Close', 'Schließen'))}">${ph('x')}</button></div>
         <div class="rn-pb">
           <p class="rn-pwhy">${esc(T(t.why))}</p>
           <div class="rn-pairs"><div class="rn-pk"><small class="rn-k d">${ph('arrow-down-left')}${esc(M.hl)}</small><span></span><small class="rn-k s">${ctx.glyph('box')}${esc(M.hr)}</small></div>${M.pairs.map(pair).join('')}</div>
           <div class="rn-stats">${M.stats.map(x => `<div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join('')}<div class="rn-sgp"><b>${plusEur(t.gpv)}</b><small>${L('gross profit at stake', 'Rohertrag, um den es geht')}</small></div></div>
-          <div class="rn-after"><div class="rn-ak"><small class="rn-k">${esc(L(`YOUR ${NOW.toLocaleDateString('en-GB', { month: 'long' }).toUpperCase()} RUN AFTER THIS MATCH`, `IHR ${NOW.toLocaleDateString('de-DE', { month: 'long' }).toUpperCase()}-LAUF NACH DIESEM MATCH`))}</small><small class="rn-k">${L('IN PLAY', 'IM SPIEL')} ${ctx.eur(R.play)} → ${ctx.eur(R.play + t.gpv)}</small></div>
-            <div class="rn-mini" aria-hidden="true"><i class="bg"></i><i class="seg" style="width:${pc(R.tot + t.gpv)}"></i><i class="pl" style="width:${pc(R.tot)}"></i><i class="bk" style="width:${pc(R.booked)}"></i><i class="pm" style="left:${pc(R.pace)}"><em>${L('PACE', 'SOLL')}</em></i><img src="${IMG}lena.webp" alt="" width="44" height="44" style="left:${pc(R.tot + t.gpv)}"><em class="q">${L('QUOTA', 'ZIEL')} ${eurK(R.Q)}</em></div>
+          <div class="rn-after"><div class="rn-ak"><small class="rn-k">${esc(L(`Your ${NOW.toLocaleDateString('en-GB', { month: 'long' })} run after this match`, `Ihr ${NOW.toLocaleDateString('de-DE', { month: 'long' })}-Lauf nach diesem Match`))}</small><small class="rn-k">${L('In play', 'Im Spiel')} ${ctx.eur(R.play)} → ${ctx.eur(R.play + t.gpv)}</small></div>
+            <div class="rn-mini" aria-hidden="true"><i class="bg"></i><i class="seg" style="width:${pc(R.tot + t.gpv)}"></i><i class="pl" style="width:${pc(R.tot)}"></i><i class="bk" style="width:${pc(R.booked)}"></i><i class="pm" style="left:${pc(R.pace)}"><em>${L('Pace', 'Soll')}</em></i><img src="${IMG}lena.webp" alt="" width="44" height="44" style="left:${pc(R.tot + t.gpv)}"><em class="q">${L('Quota', 'Ziel')} ${eurK(R.Q)}</em></div>
             <p>${L(`Dark = booked. Light = offers out. Green = this match, once you ${M.send ? 'send it' : 'have done it'}. It turns dark when ${name} orders.`, `Dunkel = gebucht. Hell = Angebote draußen. Grün = dieser Match, sobald Sie ihn ${M.send ? 'senden' : 'erledigt haben'}. Er wird dunkel, wenn ${name} bestellt.`)}</p></div>
         </div>
         <div class="rn-pf"><span>${M.send ? L('Nothing goes out until you approve.', 'Nichts geht raus, bevor Sie freigeben.') : M.leave ? L('The emails open on the product page. Nothing goes out until you approve.', 'Die E-Mails öffnen sich auf der Produktseite. Nichts geht raus, bevor Sie freigeben.') : L('You stay on your run. The details are one click away.', 'Sie bleiben in Ihrem Lauf. Die Details sind einen Klick entfernt.')}</span>
@@ -685,7 +685,7 @@
       const all = allCust().filter(inRole).map(custFacts);
       return `${tiles([[all.length, W.role === 'field' ? L('Customers in your territory', 'Kunden in Ihrem Gebiet') : L('Customers', 'Kunden')], [all.filter(f => f.overdue).length, L('Reorder overdue', 'Nachbestellung überfällig')], [all.filter(f => f.cold).length, L('No contact for 3+ weeks', 'Seit über 3 Wochen kein Kontakt')], [all.reduce((a, f) => a + f.reqs + f.opps, 0), L('Open requests and opportunities', 'Offene Anfragen und Opportunities')]])}
         <label class="bfa-search solo">${ph('magnifying-glass')}<input data-act="q" value="${esc(st.q)}" placeholder="${esc(L('Search customers, cities, contacts', 'Kunden, Orte, Kontakte suchen'))}"></label>
-        <div class="bfa-card bfa-tablewrap"><table class="bfa-table ae-ctable"><thead><tr><th>${L('CUSTOMER', 'KUNDE')}</th><th>${L('TERRITORY', 'GEBIET')}</th><th>${L('LAST CONTACT', 'LETZTER KONTAKT')}</th><th>${L('ORDER RHYTHM', 'BESTELLRHYTHMUS')}</th><th>${L('OPEN', 'OFFEN')}</th><th>${L('NEXT BEST ACTION', 'NÄCHSTE BESTE AKTION')}</th><th></th></tr></thead>
+        <div class="bfa-card bfa-tablewrap"><table class="bfa-table ae-ctable"><thead><tr><th>${L('Customer', 'Kunde')}</th><th>${L('Territory', 'Gebiet')}</th><th>${L('Last contact', 'Letzter Kontakt')}</th><th>${L('Order rhythm', 'Bestellrhythmus')}</th><th>${L('Open', 'Offen')}</th><th>${L('Next best action', 'Nächste beste Aktion')}</th><th></th></tr></thead>
         <tbody>${rows.map((c, i) => { const f = custFacts(c), m = meta(c), n = nba(c); return `<tr style="--i:${i}">
           <td><button class="lnk" data-act="ae-cust" data-id="${esc(c)}"><b class="cname">${esc(c)}</b></button><small class="code">${m.code} · ${esc(m.city)} · ${L('Tier', 'Klasse')} ${f.a.tier}</small></td>
           <td>${chip('c-cat', T(TERR[f.a.terr][0]))}<small class="ae-sub">${esc(TERR[f.a.terr][1])}</small></td>
@@ -767,25 +767,25 @@
         ...D().msgs.filter(x => x.customer === c).map(x => [x.at, null, ctx.subject(x), ch(x.channel).name, x.channel]),
         [day(-a.contact), PREF[a.pref][0], L(`Last contact: ${T(PREF[a.pref][1])}`, `Letzter Kontakt: ${T(PREF[a.pref][1])}`), m.contact],
         [day(-a.order), 'package', L('Last order delivered', 'Letzte Bestellung geliefert'), a.buys[0] || '']].sort((x, y) => y[0] - x[0]).slice(0, 6);
-      const TL = { req: L('REQUEST', 'ANFRAGE'), opp: 'OPPORTUNITY', task: L('TASK', 'AUFGABE') };
+      const TL = { req: L('Request', 'Anfrage'), opp: 'OPPORTUNITY', task: L('Task', 'Aufgabe') };
       const ini = x => esc(x.replace(/^Dr\. /, '').split(' ').map(y => y[0]).join('').slice(0, 2));
       const caseRow = x => `<button class="ae-item cu-req" data-act="ae-case" data-id="${x.id}"><span class="ae-tl t-${x.type}">${TL[x.type]}</span><span class="ae-it"><b>${esc(T(x.title))}</b><small>${ago(new Date(+NOW - x.at * 3600e3))}</small></span>${procChip(...procOfCase(x))}</button>`;
       return `<div class="bfa-dh"><button class="bfa-ic" data-act="back" aria-label="${L('Back', 'Zurück')}">${ph('arrow-left')}</button><h3 class="ae-h3">${esc(c)}</h3>${segChip(m.seg)}${chip('c-cat', `${L('Tier', 'Klasse')} ${a.tier}`)}
-          <span class="srcs"><small>${L('DATA SOURCES', 'DATENQUELLEN')}</small>${chip('c-src', 'SAP S/4', ctx.logo('sap', '#0FAAFF'))}${chip('c-src', 'CRM', ctx.logo('hubspot', '#ff7a59'))}${chip('c-src', 'Outlook', ctx.glyph('microsoft-outlook-logo', '#3b8ee0'))}</span></div>
+          <span class="srcs"><small>${L('Data sources', 'Datenquellen')}</small>${chip('c-src', 'SAP S/4', ctx.logo('sap', '#0FAAFF'))}${chip('c-src', 'CRM', ctx.logo('hubspot', '#ff7a59'))}${chip('c-src', 'Outlook', ctx.glyph('microsoft-outlook-logo', '#3b8ee0'))}</span></div>
         <section class="bfa-card cu-hero">${k ? `<img class="cu-photo" src="${IMG}photo-${k}.webp" alt="${esc(T(MAKES[short0] || ['', '']))}" width="960" height="960" loading="lazy">` : ''}
           <div class="cu-facts"><div class="cu-name">${custMark(c, true)}<span><b>${esc(nm(c))}</b><small>${esc(m.city)} · ${L('customer since', 'Kunde seit')} ${2009 + hash(c) % 12}</small></span></div>
             ${MAKES[short0] ? `<p class="cu-makes">${esc(T(MAKES[short0]))}</p>` : ''}
             <dl class="cu-dl"><div><dt>${L('Orders', 'Bestellt')}</dt><dd>${L(`about every ${a.rhythm} weeks`, `etwa alle ${a.rhythm} Wochen`)}</dd></div><div><dt>${L('Last order', 'Letzte Bestellung')}</dt><dd>${daysAgo(a.order)}</dd></div>
               <div><dt>${L('Last contact', 'Letzter Kontakt')}</dt><dd>${daysAgo(a.contact)} · ${esc(T(PREF[a.pref][1]))}</dd></div><div><dt>${L('Open now', 'Jetzt offen')}</dt><dd>${open.length + tasksC.length}</dd></div></dl>
-            <div class="cu-team"><small>${L('OUR TEAM', 'UNSER TEAM')}</small><span><img src="${IMG}lena.webp" alt="" width="26" height="26"><b>Lena Hoffmann</b><em>${L('Key account manager', 'Key Account Manager')}</em></span><span><i class="av">${ini(TERR[a.terr][1])}</i><b>${esc(TERR[a.terr][1])}</b><em>${L('Field sales', 'Außendienst')} ${esc(T(TERR[a.terr][0]))}</em></span></div>
+            <div class="cu-team"><small>${L('Our team', 'Unser Team')}</small><span><img src="${IMG}lena.webp" alt="" width="26" height="26"><b>Lena Hoffmann</b><em>${L('Key account manager', 'Key Account Manager')}</em></span><span><i class="av">${ini(TERR[a.terr][1])}</i><b>${esc(TERR[a.terr][1])}</b><em>${L('Field sales', 'Außendienst')} ${esc(T(TERR[a.terr][0]))}</em></span></div>
             ${a.note ? `<p class="cu-note">${ph('info')}${esc(T(a.note))}</p>` : ''}</div></section>
         <div class="ae-grid2">
           <div class="ae-col">
-            <div class="ae-nba">${ph('sparkle')}<div><small>${L('NEXT BEST ACTION', 'NÄCHSTE BESTE AKTION')}</small><b>${esc(n.text)}</b><span>${esc(n.why)}</span></div>
+            <div class="ae-nba">${ph('sparkle')}<div><small>${L('Next best action', 'Nächste beste Aktion')}</small><b>${esc(n.text)}</b><span>${esc(n.why)}</span></div>
               <div class="ae-nba-a">${n.t ? actionBtns(n.t) : `${contactBtns(`cust:${c}`, c, null, true)}<button class="bfa-btn sm" data-act="ae-out" data-id="${esc(c)}">${ph('plus')}${L('Create task', 'Aufgabe anlegen')}</button>`}</div></div>
             ${sec(L('Current tasks', 'Aktuelle Aufgaben'), open.length || tasksC.length ? `<div class="ae-items">${open.map(caseRow).join('')}${tasksC.map(t => `<button class="ae-item" data-act="ae-task" data-id="${t.id}"><span class="ae-tl t-task">${TL.task}</span><span class="ae-it"><b>${esc(T(t.act))}</b><small>${t.due ? short(t.due) : L('today', 'heute')} · ${esc(T(t.why))}</small></span><span class="ae-mr none"></span></button>`).join('')}</div>` : `<p class="ae-muted">${L('Nothing open for this customer.', 'Für diesen Kunden ist nichts offen.')}</p>`, `<em>${open.length + tasksC.length}</em>`)}
             ${sec(L('What they asked for', 'Was sie angefragt haben'), `<div class="ae-items">${msgsC.map(x => `<div class="ae-item cu-req"><span class="cu-ch">${ch(x.channel).icon()}</span><span class="ae-it"><b>${esc(ctx.subject(x))}</b><small>${esc(ch(x.channel).name)} · ${short(x.at)}</small></span></div>`).join('')}${past.map(caseRow).join('')}${offer && !cs.some(x => x.offer === offer.id) ? `<button class="ae-item cu-req" data-act="offer" data-id="${offer.id}"><span class="ae-tl t-opp">${offer.id}</span><span class="ae-it"><b>${L('Offer', 'Angebot')} · ${offer.ms.map(x => esc(x.s.grade)).join(', ')}</b><small>${tons(offer.ms.reduce((t, x) => t + x.qty, 0))}</small></span>${procChip(procOfOffer(offer))}</button>` : ''}
-              ${orders.map(o => `<div class="ae-item cu-req"><span class="ae-tl t-task">${L('ORDER', 'AUFTRAG')}</span><span class="ae-it"><b>${esc(o.id || '')} · ${esc((o.lines || o.ms || []).map(x => x.grade || x.s?.grade).filter(Boolean).join(', '))}</b><small>SAP</small></span>${procChip('won')}</div>`).join('')}
+              ${orders.map(o => `<div class="ae-item cu-req"><span class="ae-tl t-task">${L('Order', 'Auftrag')}</span><span class="ae-it"><b>${esc(o.id || '')} · ${esc((o.lines || o.ms || []).map(x => x.grade || x.s?.grade).filter(Boolean).join(', '))}</b><small>SAP</small></span>${procChip('won')}</div>`).join('')}
               ${!msgsC.length && !past.length && !offer && !orders.length ? `<p class="ae-muted">${L('Nothing else yet.', 'Sonst noch nichts.')}</p>` : ''}</div>`)}
             ${sec(L('Activity', 'Aktivitäten'), `<ol class="bfa-log ae-log">${ev.map(([t, ic, a1, b2, chn]) => `<li><span class="ic">${chn ? ch(chn).icon() : ph(ic || 'circle')}</span><span><b>${esc(a1)}</b><small>${esc(b2 || '')}</small></span><time>${short(t)}</time></li>`).join('')}</ol>`)}
           </div>
@@ -834,7 +834,7 @@
     function irDoc(c) {
       const k = kindOfIr(c), mm = mailOf({ c, cust: c.cust }), file = mm.att[0];
       const DNO = { sample: 'MU-2026-018', claim: 'RK-2026-031', order: '4500-2291' };
-      const head = (t, sub) => `<div class="doc-head"><div><small>MUSTER POLYMERHANDEL GMBH · ${['delivery', 'order', 'sample'].includes(k) ? L('SALES', 'VERTRIEB') : L('QUALITY', 'QUALITÄT')}</small><h4>${esc(t)}</h4><span>${esc(sub)}</span></div><div class="r"><small>${k === 'order' ? L('YOUR ORDER', 'IHRE BESTELLUNG') : k === 'claim' ? L('COMPLAINT', 'REKLAMATION') : k === 'sample' ? L('SAMPLE', 'MUSTER') : L('DOCUMENT', 'DOKUMENT')}</small><b>${DNO[k] || c.id}</b><span>${L('Issue date', 'Ausstellungsdatum')}: ${short(NOW)}</span></div></div>`;
+      const head = (t, sub) => `<div class="doc-head"><div><small>MUSTER POLYMERHANDEL GMBH · ${['delivery', 'order', 'sample'].includes(k) ? L('Sales', 'Vertrieb') : L('Quality', 'Qualität')}</small><h4>${esc(t)}</h4><span>${esc(sub)}</span></div><div class="r"><small>${k === 'order' ? L('Your order', 'Ihre Bestellung') : k === 'claim' ? L('Complaint', 'Reklamation') : k === 'sample' ? L('Sample', 'Muster') : L('Document', 'Dokument')}</small><b>${DNO[k] || c.id}</b><span>${L('Issue date', 'Ausstellungsdatum')}: ${short(NOW)}</span></div></div>`;
       const dl = rows => `<dl class="ir-pg-m">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
       const tbl = (hd, rows, ok = -1) => `<table class="ir-pg-t"><thead><tr>${hd.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => `<td${i === ok ? ' class="ok"' : ''}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
       if (k === 'sample') return `<div class="ir-pg">${head(L('Sample delivery note', 'Musterlieferschein'), L('Sample without commercial value · UPS', 'Muster ohne Handelswert · UPS'))}
@@ -896,7 +896,7 @@
       return `<div class="bfa-detail tk">
         <div class="bfa-dh"><button class="bfa-ic" data-act="back" aria-label="${L('Back', 'Zurück')}">${ph('arrow-left')}</button><h3>${esc(T(c.title))}</h3>${irKind(c)}<span class="srcs"><button class="lnk ae-custlink" data-act="ae-cust" data-id="${esc(c.cust)}">${custMark(c.cust)}${esc(c.cust)}</button></span></div>
         <div class="tk-proc">${procBar(...procOfCase(c))}</div>
-        <div class="bfa-split"><div class="bfa-docwrap"><div class="bfa-doc gm tk-doc${open ? '' : ' final'}">${irDoc(c)}${open ? `<i class="wm">${L('DRAFT', 'ENTWURF')}</i>` : ''}</div>${mm.att[0] ? `<p class="doc-cap">${ph('paperclip')}${L(`Goes out attached to the email as ${mm.att[0]}.`, `Geht als ${mm.att[0]} im Anhang der E-Mail raus.`)}</p>` : ''}</div>
+        <div class="bfa-split"><div class="bfa-docwrap"><div class="bfa-doc gm tk-doc${open ? '' : ' final'}">${irDoc(c)}${open ? `<i class="wm">${L('Draft', 'Entwurf')}</i>` : ''}</div>${mm.att[0] ? `<p class="doc-cap">${ph('paperclip')}${L(`Goes out attached to the email as ${mm.att[0]}.`, `Geht als ${mm.att[0]} im Anhang der E-Mail raus.`)}</p>` : ''}</div>
           <div class="bfa-pane"><div class="bfa-ptabs">${tabs.map(([k, l, n]) => `<button class="${tab === k ? 'on' : ''}" data-act="ae-irtab" data-id="${k}">${l}${n ? `<em>${n}</em>` : ''}</button>`).join('')}</div><div class="bfa-pbody">${pane}</div>
           <div class="bfa-pfoot">${foot}</div></div></div></div>`;
     }
@@ -918,7 +918,7 @@
         ${rail(c)}
         <div class="ae-grid2">
           <div class="ae-col">
-            <div class="ae-nba">${ph(isOpenCase(c) ? 'sparkle' : c.status === 'lost' ? 'x-circle' : 'check-circle')}<div><small>${L('NEXT ACTION', 'NÄCHSTE AKTION')}</small><b>${esc(isOpenCase(c) ? (pmAnswer ? L('Send the verified glow-wire value to Lena Hoffmann', 'Geprüften Glühdrahtwert an Lena Hoffmann senden') : waitCust ? L(`Waiting for the customer · follow-up ${wdue ? short(wdue) : ''}`, `Wartet auf den Kunden · Nachfassen ${wdue ? short(wdue) : ''}`) : T(c.next)) : c.status === 'lost' ? L('Closed as lost', 'Als verloren geschlossen') : L('Nothing left to do', 'Nichts mehr zu tun'))}</b><span>${esc(isOpenCase(c) ? (waitCust ? L('The follow-up is on your Today list on that date. If they get in touch earlier, tell the AI.', 'Das Nachfassen steht an diesem Tag auf Ihrer Heute-Liste. Meldet sich der Kunde früher, sagen Sie es der KI.') : c.status === 'waiting' && !pmAnswer ? L('Waiting for product management. You will be notified when the answer arrives.', 'Wartet auf das Produktmanagement. Sie werden benachrichtigt, sobald die Antwort vorliegt.') : T(c.why)) : (c.lostReason ? T(c.lostReason) : L('Resolved and logged.', 'Erledigt und protokolliert.')))}</span></div>
+            <div class="ae-nba">${ph(isOpenCase(c) ? 'sparkle' : c.status === 'lost' ? 'x-circle' : 'check-circle')}<div><small>${L('Next action', 'Nächste Aktion')}</small><b>${esc(isOpenCase(c) ? (pmAnswer ? L('Send the verified glow-wire value to Lena Hoffmann', 'Geprüften Glühdrahtwert an Lena Hoffmann senden') : waitCust ? L(`Waiting for the customer · follow-up ${wdue ? short(wdue) : ''}`, `Wartet auf den Kunden · Nachfassen ${wdue ? short(wdue) : ''}`) : T(c.next)) : c.status === 'lost' ? L('Closed as lost', 'Als verloren geschlossen') : L('Nothing left to do', 'Nichts mehr zu tun'))}</b><span>${esc(isOpenCase(c) ? (waitCust ? L('The follow-up is on your Today list on that date. If they get in touch earlier, tell the AI.', 'Das Nachfassen steht an diesem Tag auf Ihrer Heute-Liste. Meldet sich der Kunde früher, sagen Sie es der KI.') : c.status === 'waiting' && !pmAnswer ? L('Waiting for product management. You will be notified when the answer arrives.', 'Wartet auf das Produktmanagement. Sie werden benachrichtigt, sobald die Antwort vorliegt.') : T(c.why)) : (c.lostReason ? T(c.lostReason) : L('Resolved and logged.', 'Erledigt und protokolliert.')))}</span></div>
               ${actBtn ? `<div class="ae-nba-a">${actBtn}</div>` : ''}</div>
             ${srcSec(srcOf(c))}
             ${offerGoal ? sec(L('Offer, drafted from the request', 'Angebot, aus der Anfrage entworfen'), offerCard(o)) : ''}
@@ -1007,7 +1007,7 @@
       if (cp.mode === 'call') {
         const k = callOf(x);
         body = `<div class="ae-callcard ${cp.live ? 'live' : ''}"><span class="av">${ini(k.who)}</span><span class="who"><b>${esc(k.who)}</b><small>${esc(nm(x.cust))}${prefChip(acc(x.cust).pref)}</small></span><span class="tel">${ph('phone')}${k.tel}</span>${cp.live ? `<span class="ae-live"><i></i>${L('On the call', 'Im Gespräch')}</span>` : ''}</div>
-          <div class="ae-pts"><small>${L('TALKING POINTS', 'GESPRÄCHSLEITFADEN')}</small>${k.pts.map(p => `<label><input type="checkbox"><span>${esc(p)}</span></label>`).join('')}</div>
+          <div class="ae-pts"><small>${L('Talking points', 'Gesprächsleitfaden')}</small>${k.pts.map(p => `<label><input type="checkbox"><span>${esc(p)}</span></label>`).join('')}</div>
           ${k.coach ? `<p class="ae-note">${ph('lightbulb')}${esc(k.coach)}</p>` : ''}
           ${cp.live ? `<label class="ae-notes"><span>${L('Notes from the call', 'Notizen zum Anruf')}</span><textarea rows="3" data-f="callnote" placeholder="${esc(L('What was said? It goes into the customer history.', 'Was wurde gesagt? Es landet im Kundenverlauf.'))}"></textarea></label>` : ''}`;
         foot = cp.live ? `<span class="lab">${L('How did it go?', 'Wie lief es?')}</span><button class="bfa-btn sm" data-act="ae-cout" data-v="ai">${ph('sparkle')}${L('Tell the AI', 'Der KI erzählen')}</button><button class="bfa-btn sm" data-act="ae-cout" data-v="later">${L('Needs time', 'Braucht Zeit')}</button><button class="bfa-btn sm" data-act="ae-cout" data-v="no">${L('No need', 'Kein Bedarf')}</button><button class="bfa-btn sm primary" data-act="ae-cout" data-v="yes">${ph('check')}${o || x.push ? L('Interested: send by email', 'Interesse: per E-Mail senden') : L('Done, log it', 'Erledigt, protokollieren')}</button>`
@@ -1024,10 +1024,10 @@
       return `<div class="bfa-scrim" data-act="ae-cclose"></div><aside class="bfa-drawer ae-cmp ${cp.fresh ? 'enter' : ''}" role="dialog">
         <div class="dh"><div><h4>${esc(x.title)}</h4><small>${esc(x.cust)}${c ? ` · ${c.id}` : ''}</small></div><button class="bfa-ic" data-act="ae-cclose" aria-label="Close">${ph('x')}</button></div>
         <div class="db">
-          <div class="ae-cmp-src"><small>${L('SOURCE · WHERE THIS COMES FROM', 'QUELLE · WOHER DAS KOMMT')}</small>${x.src.map(srcCard).join('')}</div>
+          <div class="ae-cmp-src"><small>${L('Source · Where this comes from', 'Quelle · Woher das kommt')}</small>${x.src.map(srcCard).join('')}</div>
           <div class="ae-seg" role="tablist">${modes.map(([k, ic, l]) => `<button class="${cp.mode === k ? 'on' : ''}" data-act="ae-cmode" data-v="${k}" role="tab" aria-selected="${cp.mode === k}">${ph(ic)}${l}</button>`).join('')}</div>
           ${body}
-          ${o ? `<div class="ae-cmp-o"><small>${L('ATTACHED OFFER', 'ANGEHÄNGTES ANGEBOT')}</small>${offerCard(o)}</div>` : ''}
+          ${o ? `<div class="ae-cmp-o"><small>${L('Attached offer', 'Angehängtes Angebot')}</small>${offerCard(o)}</div>` : ''}
         </div>
         <div class="df">${foot}</div></aside>`;
     }
@@ -1090,7 +1090,7 @@
       const all = allPQ().filter(o => pqStage(o) === stage && inRole(o.customer)).sort((x, y) => (stage === 'out' ? isDue(y) - isDue(x) : 0));
       const rows = all.filter(o => ctx.search(st.q, o.customer, meta(o.customer).code, ...o.ms.map(m => m.s.grade)));
       const sent = D().offers.filter(o => o.status === 'sent' && !W.won.has(o.id));
-      const extraH = { spec: L('OPEN POINTS', 'OFFEN'), create: L('CHECKS', 'PRÜFUNG'), out: L('FOLLOW-UP', 'NACHFASSEN'), order: L('ORIGIN', 'HERKUNFT') }[stage];
+      const extraH = { spec: L('Open points', 'Offen'), create: L('Checks', 'Prüfung'), out: L('Follow-up', 'Nachfassen'), order: L('Origin', 'Herkunft') }[stage];
       const extra = o => {
         if (stage === 'spec') return `<span class="ae-open">${SPEC[o.customer].map(k => `<i>${esc(OPEN()[k])}</i>`).join('')}</span>${W.asked2.has(o.customer) ? chip('c-sent', L('Asked', 'Nachgefragt'), ph('check')) : ''}`;
         if (o.priceOnly) return chip('c-cat', L('Price inquiry · scale 1 / 3 / 5 t', 'Preisanfrage · Staffel 1 / 3 / 5 t'), ph('currency-eur'));
@@ -1111,7 +1111,7 @@
         ${model.autopilot ? `<div class="bfa-banner">${window.DM_MARK ? `<i class="ph-light bfa-dm">${window.DM_MARK}</i>` : ph('sparkle')}<span>${L('AutoPilot reads every request, matches stock and inbound and drafts the offer. Sending stays with you.', 'AutoPilot liest jede Anfrage, gleicht Lager und Zulauf ab und entwirft das Angebot. Das Senden bleibt bei Ihnen.')}</span></div>` : ''}
         ${tiles(tl)}
         <label class="bfa-search solo">${ph('magnifying-glass')}<input data-act="q" value="${esc(st.q)}" placeholder="${esc(L('Search customer, grade', 'Kunde, Type suchen'))}"></label>
-        ${rows.length ? `<div class="bfa-card bfa-tablewrap"><table class="bfa-table ae-pqt"><thead><tr><th>${L('CUSTOMER', 'KUNDE')}</th><th>${L('TYPE', 'TYP')}</th><th>${L('SOURCE', 'QUELLE')}</th><th>${L('DATE', 'DATUM')}</th><th class="num">${L('VALUE', 'WERT')}</th><th class="num">${L('QUOTED ITEMS', 'POSITIONEN')}</th><th>${extraH}</th><th></th></tr></thead>
+        ${rows.length ? `<div class="bfa-card bfa-tablewrap"><table class="bfa-table ae-pqt"><thead><tr><th>${L('Customer', 'Kunde')}</th><th>${L('Type', 'Typ')}</th><th>${L('Source', 'Quelle')}</th><th>${L('Date', 'Datum')}</th><th class="num">${L('Value', 'Wert')}</th><th class="num">${L('Quoted items', 'Positionen')}</th><th>${extraH}</th><th></th></tr></thead>
           <tbody>${rows.map((o, i) => { const m = meta(o.customer), at = o.msgs.reduce((a, x) => (x.at > a ? x.at : a), new Date(0)); return `<tr style="--i:${i}">
             <td><button class="lnk" data-act="ae-cust" data-id="${esc(o.customer)}"><b class="cname">${esc(o.customer)}</b></button><small class="code">${m.code} · ${esc(m.contact)}</small></td>
             <td>${segChip(m.seg)}</td>
@@ -1125,7 +1125,7 @@
     }
     const srcFor = o => { const c = caseOfOffer(o); return c && (o.kind === 'order' || c.offer === o.id) ? srcOf(c) : o.msgs.map(x => ({ k: x.channel, who: meta(o.customer).contact, at: x.at, title: ctx.subject(x), text: ctx.body(x) })).sort((a, b) => a.at - b.at); };
     // always visible on the first tab: where it comes from
-    const sourceBrief = o => { const l = srcFor(o); return `<div class="gsrc"><small>${L('SOURCE', 'QUELLE')}</small>${l.map(srcTag).join('')}<button class="lnk" data-act="otab" data-id="demand">${L('Read', 'Lesen')}${ph('arrow-right')}</button></div>`; };
+    const sourceBrief = o => { const l = srcFor(o); return `<div class="gsrc"><small>${L('Source', 'Quelle')}</small>${l.map(srcTag).join('')}<button class="lnk" data-act="otab" data-id="demand">${L('Read', 'Lesen')}${ph('arrow-right')}</button></div>`; };
     // the GeneralMind-style detail: the source tab, then the offer, then our reply
     function offerSource(o) {
       const m = meta(o.customer), a = acc(o.customer), list = srcFor(o);
@@ -1229,7 +1229,7 @@
         <p class="bfa-fn">${L('Solid up to today, light from today on. The rules behind the markers: follow up four days after sending, call if there is still no answer five days later, ask about quantity and date a week before a recurring order. Click a customer to open it.', 'Bis heute kräftig, ab heute hell. Die Regeln hinter den Markern: vier Tage nach Versand nachfassen, fünf Tage später ohne Antwort anrufen, eine Woche vor einer wiederkehrenden Bestellung nach Menge und Termin fragen. Ein Klick auf den Kunden öffnet ihn.')}</p>`;
     }
     function oppList(all, rows, KIND2, weekEnd) {
-      return `<div class="bfa-card bfa-tablewrap"><table class="bfa-table ae-opt"><thead><tr><th>${L('CLOSING', 'ABSCHLUSS')}</th><th>${L('CUSTOMER', 'KUNDE')}</th><th>${L('TYPE', 'TYP')}</th><th>OPPORTUNITY</th><th>${L('KIND', 'ART')}</th><th>${L('STAGE', 'PHASE')}</th><th class="num">${L('VALUE', 'WERT')}</th><th class="num">${L('PROB.', 'WAHRSCH.')}</th><th></th></tr></thead>
+      return `<div class="bfa-card bfa-tablewrap"><table class="bfa-table ae-opt"><thead><tr><th>${L('Closing', 'Abschluss')}</th><th>${L('Customer', 'Kunde')}</th><th>${L('Type', 'Typ')}</th><th>OPPORTUNITY</th><th>${L('Kind', 'Art')}</th><th>${L('Stage', 'Phase')}</th><th class="num">${L('Value', 'Wert')}</th><th class="num">${L('Prob.', 'Wahrsch.')}</th><th></th></tr></thead>
           <tbody>${rows.map((r, i) => `<tr style="--i:${i}" class="${r.close <= weekEnd ? 'soon' : ''}"><td class="nowrap"><b class="${r.late ? 'ae-warnc' : ''}">${short(r.close)}</b><small class="ae-sub">${r.close <= endOfDay ? L('today', 'heute') : r.close <= weekEnd ? L('this week', 'diese Woche') : L(`in ${Math.round((r.close - NOW) / 864e5)} days`, `in ${Math.round((r.close - NOW) / 864e5)} Tagen`)}</small></td>
             <td><button class="lnk" data-act="ae-cust" data-id="${esc(r.cust)}"><b class="cname">${esc(nm(r.cust))}</b></button></td><td>${segChip(meta(r.cust).seg)}</td><td class="ae-ot">${esc(r.title)}</td>
             <td>${chip(KIND2()[r.kind][1], KIND2()[r.kind][0])}</td><td>${r.kind === 'recurring' ? chip(r.late ? 'c-warn' : 'c-cat', r.late ? L('Overdue', 'Überfällig') : L('Expected', 'Erwartet')) : statChip(r.status)}</td>
@@ -1421,7 +1421,7 @@
       const ST = { over: ['c-warn', L('Overdue', 'Überfällig')], due: ['c-ai', L('Due now', 'Jetzt fällig')], ok: ['c-ok', L('On rhythm', 'Im Rhythmus')] };
       return `${tiles([[rh.filter(x => x.st === 'over').length, L('Customers overdue', 'Kunden überfällig')], [rh.filter(x => x.st === 'due').length, L('Due now', 'Jetzt fällig')], [tons(rh.filter(x => x.st !== 'ok').reduce((a, x) => a + x.t * 1000, 0)), L('Expected volume', 'Erwartete Menge')], [Object.keys(CROSS).filter(inRole).length, L('Cross-sell ideas', 'Cross-Selling-Ideen')]])}
         <p class="ae-hint ae-lead">${ph('chart-line')}${L('Every customer against their own buying rhythm from SAP. Who usually orders every 9 weeks and has not ordered for 14 is worth a call today, before a competitor gets it.', 'Jeder Kunde gegen seinen eigenen Kaufrhythmus aus SAP. Wer sonst alle 9 Wochen bestellt und seit 14 Wochen nichts gekauft hat, ist heute einen Anruf wert, bevor ein Wettbewerber zum Zug kommt.')}</p>
-        <div class="bfa-card bfa-tablewrap"><table class="bfa-table ae-dmt"><thead><tr><th>${L('CUSTOMER', 'KUNDE')}</th><th>${L('TYPE', 'TYP')}</th><th>${L('PRODUCT', 'PRODUKT')}</th><th>${L('RHYTHM', 'RHYTHMUS')}</th><th>${L('LAST ORDER', 'LETZTE BESTELLUNG')}</th><th>${L('BUYING CYCLE', 'KAUFZYKLUS')}</th><th>STATUS</th><th class="num">${L('EXPECTED', 'ERWARTET')}</th><th></th></tr></thead>
+        <div class="bfa-card bfa-tablewrap"><table class="bfa-table ae-dmt"><thead><tr><th>${L('Customer', 'Kunde')}</th><th>${L('Type', 'Typ')}</th><th>${L('Product', 'Produkt')}</th><th>${L('Rhythm', 'Rhythmus')}</th><th>${L('Last order', 'Letzte Bestellung')}</th><th>${L('Buying cycle', 'Kaufzyklus')}</th><th>STATUS</th><th class="num">${L('Expected', 'Erwartet')}</th><th></th></tr></thead>
           <tbody>${rh.map((x, i) => `<tr style="--i:${i}" class="${x.st}"><td><button class="lnk" data-act="ae-cust" data-id="${esc(x.c)}"><b class="cname">${esc(nm(x.c))}</b></button><small class="code">${esc(meta(x.c).contact)}</small></td><td>${segChip(meta(x.c).seg)}</td><td>${esc(x.a.buys[0])}${x.free ? `<small class="ae-sub">${L(`${tons(x.free)} free in stock`, `${tons(x.free)} frei am Lager`)}</small>` : ''}</td>
             <td class="nowrap">${L(`every ${x.a.rhythm} wk`, `alle ${x.a.rhythm} Wo.`)}</td><td class="nowrap">${weeksAgo(x.a.order)}</td><td><span class="ae-cyc ${x.st}"><i style="width:${Math.min(100, Math.round(x.r / 2 * 100))}%"></i><u></u></span></td>
             <td>${chip(ST[x.st][0], x.st === 'over' ? `${ST[x.st][1]} +${Math.max(1, Math.round(x.a.order / 7 - x.a.rhythm))} ${L('wk', 'Wo.')}` : ST[x.st][1])}</td><td class="num">${x.st === 'ok' ? '–' : `${x.t} t`}</td><td><span class="ae-acts">${x.st === 'ok' ? '' : iconBtns(`cust:${x.c}#reorder`)}</span></td></tr>`).join('')}</tbody></table></div>
@@ -1439,7 +1439,7 @@
       const docs = ctx.docRequests?.() || [], docsReady = docs.filter(r => r.auto && !model.docsSent.has(r.id)).length, elb = caseById('C-106');
       const pet = D().R.supply.find(s => s.grade === 'Ramapet N180' && s.week > 0);
       return `${tiles([[reqs.filter(isOpenCase).length, L('Customers waiting for an answer', 'Kunden warten auf Antwort')], [2, L('Delivery changes detected', 'Erkannte Lieferänderungen')], [elb.status === 'waiting' ? 1 : elb.cur < 4 ? 1 : 0, L('Questions for experts', 'Fragen an Experten')], [docsReady, L('Document answers ready', 'Dokumentantworten bereit')]])}
-        ${sec(L('Info requests: data sheets, delivery, technical and price questions', 'Info-Anfragen: Datenblätter, Lieferung, Technik und Preise'), `<div class="bfa-tablewrap"><table class="bfa-table ae-irt"><thead><tr><th>${L('CUSTOMER', 'KUNDE')}</th><th>${L('WHAT THEY ASKED', 'WAS GEFRAGT WURDE')}</th><th>${L('KIND', 'ART')}</th><th>${L('WAITING SINCE', 'WARTET SEIT')}</th><th>${L('PROCESS', 'PROZESS')}</th><th></th></tr></thead>
+        ${sec(L('Info requests: data sheets, delivery, technical and price questions', 'Info-Anfragen: Datenblätter, Lieferung, Technik und Preise'), `<div class="bfa-tablewrap"><table class="bfa-table ae-irt"><thead><tr><th>${L('Customer', 'Kunde')}</th><th>${L('What they asked', 'Was gefragt wurde')}</th><th>${L('Kind', 'Art')}</th><th>${L('Waiting since', 'Wartet seit')}</th><th>${L('Process', 'Prozess')}</th><th></th></tr></thead>
           <tbody>${reqs.map((c, i) => { const s0 = srcOf(c).slice(-1)[0]; return `<tr style="--i:${i}" class="${isOpenCase(c) ? '' : 'ae-dim'}"><td><div class="ir-who">${custMark(c.cust)}<span><b class="cname">${esc(nm(c.cust))}</b><small>${esc(s0?.who || meta(c.cust).contact)} · ${esc(srcLabel(s0?.k || c.channel || 'email'))}</small></span></div></td>
             <td class="ir-q"><b>${esc(T(c.title))}</b>${c.msg ? `<small>${esc(T(c.msg).slice(0, 90))}…</small>` : ''}</td><td>${irKind(c)}</td><td class="nowrap">${ago(new Date(+NOW - c.at * 3600e3))}</td><td>${procChip(...procOfCase(c))}</td>
             <td><button class="bfa-ic ae-go" data-act="ae-case" data-id="${c.id}" aria-label="${L('Open', 'Öffnen')}">${ph('caret-right')}</button></td></tr>`; }).join('')}</tbody></table></div>`, `<button class="lnk ae-hlink" data-act="nav" data-id="docs">${L(`Document requests (${docs.length})`, `Dokumentanfragen (${docs.length})`)} ${ph('arrow-right')}</button>`)}
@@ -1611,7 +1611,7 @@
     }
   const bubble = (x, i) => {
       if (x.typing) return `<div class="ae-msg ai typing"><span class="av">${ph('sparkle')}</span><p><i></i><i></i><i></i></p></div>`;
-      const prop = x.prop ? `<div class="ae-prop ${x.state || ''}"><small>${x.state === 'ok' ? L('UPDATED', 'AKTUALISIERT') : x.state === 'no' ? L('DISCARDED', 'VERWORFEN') : L('PROPOSED CHANGES', 'VORGESCHLAGENE ÄNDERUNGEN')}</small>${x.prop.items.map(([ic, t]) => `<div>${ph(ic)}<span>${esc(T(t))}</span></div>`).join('')}
+      const prop = x.prop ? `<div class="ae-prop ${x.state || ''}"><small>${x.state === 'ok' ? L('Updated', 'Aktualisiert') : x.state === 'no' ? L('Discarded', 'Verworfen') : L('Proposed changes', 'Vorgeschlagene Änderungen')}</small>${x.prop.items.map(([ic, t]) => `<div>${ph(ic)}<span>${esc(T(t))}</span></div>`).join('')}
         ${x.state ? `<em>${x.state === 'ok' ? `${ph('check-circle')}${L(`Done · logged ${when(x.at || NOW)}`, `Erledigt · protokolliert ${when(x.at || NOW)}`)}` : L('Nothing changed', 'Nichts geändert')}</em>` : `<div class="pa"><button class="bfa-btn sm" data-act="ae-no" data-id="${i}">${L('Discard', 'Verwerfen')}</button><button class="bfa-btn sm primary" data-act="ae-ok" data-id="${i}">${ph('check')}${L('Confirm', 'Bestätigen')}</button></div>`}</div>` : '';
       const mail = x.mail ? `<div class="bfa-mail ae-mailc"><div class="mh"><span>${L('To', 'An')}</span><b>${esc(x.mail.to)}</b></div><div class="mh"><span>${L('Subject', 'Betreff')}</span><b>${esc(x.mail.subj)}</b></div><div class="mb" contenteditable="true" spellcheck="false">${esc(x.mail.body).replace(/\n/g, '<br>')}</div>
         <div class="pa">${x.state === 'ok' ? `<em>${ph('check-circle')}${L('Sent after your approval', 'Nach Ihrer Freigabe gesendet')}</em>` : `<button class="bfa-btn sm primary" data-act="ae-mail" data-id="${i}">${ph('paper-plane-tilt')}${L('Approve & send', 'Freigeben & senden')}</button>`}</div></div>` : '';

@@ -624,3 +624,34 @@ html :is(.s-desk-bg, .s-close-art, .s-end, .close-art) { display: none !importan
 html .sy-bg, html .s-desk::before { display: none !important; background-image: none !important; }
 html :is(.s-close, #contact) .cta-row a:is([data-mail], .btn-ink) { border-color: transparent !important; }
 html .sales-page :is(.s-desk-edge, .s-desk-mark, .s-desk-tag) { display: none !important; } /* they framed and labelled the painting, which is gone */
+
+/* THE HAND BELOW THE HERO (brand guide 4 and 6: on marketing pages cards, frames and diagrams are drawn).
+   The element keeps its box but its border goes transparent; a pseudo-element draws the outline through the
+   wobble filter, on top and without a fill, so text and pictures inside stay sharp. */
+html :is(.em-ti, .vt-top, .vt-co-b, .vt-case, .vt-o, .vt-sort, .pl-dur, .pl-st, .top-roi) { position: relative; }
+html :is(.em-t, .em-ti, .em-i, .in-frame, .in-play, .in-unmute, .s-uc-t, .s-uc-card, .s-uc-arr, .vt-top, .vt-co-b, .vt-case, .vt-o, .vt-tot, .vt-sort, .pl-st, .pl-dur, .s-film-b, .s-rc, .top-roi, .ge-p, .sy-count) {
+  border-color: transparent !important; box-shadow: none !important; }
+html :is(.em-t, .em-ti, .in-frame, .in-play, .in-unmute, .s-uc-t, .s-uc-card, .s-uc-arr, .vt-top, .vt-co-b, .vt-case, .vt-o, .vt-tot, .vt-sort, .pl-st, .pl-dur, .s-film-b, .s-rc, .top-roi)::before,
+html :is(.ge-p, .sy-count, .em-i)::after {
+  content: ''; position: absolute; z-index: 3; inset: -2px; border: 2.4px solid var(--ink); border-radius: 7px; background: none;
+  filter: url(#dm-wobble-s); pointer-events: none; }
+/* small things get the thinner pen */
+html :is(.em-ti, .vt-co-b, .vt-sort, .pl-dur, .s-uc-t, .s-film-b, .top-roi)::before, html .sy-count::after { inset: -1px; border-width: 1.6px; border-radius: 6px; }
+/* boxes that clip their content draw inside their edge */
+html :is(.in-frame, .s-uc-card, .s-uc-t, .pl-st)::before { inset: 0; }
+/* a tab that is not chosen stays lighter */
+html .s-uc-t:not([aria-selected="true"]):not(.on)::before { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+/* large frames get the second, thinner pass */
+html :is(.in-frame, .s-uc-card, .pl-st, .s-rc, .vt-tot)::after { content: ''; position: absolute; z-index: 3; inset: 3px -1px -2px 2px; border: 1.2px solid color-mix(in srgb, var(--ink) 50%, transparent); border-radius: 8px; filter: url(#dm-wobble-2); pointer-events: none; }
+/* the engine: lanes and rings drawn by hand */
+html .em-lanes { filter: url(#dm-wobble-s); }
+html :is(.em-proc, .em-rip) { filter: url(#dm-wobble); }
+/* touch targets of at least 44px: the film's step segments and the calculator's driver names */
+html .s-fd-bar button { display: flex; align-items: center; flex: 1; min-height: 44px; padding: 0; border: 0; background: none; }
+html .s-fd-bar button i { flex: 1; }
+html .s-fd-bar { margin-bottom: 0; }
+html .vt-n { min-height: 32px; }
+/* the drawn outlines reach 2px past a box; the page itself never scrolls sideways because of that */
+html { overflow-x: clip; }
+/* swipe-rail dots: at least 28px to tap */
+html .rail-dots button { width: 28px; height: 28px; }

@@ -341,7 +341,7 @@
     const AT = [0, 2.8, 6.2, 10.4, 14.0, 18.0, 21.6]; // scene starts, src/promo/Promo.tsx SC
     const CH = [T('Posteingang', 'Inbox'), T('Sortieren', 'Sort'), T('Verstehen', 'Understand'), T('Prüfen', 'Check'), T('Antwort', 'Answer'),
       T('Verhandeln', 'Negotiate'), T('Überbestand', 'Overstock')];
-    feed.innerHTML = `<div class="s-feed-in"><figure class="s-fd s-fd-one"><video muted playsinline loop preload="none" poster="${base}product-${L}-v3.webp" data-src="${base}product.${L}.v3.mp4" aria-hidden="true"></video>
+    feed.innerHTML = `<div class="s-feed-in"><figure class="s-fd s-fd-one"><video muted playsinline loop preload="none" poster="${base}product-${L}-v4.webp" data-src="${base}product.${L}.v4.mp4" aria-hidden="true"></video>
         <figcaption class="sr">${T('DemandMatch in 30 Sekunden, sieben Schritte: ', 'DemandMatch in 30 seconds, seven steps: ')}${CH.join(', ')}.</figcaption>
         <button class="s-fd-play" type="button" aria-label="${T('Anhalten oder abspielen', 'Pause or play')}" aria-pressed="false"><i class="ph-light ph-play" aria-hidden="true"></i></button></figure></div>
       <div class="s-fd-bar s-fd-chs" role="group" aria-label="${T('Kapitel', 'Chapters')}">${CH.map((c, i) => `<button type="button" aria-label="${i + 1}. ${c}"><i></i></button>`).join('')}</div>`;
