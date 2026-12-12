@@ -28,7 +28,7 @@ html body.sales-page #cases .h2 { margin: 0; max-width: none; font-size: clamp(3
 .s-uc-t:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .s-uc-t[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .s-uc-t[aria-selected="true"] > i { transform: scaleX(1); background: color-mix(in srgb, var(--c) 35%, #fff); } /* light on the ink tab, so the bar reads */
-.s-uc-sec.auto .s-uc-t[aria-selected="true"] > i { animation: s-uc-fill var(--dwell, 6500ms) linear both; }
+.s-uc-sec.auto .s-uc-t[aria-selected="true"] > i { animation: s-uc-fill var(--dwell, 4500ms) linear both; }
 .s-uc-sec.auto.hold .s-uc-t[aria-selected="true"] > i { animation-play-state: paused; }
 @keyframes s-uc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 

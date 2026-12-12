@@ -13,7 +13,7 @@
     else {
       const top = box.getBoundingClientRect().top + scrollY;                 // room left on the first screen
       const room = (innerHeight - top - sum.offsetHeight - 44) / H;
-      s = Math.min(1, w / W, Math.max(.8, room));
+      s = Math.min(1, w / W, Math.max(innerHeight < 740 ? .66 : innerHeight < 840 ? .72 : .8, room));
     }
     vn.style.setProperty('--vs', s.toFixed(3));
   };

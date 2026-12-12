@@ -58,7 +58,7 @@ Lesen, abgleichen, Angebot schreiben: das läuft von selbst, auf Ihren bestehend
 
 ## So funktioniert DemandMatch
 
-Links kommen laufend Anfragen Ihrer Kunden herein: Preise, Datenblätter, Liefertermine, Nachbestellungen. Rechts liegt, was Sie schon haben: Bestand im ERP, Datenblätter, Preislisten, Kundenhistorie im CRM. In der Mitte holt die Matching Engine von DemandMatch zu jeder Anfrage die Antwort aus den richtigen Quellen und legt den nächsten Schritt vor: Angebot senden, Datenblatt senden, Liefertermin bestätigen, nachfassen.
+Links kommen laufend Anfragen Ihrer Kunden herein: Preise, Datenblätter, Liefertermine, Nachbestellungen. Rechts liegt, was Sie schon haben: Bestand im ERP, Datenblätter, Preislisten, Kundenhistorie im CRM. In der Mitte holt die Matching Engine von DemandMatch zu jeder Anfrage die Antwort aus den richtigen Quellen und legt den nächsten Schritt vor: Angebot senden, Datenblatt senden, Liefertermin bestätigen, nachfassen. Umgekehrt findet sie zu Überbestand und Ware im Zulauf die Kunden, die genau das kaufen, und zeigt dem Einkauf, was bald fehlt.
 
 ## Probieren Sie es selbst. Das echte Produkt, mit Beispieldaten.
 

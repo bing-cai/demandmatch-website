@@ -8,7 +8,10 @@
      It takes no clicks (inert): the cards are films to watch (Richard 2026-12-08: "only videos", no "Open in the product").
      Phones and reduced motion: the posters only.
    - It moves on by itself while the cards are in view: once a card's scene has played, the tab's bar fills (CSS animation)
-     and the next card comes. Pointing at the cards holds the bar; any pick by the visitor stops the run for good. */
+     and the next card comes, round and round.
+     TEST test/two-way (2026-12-11, Richard: "automatisch links und nach rechts weitergeht, die ganze Geschichte"): the run goes on
+     with the mouse on the cards too, and a pick (tab, arrow, a neighbour) only moves it there and it goes on from that card.
+     Held only while the keyboard is inside the cards, out of view or in a hidden tab; a swipe on a phone stops it for good. */
 (() => {
   const sec = document.getElementById('cases'), track = sec?.querySelector('[data-uc-track]'), view = sec?.querySelector('.s-uc-view');
   if (!sec || !track || !view) return;
@@ -20,7 +23,8 @@
 
   const hold = () => sec.classList.toggle('hold', !inView || over || document.hidden); // the classes sit on the section: the tabs are in its head
   const bar = () => { sec.classList.remove('auto'); void sec.offsetWidth; if (!manual && !still.matches) sec.classList.add('auto'); hold(); };
-  const stop = () => { manual = true; sec.classList.remove('auto'); };
+  const stop = () => { sec.classList.remove('auto'); }; // a pick: the run goes on from the picked card
+  const quit = () => { manual = true; sec.classList.remove('auto'); }; // a swipe on a phone: the visitor reads, the run ends
 
   // ------------------------------------------------------------------ the live app
   let app = null, live = null, cur = null, loading = null, scene = 0;
@@ -102,11 +106,9 @@
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], j = e.key === 'Home' ? 0 : e.key === 'End' ? N - 1 : d ? k + d : null;
     if (j == null) return; e.preventDefault(); stop(); show(j); tabs[k].focus();
   });
-  // pointing at the cards, or the keyboard inside them, holds the bar
-  view.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; hold(); } });
-  view.addEventListener('pointerleave', () => { over = false; hold(); });
-  view.addEventListener('focusin', () => { over = true; hold(); });
-  view.addEventListener('focusout', () => { over = view.matches(':hover'); hold(); });
+  // the keyboard inside the cards holds the bar (the mouse does not: the run goes on under it)
+  view.addEventListener('focusin', e => { over = e.target.matches(':focus-visible'); hold(); });
+  view.addEventListener('focusout', () => { over = false; hold(); });
   document.addEventListener('visibilitychange', hold);
   // the cards in view (the section itself is taller than a screen now): play the scene of the card in front
   new IntersectionObserver(([e]) => { const was = inView; inView = e.intersectionRatio >= .4; hold(); if (inView && !was) play(cards[k]); }, { threshold: [0, .4, .7] }).observe(view);
@@ -137,7 +139,7 @@
   addEventListener('pointerup', () => { dragX = null; });
   view.addEventListener('click', e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true); // a drag is no click on a neighbour
   // phones: the tab follows the card the visitor swiped to; a swipe of their own stops the run
-  track.addEventListener('touchstart', stop, { passive: true });
+  track.addEventListener('touchstart', quit, { passive: true });
   let sq = 0;
   track.addEventListener('scroll', () => { if (!phone.matches || sq) return; sq = requestAnimationFrame(() => { sq = 0;
     if (performance.now() < quiet) return;

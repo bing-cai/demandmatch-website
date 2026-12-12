@@ -439,6 +439,48 @@ html.dm-own-ic .em-ti .dm-ic { width: 26px; height: 26px; }
 html.dm-own-ic .mc-d i .dm-ic { width: 15px; height: 15px; }
 html.dm-own-ic .em-t.on .em-ti { background: var(--sup); color: #fff; }
 
+/* ---------------------------------------------------------------- 19. TEST test/two-way: the engine also works the other way round (eh.js).
+   Each way keeps its own colour all along its path (round two, Richard: the switch was hard to see): a request red, left to
+   right; a stock item out of the ERP tile and the customers it finds, blue, right to left; the match stays green. */
+.em-i.s { --c: var(--sup); gap: 11px; padding: 9px 16px 10px 11px; border-width: 2px; box-shadow: 4px 4px 0 var(--sup); }
+.em-i.s::before, .em-i.c::before { display: none; }
+.em-i.s > span { display: grid; gap: 5px; }
+.em-i.s small { font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sup); }
+.em-i.s .em-src { width: 28px; height: 28px; margin: 0; border-radius: 6px; }
+html.dm-own-ic .em-i.s .em-src { width: 30px; height: 30px; border: 1.5px solid var(--sup); color: var(--sup); }
+.em-i.c small { text-transform: none; letter-spacing: 0; font: 500 12.5px/1 var(--font); color: var(--ink-3); }
+.em-lanes path.sp.pull, .em-lanes path.d.push { stroke-dasharray: none; stroke-width: 2.5; }
+.em-lanes path.sp.pull { stroke: var(--sup); }
+.em-lanes path.d.push { stroke: var(--sup); }   /* the customers the stock finds: the blue way */
+.em-k-d > .m-s { display: none; }
+@media (min-width: 1100px) {
+  .em-stage.m-s .em-k-d > .m-d { display: none; }
+  .em-stage.m-s .em-k-d > .m-s { display: block; }
+}
+/* the key between the two headings (round two): both ways, one under the other, each in its colour; the one that runs is
+   drawn in full, the other waits pale. Read across: "Nachfrage → Anfrage findet Ware → Bestand", "Nachfrage ← Ware findet Kunden ← Bestand" */
+/* round three (Richard: "die Pfeile größer ... auch animieren"): bigger, and the running arrow flows the way it points, a solid
+   stroke drawn in from its tail across a pale track and let go at its head, over and over, calm; the waiting one stands still */
+.em-dir { position: absolute; z-index: 2; left: 50%; top: clamp(24px, 5svh, 56px); transform: translateX(-50%); display: grid; gap: 18px; margin: 0; }
+.em-dir[hidden] { display: none; }
+/* the way that rests is dimmed with ink, not opacity, so its word still reads (audit 2026-12-12) */
+.em-dir span { display: flex; align-items: center; gap: 20px; }
+.em-dir span svg { opacity: .28; transition: opacity 400ms ease; }
+.em-dir span.on svg { opacity: 1; }
+.em-dir span:not(.on) b { color: var(--ink-3) !important; }
+.em-dir svg { flex: none; width: 150px; height: 20px; overflow: visible; }
+.em-dir path { fill: none; stroke-width: 3.5; stroke-linecap: butt; stroke-linejoin: miter; }
+.em-dir .tr { opacity: .22; }
+.em-dir .run { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.em-dir b { font: 600 16px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.em-dir [data-m="d"] path { stroke: var(--dem); }
+.em-dir [data-m="d"] b { color: var(--dem); }
+.em-dir [data-m="s"] path { stroke: var(--sup); }
+.em-dir [data-m="s"] b { color: var(--sup); }
+.em-dir span.on .run { animation: em-flow 2200ms cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes em-flow { 0% { stroke-dashoffset: 1; } 55% { stroke-dashoffset: 0; } 75% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@media (prefers-reduced-motion: reduce) { .em-dir span.on .run { animation: none; } }
+
 /* ---------------------------------------------------------------- narrower screens */
 @media (max-width: 1099px) {
   .em-stage { height: 620px; }
@@ -455,6 +497,14 @@ html.dm-own-ic .em-t.on .em-ti { background: var(--sup); color: #fff; }
   html.dm-own-ic .em-ti .dm-ic { width: 22px; height: 22px; }
   .em-done li { min-width: 0; width: calc(100vw - 2 * var(--gut)); max-width: 420px; box-sizing: border-box; padding: 14px 16px; }
   .mc-w { font-size: 22px; }
+  .em-dir { top: calc(clamp(28px, 6svh, 64px) + 46px); gap: 10px; }
+  .em-dir span { gap: 12px; }
+  .em-dir svg { width: 64px; height: 14px; }
+  .em-dir path { stroke-width: 3; }
+  .em-dir b { font-size: 12px; letter-spacing: .05em; }
+  /* a stock item is its sign only here, like the sources it comes from */
+  .em-i.s { padding: 5px; gap: 0; }
+  .em-i.s > span { display: none; }
   html main > section.eh { padding-top: 48px; padding-bottom: 32px; }
   html .eh .h1 { max-width: 12ch; font-size: clamp(32px, 9.4vw, 46px); letter-spacing: -.028em; }
   html .eh .lead { max-width: 24ch; font-size: 18px; }

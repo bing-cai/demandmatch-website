@@ -58,7 +58,7 @@ Reading, matching, writing the offer: it runs by itself, on the systems you alre
 
 ## How DemandMatch works
 
-On the left, your customers' requests keep coming in: prices, datasheets, delivery dates, reorders. On the right is what you already have: stock in the ERP, datasheets, price lists, customer history in the CRM. In the middle, DemandMatch's matching engine takes the answer to each request from the right sources and puts the next step in front of you: send the quote, send the datasheet, confirm the date, follow up.
+On the left, your customers' requests keep coming in: prices, datasheets, delivery dates, reorders. On the right is what you already have: stock in the ERP, datasheets, price lists, customer history in the CRM. In the middle, DemandMatch's matching engine takes the answer to each request from the right sources and puts the next step in front of you: send the quote, send the datasheet, confirm the date, follow up. The other way round, it finds the customers who buy exactly the overstock and the inbound goods, and shows purchasing what will soon run out.
 
 ## Try it yourself. The real product, with sample data.
 
