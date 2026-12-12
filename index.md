@@ -176,6 +176,6 @@ DemandMatch wurde in Berlin von Bing Cai (CEO, Staff Forward Deployed Engineer) 
 
 ## Unternehmen
 
-Gegründet in Berlin von Bing Cai (CEO, Staff Forward Deployed Engineer, https://www.linkedin.com/in/bingcai/) und Richard von Waldow (GTM, Enterprise Partnerships, https://www.linkedin.com/in/richard-von-waldow/).
+Team: Bing Cai (CEO, Staff Forward Deployed Engineer, https://www.linkedin.com/in/bingcai/) und Richard von Waldow (GTM, Enterprise Partnerships, https://www.linkedin.com/in/richard-von-waldow/).
 
 Kontakt: hello@demandmatch.io · https://demandmatch.io/
