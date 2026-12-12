@@ -1,4 +1,4 @@
-/* DemandMatch brand tokens, version 2.0 (2026-12-12): simple Apple design. System font, near-black on white,
+/* DemandMatch brand tokens, version 2.1 (2026-12-12): simple Apple design, Aurora palette. System font, near-black on white,
    one blue for the primary action, rounded solid surfaces, nothing hand-drawn. (Richard: "make everything just a
    simple Apple design, we need to figure out the content first".) Old @font-face rules stay so nothing 404s; no token uses them.
    Was version 1.1 (2026-12-12). The rules are in BRAND.md; read it first.
@@ -32,11 +32,15 @@
   --dm-grey: #6e6e73;
   --dm-line: rgb(0 0 0 / .08);
   --dm-line-2: rgb(0 0 0 / .16);
-  --dm-accent: #0071e3;
-  --dm-accent-ink: #0066cc;
+  --dm-accent: #5e5ce6;      /* Aurora (Richard's pick 2026-12-12): indigo for the main action */
+  --dm-accent-ink: #5149d6;  /* indigo for text links, 4.5:1 or better on white */
+  --dm-aurora-1: #0a84ff;    /* demand: blue */
+  --dm-aurora-2: #bf5af2;    /* inventory: violet */
+  --dm-aurora-3: #ff6482;    /* the warm end of the match */
+  --dm-match: linear-gradient(100deg, #0a84ff, #bf5af2 55%, #ff6482); /* the match = where demand meets inventory */
   --dm-pen: #6e6e73;        /* was the red pen: a note is now quiet secondary text */
   --dm-pen-ink: #6e6e73;
-  --dm-marker: rgb(0 113 227 / .14); /* was the yellow highlighter: a soft blue tint */
+  --dm-marker: rgb(94 92 230 / .14); /* a soft indigo tint */
   /* status, product only */
   --dm-ok: #248a3d;
   --dm-warn: #b25000;
@@ -55,8 +59,9 @@
   --dm-stroke-sm: 1px;
 }
 
-/* The match: blue text, no highlighter. */
-.dm-mark { background: none; padding: 0; margin: 0; color: var(--dm-accent); }
+/* The match: the Aurora gradient in the letters (one per view). */
+.dm-mark { background: var(--dm-match); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .02em; margin: 0; }
+@media (prefers-contrast: more) { .dm-mark { background: none; color: var(--dm-accent-ink); } }
 
 /* A note: small secondary text in the system face. */
 .dm-note { font-family: var(--dm-font-text); font-weight: 500; font-size: 14px; line-height: 1.3; color: var(--dm-grey); letter-spacing: 0; text-transform: none; }
