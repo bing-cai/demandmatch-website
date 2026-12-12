@@ -1,4 +1,7 @@
-/* DemandMatch brand tokens, version 1.1 (2026-12-12). The rules are in BRAND.md; read it first.
+/* DemandMatch brand tokens, version 2.0 (2026-12-12): simple Apple design. System font, near-black on white,
+   one blue for the primary action, rounded solid surfaces, nothing hand-drawn. (Richard: "make everything just a
+   simple Apple design, we need to figure out the content first".) Old @font-face rules stay so nothing 404s; no token uses them.
+   Was version 1.1 (2026-12-12). The rules are in BRAND.md; read it first.
    The same file lives in the website repository (assets/brand/) and the product repository
    (console/src/brand/). Change both together. tokens.json carries the same values for checks. */
 
@@ -23,44 +26,44 @@
 
 :root {
   /* colour */
-  --dm-ink: #111111;
+  --dm-ink: #1d1d1f;
   --dm-paper: #ffffff;
-  --dm-mist: #f6f6f4;
-  --dm-grey: #6b6b6b;
-  --dm-line: rgb(17 17 17 / .12);
-  --dm-line-2: rgb(17 17 17 / .22);
-  --dm-pen: #e5352b;
-  --dm-pen-ink: #c4281f;
-  --dm-marker: #ffe24a;
+  --dm-mist: #f5f5f7;
+  --dm-grey: #6e6e73;
+  --dm-line: rgb(0 0 0 / .08);
+  --dm-line-2: rgb(0 0 0 / .16);
+  --dm-accent: #0071e3;
+  --dm-accent-ink: #0066cc;
+  --dm-pen: #6e6e73;        /* was the red pen: a note is now quiet secondary text */
+  --dm-pen-ink: #6e6e73;
+  --dm-marker: rgb(0 113 227 / .14); /* was the yellow highlighter: a soft blue tint */
   /* status, product only */
-  --dm-ok: #1c8752;
-  --dm-warn: #946200;
-  --dm-bad: #c4281f;
-  --dm-info: #2e6c95;
-  /* type */
-  --dm-font-head: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --dm-font-text: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --dm-font-pen: "Caveat", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  /* shape */
-  --dm-r-drawn: 6px;
-  --dm-r-ctl: 8px;
-  --dm-r-card: 12px;
-  --dm-stroke: 2.4px;
-  --dm-stroke-lg: 2.6px;
-  --dm-stroke-sm: 1.8px;
+  --dm-ok: #248a3d;
+  --dm-warn: #b25000;
+  --dm-bad: #d70015;
+  --dm-info: #0071e3;
+  /* type: the system face (SF Pro on Apple devices). Not self-hosted: Apple's licence forbids it. */
+  --dm-font-head: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --dm-font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --dm-font-pen: var(--dm-font-text);
+  /* shape: concentric radii, capsule controls */
+  --dm-r-drawn: 18px;
+  --dm-r-ctl: 980px;
+  --dm-r-card: 18px;
+  --dm-stroke: 1px;
+  --dm-stroke-lg: 1px;
+  --dm-stroke-sm: 1px;
 }
 
-/* The highlighter: one per view, under ink text only. */
-.dm-mark { background: linear-gradient(transparent 52%, var(--dm-marker) 52%, var(--dm-marker) 92%, transparent 92%); padding: 0 .12em; margin: 0 -.12em; color: var(--dm-ink); }
+/* The match: blue text, no highlighter. */
+.dm-mark { background: none; padding: 0; margin: 0; color: var(--dm-accent); }
 
-/* A pen note: short, red, never data or status. Needs 18px or more. */
-.dm-note { font-family: var(--dm-font-pen); font-weight: 700; font-size: 22px; line-height: 1.1; color: var(--dm-pen); letter-spacing: 0; text-transform: none; }
+/* A note: small secondary text in the system face. */
+.dm-note { font-family: var(--dm-font-text); font-weight: 500; font-size: 14px; line-height: 1.3; color: var(--dm-grey); letter-spacing: 0; text-transform: none; }
 
-/* A drawn box (marketing only): the outline wobbles, the text stays sharp.
-   Needs the three filters from BRAND.md section 4 once in the page. */
-.dm-drawn { position: relative; z-index: 0; border: 0; background: none; }
-.dm-drawn::before { content: ""; position: absolute; inset: 0; z-index: -1; border: var(--dm-stroke) solid var(--dm-ink); border-radius: var(--dm-r-drawn); background: var(--dm-paper); filter: url(#dm-wobble-s); }
-.dm-drawn.dm-solid { color: var(--dm-paper); }
-.dm-drawn.dm-solid::before { background: var(--dm-ink); }
+/* A card (was the drawn box): solid surface, hairline, 18px corners. */
+.dm-drawn { position: relative; z-index: 0; border: 1px solid var(--dm-line); border-radius: var(--dm-r-card); background: var(--dm-paper); }
+.dm-drawn::before { content: none; }
+.dm-drawn.dm-solid { color: var(--dm-paper); background: var(--dm-ink); border-color: var(--dm-ink); }
 
 @media (prefers-reduced-motion: reduce) { .dm-mark, .dm-note, .dm-drawn { animation: none !important; transition: none !important; } }

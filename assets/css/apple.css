@@ -1,0 +1,69 @@
+/* SIMPLE APPLE DESIGN (brand 2.0, 2026-12-12). Loaded last on every page.
+   Richard: "make everything just a simple Apple design ... we need to figure out the content first".
+   One sheet that turns the hand-drawn look off: system font, near-black on white, light grey bands,
+   capsule buttons (blue for the main action), 18px solid cards with a hairline, glass only on the header.
+   The tokens it relies on are in assets/brand/brand.css. Older sheets stay untouched underneath. */
+
+html { --ink: var(--dm-ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+body { font-family: var(--dm-font-text); color: var(--dm-ink); }
+
+/* type: tight tracking on large text, none on body */
+html :is(.h1, h1) { font-family: var(--dm-font-head); font-weight: 700; letter-spacing: -.028em; line-height: 1.05; }
+html :is(.h2, .say, h2) { font-family: var(--dm-font-head); font-weight: 700; letter-spacing: -.022em; line-height: 1.08; }
+html :is(h3, .card-h h3, .pl-st h3, .ge-p h3, .faq-i h3) { font-weight: 600; letter-spacing: -.012em; }
+html .lead { color: var(--dm-grey); }
+
+/* nothing is drawn by hand any more: every wobble outline and second pen pass goes */
+html :is(.btn-ink, .btn-soft, .vn-btn, .vn-chip, .vn-sum)::before,
+html :is(.em-t, .em-ti, .in-frame, .in-play, .in-unmute, .s-uc-t, .s-uc-card, .s-uc-arr, .vt-top, .vt-co-b, .vt-case, .vt-o, .vt-tot, .vt-sort, .pl-st, .pl-dur, .s-film-b, .s-rc, .top-roi)::before,
+html :is(.ge-p, .sy-count, .em-i)::after,
+html :is(.in-frame, .s-uc-card, .pl-st, .s-rc, .vt-tot)::after,
+html .vn-btn::after { content: none !important; display: none !important; }
+html :is(.em-lanes, .em-proc, .em-rip, .vn-ring, .vn-ring2, .vn-lens, .vn-pair, .vn-k svg) { filter: none !important; }
+html .vn-k svg, html .vn-hint svg { display: none; }
+
+/* buttons: capsules. The main action is blue, the second is a light grey capsule */
+html .btn, html .vn-btn { border-radius: var(--dm-r-ctl) !important; box-shadow: none !important; font-family: var(--dm-font-text); font-weight: 500; letter-spacing: -.01em; }
+html :is(.btn-ink, .vn-btn) { background: var(--dm-accent) !important; color: #fff !important; border: 0 !important; }
+html .btn-soft { background: var(--dm-mist) !important; color: var(--dm-ink) !important; border: 0 !important; }
+html .vn-btn { font-size: 17px; height: 46px; min-width: 140px; }
+@media (hover: hover) and (pointer: fine) {
+  html :is(.btn-ink, .vn-btn):hover { background: #0077ed !important; transform: none; }
+  html .btn-soft:hover { background: #e8e8ed !important; transform: none; }
+}
+html :is(.btn, .vn-btn):active { transform: scale(.97); transition: transform 100ms ease-out; }
+html :focus-visible { outline: 2px solid var(--dm-accent); outline-offset: 3px; }
+
+/* cards and frames: solid surface, hairline, 18px corners (inner 12px) */
+html :is(.em-t, .em-ti, .em-i, .in-frame, .s-uc-card, .vt-top, .vt-case, .vt-o, .vt-tot, .pl-st, .s-rc, .ge-p, .sy-count, .vn-sum, .vn-pair) {
+  border: 1px solid var(--dm-line) !important; border-radius: var(--dm-r-card) !important; box-shadow: none !important; }
+html :is(.in-frame, .s-uc-card, .pl-st, .s-rc) { overflow: hidden; }
+html :is(.em-ti, .vt-co-b, .vt-sort, .pl-dur, .s-uc-t, .s-film-b, .top-roi, .s-uc-arr, .in-play, .in-unmute) {
+  border: 1px solid var(--dm-line-2) !important; border-radius: var(--dm-r-ctl) !important; box-shadow: none !important; }
+html .s-uc-t[aria-selected="true"], html .s-uc-t.on { background: var(--dm-ink); color: #fff; border-color: var(--dm-ink) !important; }
+html .vn-chip { border: 1px solid var(--dm-line-2); border-radius: var(--dm-r-ctl); padding-right: 10px; }
+html .vn-chip.is-out { border-color: var(--dm-line); }
+html .vn-ring { stroke-width: 1.5; }
+html .vn-ring2 { display: none; }
+
+/* notes that used to be the red pen: quiet secondary text, upright */
+html :is(.vn-out, .vn-hint, .vn-sum > span) { font: 500 14px/1.3 var(--dm-font-text) !important; color: var(--dm-grey) !important; transform: none !important; }
+
+/* the header: Apple-style glass bar */
+html .top { background: rgb(255 255 255 / .72); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid transparent; }
+html .top.scrolled { border-bottom-color: var(--dm-line); }
+html .top .btn { height: 34px; padding: 0 16px; font-size: 14px; }
+
+@media (prefers-reduced-transparency: reduce) { html .top { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { html :is(.em-t, .in-frame, .s-uc-card, .vt-tot, .pl-st, .s-rc, .ge-p) { border-color: var(--dm-ink) !important; } }
+@media (prefers-reduced-motion: reduce) { html :is(.btn, .vn-btn):active { transform: none; } }
+
+/* the last heavy outlines: engine result card, FAQ, tabs, team, photos, price notes -> hairlines and 18px corners */
+html body #engine .em-done li, html .em-done li { border: 1px solid var(--dm-line) !important; border-radius: var(--dm-r-card) !important; box-shadow: 0 8px 30px -12px rgb(0 0 0 / .18) !important; background: #fff; }
+html :is(details.faq-i, .ge-tabs, .team-l, .pl-pr) { border-width: 1px !important; border-color: var(--dm-line) !important; border-radius: var(--dm-r-card); }
+html img.ph { border-width: 0 !important; border-radius: var(--dm-r-card); }
+html .win-full { border-width: 1px !important; border-color: var(--dm-line-2) !important; border-radius: var(--dm-r-ctl) !important; }
+html .em-rip { border-width: 1px !important; }
+html :is(.s-dayv-f, .faq-l, .sy-stage, .win.in-hero, .s-dayv-b) { border-width: 1px !important; border-color: var(--dm-line) !important; border-radius: var(--dm-r-card) !important; box-shadow: 0 20px 50px -24px rgb(0 0 0 / .22) !important; }
+html .s-dayv-b { border-radius: var(--dm-r-ctl) !important; box-shadow: none !important; }
+html .setup-page p.warn, html p.warn { border-width: 1px !important; border-radius: 12px; }
