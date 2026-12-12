@@ -519,25 +519,146 @@
     const weeksAgo = n => (n < 14 ? daysAgo(n) : L(`${Math.round(n / 7)} weeks ago`, `vor ${Math.round(n / 7)} Wochen`));
     const prefChip = p => `<span class="ae-pref">${ph(PREF[p][0])}${esc(T(PREF[p][1]))}</span>`;
 
-    // ------------------------------------------------------------------ Today
+    // ------------------------------------------------------------------ My run (the home screen, Richard 2026-12-12)
+    // The workday as a month race: a track from € 0 to the quota, a pace marker for today, the account manager's token at
+    // booked + in play, and below it the day's tasks ranked by gross profit. A task opens as the match (demand lines meet
+    // stock lines) in a panel over the home screen; approving it there moves the token. The quota, what is booked and the
+    // offers already out are sample numbers (RUN) and say so on screen; the tasks and their gross profit are the demo's own.
+    const RUN = { quota: 180000, play0: 14200, lead: 1.1336 };
+    const HOLIDAY = new Set(['1-1', '5-1', '10-3', '12-24', '12-25', '12-26']);
+    function runNow() {
+      const y = NOW.getFullYear(), m = NOW.getMonth(), n = new Date(y, m + 1, 0).getDate(); let days = 0, day = 0;
+      for (let d = 1; d <= n; d++) { const wd = new Date(y, m, d).getDay(); if (wd === 0 || wd === 6 || HOLIDAY.has(`${m + 1}-${d}`)) continue; days++; if (d <= NOW.getDate()) day++; }
+      day = Math.max(1, day);
+      const Q = RUN.quota, pace = Q * day / days, booked = Math.min(Math.round(pace * RUN.lead / 100) * 100, Math.round(Q * .93 / 100) * 100);
+      const play = RUN.play0 + doneTasks().reduce((a, t) => a + t.gpv, 0);
+      return { day, days, Q, pace, booked, play, tot: booked + play, cross: Math.min(days, Math.ceil(Q / (booked / day))) };
+    }
+    const plusEur = v => `+ ${ctx.eur(v)}`;
+    const firstName = () => USERS()[W.role][0].split(' ')[0];
+    const lower1 = s => (ctx.lang() === 'de' ? s : s.charAt(0).toLowerCase() + s.slice(1));
+    const taskMeta = t => { const s = taskSrc(t)[0]; return [dirOf(t) === 'in' ? 'INBOUND' : 'OUTBOUND', t.cust ? nm(t.cust) : L('Several customers', 'Mehrere Kunden'), ...(s ? [srcLabel(s.k), s.who ? s.who.replace(/^Dr\. /, '') : null, ago(s.at)] : [])].filter(Boolean).join(' · '); };
+    function runRow(t, i, cls = '') {
+      return `<div class="rn-task ${cls}" style="--i:${i}" data-act="ae-match" data-id="${t.id}">
+        <button class="rn-tick" data-act="ae-tdone" data-id="${t.id}" aria-label="${esc(L('Mark done', 'Erledigt'))}: ${esc(T(t.act))}" title="${esc(L('Mark done', 'Erledigt'))}">${ph('check')}</button>
+        <div class="rn-tm"><div class="rn-tt"><b>${esc(T(t.act))}</b>${GOAL()[t.goal] ? `<span class="rn-tag">${GOAL()[t.goal][0]}</span>` : ''}</div>
+          <div class="rn-meta">${esc(taskMeta(t))}</div><div class="rn-why" title="${esc(T(t.why))}">${esc(T(t.why))}</div></div>
+        ${t.gpv ? `<span class="rn-gp" title="${esc(L('Gross profit at stake, from your ERP and CRM history', 'Rohertrag, um den es geht, aus Ihrer ERP- und CRM-Historie'))}">${plusEur(t.gpv)}</span>` : ''}
+        <button class="rn-view" data-act="ae-match" data-id="${t.id}">${ph('eye')}${L('View', 'Ansehen')}</button></div>`;
+    }
     function today() {
-      const u = USERS()[W.role], all = todayTasks(), done = doneTasks(), later = laterTasks(), f = st.todayDir || 'all', list = all.filter(t => f === 'all' || dirOf(t) === f);
-      const hi = list.filter(t => tierOf(t) === 2), mid = list.filter(t => tierOf(t) === 1), lo = list.filter(t => tierOf(t) === 0), gpSum = all.reduce((a, t) => a + t.gpv, 0);
-      const h = NOW.getHours(), hello = h < 11 ? L('Good morning', 'Guten Morgen') : h < 17 ? L('Good afternoon', 'Guten Tag') : L('Good evening', 'Guten Abend');
-      const pct = done.length + all.length ? Math.round(done.length / (done.length + all.length) * 100) : 0;
-      let k = 0;
-      const band = (cls, label, rows) => rows.length ? `<div class="ae-band b-${cls}"${cls === 'hi' ? ' data-tour="tlist"' : ''}><h5><i></i>${label}<em>${rows.length}</em></h5>${rows.map(t => taskRow(t, k++, { first: k === 1, tourRail: true, tourChat: true })).join('')}</div>` : '';
-      const nIn = all.filter(t => dirOf(t) === 'in').length, nOut = all.length - nIn;
-      return `<div class="ae-hello"><div><small class="ae-eyebrow">${L('MY WORKDAY', 'MEIN ARBEITSTAG')} · ${NOW.toLocaleDateString(ctx.lang() === 'de' ? 'de-DE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</small><h2>${all.length ? L(`${all.length} things to do today`, `Heute zu erledigen: ${all.length} Aufgaben`) : L('Everything for today is done.', 'Für heute ist alles erledigt.')}</h2><p>${hello}, ${esc(u[0].split(' ')[0])}. ${gpSum ? L(`Inbound and outbound, matched into one list and ranked by gross profit: ${eurK(gpSum)} at stake today. Each task says why, from SAP and CRM.`, `Inbound und Outbound, in einer Liste zusammengeführt und nach Rohertrag sortiert: Heute geht es um ${eurK(gpSum)}. Bei jeder Aufgabe steht, warum, aus SAP und CRM.`) : L(`Inbound and outbound in one list, by priority; ${hi.length} urgent. Each task says why and where it comes from.`, `Inbound und Outbound in einer Liste, nach Priorität; ${hi.length} dringend. Bei jeder steht, warum und woher sie kommt.`)}</p>
-          <div class="ae-dirbar"><div class="ae-seg sm">${[['all', L('All', 'Alle'), all.length, 'list-bullets'], ['in', 'Inbound', nIn, 'tray-arrow-down'], ['out', 'Outbound', nOut, 'paper-plane-tilt']].map(([k, l, n, ic]) => `<button class="${f === k ? 'on' : ''}" data-act="ae-dir" data-id="${k}">${ph(ic)}${l}<em>${n}</em></button>`).join('')}</div>
-          ${all.length ? `<div class="ae-mix">${goalChip('offer')}<b>${all.filter(t => t.goal === 'offer').length}</b>${goalChip('info')}<b>${all.filter(t => t.goal === 'info').length}</b>${goalChip('svc')}<b>${all.filter(t => t.goal === 'svc').length}</b></div>` : ''}</div></div>
-          <div class="ae-prog"><span><b>${done.length}</b> ${L('of', 'von')} ${done.length + all.length} ${L('done', 'erledigt')}</span><i><b style="width:${pct}%"></b></i></div></div>
-        <div class="ae-today solo">
-          <div class="ae-col">${band('hi', gpSum ? L('Highest gross profit', 'Höchster Rohertrag') : L('High priority', 'Hohe Priorität'), hi)}${band('mid', L('Medium', 'Mittel'), mid)}${band('lo', L('When there is time', 'Wenn Zeit ist'), lo)}
-            ${!list.length ? `<div class="bfa-card">${empty('confetti', L('Nothing left for today', 'Für heute ist nichts mehr offen'), L('New tasks appear as messages and signals come in.', 'Neue Aufgaben erscheinen, sobald Nachrichten und Signale eingehen.'))}</div>` : ''}
-            ${done.length ? `<details class="ae-donelist"><summary>${ph('check-circle')}${L('Done today', 'Heute erledigt')}<em>${done.length}</em>${ph('caret-down')}</summary>${done.map(t => `<div class="ae-dn"><s>${esc(T(t.act))}</s><span>${esc(nm(t.cust))}</span></div>`).join('')}</details>` : ''}
+      const all = todayTasks(), done = doneTasks(), R = runNow(), loc = ctx.lang() === 'de' ? 'de-DE' : 'en-GB';
+      const month = NOW.toLocaleDateString(loc, { month: 'long' }), date = NOW.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' });
+      // a task that left the list since this screen was last drawn (approved in the panel, sent from the email or call window,
+      // or done on another screen) is played once: its row ticks and leaves, the token runs
+      const seen = W.runSeen; W.runSeen = all;
+      if (!st.runFx && seen) { const gone = seen.filter(t => !all.some(x => x.id === t.id)); if (gone.length === 1 && done.some(x => x.id === gone[0].id)) st.runFx = { t: gone[0], i: seen.indexOf(gone[0]), gp: gone[0].gpv }; }
+      const gpSum = all.reduce((a, t) => a + t.gpv, 0), top = all[0], fx = st.runFx && !ctx.reduced ? st.runFx : null;
+      const fr = v => Math.min(1, Math.max(0, v / R.Q)).toFixed(4), ahead = Math.round(R.booked - R.pace), early = R.days - R.cross;
+      const words = ctx.lang() === 'de' ? ['', 'einen Tag', 'zwei Tage', 'drei Tage'] : ['', 'one day', 'two days', 'three days'], nDays = words[early] || L(`${early} days`, `${early} Tage`);
+      const rows = all.map((t, i) => runRow(t, i, i === 0 ? 'next' : ''));
+      if (fx) rows.splice(Math.min(fx.i, rows.length), 0, runRow(fx.t, fx.i, 'done'));
+      const pips = Array.from({ length: R.days }, (_, i) => `<i class="${i < R.day - 1 ? 'on' : i === R.day - 1 ? 'today' : ''}"></i>`).join('');
+      const n = done.length + all.length;
+      return `<section class="rn ${fx ? 'fx' : ''}">
+        <header class="rn-head"><div><small class="rn-lab">${L('MY RUN', 'MEIN LAUF')} · ${esc(date)}</small><h2>${esc(L(`${firstName()}'s ${month} run`, `${firstName()}s ${month}-Lauf`))}</h2>
+          <p>${all.length ? L(`${all.length} things to do today, ranked by gross profit.`, `Heute zu erledigen: ${all.length} Aufgaben, nach Rohertrag sortiert.`) : L('Everything for today is done.', 'Für heute ist alles erledigt.')}${gpSum ? ` ${L(`${eurK(gpSum)} at stake today.`, `Heute geht es um ${eurK(gpSum)}.`)}` : ''}</p></div>
+          <dl class="rn-nums"><div><dt class="rn-lab">${L('BOOKED THIS MONTH', 'GEBUCHT IM MONAT')}</dt><dd>${ctx.eur(R.booked)}</dd></div>
+            <div><dt class="rn-lab">${L('IN PLAY · OFFERS OUT', 'IM SPIEL · ANGEBOTE DRAUSSEN')}</dt><dd class="rn-play">${fx ? `<span class="a">${ctx.eur(R.play - fx.gp)}</span>` : ''}<span class="b">${ctx.eur(R.play)}</span></dd></div></dl></header>
+        <div class="rn-race" data-tour="trace" style="--pace:${fr(R.pace)};--booked:${fr(R.booked)};--tot:${fr(R.tot)};--from:${fr(fx ? R.tot - fx.gp : R.tot)}">
+          <div class="rn-lab rn-ends"><span>${esc(month.toUpperCase())} · ${L(`SELLING DAY ${R.day} OF ${R.days} · ${R.days - R.day} DAYS LEFT`, `VERKAUFSTAG ${R.day} VON ${R.days} · NOCH ${R.days - R.day} TAGE`)}</span><span>${L('QUOTA', 'ZIEL')} ${ctx.eur(R.Q)} · ${L('SAMPLE NUMBERS', 'BEISPIELZAHLEN')}</span></div>
+          <div class="rn-pips" style="--n:${R.days}" aria-hidden="true">${pips}</div>
+          <div class="rn-track" role="img" aria-label="${esc(L(`Booked and in play: ${ctx.eur(R.tot)} of ${ctx.eur(R.Q)}. Pace for today: ${ctx.eur(Math.round(R.pace))}.`, `Gebucht und im Spiel: ${ctx.eur(R.tot)} von ${ctx.eur(R.Q)}. Soll für heute: ${ctx.eur(Math.round(R.pace))}.`))}">
+            <i class="rn-lane"></i><i class="rn-flag"></i>
+            <span class="rn-lab l1">${L('PACE · WHERE YOU SHOULD BE TODAY', 'SOLL · WO SIE HEUTE STEHEN SOLLTEN')}</span><span class="rn-lab l2">${L('YOU · BOOKED + IN PLAY', 'SIE · GEBUCHT + IM SPIEL')}</span>
+            <b class="rn-ghost">${L('PACE', 'SOLL')}</b><i class="rn-bar play"></i><i class="rn-bar booked"></i>
+            <span class="rn-tok"><img src="${IMG}lena.webp" alt="" width="52" height="52">${fx ? `<em class="rn-plus">${plusEur(fx.gp)}</em>` : ''}</span>
           </div>
-        </div>`;
+          <div class="rn-lab rn-scale" aria-hidden="true">${[0, .25, .5, .75, 1].map(f => `<span>${ctx.eur(R.Q * f)}</span>`).join('')}</div>
+          <div class="rn-go">${top ? `<button class="rn-match" data-act="ae-match" data-id="${top.id}" data-tour="tmatch">${L('Match next', 'Nächster Match')}<span>${plusEur(top.gpv)}</span></button>` : ''}
+            <p><b>${L(`Booked is ${ctx.eur(ahead)} ahead of pace`, `Gebucht liegt ${ctx.eur(ahead)} über dem Soll`)}</b>. ${early > 0 ? L(`At this speed you cross the line on selling day ${R.cross}, ${nDays} early.`, `In diesem Tempo ist das Ziel am Verkaufstag ${R.cross} erreicht, ${nDays} früher.`) : L('At this speed you cross the line on the last selling day.', 'In diesem Tempo ist das Ziel am letzten Verkaufstag erreicht.')}
+              ${top ? `<br><span>${L('Next match', 'Nächster Match')}: ${esc(lower1(T(top.act)))}. ${L('It opens as a draft you approve; nothing goes out on its own.', 'Er öffnet sich als Entwurf, den Sie freigeben; nichts geht von selbst raus.')}</span>` : ''}</p></div>
+        </div>
+        <div class="rn-lab rn-ends rn-lh"><span>${L('NEXT BOOSTS · RANKED BY GROSS PROFIT', 'NÄCHSTE SCHRITTE · NACH ROHERTRAG')}</span><span>${done.length} ${L('of', 'von')} ${n} ${L('done', 'erledigt')}</span></div>
+        <div class="rn-list" data-tour="tlist">${rows.join('')}
+          ${!all.length && !fx ? `<div class="rn-task rn-none">${L('Nothing left for today. New tasks appear as messages and signals come in.', 'Für heute ist nichts mehr offen. Neue Aufgaben erscheinen, sobald Nachrichten und Signale eingehen.')}</div>` : ''}</div>
+        ${done.length ? `<details class="ae-donelist rn-donelist"><summary>${ph('check-circle')}${L('Done today', 'Heute erledigt')}<em>${done.length}</em>${ph('caret-down')}</summary>${done.map(t => `<div class="ae-dn"><s>${esc(T(t.act))}</s><span>${esc(nm(t.cust))}</span></div>`).join('')}</details>` : ''}
+      </section>`;
+    }
+    // what the match panel shows for a task: left what is asked (or what sits in stock), right what answers it
+    function matchOf(t) {
+      const c = t.c, doc = c && isOpenCase(c) ? docOf(c) : null, o = doc || (c?.offer && D().offers.find(x => x.id === c.offer)) || null, s0 = taskSrc(t)[0];
+      const short1 = c => nm(c).split(' ')[0], who = t.cust ? short1(t.cust).toUpperCase() : '';
+      const src = s0 ? [s0.who ? s0.who.replace(/^Dr\. /, '') : null, srcLabel(s0.k), ago(s0.at)].filter(Boolean).join(' · ') : '';
+      const M = { cust: t.cust ? nm(t.cust) : T(t.act), src: [c ? T(c.title) : null, src].filter(Boolean).join(' · '), pairs: [], stats: [], send: false,
+        hl: L(`DEMAND · WHAT ${who} NEEDS`, `NACHFRAGE · WAS ${who} BRAUCHT`), hr: L('INVENTORY · WHAT WE HAVE', 'INVENTAR · WAS WIR HABEN'), open: L('Open the request', 'Anfrage öffnen'), go: c?.act ? T(c.act[1]) : T(t.act) };
+      if (o && o.ms.length) {
+        M.pairs = o.ms.slice(0, 4).map(m => [`${tons(m.qty)} ${m.d.material}`, `${L('needed', 'Bedarf')} ${wk(m.d.week)}${m.d.approved ? ` · ${L('approved grade only', 'nur freigegebene Type')}` : m.grade === 'alt' ? ` · ${L('equivalent OK', 'gleichwertig OK')}` : ''}`,
+          `${m.s.producer ? `${m.s.producer} ` : ''}${m.s.grade}`, `${tons(m.qty)} · ${m.s.week > 0 ? `${L('inbound', 'Zulauf')} ${wk(m.s.week)}` : L('in stock · Hamburg', 'auf Lager · Hamburg')}${m.d.approved ? ` · ${L('approved', 'freigegeben')}` : ''}`, m.onTime ? 'ok' : 'late']);
+        const need = o.demand.reduce((a, d) => a + d.qty, 0);
+        M.stats = [[L(`${tons(o.qty)} of ${tons(Math.max(need, o.qty))}`, `${tons(o.qty)} von ${tons(Math.max(need, o.qty))}`), L('covered from stock and inbound', 'aus Lager und Zulauf gedeckt')],
+          [o.id, o.kind === 'order' ? L('order prepared for SAP', 'Auftrag für SAP vorbereitet') : o.status === 'sent' ? L('offer with the customer', 'Angebot liegt beim Kunden') : o.priceOnly ? L('price scale drafted', 'Preisstaffel entworfen') : L('offer drafted, ready to read', 'Angebot entworfen, bereit zum Lesen')]];
+        if (doc && doc.status !== 'sent' && c.goal === 'offer') { M.send = true; M.go = L('Approve & send', 'Freigeben & senden'); }
+        M.open = o.kind === 'order' ? L('Open the order', 'Auftrag öffnen') : L('Open the offer', 'Angebot öffnen'); M.doc = doc || null;
+      } else if (t.nav === 'push') {
+        const P = PUSH().find(x => x.id === t.push) || PUSH()[0];
+        M.hl = L('INVENTORY · WHAT HAS TO MOVE', 'INVENTAR · WAS RAUS MUSS'); M.hr = L('DEMAND · WHO BOUGHT IT', 'NACHFRAGE · WER ES GEKAUFT HAT');
+        M.cust = P.grade; M.src = [T(P.mat), P.prod].join(' · ');
+        M.pairs = P.fits.slice(0, 3).map((f, i) => [i === 0 ? `${tons(P.qty)} ${P.grade}` : i === 1 ? L(`Special price ${nf(P.special, 2)} €/kg`, `Sonderpreis ${nf(P.special, 2)} €/kg`) : L('Personal email per customer', 'Persönliche E-Mail je Kunde'),
+          i === 0 ? T(P.where) : i === 1 ? L(`until ${short(P.until)} · margin above the floor`, `bis ${short(P.until)} · Marge über der Untergrenze`) : L('drafted, you read and send', 'entworfen, Sie lesen und senden'), nm(f[0]), T(f[2]), 'ok']);
+        M.stats = [[tons(P.qty), L('to place', 'zu platzieren')], [L(`${P.fits.length} customers`, `${P.fits.length} Kunden`), L('bought this grade before · SAP', 'haben diese Type schon gekauft · SAP')]];
+        M.go = L('Read the emails', 'E-Mails lesen'); M.open = L('Open the product', 'Produkt öffnen'); M.leave = true;
+      } else if (c) {
+        M.hl = c.channel ? L(`WHAT ${who} ASKED`, `WAS ${who} GEFRAGT HAT`) : L('WHAT HAPPENED', 'WAS PASSIERT IST'); M.hr = L('WHAT IS READY', 'WAS BEREIT IST');
+        const did = c.steps.filter((s, i) => i < c.cur).slice(-2).map(s => T([s[1], s[2]])), QL = { product: L('product', 'Produkt'), qty: L('quantity', 'Menge'), delivery: L('delivery', 'Lieferung') };
+        const facts = Object.entries(c.qual || {}).filter(([k, v]) => QL[k] && v?.[1]).map(([k, v]) => [T(v[1]), QL[k]]);
+        M.pairs = [[T(c.title), src, T(c.act?.[1] || t.act), c.mail ? L('email drafted, you read and send', 'E-Mail entworfen, Sie lesen und senden') : L('prepared for you', 'für Sie vorbereitet'), 'ok'],
+          ...did.map((d, i) => [(facts[i] || facts[0] || [T(c.next), ''])[0], (facts[i] || facts[0] || ['', L('next step', 'nächster Schritt')])[1], d, L('done by DemandMatch', 'von DemandMatch erledigt'), 'ok'])];
+        M.stats = [[t.cust ? T([acc(t.cust).c2?.[0] || nm(t.cust), acc(t.cust).c2?.[0] || nm(t.cust)]) : '', L('also decides', 'entscheidet mit')], [T(GOAL()[t.goal] ? [GOAL()[t.goal][0], GOAL()[t.goal][0]] : ['', '']), L('one step, then it is with them', 'ein Schritt, dann liegt es bei ihnen')]].filter(x => x[0]);
+      } else {
+        const a = acc(t.cust || ''), wks = Math.round((a.contact || 0) / 7);
+        M.hl = L('WHAT IS OPEN', 'WAS OFFEN IST'); M.hr = L('WHAT IS READY', 'WAS BEREIT IST');
+        M.pairs = [[L(`No contact for ${wks} weeks`, `Seit ${wks} Wochen kein Kontakt`), L(`usual rhythm: every ${a.rhythm || 2} weeks · CRM`, `üblicher Rhythmus: alle ${a.rhythm || 2} Wochen · CRM`), T(t.act), L('talking points from the last orders', 'Gesprächspunkte aus den letzten Aufträgen'), 'ok'],
+          ...(a.buys?.length ? [[L('What they buy', 'Was sie kaufen'), 'SAP', a.buys.slice(0, 2).join(', '), L('in stock today', 'heute auf Lager'), 'ok']] : [])];
+        M.stats = [[nm(t.cust), L(a.pref === 'phone' ? 'prefers a call' : 'prefers email', a.pref === 'phone' ? 'bevorzugt einen Anruf' : 'bevorzugt E-Mail')]];
+        M.open = L('Open the customer', 'Kunden öffnen');
+      }
+      M.direct = M.send || M.leave || !!(c?.done && c.act?.[2] === 'send'); M.call = !M.direct && prefCall(t.cust, c);
+      if (!M.direct && !c) M.go = T(t.act);
+      return M;
+    }
+    function matchPanel() {
+      const all = todayTasks(), i = all.findIndex(t => t.id === st.match); if (i < 0) return '';
+      const t = all[i], M = matchOf(t), R = runNow(), pc = v => `${(Math.min(1, v / R.Q) * 100).toFixed(1)}%`, name = t.cust ? nm(t.cust).split(' ')[0] : L('the customer', 'der Kunde');
+      const pair = (p, k) => `<div class="rn-pair" style="--d:${(.15 + k * .22).toFixed(2)}s"><div class="l"><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div><span class="rn-link ${p[4]}"><i>${ph(p[4] === 'ok' ? 'check' : 'clock')}</i></span><div class="r"><b>${esc(p[2])}</b><small>${esc(p[3])}</small></div></div>`;
+      return `<div class="bfa-scrim rn-scrim" data-act="ae-match-x"></div>
+      <aside class="rn-panel ${st.matchFresh ? 'enter' : ''}" role="dialog" aria-modal="true" aria-labelledby="rn-mt">
+        <div class="rn-ph"><div><small class="rn-k">${L(`MATCH ${i + 1} OF ${all.length}`, `MATCH ${i + 1} VON ${all.length}`)}${i === 0 ? ` · ${L('HIGHEST GROSS PROFIT', 'HÖCHSTER ROHERTRAG')}` : ''}</small><h4 id="rn-mt">${esc(M.cust)}</h4><p>${esc(M.src)}</p></div>
+          <button class="rn-x" data-act="ae-match-x" aria-label="${esc(L('Close', 'Schließen'))}">${ph('x')}</button></div>
+        <div class="rn-pb">
+          <p class="rn-pwhy">${esc(T(t.why))}</p>
+          <div class="rn-pairs"><div class="rn-pk"><small class="rn-k d">${ph('arrow-down-left')}${esc(M.hl)}</small><span></span><small class="rn-k s">${ctx.glyph('box')}${esc(M.hr)}</small></div>${M.pairs.map(pair).join('')}</div>
+          <div class="rn-stats">${M.stats.map(x => `<div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join('')}<div class="rn-sgp"><b>${plusEur(t.gpv)}</b><small>${L('gross profit at stake', 'Rohertrag, um den es geht')}</small></div></div>
+          <div class="rn-after"><div class="rn-ak"><small class="rn-k">${esc(L(`YOUR ${NOW.toLocaleDateString('en-GB', { month: 'long' }).toUpperCase()} RUN AFTER THIS MATCH`, `IHR ${NOW.toLocaleDateString('de-DE', { month: 'long' }).toUpperCase()}-LAUF NACH DIESEM MATCH`))}</small><small class="rn-k">${L('IN PLAY', 'IM SPIEL')} ${ctx.eur(R.play)} → ${ctx.eur(R.play + t.gpv)}</small></div>
+            <div class="rn-mini" aria-hidden="true"><i class="bg"></i><i class="seg" style="width:${pc(R.tot + t.gpv)}"></i><i class="pl" style="width:${pc(R.tot)}"></i><i class="bk" style="width:${pc(R.booked)}"></i><i class="pm" style="left:${pc(R.pace)}"><em>${L('PACE', 'SOLL')}</em></i><img src="${IMG}lena.webp" alt="" width="44" height="44" style="left:${pc(R.tot + t.gpv)}"><em class="q">${L('QUOTA', 'ZIEL')} ${eurK(R.Q)}</em></div>
+            <p>${L(`Dark = booked. Light = offers out. Green = this match, once you ${M.send ? 'send it' : 'have done it'}. It turns dark when ${name} orders.`, `Dunkel = gebucht. Hell = Angebote draußen. Grün = dieser Match, sobald Sie ihn ${M.send ? 'senden' : 'erledigt haben'}. Er wird dunkel, wenn ${name} bestellt.`)}</p></div>
+        </div>
+        <div class="rn-pf"><span>${M.send ? L('Nothing goes out until you approve.', 'Nichts geht raus, bevor Sie freigeben.') : M.leave ? L('The emails open on the product page. Nothing goes out until you approve.', 'Die E-Mails öffnen sich auf der Produktseite. Nichts geht raus, bevor Sie freigeben.') : L('You stay on your run. The details are one click away.', 'Sie bleiben in Ihrem Lauf. Die Details sind einen Klick entfernt.')}</span>
+          <button class="rn-b2" data-act="ae-match-open" data-id="${t.id}">${esc(M.open)}</button>
+          <button class="rn-b1" data-act="ae-match-go" data-id="${t.id}">${ph(M.send ? 'paper-plane-tilt' : M.leave ? 'envelope-open' : M.direct ? 'check' : M.call ? 'phone' : 'envelope-simple')}${esc(M.go)}</button></div>
+      </aside>`;
+    }
+    // approving in the panel: the task is done where it stands, and the home screen plays it (tick, the row leaves, the token runs)
+    function matchGo(id) {
+      const all = todayTasks(), i = all.findIndex(t => t.id === id); if (i < 0) return;
+      const t = all[i], M = matchOf(t), c = t.c;
+      if (M.leave) { st.match = null; ctx.go(t.nav, { cust: null, case: null, push: t.push || null }); return; }
+      if (M.send && M.doc) { model.status[M.doc.id] = 'sent'; api.onSent(M.doc.id); W.done.add(t.id); }
+      else if (c?.done && c.act?.[2] === 'send') { const dn = c.done; setCase(c.id, { cur: dn.cur, status: dn.status }); log(c.cust, c.act[0], dn.log, c.id); if (c.id === 'C-106') W.asked = true; if (dn.task) addTask(c.cust, dn.task.in, { kind: dn.task.kind, act: dn.task.act, why: dn.task.why }); W.done.add(t.id); }
+      else { st.match = null; st.compose = { key: keyOf(t), mode: M.call ? 'call' : 'email', fresh: true }; st.chat = null; ctx.render(); return; } // the email or the call opens over the home screen
+      st.match = null;
+      ctx.toast(M.send ? L(`Offer ${M.doc.id} approved and sent. Your run moved by ${ctx.eur(t.gpv)}.`, `Angebot ${M.doc.id} freigegeben und gesendet. Ihr Lauf ist um ${ctx.eur(t.gpv)} weiter.`) : L(`Done and logged. Your run moved by ${ctx.eur(t.gpv)}.`, `Erledigt und protokolliert. Ihr Lauf ist um ${ctx.eur(t.gpv)} weiter.`));
+      ctx.emit();
     }
     const statLabel = s => STAT()[s]?.[0] || s;
 
@@ -1594,6 +1715,10 @@
       switch (a) {
         case 'ae-cust': openCust(id); return true;
         case 'ae-case': openCase(id); return true;
+        case 'ae-match': st.match = id; st.matchFresh = true; st.tour = -1; ctx.render(); return true;
+        case 'ae-match-x': st.matchBack = st.match; st.match = null; ctx.render(); return true;
+        case 'ae-match-go': matchGo(id); return true;
+        case 'ae-match-open': { st.match = null; const t = [...TASKS(), ...W.extra].find(x => x.id === id); if (!t) return true; const o = t.case && docOf(caseById(t.case)); if (o && isOpenCase(caseById(t.case))) { st.offer = o.id; st.oTab = 'details'; ctx.render(true); } else if (t.case) openCase(t.case); else if (t.nav) ctx.go(t.nav, { cust: null, case: null, push: t.push || null }); else openCust(t.cust); return true; }
         case 'ae-task': { const t = [...TASKS(), ...W.extra].find(x => x.id === id); if (!t) return true; if (t.case) openCase(t.case); else if (t.nav) ctx.go(t.nav, { cust: null, case: null, push: t.push || null }); else openCust(t.cust); return true; }
         case 'ae-tgo': { const t = taskFull([...TASKS(), ...W.extra].find(x => x.id === id)); if (t.nav) ctx.go(t.nav, { cust: null, case: null, push: t.push || null }); else if (t.c) openCase(t.c.id); else openCust(t.cust); return true; }
         case 'ae-do': doCase(caseById(id)); return true;
@@ -1687,23 +1812,27 @@
     }
 
     // ------------------------------------------------------------------ public surface for app.js
-    return {
+    const api = {
       // the sidebar: the day on top, then what comes in and what goes out
       // the sidebar: the day on top, then the pipeline, then what comes in (the purchase stages as their own entries) and what goes out
-      nav: () => [['work', L('My workday', 'Mein Arbeitstag'), 'sun-horizon', [['today', L('Today', 'Heute')]]],
-        ['in', 'Inbound', 'tray-arrow-down', [['inbox', L('Inbox', 'Posteingang')], ['pq-create', PQ().create[0]], ['pq-out', PQ().out[0]], ['pq-order', PQ().order[0]], ['service', L('Info requests', 'Info-Anfragen')], ['customers', L('Customers', 'Kunden')]]],
-        ['out', 'Outbound', 'paper-plane-tilt', [['outbound', 'Demand Match'], ['checkin', L('Check-ins', 'Check-ins')], ['push', L('Pushed products', 'Push-Produkte')], ['scarce', L('Scarce supply', 'Knappes Inventar')]]],
-        ['opp', 'Opportunities', 'target', [['opps', L('Pipeline planning', 'Pipeline-Planung')]]],
+      // the sidebar (Richard 2026-12-12: "too many options"): three entries. My run is the day; Demand is who needs something
+      // (everything that came in), Inventory is what has to move (everything that goes out). Every screen of before is still
+      // there: it is a tab of its entry (app.js subTabs)
+      nav: () => [['work', L('My run', 'Mein Lauf'), 'sun-horizon', [['today', L('Today', 'Heute')]]],
+        ['in', L('Demand', 'Nachfrage'), 'tray-arrow-down', [['inbox', L('Inbox', 'Posteingang')], ['pq-create', PQ().create[0]], ['pq-out', PQ().out[0]], ['pq-order', PQ().order[0]], ['service', L('Info requests', 'Info-Anfragen')], ['customers', L('Customers', 'Kunden')]]],
+        ['out', L('Inventory', 'Inventar'), 'paper-plane-tilt', [['push', L('Pushed products', 'Push-Produkte')], ['scarce', L('Scarce supply', 'Knappes Inventar')], ['outbound', L('Due to order', 'Bestellung fällig')], ['checkin', L('Check-ins', 'Check-ins')], ['opps', L('Pipeline', 'Pipeline')]]],
         ['gpt', 'DemandMatch GPT', 'sparkle', [['gpt', L('Ask the AI', 'Frag die KI')]]]],
-      titles: () => ({ today: L('My workday', 'Mein Arbeitstag'), customers: L('Customers', 'Kunden'), pipeline: L('Pipeline board', 'Pipeline-Board'), opps: L('Pipeline planning', 'Pipeline-Planung'), outbound: 'Demand Match', push: L('Pushed products', 'Push-Produkte'), scarce: L('Scarce supply', 'Knappes Inventar'), service: L('Info requests', 'Info-Anfragen'), followup: 'Pipeline', checkin: L('Customer check-ins', 'Kunden-Check-ins'), gpt: 'DemandMatch GPT', prodq: L('Product questions', 'Produktfragen'),
+      navSub: () => ({ work: L('today, by gross profit', 'heute, nach Rohertrag'), in: L('who needs something', 'wer etwas braucht'), out: L('what has to move', 'was raus muss') }),
+      navCount: id => (id === 'work' ? todayTasks().length : todayTasks().filter(t => dirOf(t) === id).length),
+      titles: () => ({ today: L('My run', 'Mein Lauf'), customers: L('Customers', 'Kunden'), pipeline: L('Pipeline board', 'Pipeline-Board'), opps: L('Pipeline planning', 'Pipeline-Planung'), outbound: L('Due to order', 'Bestellung fällig'), push: L('Pushed products', 'Push-Produkte'), scarce: L('Scarce supply', 'Knappes Inventar'), service: L('Info requests', 'Info-Anfragen'), followup: 'Pipeline', checkin: L('Customer check-ins', 'Kunden-Check-ins'), gpt: 'DemandMatch GPT', prodq: L('Product questions', 'Produktfragen'),
         'pq-spec': PQ().spec[0], 'pq-create': PQ().create[0], 'pq-out': PQ().out[0], 'pq-order': PQ().order[0] }),
       count: p => (p === 'today' ? todayTasks().length : p.startsWith('pq-') ? allPQ().filter(o => pqStage(o) === p.slice(3) && inRole(o.customer)).length : p === 'service' ? cases().filter(c => c.type === 'req' && c.intents.some(k => ['docs', 'delivery', 'tech', 'price'].includes(k)) && isOpenCase(c)).length : p === 'checkin' ? allCust().filter(inRole).filter(ciDue).length : p === 'push' ? PUSH().filter(x => !(W.pushSent[x.id]?.size)).length : p === 'scarce' ? (ctx.tightFamilies?.() || []).filter(t => !(W.scarceSent[t.fam]?.size)).length : 0),
       content() { if (st.case) return caseView(); if (st.cust) return custView(); if (st.page === 'pipeline' || st.page === 'followup') { st.page = 'opps'; st.oppView = 'board'; } const p = { today, customers, pipeline, opps, outbound, checkin, push, scarce, service, gpt: () => gptPage('gpt'), prodq: () => gptPage('prod'), followup: pipeline, 'pq-spec': () => pq('spec'), 'pq-create': () => pq('create'), 'pq-out': () => pq('out'), 'pq-order': () => pq('order'), 'pq-confirm': () => pq('out'), 'pq-follow': () => pq('out') }[st.page]; return p ? p() : null; },
       crumbs() {
         const c = st.case && caseById(st.case);
-        if (c) return `<span class="bfa-crumbs">${L('My workday', 'Mein Arbeitstag')} ${ph('caret-right')} ${esc(nm(c.cust))} ${ph('caret-right')} <b>${c.type === 'req' ? L('Request', 'Anfrage') : 'Opportunity'} ${c.id}</b></span>`;
-        if (st.cust) return `<span class="bfa-crumbs">Inbound ${ph('caret-right')} ${L('Customers', 'Kunden')} ${ph('caret-right')} <b>${esc(nm(st.cust))}</b></span>`;
-        if (st.page === 'push' && st.push) return `<span class="bfa-crumbs">Outbound ${ph('caret-right')} ${L('Push products', 'Push-Produkte')} ${ph('caret-right')} <b>${esc(PUSH().find(x => x.id === st.push)?.grade || '')}</b></span>`;
+        if (c) return `<span class="bfa-crumbs">${L('My run', 'Mein Lauf')} ${ph('caret-right')} ${esc(nm(c.cust))} ${ph('caret-right')} <b>${c.type === 'req' ? L('Request', 'Anfrage') : 'Opportunity'} ${c.id}</b></span>`;
+        if (st.cust) return `<span class="bfa-crumbs">${L('Demand', 'Nachfrage')} ${ph('caret-right')} ${L('Customers', 'Kunden')} ${ph('caret-right')} <b>${esc(nm(st.cust))}</b></span>`;
+        if (st.page === 'push' && st.push) return `<span class="bfa-crumbs">${L('Inventory', 'Inventar')} ${ph('caret-right')} ${L('Pushed products', 'Push-Produkte')} ${ph('caret-right')} <b>${esc(PUSH().find(x => x.id === st.push)?.grade || '')}</b></span>`;
         return null;
       },
       user() {
@@ -1712,17 +1841,24 @@
         return `<div class="ae-userwrap"><div class="bfa-user"><span class="av">${W.role === 'inside' ? `<img src="${IMG}lena.webp" alt="" width="30" height="30">` : u[1]}</span><span><b>${u[0]}</b><small>${u[2]}</small></span></div></div>`;
       },
       name: () => USERS()[W.role][0],
+      todayTasks, doneTasks,
       canAllocate: () => W.role === 'pm',
       intents: msgIntents, inboxRows, inboxList, gpCell, noOfferCount,
       procMsg: o => procChip(procOfOffer(o)), procMsgBar: o => procBar(procOfOffer(o)), procBarK: (k, kind) => procBar(k, kind),
       sentAt: id => W.followups[id]?.sent || null,
-      act, overlays: () => compose() + bulk() + chat(), offerSource, offerFoot, pqOf, sourceBrief, coachFor, replyCards,
+      act, overlays: () => (st.page === 'today' && st.match && !st.case && !st.cust && !st.offer ? matchPanel() : '') + compose() + bulk() + chat(), offerSource, offerFoot, pqOf, sourceBrief, coachFor, replyCards,
       onSent(id) { W.followups[id] = { sent: new Date(), due: day(4) }; const c = cases().find(x => x.offer === id && x.goal === 'offer' && isOpenCase(x)); if (c) { setCase(c.id, { status: 'sent', cur: 4 }); closeTasksOf(c.id); log(c.cust, 'paper-plane-tilt', [`Offer ${id} sent; follow-up ${short(day(4))}`, `Angebot ${id} gesendet; Nachfassen ${short(day(4))}`], c.id); } return L(`Follow-up set for ${short(day(4))}.`, `Nachfassen am ${short(day(4))} gesetzt.`); },
       after(root) {
         root.querySelectorAll('.ae-msgs').forEach(box => { box.scrollTop = box.scrollHeight; });
         placeChat(root); dragFab(root);
         if (st.chatFocus) { root.querySelector(st.chat ? '.ae-chat input[data-act="chatin"]' : '.ae-gpt input[data-act="chatin"]')?.focus({ preventScroll: true }); st.chatFocus = false; }
         st.chatFresh = false; if (st.compose) st.compose.fresh = false;
+        // the match panel is a dialog: the screen behind it is inert while it is open, focus starts on its main button and
+        // goes back to the row it came from
+        const open = !!root.querySelector('.rn-panel'); if (!open) st.match = null; root.querySelectorAll('.bfa-side, .bfa-main').forEach(el => { el.inert = open; });
+        if (open && st.matchFresh) root.querySelector('.rn-panel .rn-b1')?.focus({ preventScroll: true });
+        else if (!st.match && st.matchBack) { (root.querySelector(`.rn-view[data-id="${st.matchBack}"]`) || root.querySelector('.rn-match'))?.focus({ preventScroll: true }); st.matchBack = null; }
+        st.matchFresh = false; st.runFx = null;
       },
       // the long tour on the sales and product pages (app.js opts.deep): through inbound and outbound, into an offer and an order
       deepTour() {
@@ -1753,10 +1889,12 @@
         return S.filter(Boolean);
       },
       tour: () => ({ today: [
-        ['tlist', L('Your day, ranked', 'Ihr Tag, priorisiert'), L('Offers to send and information to get, in one list. Every task says why it is there and where it comes from, and offers both: an email draft or a call.', 'Angebote senden und Infos einholen, in einer Liste. Bei jeder Aufgabe steht, warum sie da ist und woher sie kommt, und beides geht: E-Mail-Entwurf oder Anruf.')],
-        ['trail', L('Where each item stands', 'Wo jeder Vorgang steht'), L('Three stages: understand, respond, follow up. A data-sheet request takes the short path and never becomes a fake opportunity.', 'Drei Stufen: verstehen, antworten, nachfassen. Eine Datenblatt-Anfrage nimmt den kurzen Weg und wird nie zur Schein-Opportunity.')],
+        ['trace', L('Your month as a run', 'Ihr Monat als Lauf'), L('The track runs from zero to the monthly target. The dashed marker is where you should be today; your picture stands at what is booked plus the offers that are out.', 'Die Bahn läuft von null bis zum Monatsziel. Die gestrichelte Marke zeigt, wo Sie heute stehen sollten; Ihr Bild steht bei dem, was gebucht ist, plus den Angeboten, die draußen sind.')],
+        ['tlist', L('Your day, ranked by gross profit', 'Ihr Tag, nach Rohertrag sortiert'), L('Offers to send and information to get, in one list, the highest gross profit on top. Every task says why it is there and where it comes from.', 'Angebote senden und Infos einholen, in einer Liste, der höchste Rohertrag oben. Bei jeder Aufgabe steht, warum sie da ist und woher sie kommt.')],
+        ['tmatch', L('One button: the next match', 'Ein Knopf: der nächste Match'), L('It opens what the customer needs next to what is in stock, with the offer already drafted. You approve, and your run moves. Nothing goes out on its own.', 'Er zeigt, was der Kunde braucht, neben dem, was auf Lager ist, das Angebot schon entworfen. Sie geben frei, und Ihr Lauf rückt vor. Nichts geht von selbst raus.')],
         ['tchat', L('Ask AI, from anywhere', 'Frag die KI, von überall'), L('Products, stock in SAP, prices, customers: just ask. Drag the button wherever it suits you. After a call, tell it what happened; it proposes the record changes, you confirm.', 'Produkte, Bestand in SAP, Preise, Kunden: einfach fragen. Den Knopf ziehen Sie dorthin, wo er Sie nicht stört. Nach einem Anruf erzählen Sie, was passiert ist; die KI schlägt die Änderungen vor, Sie bestätigen.')],
       ] }),
     };
+    return api;
   };
 })();

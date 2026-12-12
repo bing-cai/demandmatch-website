@@ -171,7 +171,7 @@
     const st = { page: window.BFAE ? 'today' : 'cockpit', cust: null, case: null, chat: null, tab: 'customers', q: '', fCust: '', fStatus: new Set(['new', 'review', 'ready']), fSource: new Set(), fSeg: '', sort: ['date', -1],
       menu: null, drawer: null, drawerTab: 'msg', fresh: false, offer: null, push: null, compose: null, bulk: null, oTab: 'details', modal: null, tour: -1, toasts: [], collapsed: new Set(window.BFAE ? ['it'] : []), memo: null, backtest: 0, inboxTab: 'all', newForm: null };
     root.classList.add('bfa'); if (opts.mini) root.classList.add('bfa-mini'); if (opts.lite) root.classList.add('bfa-lite');
-    const go = (page, extra = {}) => { Object.assign(st, { page, menu: null, offer: null, drawer: null, chat: null, push: null, compose: null, bulk: null }, extra); render(true); };
+    const go = (page, extra = {}) => { Object.assign(st, { page, match: null, menu: null, offer: null, drawer: null, chat: null, push: null, compose: null, bulk: null }, extra); render(true); };
     let AE = null; // the account manager's workday layer (ae.js), created once all helpers below exist
 
     // ---------------- shell
@@ -200,7 +200,7 @@
     // the Demand Match page carries the DemandMatch logo instead of its name (Richard 2026-12-08)
     // quiet line glyphs for the sidebar, the page titles and the intros (Richard 2026-12-08: "logos less loud, the sidebar cleaner, like Codex")
     const MARK = {
-      today: 'M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M6 18l1.4-1.4M16.6 7.4L18 6M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5z',
+      today: 'M19 12a7 7 0 1 1-2.2-5.1',
       inbox: 'M4 13.5l2.2-7A1.5 1.5 0 0 1 7.6 5.5h8.8a1.5 1.5 0 0 1 1.4 1l2.2 7M4 13.5V18a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 18v-4.5M4 13.5h4.5l1.5 2h4l1.5-2H20',
       'pq-create': 'M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V7.5zM14 3.5v4h4M9 12.5h6M9 16h4',
       'pq-out': 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
@@ -213,6 +213,8 @@
       opps: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 11.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5z',
       gpt: 'M10 4.5l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM17.5 3v3.5M15.75 4.75h3.5M17 15v4M15 17h4',
       it: 'M9 3.5v4M15 3.5v4M7 7.5h10v3.5a5 5 0 0 1-10 0zM12 16v4.5', integrations: 'M9 3.5v4M15 3.5v4M7 7.5h10v3.5a5 5 0 0 1-10 0zM12 16v4.5',
+      outbound: 'M19 12a7 7 0 1 1-2.2-5.1',
+      run: 'M19 12a7 7 0 1 1-2.2-5.1', box: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
       in: 'M17 7L7 17M7 9v8h8', out: 'M7 17L17 7M9 7h8v8', opp: 'M4 17l5-5 3.5 3.5L20 8M15 8h5v5',
     };
     const glyph = (p, cls = '') => MARK[p] ? `<svg class="bfa-g ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${MARK[p]}"/></svg>` : '';
@@ -234,19 +236,23 @@
       gpt: ['gpt', L('Ask about products, stock, prices or customers. Every answer names where it comes from.', 'Fragen Sie nach Produkten, Lager, Preisen oder Kunden. Jede Antwort nennt ihre Quelle.')],
     });
     const pageIntro = () => { if (!AE || st.offer || st.cust || st.case || st.push || st.bulk) return ''; const x = INTRO()[st.page]; if (!x) return '';
-      const g = { today: L('My workday', 'Mein Arbeitstag'), in: 'Inbound', out: 'Outbound', opp: 'Opportunities', gpt: 'DemandMatch GPT' }[x[0]];
+      const g = { today: L('My run', 'Mein Lauf'), in: L('Demand', 'Nachfrage'), out: L('Inventory', 'Inventar'), opp: 'Opportunities', gpt: 'DemandMatch GPT' }[x[0]];
       return `<div class="bfa-intro"><span class="k">${BADGE[x[0]] ? badge(x[0]) : ''}${g}</span><p>${esc(x[1])}</p></div>`; };
+    // which of the three entries a page belongs to, and the entry's screens as tabs above the page
+    const groupOf = p => { const k = PARENT[p] || p; if (k === 'today') return 'work'; return (NAV().find(g => g[3].some(([x]) => x === k)) || [])[0] || (st.cust || st.case ? 'in' : ''); };
+    const subTabs = () => { if (!AE || st.offer || st.cust || st.case || st.push || st.bulk || st.doc) return ''; const g = NAV().find(x => x[0] === groupOf(st.page)); if (!g || g[0] === 'work' || g[0] === 'gpt' || g[3].length < 2) return '';
+      return `<div class="bfa-sub" role="tablist" aria-label="${esc(g[1])}">${g[3].map(([p, l]) => `<button role="tab" aria-selected="${navOn(p)}" class="${navOn(p) ? 'on' : ''}" data-act="nav" data-id="${p}">${glyph(p)}<span>${l}</span>${AE.count(p) ? `<em>${AE.count(p)}</em>` : ''}</button>`).join('')}</div>`; };
     const dmLogo = () => `<span class="bfa-dmlogo">${logo('demandmatch', 'var(--a-acc)', 'bfa-mk')}<span>Demand<b>Match</b></span></span>`;
     function sidebar() {
       if (AE) {
-        const item = (p, l) => `<button class="bfa-item ${navOn(p) ? 'on' : ''}" data-act="nav" data-id="${p}"${p === 'outbound' ? ' aria-label="DemandMatch"' : ''}>${p === 'outbound' ? logo('demandmatch', 'currentColor', 'bfa-g') : glyph(p)}<span class="l">${p === 'outbound' ? 'DemandMatch' : l}</span>${AE.count(p) ? `<em>${AE.count(p)}</em>` : ''}</button>`;
-        return `<aside class="bfa-side cx">
+        // three entries (Richard 2026-12-12): My run, Demand, Inventory; each entry's screens are tabs on top of its pages (subTabs)
+        const G = NAV().filter(g => g[0] !== 'gpt' && g[0] !== 'it'), sub = AE.navSub(), cur = groupOf(st.page);
+        const big = ([id, label, , items]) => { const n = AE.navCount(id), on = cur === id && st.page !== 'gpt';
+          return `<button class="bfa-big ${on ? 'on' : ''}" data-act="nav" data-id="${id === 'work' ? 'today' : items[0][0]}"${on ? ' aria-current="page"' : ''}>${glyph(id === 'work' ? 'run' : id === 'in' ? 'in' : 'box')}<span class="l"><b>${label}</b><small>${sub[id] || ''}</small></span>${n ? `<em>${n}</em>` : ''}</button>`; };
+        return `<aside class="bfa-side cx c3">
         <div class="bfa-brand">${logo('demandmatch', 'var(--a-acc)', 'bfa-mk')}<span>Demand<b>Match</b></span></div>
-        <nav class="bfa-nav">${NAV().map(([id, label, , items]) => id === 'gpt' ? '' : id === 'work' ? `<div class="cx-top">${item('today', label)}</div>` : `
-          <div class="bfa-grp ${st.collapsed.has(id) ? 'shut' : ''}">
-            <button class="bfa-grp-h" data-act="grp" data-id="${id}" aria-expanded="${!st.collapsed.has(id)}">${glyph(id, 'dir')}<span>${label}</span>${ph('caret-down', 'car')}</button>
-            <div class="bfa-grp-i">${items.map(([p, l]) => item(p, l)).join('')}</div>
-          </div>`).join('')}</nav>
+        <nav class="bfa-nav" aria-label="${esc(L('Main', 'Hauptmenü'))}">${G.map(big).join('')}</nav>
+        <button class="cx-sys ${st.page === 'integrations' ? 'on' : ''}" data-act="nav" data-id="integrations"><small>${L('Reads from your systems', 'Liest aus Ihren Systemen')}</small><span><i>SAP</i><i>CRM</i><i>Outlook</i></span></button>
         <button class="cx-ask ${navOn('gpt') ? 'on' : ''}" data-act="nav" data-id="gpt">${glyph('gpt')}<span>${L('Ask DemandMatch GPT', 'Frag DemandMatch GPT')}</span></button>
         ${AE.user()}
       </aside>`;
@@ -262,7 +268,7 @@
       </aside>`;
     }
     function header() {
-      const crumbs = !st.offer && AE?.crumbs() || (st.offer ? `<span class="bfa-crumbs">${AE ? 'Inbound' : 'Matching'} ${ph('caret-right')} ${AE ? esc(AE.pqOf([...D.offers, ...D.orders].find(x => x.id === st.offer) || {})) : L('Offers', 'Angebote')} ${ph('caret-right')} <b>${st.offer}${[...D.offers, ...D.orders].find(x => x.id === st.offer)?.status === 'sent' ? '' : ` (${L('Draft', 'Entwurf')})`}</b></span>` : `<h3>${TITLES()[st.page]}</h3>`);
+      const crumbs = !st.offer && AE?.crumbs() || (st.offer ? `<span class="bfa-crumbs">${AE ? L('Demand', 'Nachfrage') : 'Matching'} ${ph('caret-right')} ${AE ? esc(AE.pqOf([...D.offers, ...D.orders].find(x => x.id === st.offer) || {})) : L('Offers', 'Angebote')} ${ph('caret-right')} <b>${st.offer}${[...D.offers, ...D.orders].find(x => x.id === st.offer)?.status === 'sent' ? '' : ` (${L('Draft', 'Entwurf')})`}</b></span>` : `<h3>${TITLES()[st.page]}</h3>`);
       return `<header class="bfa-top">
         <button class="bfa-ic" data-act="toast" data-msg="${esc(L('Sidebar pinned', 'Seitenleiste fixiert'))}" aria-label="Sidebar">${ph('sidebar-simple')}</button>${AE && st.page === 'outbound' && !st.cust ? String(crumbs).replace(/Demand Match(?![^<]*>)/, dmLogo()) : AE && MARK[st.page] && !st.cust ? String(crumbs).replace(/^(\s*)<h3>/, `$1<h3 class="bfa-ht">${badge(st.page, 1)}`) : crumbs}
         <div class="bfa-top-r">
@@ -977,7 +983,7 @@
       // the offer's two panes scroll on their own: keep them where they were (a price or margin change must not jump to the top)
       const inner = same && lastTab === st.oTab ? ['.bfa-pbody', '.bfa-docwrap'].map(k => [k, root.querySelector(k)?.scrollTop || 0]) : [];
       const anim = animate || lastPage !== pageKey();
-      root.innerHTML = `${sidebar()}<div class="bfa-main">${header()}<div class="bfa-content ${anim ? 'anim' : ''}">${pageIntro()}${content()}</div></div>${drawer()}${AE ? AE.overlays() : ''}${modal()}${tour()}<div class="bfa-toasts">${st.toasts.map(t => toastHtml(t)).join('')}</div>`;
+      root.innerHTML = `${sidebar()}<div class="bfa-main">${header()}<div class="bfa-content ${anim ? 'anim' : ''}">${subTabs()}${pageIntro()}${content()}</div></div>${drawer()}${AE ? AE.overlays() : ''}${modal()}${tour()}<div class="bfa-toasts" role="status" aria-live="polite">${st.toasts.map(t => toastHtml(t)).join('')}</div>`;
       AE?.after(root);
       const nc = root.querySelector('.bfa-content'); if (nc && keep) nc.scrollTop = keep;
       for (const [k, v] of inner) { const el = root.querySelector(k); if (el && v) el.scrollTop = v; }
@@ -1104,7 +1110,7 @@
     });
     root.addEventListener('keydown', e => {
       if (e.key === 'Enter' && e.target.dataset?.act === 'chatin') { e.preventDefault(); AE?.act('ae-send', null, e.target); return; }
-      if (e.key === 'Escape') { st.drawer = null; st.modal = null; st.menu = null; st.tour = -1; st.chat = null; st.compose = null; st.bulk = null; render(); }
+      if (e.key === 'Escape') { st.matchBack = st.match; st.match = null; st.drawer = null; st.modal = null; st.menu = null; st.tour = -1; st.chat = null; st.compose = null; st.bulk = null; render(); }
     });
     addEventListener('resize', () => { if (st.tour >= 0) placeTour(); });
     // the long tour: the arrow keys step through it (not while typing or on the margin slider)
