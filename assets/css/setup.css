@@ -40,7 +40,7 @@ p { margin: 0; }
 .brand svg { height: 24px; }
 .top-nav { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; }
 .top-nav a, .top-mail { text-decoration: none; color: var(--ink-2); padding: 15px 0; transition: color 160ms ease; }
-.top-mail { font: 400 13px/1.25 var(--mono); }
+.top-mail { font: 400 13px/1.35 var(--mono); }
 @media (hover: hover) { .top-nav a:hover, .top-mail:hover { color: var(--ink); } }
 .lang { display: flex; gap: 2px; font: 500 13px/1 var(--mono); }
 .lang a { display: grid; place-items: center; min-width: 44px; height: 44px; text-decoration: none; color: var(--ink-3); }
@@ -63,7 +63,7 @@ p { margin: 0; }
 .map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 32px); align-items: stretch; margin-top: clamp(36px, 5vw, 56px); }
 .map-col { display: flex; flex-direction: column; gap: 10px; }
 .map-col .tag { margin-bottom: 4px; }
-.node { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line-2); border-radius: 6px; font-weight: 500; font-size: 15.5px; line-height: 1.25; }
+.node { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line-2); border-radius: 6px; font-weight: 500; font-size: 15.5px; line-height: 1.35; }
 .node small { display: block; margin-top: 6px; font-weight: 400; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
 .node-us { border-color: var(--ink); border-width: 1.5px; }
 .map-mid { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-top: 30px; }

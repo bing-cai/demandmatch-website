@@ -67,3 +67,8 @@ html .em-rip { border-width: 1px !important; }
 html :is(.s-dayv-f, .faq-l, .sy-stage, .win.in-hero, .s-dayv-b) { border-width: 1px !important; border-color: var(--dm-line) !important; border-radius: var(--dm-r-card) !important; box-shadow: 0 20px 50px -24px rgb(0 0 0 / .22) !important; }
 html .s-dayv-b { border-radius: var(--dm-r-ctl) !important; box-shadow: none !important; }
 html .setup-page p.warn, html p.warn { border-width: 1px !important; border-radius: 12px; }
+
+/* legal pages: a clear size step between title, section heads and text */
+html .legal h1 { font-size: clamp(32px, 4vw, 44px); margin: 24px 0 28px; }
+html .legal h2 { font-size: 21px; margin: 32px 0 10px; }
+html .legal p { font-size: 16px; line-height: 1.55; }

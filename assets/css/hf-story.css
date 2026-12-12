@@ -169,7 +169,7 @@
   #board .bd-eng-s { margin-top: 2px; }
   /* the lists: time and role on one line, name and result on the next, then the action */
   html body #board .bd-people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; align-items: baseline; column-gap: 10px; padding: 10px 14px 12px; }
-  html body #board .bd-people .bd-k { grid-column: 1 / -1; font-size: 11px; letter-spacing: .05em; }
+  html body #board .bd-people .bd-k { grid-column: 1 / -1; font-size: 11px; letter-spacing: .01em; }
   html body #board .bd-people .bd-k span { display: inline; }
   #board .bd-people .bd-role::before { content: " · "; }
   html body #board .bd-people li > b { grid-column: 1; grid-row: 2; margin-top: 6px; font-size: 16.5px; }

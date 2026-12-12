@@ -501,7 +501,7 @@ html.dm-own-ic .em-i.s .em-src { width: 30px; height: 30px; border: 1.5px solid 
   .em-dir span { gap: 12px; }
   .em-dir svg { width: 64px; height: 14px; }
   .em-dir path { stroke-width: 3; }
-  .em-dir b { font-size: 12px; letter-spacing: .05em; }
+  .em-dir b { font-size: 12px; letter-spacing: .01em; }
   /* a stock item is its sign only here, like the sources it comes from */
   .em-i.s { padding: 5px; gap: 0; }
   .em-i.s > span { display: none; }
