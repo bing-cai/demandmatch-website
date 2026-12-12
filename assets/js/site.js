@@ -25,7 +25,7 @@
       fc_err: 'Das hat nicht geklappt. Bitte schreiben Sie uns direkt an', fc_subject: 'Fit-Check', fc_body: 'Anfrage für einen Fit-Check',
       in_tag: 'VIDEO · 1 MINUTE', in_h: 'Eine Minute<br><span class="mute">von den Menschen dahinter.</span>', in_p: 'Bing und Richard über das Problem, das wir lösen, wie DemandMatch es löst und wie ein Fit-Check abläuft.', in_soon: 'Video folgt', in_play: 'Video abspielen',
       fc_tag: 'FIT-CHECK · 30 MIN', fc_tag_mail: 'NOCH EIN SCHRITT', fc_tag_ok: 'ANGEKOMMEN',
-      h1: 'Bestand automatisch mit der Nachfrage zusammenbringen.',
+      h1: 'Bestand automatisch mit der Nachfrage zusammenbringen.', h1_mark: 'zusammenbringen',
       lead: 'Ermöglichen Sie exponentielles Wachstum bei Marge und Umsatz.',
       em_alt: 'Links kommen laufend Anfragen Ihrer Kunden herein: Preise, Datenblätter, Liefertermine, Nachbestellungen. Rechts liegt, was Sie schon haben: Bestand im ERP, Datenblätter, Preislisten, Kundenhistorie im CRM. In der Mitte holt die Matching Engine von DemandMatch zu jeder Anfrage die Antwort aus den richtigen Quellen und legt den nächsten Schritt vor: Angebot senden, Datenblatt senden, Liefertermin bestätigen, nachfassen. Umgekehrt findet sie zu Überbestand und Ware im Zulauf die Kunden, die genau das kaufen, und zeigt dem Einkauf, was bald fehlt.',
       vn_dem_s: 'Ändert sich jede Woche', vn_sup_s: 'Tausende Artikel, jeder mit eigener Spezifikation', vn_btn: 'Match', vn_btn_a: 'Match: den Abgleich noch einmal abspielen', vn_click: 'Hier klicken', vn_cust: 'Kunde', vn_left: 'Geht leer aus', vn_sum_k: '3 Matches · 2 gehen leer aus', vn_sum: '3 Entwürfe warten auf Ihre Freigabe', vn_alt: 'Zwei Kreise, Nachfrage und Bestand. In der Schnittmenge treffen drei Kunden auf drei passende Kartons, zwei Kunden gehen leer aus. Drei Entwürfe warten auf Ihre Freigabe.',
@@ -297,7 +297,7 @@
       fc_err: 'That did not work. Please write to us directly at', fc_subject: 'Fit check', fc_body: 'Fit check request',
       in_tag: 'VIDEO · 1 MINUTE', in_h: 'One minute<br><span class="mute">from the people behind it.</span>', in_p: 'Bing and Richard on the problem we solve, how DemandMatch solves it, and how a fit check works.', in_soon: 'Video coming soon', in_play: 'Play the video',
       fc_tag: 'FIT CHECK · 30 MIN', fc_tag_mail: 'ONE STEP LEFT', fc_tag_ok: 'RECEIVED',
-      h1: 'Automatically match inventory with demand.',
+      h1: 'Automatically match inventory with demand.', h1_mark: 'match',
       lead: 'Enable exponential margin and sales growth.',
       em_alt: 'On the left, your customers\' requests keep coming in: prices, datasheets, delivery dates, reorders. On the right is what you already have: stock in the ERP, datasheets, price lists, customer history in the CRM. In the middle, DemandMatch\'s matching engine takes the answer to each request from the right sources and puts the next step in front of you: send the quote, send the datasheet, confirm the date, follow up. The other way round, it finds the customers who buy exactly the overstock and the inbound goods, and shows purchasing what will soon run out.',
       vn_dem_s: 'Changes every week', vn_sup_s: 'Thousands of items, each with its own spec', vn_btn: 'Match', vn_btn_a: 'Match: play the match again', vn_click: 'Click here', vn_cust: 'Customer', vn_left: 'Left out', vn_sum_k: '3 matches · 2 left out', vn_sum: '3 drafts wait for a person', vn_alt: 'Two circles, demand and inventory. In the overlap three customers meet three matching boxes, two customers are left out. Three drafts wait for a person.',
@@ -563,7 +563,8 @@
 
   // the headline is split into words so each one can rise on its own
   const words = s => (lang === 'zh' ? (window.Intl?.Segmenter ? [...new Intl.Segmenter('zh', { granularity: 'word' }).segment(s)].map(x => x.segment) : [s]) : s.split(' '));
-  const split = el => { el.innerHTML = words(T[lang][el.dataset.split]).map((w, i) => `<span class="w" style="--i:${i}"><span>${w}</span></span>`).join(lang === 'zh' ? '' : ' '); };
+  /* the highlighter (brand guide): the one word of the headline that is the match; h1_mark names it per language */
+  const split = el => { const mk = el.dataset.split === 'h1' ? T[lang].h1_mark : ''; el.innerHTML = words(T[lang][el.dataset.split]).map((w, i) => `<span class="w" style="--i:${i}"><span>${mk && w.includes(mk) ? w.replace(mk, `<mark class="dm-mark">${mk}</mark>`) : w}</span></span>`).join(lang === 'zh' ? '' : ' '); };
 
   function apply() {
     const t = T[lang];

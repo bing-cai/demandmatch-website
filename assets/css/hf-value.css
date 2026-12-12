@@ -28,7 +28,7 @@ html body .roi-in:not(.all) .roi-gx { display: none; }
    on it (flow.css had made it a small button without the picture). Playing, the film takes the poster's place in the
    same frame (.roi-film-v, roi.js), with a close button on its corner that brings the poster back */
 html body #roi .roi-film-b { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden;
-  background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); }
+  background: #fff; border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; }
 html body #roi .roi-film-b picture { display: block; width: 100%; height: 100%; }
 html body #roi .roi-film-b img { display: block; width: 100%; height: 100%; object-fit: cover; }
 html body #roi .roi-film-p { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); white-space: nowrap; }
@@ -37,9 +37,9 @@ html body #roi .roi-film-b:active .roi-film-p { transform: translate(calc(-50% +
 html body #roi .roi-film-v { position: relative; }
 html body #roi .roi-film-v video { display: block; width: 100%; max-width: none; }
 html body #roi .roi-film-x { position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-  background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 var(--ink); font-size: 20px; cursor: pointer;
+  background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: none; font-size: 20px; cursor: pointer;
   transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
-@media (hover: hover) and (pointer: fine) { html body #roi .roi-film-x:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); } }
+@media (hover: hover) and (pointer: fine) { html body #roi .roi-film-x:hover { transform: translate(1px, 1px); box-shadow: none; } }
 html body #roi .roi-film-x:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
 html body #roi .roi-film-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html body #roi .roi-film-x { transition: none; } }
@@ -82,7 +82,7 @@ html body #roi .roi-film-x:focus-visible { outline: 2px solid var(--ink); outlin
   html body #roi .roi-in.all .roi-gx { padding-top: 84px; }
 
   html body #roi .roi-g1:not(.roi-gx) { margin-top: 22px; }
-  html body #roi .roi-g1 > legend { margin: 0 0 2px; font: 500 12.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  html body #roi .roi-g1 > legend { margin: 0 0 2px; font: 500 12.5px/1.2 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
   html body #roi .roi-g1 .roi-r { padding: 14px 0 2px; }
   html body #roi .roi-g1 .roi-r label { font-size: 15px; }
   html body #roi .roi-g1 .roi-r output { font-size: 16.5px; }
@@ -102,7 +102,7 @@ html body #roi .roi-film-x:focus-visible { outline: 2px solid var(--ink); outlin
   html body #roi .roi-in .roi-fold-fx { margin-top: 0; }
   html body #roi .roi-fold-fx[open] { padding-bottom: 8px; }
   html body #roi .roi-more { height: auto; margin: 0; background: none; border: 0; border-top: 1px solid var(--line); box-shadow: none; border-radius: 0; }
-  html body #roi .roi-more i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 2px; font-size: 13px; }
+  html body #roi .roi-more i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 6px; font-size: 13px; }
   html body #roi .roi-how > summary::after { content: "+"; font: 400 15px/1 var(--mono); color: var(--ink); }
   html body #roi .roi-how[open] > summary::after { content: "−"; }
   html body #roi .roi-how[open] { padding-bottom: 14px; }
@@ -116,7 +116,7 @@ html body #roi .roi-film-x:focus-visible { outline: 2px solid var(--ink); outlin
   html body #roi .roi-side { border-top: 1px solid var(--line); }
   html body #roi .roi-case { border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   html body #roi .roi-case .roi-memo-c { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--ink-3); }
-  html body #roi .roi-case::after { content: "+"; display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 2px; font: 400 15px/1 var(--mono); }
+  html body #roi .roi-case::after { content: "+"; display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 6px; font: 400 15px/1 var(--mono); }
   html body #roi .roi-case[aria-expanded="true"]::after { content: "−"; }
   html body #roi .roi-case:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   html body #roi .roi-side:not(.open) .roi-out { display: none; }
@@ -126,11 +126,11 @@ html body #roi .roi-film-x:focus-visible { outline: 2px solid var(--ink); outlin
   /* the film: a poster card under the rows (the lower part of the 4:5 poster: its last sliders and the caption bar), the play
      label on it; pressed, the 4:5 film takes its place, as large as fits above the thumb bar */
   html body #roi .roi-film { margin: 18px 0 0; }
-  html body #roi .roi-film-b { aspect-ratio: 2 / 1; box-shadow: 4px 4px 0 var(--ink); }
+  html body #roi .roi-film-b { aspect-ratio: 2 / 1; box-shadow: none; }
   html body #roi .roi-film-b img { object-position: 50% 86%; }
   html body #roi .roi-film-p { top: 36%; min-height: 50px; padding: 0 18px 0 14px; gap: 10px; font-size: 15.5px; }
   html body #roi .roi-film-p i { font-size: 19px; }
-  html body #roi .roi-film video { width: min(100%, calc((var(--scr) - var(--bar) - 28px) * 4 / 5)); margin: 0 auto; box-shadow: 4px 4px 0 var(--ink); }
+  html body #roi .roi-film video { width: min(100%, calc((var(--scr) - var(--bar) - 28px) * 4 / 5)); margin: 0 auto; box-shadow: none; }
   html body #roi .roi-film-v { scroll-margin-bottom: calc(var(--bar) + 10px); }
 
   html body #roi .roi-how { border-bottom: 1px solid var(--line); }
@@ -175,10 +175,10 @@ html body #roi .roi-film-x:focus-visible { outline: 2px solid var(--ink); outlin
   html body #roi .roi-film-steps li { padding: clamp(8px, 1.3svh, 13px) 0; font-size: clamp(14.5px, 1.1vw, 17px); line-height: 1.4; }
   html body #roi .roi-film-steps li::before { font-size: 12.5px; line-height: 1.85; }
   /* the play label, big on the poster */
-  html body #roi .roi-film-p { gap: 14px; min-height: 64px; padding: 0 26px 0 20px; font-size: clamp(17px, 1.3vw, 20px); box-shadow: 5px 5px 0 var(--bordeaux); }
+  html body #roi .roi-film-p { gap: 14px; min-height: 64px; padding: 0 26px 0 20px; font-size: clamp(17px, 1.3vw, 20px); box-shadow: none; }
   html body #roi .roi-film-p i { font-size: 26px; }
   html body #roi .roi-film-p small { font-size: 13px; }
-  @media (hover: hover) and (pointer: fine) { html body #roi .roi-film-b:hover .roi-film-p { box-shadow: 3px 3px 0 var(--bordeaux); } }
+  @media (hover: hover) and (pointer: fine) { html body #roi .roi-film-b:hover .roi-film-p { box-shadow: none; } }
   /* screen two: the calculator */
   #roi #roi-app { grid-column: 1 / -1; grid-row: 3; margin-top: calc(max(0px, var(--scr) - var(--roi-fa, var(--scr))) + var(--roi-pt));
     scroll-snap-align: start; scroll-margin-top: var(--roi-pt); }
@@ -279,7 +279,7 @@ html body #roi .roi-film-x:focus-visible { outline: 2px solid var(--ink); outlin
   html body #roi .roi-ledger { margin-top: 22px; }
   html body #roi .roi-lead { font-size: 16.5px; line-height: 1.3; max-width: none; }
   html body #roi .roi-bar2 { position: sticky; top: calc(var(--hdr) + 8px); z-index: 3; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 14px 0 0; padding: 9px 12px 10px;
-    background: #fff; border: 1.5px solid var(--ink); border-radius: 2px; font-size: 13px; }
+    background: #fff; border: 1.5px solid var(--ink); border-radius: 6px; font-size: 13px; }
   html body #roi .roi-bar2 b { font: 500 22px/1 var(--serif); letter-spacing: -.035em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
   html body #roi .roi-grp > summary { min-height: 52px; padding-right: 42px; font-size: 16px; }
   html body #roi .roi-lv-b { padding: 13px 0 14px; }

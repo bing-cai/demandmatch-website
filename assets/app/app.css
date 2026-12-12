@@ -4,14 +4,14 @@
   --a-bg: #f5f6f8; --a-side: #eceef2; --a-card: #ffffff; --a-card-2: #f5f6f8; --a-hover: rgb(17 20 26 / .045);
   --a-line: rgb(17 20 26 / .08); --a-line-2: rgb(17 20 26 / .14); --a-line-hover: rgb(17 20 26 / .26);
   --a-ink: #15171b; --a-ink-2: #4a4f57; --a-ink-3: #838892;
-  --a-acc: #ee6a2f; --a-acc-hover: #f5824d; --a-acc-ink: #b4451a; --a-on-acc: #1a0c05; --a-acc-rgb: 242 118 63;
+  --a-acc: #111111; --a-acc-hover: #2e2e2e; --a-acc-ink: #111111; --a-on-acc: #ffffff; --a-acc-rgb: 17 17 17;
   --a-ok: #1c8752; --a-warn: #946200; --a-bad: #c13c2b; --a-bad-ink: #b0382a; --a-info: #2e6c95; --a-info-2: #8fb3cf;
   --a-soft: rgb(17 20 26 / .06); --a-faint: rgb(17 20 26 / .03); --a-track: rgb(17 20 26 / .16); --a-knob: #ffffff;
   --a-pop: #ffffff; --a-th: #f3f4f7; --a-docbg: #e6e8ec; --a-btn-hover: #eceef2; --a-scrim: rgb(18 20 26 / .32); --a-shadow: rgb(18 20 26 / .2);
   --a-seg-mix: #000; --a-seg-amt: 48%;
   /* status and surface tokens for the request, check-in and supply cards (audit 2026-12-09: no literal hex in ae.css) */
   --a-bg-2: #f4f4f6; --a-chip: #eef0f3; --a-ring: #d9dbe0; --a-avatar: #e9ebef; --a-sheet: #ffffff;
-  --a-st-ok: #1c8752; --a-st-mid: #d98a1c; --a-st-bad: #c2413a; --a-st-mid-ink: #9a4f00; --a-st-mid-dot: #d39a2c; --a-brand: #8b1e2d; --a-pdf: #c2382f;
+  --a-st-ok: #1c8752; --a-st-mid: #d98a1c; --a-st-bad: #c2413a; --a-st-mid-ink: #9a4f00; --a-st-mid-dot: #d39a2c; --a-brand: #111111; --a-pdf: #c2382f;
   --a-ci-from: #2f8a9c;
   position: relative; display: grid; grid-template-columns: 236px minmax(0, 1fr); height: 100%; min-height: 0; background: var(--a-bg); color: var(--a-ink);
   font-family: var(--font, system-ui); font-size: 13px; line-height: 1.4; overflow: hidden; text-align: left; isolation: isolate;

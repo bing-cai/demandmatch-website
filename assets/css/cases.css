@@ -9,17 +9,17 @@
 .s-uc-sec { --gap: clamp(16px, 2vw, 28px); --w: min(1240px, 82vw); position: relative; background: #fff; }
 .s-uc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px clamp(24px, 4vw, 72px); }
 .s-uc-head .sec-h { margin: 0; max-width: none; }
-.s-uc-k { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 clamp(12px, 1.8svh, 20px); font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.s-uc-k { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 clamp(12px, 1.8svh, 20px); font: 500 12px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
 .s-uc-k::before { content: ""; width: 9px; height: 9px; background: var(--bordeaux); }
 html body.sales-page #cases .h2 { margin: 0; max-width: none; font-size: clamp(34px, 3.6vw, 58px); line-height: 1.02; }
 
 /* the tabs: two labelled rows, the one in front in ink with a bar that fills while it waits for the next */
 .s-uc-tabs { display: grid; gap: 10px; margin: 0; }
 .s-uc-g { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; }
-.s-uc-gk { display: inline-flex; align-items: center; gap: 8px; font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.s-uc-gk { display: inline-flex; align-items: center; gap: 8px; font: 500 11.5px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
 .s-uc-gk::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--c); }
 .s-uc-gt { display: flex; flex-wrap: wrap; gap: 8px; }
-.s-uc-t { position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 15px; overflow: hidden; border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 2px;
+.s-uc-t { position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 15px; overflow: hidden; border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 6px;
   background: #fff; color: var(--ink); font: 500 14.5px/1 var(--font); letter-spacing: -.005em; white-space: nowrap; cursor: pointer;
   transition: border-color 160ms ease, background-color 200ms ease, color 200ms ease, transform 160ms ease; }
 .s-uc-t > i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; }
@@ -38,11 +38,11 @@ html body.sales-page #cases .h2 { margin: 0; max-width: none; font-size: clamp(3
 .s-uc-track { --k: 0; display: flex; gap: var(--gap); transform: translate3d(calc(50% - var(--w) / 2 - var(--k) * (var(--w) + var(--gap))), 0, 0);
   transition: transform 820ms cubic-bezier(.16, 1, .3, 1); }
 .s-uc-card { position: relative; flex: 0 0 var(--w); box-sizing: border-box; overflow: hidden;
-  padding: clamp(28px, 3.4vw, 48px) clamp(24px, 3.4vw, 52px) 0; background: #f5f3ee; border-radius: 3px; cursor: pointer;
+  padding: clamp(28px, 3.4vw, 48px) clamp(24px, 3.4vw, 52px) 0; background: var(--dm-mist); border-radius: 6px; cursor: pointer;
   opacity: .38; transition: opacity 520ms ease; }
 .s-uc-card.on { opacity: 1; cursor: default; } /* the card in front is a film to watch, nothing to click */
 .s-uc-txt { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "n" "h" "p" "g"; align-items: start; }
-.s-uc-n { grid-area: n; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 clamp(10px, 1.6svh, 16px); font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.s-uc-n { grid-area: n; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 clamp(10px, 1.6svh, 16px); font: 500 12px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
 .s-uc-n i { width: 9px; height: 9px; background: var(--c); }
 .s-uc-n b { font-weight: 600; color: var(--ink); }
 .s-uc-n span::before { content: "·"; margin-right: 10px; color: var(--ink-3); }
@@ -55,8 +55,8 @@ html body.sales-page #cases .h2 { margin: 0; max-width: none; font-size: clamp(3
 .s-uc-card.on .s-uc-shot img { transform: none; }
 
 /* the arrows: at the edges of the card in front */
-.s-uc-arr { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; padding: 0; border: 2px solid var(--ink); border-radius: 2px;
-  background: #fff; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; transition: transform 160ms ease; }
+.s-uc-arr { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; padding: 0; border: 2px solid var(--ink); border-radius: 6px;
+  background: #fff; color: var(--ink); box-shadow: none; cursor: pointer; transition: transform 160ms ease; }
 .s-uc-arr i { font-size: 20px; }
 .s-uc-prev { left: calc(50% - var(--w) / 2 - 24px); }
 .s-uc-next { right: calc(50% - var(--w) / 2 - 24px); }
@@ -112,7 +112,7 @@ html body.sales-page #cases .h2 { margin: 0; max-width: none; font-size: clamp(3
 
 /* the request rack's kinds of mail ("Not only quotes"), as tags on the card that handles them */
 .s-uc-tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-.s-uc-tags li { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 2px;
+.s-uc-tags li { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 6px;
   background: #fff; font: 500 13px/1 var(--font); color: var(--ink); white-space: nowrap; }
 .s-uc-tags li::before { content: ""; width: 7px; height: 7px; background: var(--t, var(--c)); }
 .s-uc-tags li.more { color: var(--ink-2); }
@@ -159,11 +159,11 @@ html body.sales-page #cases .h2 { margin: 0; max-width: none; font-size: clamp(3
 /* INBOUND AND OUTBOUND, told apart (Richard 2026-12-09: "inbound and outbound in different greys and colours, so you can tell
    them apart"). Inbound: a cool blue-grey card, navy, the arrow coming in (↙). Outbound: a warm sand-grey card, bordeaux, the
    arrow going out (↗); the same arrows as the demo's sidebar. The label is a small filled chip in the group's colour. */
-.s-uc-card.in { --bg: #eaeef3; }
-.s-uc-card.out { --bg: #f3eee6; }
+.s-uc-card.in { --bg: var(--dm-mist); }
+.s-uc-card.out { --bg: var(--dm-mist); }
 .s-uc-card.in, .s-uc-card.out { background: var(--bg); }
 .s-uc-arw { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.s-uc-n .s-uc-dir { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 7px; background: var(--c); color: #fff; border-radius: 2px; font-weight: 600; }
+.s-uc-n .s-uc-dir { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 7px; background: var(--c); color: #fff; border-radius: 6px; font-weight: 600; }
 .s-uc-n span.s-uc-dir::before { content: none; }
 .s-uc-gk::before { content: none; }
 .s-uc-gk { gap: 6px; color: var(--c); font-weight: 600; }
@@ -171,7 +171,7 @@ html body.sales-page #cases .h2 { margin: 0; max-width: none; font-size: clamp(3
 .s-uc-card.in .s-uc-tags li { border-color: color-mix(in srgb, var(--navy) 22%, transparent); }
 .s-uc-card.out .s-uc-tags li { border-color: color-mix(in srgb, var(--bordeaux) 22%, transparent); }
 /* the tabs carry the same greys: Inbound's on the cool grey, Outbound's on the warm one; the one in front in its group's colour */
-.s-uc-g.in .s-uc-t { background: #eaeef3; border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
-.s-uc-g.out .s-uc-t { background: #f3eee6; border-color: color-mix(in srgb, var(--bordeaux) 18%, transparent); }
+.s-uc-g.in .s-uc-t { background: #fff; border-color: var(--dm-line-2); }
+.s-uc-g.out .s-uc-t { background: #fff; border-color: var(--dm-line-2); }
 @media (hover: hover) and (pointer: fine) { .s-uc-g :is(.s-uc-t):hover { border-color: var(--c); } }
 .s-uc-g .s-uc-t[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #fff; }

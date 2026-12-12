@@ -3,7 +3,7 @@
    labels replace them; every declaration left here still decides a value. */
 
 :root {
-  --surface: #f5f5f7; --band: #f5f5f7;
+  --surface: var(--dm-mist); --band: var(--dm-mist);
 
   --hair: 0 0 0 .5px rgb(0 0 0 / .1);
   --lift: 0 0 0 .5px rgb(0 0 0 / .08), 0 2px 6px rgb(20 20 20 / .05), 0 24px 48px -24px rgb(20 20 20 / .28);

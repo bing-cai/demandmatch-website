@@ -36,7 +36,7 @@
   .s-desk-bg img { transform: scale(calc(1.12 - var(--p) * .12)); transform-origin: 50% 40%; }
   /* the mark on the closed card: a small freight label (white, ink edge, printed shadow), so it reads on any painting */
   .s-desk-mark { position: absolute; z-index: 1; left: 50%; top: calc(var(--peek) / 2 - 8px); display: grid; place-items: center; width: 56px; height: 56px; margin: -28px 0 0 -28px;
-    background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink);
+    background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; box-shadow: none;
     opacity: calc(1 - var(--p) * 2.4); transform: scale(calc(1 - var(--p) * .4)); pointer-events: none; }
   html .s-desk-mark .brand-mark { width: 28px; height: 28px; } .s-desk-mark svg { width: 100%; height: 100%; }
   /* the film rises onto the opened desk */
@@ -51,11 +51,11 @@
   html .s-hero > .hero { justify-content: center; padding: 0 var(--gut, 20px) calc(clamp(150px, 34svh, 300px) + 8px); }
   html .sales-page .s-desk-edge, html .sales-page .s-desk-mark { display: none; }
   html .sales-page .s-desk-tag { position: absolute; z-index: 1; left: 50%; top: calc(var(--peek) * .3); display: grid; gap: 6px; margin: 0;
-    padding: 11px 16px 12px 14px; border: 2px solid var(--ink); border-radius: 2px; background: #fff; box-shadow: 4px 4px 0 var(--ink); white-space: nowrap;
+    padding: 11px 16px 12px 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; box-shadow: none; white-space: nowrap;
     opacity: calc(1 - var(--p) * 2.6); transform: translate3d(-50%, calc(var(--p) * -24px), 0); pointer-events: none; }
   .s-desk-tag::before { content: ''; position: absolute; left: 22px; top: calc(100% + 2px); width: 2px; height: 22px; background: var(--ink); }
   .s-desk-tag b { font: 600 21px/1 var(--font); letter-spacing: -.025em; color: var(--ink); }
-  .s-desk-tag span { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bordeaux); }
+  .s-desk-tag span { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--bordeaux); }
   .s-desk-tag span::before { content: ''; width: 8px; height: 8px; background: var(--bordeaux); }
 }
 .s-desk-tag { display: none; }
@@ -152,14 +152,14 @@
 /* computers too (Richard 2026-12-03: "auch für die Non-Mobile-Version, auch das Default") */
 @media (min-width: 761px) {
   body.sales-page > .s-rail { position: fixed; z-index: 30; right: 14px; top: 50%; display: flex; flex-direction: column; gap: 6px; transform: translateY(-50%); pointer-events: none; transition: opacity 300ms ease; }
-  body.sales-page > .s-rail i { width: 3px; height: 12px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: height 360ms var(--ease-out), background-color 360ms ease; }
+  body.sales-page > .s-rail i { width: 3px; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: height 360ms var(--ease-out), background-color 360ms ease; }
   body.sales-page > .s-rail i.on { height: 30px; background: var(--ink); }
   html:has(.menu:not([hidden])) body.sales-page > .s-rail, html:has(dialog[open]) body.sales-page > .s-rail { opacity: 0; }
 }
 @media (max-width: 760px) {
   .s-rail { position: fixed; z-index: 30; right: 5px; top: 50%; display: flex; flex-direction: column; gap: 5px; transform: translateY(-50%); pointer-events: none;
     transition: opacity 300ms ease; }
-  .s-rail i { width: 3px; height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: height 360ms var(--ease-out), background-color 360ms ease; }
+  .s-rail i { width: 3px; height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: height 360ms var(--ease-out), background-color 360ms ease; }
   .s-rail i.on { height: 26px; background: var(--ink); }
   html:has(.menu:not([hidden])) .s-rail { opacity: 0; }
 }
@@ -212,7 +212,7 @@
      behind the film */
   html body.sales-page .s-desk-bg { background: #fff; }
   html body.sales-page .s-desk-bg img { position: absolute; top: 4%; left: -2%; width: 125%; max-width: none; height: auto; object-fit: fill; }
-  html body.sales-page .s-desk .s-film .fm-stage { background: #fff; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); }
+  html body.sales-page .s-desk .s-film .fm-stage { background: #fff; border: 2px solid var(--ink); border-radius: 4px; box-shadow: none; }
   html body.sales-page .s-desk .s-desk-in { padding-inline: 4px; }
 
   /* 02: no group boxes, no wires: the laptop alone, as wide as the screen; it switches OFF / ON by itself (systems.js) */
@@ -226,7 +226,7 @@
   .s-trust-sec .s-trust { display: flex; flex: 1; flex-direction: column; }
   /* the three rules: no second slider (one swipe row per screen is enough), one label with three lines, each behind
      its paint; the offer below stays the one thing to swipe */
-  html body.sales-page #trust .s-trust-l { display: block; margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  html body.sales-page #trust .s-trust-l { display: block; margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; border: 2px solid var(--ink); background: #fff; box-shadow: none; }
   html body.sales-page #trust .s-trust-l + .s-dots { display: none; }
   html body.sales-page #trust .s-trust-l li { display: flex; align-items: center; gap: 10px; min-height: 0; padding: 9px 12px; border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 28%, transparent); background: none; box-shadow: none; }
   html body.sales-page #trust .s-trust-l li:first-child { border-top: 0; }
@@ -252,7 +252,7 @@
      a coloured head with the role and its promise, then the moment in the product that keeps it (the approval route, the
      scale, the reply), then three numbered points. Coming into view, the moment builds itself (sales.js adds .go) */
   .s-roles-sec .s-roles2 { flex: 1; align-items: stretch; padding-top: 4px !important; padding-bottom: 10px !important; margin-top: 14px; grid-auto-columns: 88%; }
-  .s-roles-sec .s-rc { padding: 0; box-shadow: 6px 6px 0 var(--ink); counter-reset: pt; }
+  .s-roles-sec .s-rc { padding: 0; box-shadow: none; counter-reset: pt; }
   .s-roles-sec .s-rc-n { position: static; padding: 16px 18px 0; background: var(--c); font-size: 12px; }
   .s-roles-sec .s-rc h3 { margin: 0; padding: 10px 18px 18px; background: var(--c); color: #fff; font-size: 24px; line-height: 1.12; }
   .s-roles-sec .s-rc ul { display: flex; flex: 1; flex-direction: column; justify-content: space-evenly; margin: 0; padding: 4px 18px 8px; }
@@ -264,12 +264,12 @@
 
   /* the moment in the product: one framed label under the head */
   .s-roles-sec .s-rc-ui div::before { content: none; } /* the computers' colour bar per row (sales.css) */
-  html .s-roles-sec .s-rc-ui { order: 0; display: grid; margin: 16px 18px 2px; padding: 0; border: 2px solid var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--ink); font-size: 14px; }
+  html .s-roles-sec .s-rc-ui { order: 0; display: grid; margin: 16px 18px 2px; padding: 0; border: 2px solid var(--ink); background: #fff; box-shadow: none; font-size: 14px; }
   .s-roles-sec .s-rc ul { order: 1; }
   html .s-roles-sec .s-rc-ui div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; padding: 9px 12px; border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); font-size: 14px; }
   html .s-roles-sec .s-rc-ui div:first-child { border-top: 0; }
   .s-roles-sec .s-rc-ui span { color: var(--ink); }
-  .s-roles-sec .s-rc-ui b { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink); white-space: nowrap; }
+  .s-roles-sec .s-rc-ui b { font: 500 11px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--c-ink); white-space: nowrap; }
   /* head of sales: where a margin goes for approval, from the rep up to product management */
   .s-roles-sec .s-ui-0 span { display: inline-flex; align-items: center; gap: 9px; }
   .s-roles-sec .s-ui-0 span::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--racing); }
@@ -287,7 +287,7 @@
   html .s-roles-sec .s-ui-2 { gap: 8px; padding: 12px; background: color-mix(in srgb, var(--ink) 4%, #fff); }
   html .s-roles-sec .s-ui-2 div { display: grid; gap: 5px; justify-content: stretch; max-width: 84%; padding: 9px 11px; border: 1.5px solid var(--ink); background: #fff; }
   html .s-roles-sec .s-ui-2 div:nth-child(2) { justify-self: end; background: var(--c); border-color: var(--c); }
-  .s-roles-sec .s-ui-2 div span { font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .s-roles-sec .s-ui-2 div span { font: 500 11px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
   .s-roles-sec .s-ui-2 div b { font: 400 14.5px/1.35 var(--font); letter-spacing: 0; text-transform: none; white-space: normal; text-align: left; color: var(--ink); }
   .s-roles-sec .s-ui-2 div:nth-child(2) :is(span, b) { color: #fff; }
   html .s-roles-sec .s-ui-2 div:nth-child(3) { display: flex; justify-self: center; gap: 8px; max-width: none; padding: 6px 10px; border: 0; background: none; }
@@ -297,9 +297,9 @@
   /* the close: the fit check is the one big action; trying the product stays as the quiet second; the thumb bar steps aside */
   .sales-page .s-close .cta-row { flex-direction: column; align-items: stretch; gap: 14px; width: 100%; margin-top: 30px; }
   .sales-page .s-close .cta-row a[data-mail] { order: -1; justify-content: center; height: 72px; padding-inline: 24px; background: var(--ink); color: #fff; border: 2px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--bordeaux); font-size: 20px; font-weight: 600; }
+    box-shadow: none; font-size: 20px; font-weight: 600; }
   .sales-page .s-close .cta-row a[data-mail]::after { content: "→"; margin-left: 12px; font-size: 22px; }
-  .sales-page .s-close .cta-row a.btn-ink:not([data-mail]) { justify-content: center; height: 52px; background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .sales-page .s-close .cta-row a.btn-ink:not([data-mail]) { justify-content: center; height: 52px; background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: none; }
   .sales-page .s-close .s-cfo { margin-top: 22px; }
   html.feed-end .m-cta { opacity: 0 !important; transform: translateY(12px); pointer-events: none; }
 }
@@ -346,7 +346,7 @@
   html body.sales-page #requests .s-rr { display: contents; }
   html body.sales-page #requests .s-dots { display: none; }
   html body.sales-page #requests .s-rr-t { grid-row: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; min-height: 58px; margin: 0; padding: 8px 8px 9px;
-    background: #fff; color: var(--ink); border: 2px solid var(--ink); border-right-width: 0; font: 500 11px/1.2 var(--mono); letter-spacing: .02em; text-transform: uppercase;
+    background: #fff; color: var(--ink); border: 2px solid var(--ink); border-right-width: 0; font: 500 11px/1.2 var(--mono); letter-spacing: 0; text-transform: none;
     hyphens: auto; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 200ms ease, color 200ms ease; }
   html body.sales-page #requests .s-rr:last-child .s-rr-t { border-right-width: 2px; }
   html body.sales-page #requests .s-rr-t b { font: 500 16px/1 var(--mono); color: var(--c); transition: color 200ms ease; }
@@ -354,7 +354,7 @@
   html body.sales-page #requests .s-rr.on .s-rr-t b { color: #fff; }
   html body.sales-page #requests .s-rr-t:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
   html body.sales-page #requests .s-rr-c { grid-row: 2; grid-column: 1 / -1; display: none; flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 0;
-    background: #fff; border: 2px solid var(--ink); border-top: 0; box-shadow: 6px 6px 0 var(--ink); }
+    background: #fff; border: 2px solid var(--ink); border-top: 0; box-shadow: none; }
   html body.sales-page #requests .s-rr.on .s-rr-c { display: flex; }
   html body.sales-page #requests .s-tag2 { justify-content: flex-start; gap: 12px; width: 100%; min-height: 50px; margin: 0; padding: 0 16px; background: none; color: var(--ink);
     border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 0; box-shadow: none; transform: none !important; font-size: 16px; text-align: left; }
@@ -382,8 +382,8 @@
   .s-rq-seg i { flex: 1; height: 6px; background: color-mix(in srgb, var(--ink) 14%, transparent); transform-origin: 0 50%; transition: background-color 280ms ease, flex-grow 420ms cubic-bezier(.16, 1, .3, 1); }
   .s-rq-seg i.on { flex-grow: 3.2; background: var(--c); }
   .s-rq-n { font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .s-rq-ar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px;
-    box-shadow: 3px 3px 0 var(--ink); font-size: 20px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 140ms ease, box-shadow 140ms ease, opacity 200ms ease; }
+  .s-rq-ar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px;
+    box-shadow: none; font-size: 20px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 140ms ease, box-shadow 140ms ease, opacity 200ms ease; }
   .s-rq-ar:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
   .s-rq-ar:disabled { opacity: .3; box-shadow: none; cursor: default; }
   .s-rq-ar:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -435,9 +435,9 @@
   html body.sales-page main > section#contact { display: flex; flex-direction: column; justify-content: flex-start; min-height: calc(100svh - 64px); box-sizing: border-box; padding: 0 !important; }
   html body.sales-page .s-close .close-in { flex: none; padding: clamp(40px, 9svh, 110px) 0 0 !important; }
   .sales-page .s-close .cta-row { margin-top: clamp(22px, 3svh, 36px); }
-  .sales-page .s-close .cta-row a[data-mail] { order: -1; height: 64px; padding-inline: 30px; background: var(--ink); color: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--bordeaux); font-size: 19px; font-weight: 600; }
+  .sales-page .s-close .cta-row a[data-mail] { order: -1; height: 64px; padding-inline: 30px; background: var(--ink); color: #fff; border: 2px solid var(--ink); box-shadow: none; font-size: 19px; font-weight: 600; }
   .sales-page .s-close .cta-row a[data-mail]::after { content: "→"; margin-left: 12px; font-size: 21px; }
-  .sales-page .s-close .cta-row a.btn-ink:not([data-mail]) { height: 64px; background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .sales-page .s-close .cta-row a.btn-ink:not([data-mail]) { height: 64px; background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: none; }
   .sales-page .s-close .s-cfo { margin-top: 18px; }
   .sales-page .s-close-art { display: block; position: relative; flex: 1 1 0; min-height: clamp(260px, 50svh, 680px); margin: 8px 0 0; mix-blend-mode: multiply; }
   /* the whole painting (cranes to water), as big as the rest of the screen allows; its white sky meets the page, its sides fade */
@@ -533,7 +533,7 @@
 
   /* the count of checked requests, on the screen's corner */
   html body.sales-page #systems.sy-run .sy-count { display: flex; position: absolute; right: 10px; bottom: 16px; z-index: 3; align-items: center; gap: 6px; margin: 0; padding: 5px 8px 4px;
-    background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 2px 2px 0 var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: none; font: 500 11px/1 var(--mono); letter-spacing: 0; text-transform: none;
     opacity: 0; transform: translateY(8px); transition: opacity 200ms ease, transform 400ms cubic-bezier(.16, 1, .3, 1); }
   html body.sales-page #systems.sy-run .sy-count b { min-width: 3ch; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
   html body.sales-page #systems.sy-run .sy-count::before { content: ""; width: 7px; height: 7px; background: var(--racing); }
@@ -541,8 +541,8 @@
   /* the results, once the count is done: three labels under the laptop, one after the other, in the three paints */
   html body.sales-page #systems.sy-run .sy-lap { position: relative; }
   html body.sales-page #systems.sy-run .sy-out { display: flex; position: relative; margin-top: clamp(18px, 3.2svh, 30px); flex-direction: column; align-items: center; gap: clamp(6px, 1.2svh, 10px); margin-bottom: 0; padding: 0; list-style: none; }
-  #systems .sy-out li { display: flex; align-items: center; gap: 9px; padding: 7px 12px 6px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 var(--ink);
-    font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translateY(12px) scale(.96); transition: opacity 160ms ease, transform 160ms ease; }
+  #systems .sy-out li { display: flex; align-items: center; gap: 9px; padding: 7px 12px 6px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; box-shadow: none;
+    font: 500 12px/1 var(--mono); letter-spacing: 0; text-transform: none; white-space: nowrap; opacity: 0; transform: translateY(12px) scale(.96); transition: opacity 160ms ease, transform 160ms ease; }
   #systems .sy-out li::before { content: ""; width: 8px; height: 8px; background: var(--c); }
   #systems .sy-out li b { font: 700 17px/1 var(--font); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
   #systems.sy-run.is-on .sy-out li { opacity: 1; transform: none; transition: opacity 300ms ease, transform 600ms cubic-bezier(.16, 1, .3, 1); transition-delay: calc(3700ms + var(--i) * 320ms); }

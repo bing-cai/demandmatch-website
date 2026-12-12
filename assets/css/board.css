@@ -23,7 +23,7 @@
 .bd-note button::after { content: ""; position: absolute; inset: -11px; }
 .bd-note button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .bd-note button[aria-expanded="true"], .bd-note:hover button { background: var(--ink); color: #fff; }
-.bd-tip { position: absolute; left: calc(100% + 10px); top: -6px; display: none; width: min(260px, 62vw); padding: 11px 13px 12px; background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--bordeaux);
+.bd-tip { position: absolute; left: calc(100% + 10px); top: -6px; display: none; width: min(260px, 62vw); padding: 11px 13px 12px; background: var(--ink); color: #fff; box-shadow: none;
   font: 400 13.5px/1.45 var(--font); letter-spacing: 0; text-transform: none; text-align: left; }
 .bd-tip b { display: block; margin-bottom: 2px; font-weight: 600; }
 .bd-done .bd-tip { top: auto; bottom: -6px; }
@@ -33,15 +33,15 @@
 /* the stage and its labels */
 .bd-flow { --gap: 34px; --pl: clamp(40px, 3.4vw, 52px); --cg: 10px; --ew: .5; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--gap) 0; min-width: 0;
   padding: clamp(16px, 2vw, 28px) clamp(46px, 4.4vw, 62px) clamp(16px, 2vw, 28px) var(--pl);
-  background: var(--surface); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); }
-.bd-s, .bd-people li { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); }
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; }
+.bd-s, .bd-people li { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; }
 .bd-s { justify-self: stretch; padding: 16px 18px; }
-.bd-k { display: flex; align-items: center; gap: 9px; margin: 0; font: 500 11.5px/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.bd-k { display: flex; align-items: center; gap: 9px; margin: 0; font: 500 11.5px/1.3 var(--mono); letter-spacing: 0; text-transform: none; }
 .bd-k i { flex: none; width: 9px; height: 9px; background: var(--bordeaux); }
 .bd-k em { margin-left: auto; padding-left: 12px; font-style: normal; font-weight: 400; color: var(--ink-3); white-space: nowrap; }
 
 /* 1 the target */
-.bd-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; border: 2px solid var(--ink); border-radius: 2px; }
+.bd-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; border: 2px solid var(--ink); border-radius: 6px; }
 .bd-seg button { min-height: 46px; padding: 8px 8px; border: 0; border-left: 2px solid var(--ink); background: #fff; color: var(--ink); font: 500 14px/1.2 var(--font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .bd-seg button:first-child { border-left: 0; }
 .bd-seg button[aria-checked="true"] { background: var(--ink); color: #fff; }
@@ -53,7 +53,7 @@
 .bd-progl { display: flex; justify-content: space-between; gap: 12px; margin: 7px 0 0; font: 400 12px/1.2 var(--mono); color: var(--ink-2); }
 
 /* 2 the engine, hanging from the target by one ink line */
-.bd-eng { justify-self: center; width: calc(var(--ew) * 100%); background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--bordeaux); }
+.bd-eng { justify-self: center; width: calc(var(--ew) * 100%); background: var(--ink); color: #fff; box-shadow: none; }
 .bd-eng::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 2px); width: 2px; height: var(--gap); margin-left: -1px; background: var(--ink); }
 .bd-eng .bd-k { color: #fff; }
 .bd-eng-t { margin: 9px 0 0; font: 600 22px/1.15 var(--font); letter-spacing: -.015em; }
@@ -83,7 +83,7 @@
 /* the return line: from "done today" up the right edge into the progress bar, with its label set along it */
 .bd-ret { position: absolute; top: 190px; bottom: 56px; right: clamp(14px, 1.4vw, 20px); width: clamp(26px, 2.6vw, 36px); border: 3px solid var(--racing); border-left: 0; pointer-events: none; }
 .bd-ret::before { content: ""; position: absolute; left: -2px; top: -9.5px; border: 8px solid transparent; border-left: 0; border-right: 11px solid var(--racing); }
-.bd-ret span { position: absolute; right: -9px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; padding: 10px 0; background: var(--surface); font: 500 11px/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--racing); white-space: nowrap; }
+.bd-ret span { position: absolute; right: -9px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; padding: 10px 0; background: var(--surface); font: 500 11px/1.3 var(--mono); letter-spacing: 0; text-transform: none; color: var(--racing); white-space: nowrap; }
 
 /* the run: when the cascade comes into view, and again after each switch, the stages arrive from the top down and the
    line draws last. Without scripts, or with reduced motion, everything simply stands */
@@ -100,7 +100,7 @@
 
 @media (max-width: 1100px) { .board { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
-  .bd-flow { --gap: 26px; box-shadow: 4px 4px 0 var(--ink); padding-right: 44px; }
+  .bd-flow { --gap: 26px; box-shadow: none; padding-right: 44px; }
   .bd-seg button { font-size: 12.5px; padding: 8px 4px; hyphens: auto; overflow-wrap: break-word; }
   .bd-pts li { grid-template-columns: minmax(0, 1fr); }
   /* the lists stack; one ink line runs down behind them from the engine to the total */

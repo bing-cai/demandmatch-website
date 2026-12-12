@@ -9,15 +9,15 @@
    The selector carries .bfa twice so it outranks ".s-try .win .bfa" and "html .s-try .win .bfa" in product.css. */
 
 html body .win .bfa.bfa {
-  --a-bg: #ffffff; --a-side: rgb(245 245 247 / .88); --a-card: #ffffff; --a-card-2: #f5f5f7; --a-th: #ffffff; --a-pop: #ffffff;
+  --a-bg: #ffffff; --a-side: #efefec; --a-card: #ffffff; --a-card-2: var(--dm-mist); --a-th: #ffffff; --a-pop: #ffffff;
   --a-hover: rgb(0 0 0 / .035); --a-soft: rgb(0 0 0 / .055); --a-faint: rgb(0 0 0 / .03);
   --a-line: rgb(0 0 0 / .07); --a-line-2: rgb(0 0 0 / .1); --a-line-hover: rgb(0 0 0 / .2);
-  --a-ink: #1d1d1f; --a-ink-2: #424245; --a-ink-3: #616166; /* audit: 4.5:1 also on the grey panels */
-  --a-acc: #2f4c6c; --a-acc-hover: #3a5c80; --a-acc-ink: #2f4c6c; --a-on-acc: #ffffff; --a-acc-rgb: 47 76 108;
-  --a-ok: #248a3d; --a-warn: #a05a00; --a-bad: #d70015; --a-bad-ink: #c1000f; --a-info: #2f4c6c;
-  --a-btn-hover: rgb(0 0 0 / .08); --a-docbg: #f5f5f7; --a-scrim: rgb(0 0 0 / .18); --a-shadow: rgb(0 0 0 / .18);
+  --a-ink: var(--dm-ink); --a-ink-2: #454545; --a-ink-3: var(--dm-grey); /* audit: 4.5:1 also on the grey panels */
+  --a-acc: var(--dm-ink); --a-acc-hover: #2e2e2e; --a-acc-ink: var(--dm-ink); --a-on-acc: #ffffff; --a-acc-rgb: 17 17 17;
+  --a-ok: var(--dm-ok); --a-warn: var(--dm-warn); --a-bad: var(--dm-bad); --a-bad-ink: var(--dm-bad); --a-info: var(--dm-info);
+  --a-btn-hover: rgb(0 0 0 / .08); --a-docbg: var(--dm-mist); --a-scrim: rgb(0 0 0 / .18); --a-shadow: rgb(0 0 0 / .18);
   --gx-ink-3: #6e6e73;
-  --navy: #2f4c6c;
+  --navy: var(--dm-ink);
   font-size: 13px; letter-spacing: -.003em; background: var(--a-bg);
 }
 

@@ -30,31 +30,31 @@ html body.sales-page .s-desk-snap { display: none !important; }
    time once most of the section is in view: the grey of the section before turns to black, the window grows from the
    laptop screen's width to the full width, and "Click to try it" lands on it at the end. One click opens the real demo
    (product.js grows it to the screen, Esc goes back). Phones: the film on black. Reduced motion: --g stands at 1. */
-html body.sales-page main > section#product#product { overflow: clip; /* the window's shadow stays on the black, no grey band on the use cases below */ --g: 1; --black: #0b0c0e;
-  background: color-mix(in srgb, var(--black) calc(var(--g) * 100%), #f4f4f6); color: #fff; }
+html body.sales-page main > section#product#product { overflow: clip; /* the window's shadow stays on the black, no grey band on the use cases below */ --g: 1; --black: #f6f6f4; /* brand guide: no dark sections; the name stays, the value is mist */
+  background: color-mix(in srgb, var(--black) calc(var(--g) * 100%), #f6f6f4); color: var(--ink); }
 /* no white strip between "Everything on one list" and the product (Richard 2026-12-08: "remove this gap, make it the same
    colour as below"): the product starts right where the systems' grey ends */
 html body.sales-page main > section#product#product { margin-top: 0 !important; }
-html body.sales-page #product .p-h { color: color-mix(in srgb, #fff calc(var(--g) * 100%), var(--ink)); }
-html body.sales-page #product .pt-note { color: color-mix(in srgb, rgb(255 255 255 / .62) calc(var(--g) * 100%), var(--ink-2)); }
+html body.sales-page #product .p-h { color: var(--ink); }
+html body.sales-page #product .pt-note { color: var(--ink-2); }
 @media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   html body.sales-page #product .pt-head { display: block; text-align: center; opacity: calc(var(--g) * 1.6 - .3); transform: translateY(calc((1 - var(--g)) * 18px)); }
   html body.sales-page #product .pt .p-h { text-align: center; font-size: clamp(40px, 4.4vw, 72px); }
   html body.sales-page #product .pt-note { margin-top: 10px; }
   /* the window: from the laptop's screen (about 56 % wide) to the full width, its corners and the light round it following */
   html body.sales-page #product .win.s-app { transform: scale(calc(.56 + var(--g) * .44)); transform-origin: 50% 0;
-    border-radius: calc(14px + (1 - var(--g)) * 10px); box-shadow: 0 40px 120px -40px rgb(0 0 0 / calc(var(--g) * .9)), 0 0 0 1px rgb(255 255 255 / calc(var(--g) * .08)); }
+    border-radius: calc(14px + (1 - var(--g)) * 10px); box-shadow: 0 0 0 2px var(--ink); }
   /* "Click to try it": in the middle of the grown window, big, a white label on a light veil, so it reads as the one thing to do */
-  html body.sales-page #product .win.s-app .win-try { align-items: center; padding: 0; background: rgb(11 12 14 / .32); opacity: clamp(0, calc(var(--g) * 3 - 2), 1);
+  html body.sales-page #product .win.s-app .win-try { align-items: center; padding: 0; background: rgb(246 246 244 / .55); opacity: clamp(0, calc(var(--g) * 3 - 2), 1);
     transition: background-color 200ms ease; }
   html body.sales-page #product .win.s-app .win-try span { gap: 12px; height: 68px; padding: 0 30px 0 24px; background: #fff; color: var(--ink); border: 2px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--bordeaux); font-size: 21px; transform: scale(calc(.9 + var(--g) * .1)); transition: transform 240ms cubic-bezier(.16, 1, .3, 1); }
+    box-shadow: none; font-size: 21px; transform: scale(calc(.9 + var(--g) * .1)); transition: transform 240ms cubic-bezier(.16, 1, .3, 1); }
   html body.sales-page #product .win.s-app .win-try span .ph-light { font-size: 24px; }
   @media (hover: hover) and (pointer: fine) { html body.sales-page #product .win.s-app .win-try:hover { background: rgb(11 12 14 / .2); } html body.sales-page #product .win.s-app .win-try:hover span { transform: translateY(-3px); } }
 }
 @media (max-width: 760px) {
-  html body.sales-page #product .s-fd-bar i { background: rgb(255 255 255 / .22); }
-  html body.sales-page #product .s-fd-bar i::after { background: #fff; }
+  html body.sales-page #product .s-fd-bar i { background: rgb(17 17 17 / .18); }
+  html body.sales-page #product .s-fd-bar i::after { background: var(--ink); }
 }
 
 /* 02 ON PHONES, THE CALM RING (Richard 2026-12-09: "the mobile version doesn't look so good yet"): as on computers, every

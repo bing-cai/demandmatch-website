@@ -1,72 +1,26 @@
-/* Type systems for the Monet edition: headline, text and label face change together, so the whole page changes voice.
-   html[data-type] is set in the head from ?type= (werk is the default); each set loads only its own Google fonts.
-
-   werk     Archivo wide headlines (like the lettering on cranes and containers), Archivo text, IBM Plex Mono labels
-   atelier  Instrument Serif headlines (editorial, narrow), Instrument Sans text, DM Mono labels
-   signal   Bricolage Grotesque throughout (optical sizes: quirky at headline size, calm in text), Space Mono labels */
-
-/* werk */
-html[data-type="werk"] {
-  --serif: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+/* Type, from the brand guide (BRAND.md section 3): Bricolage Grotesque for headings, Instrument Sans for text and
+   every label, Caveat for the pen. The faces come from assets/brand/brand.css (our own files, no font server).
+   The older names stay as variables because every stylesheet uses them: --serif = headings, --font = text,
+   --mono = labels (no typewriter face any more: labels are Instrument Sans 500). */
+html {
+  --serif: var(--dm-font-head);
+  --font: var(--dm-font-text);
+  --mono: var(--dm-font-text);
 }
-html[data-type="werk"] :is(.h1, .h2, .say, .card-h h3, .brand-word, .faq-i h3, .ge-l h3, .ge-tab span, .ge-p h3) { font-stretch: 125%; }
-html[data-type="werk"] .pl-st h3 { font-stretch: 112%; letter-spacing: -.03em; }
-html[data-type="werk"] .sp-lot h2 { font-stretch: 100%; letter-spacing: -.025em; }
-html[data-type="werk"] :is(.h1, .h2, .say) { font-weight: 500; }
-html[data-type="werk"] .h1 { letter-spacing: -.045em; line-height: 1; }
-html[data-type="werk"] :is(.h2, .say) { letter-spacing: -.04em; line-height: 1.04; }
-html[data-type="werk"] :is(.card-h h3, .pl-st h3, .ge-p h3, .faq-i h3) { letter-spacing: -.03em; }
-html[data-type="werk"] body { font-size: 14.5px; letter-spacing: -.005em; }
+:is(.h1, .h2, .say) { font-weight: 700; }
+.h1 { font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+:is(.h2, .say) { letter-spacing: -.03em; line-height: 1.04; }
+:is(.card-h h3, .pl-st h3, .ge-p h3, .faq-i h3) { font-weight: 700; letter-spacing: -.02em; }
+body { letter-spacing: 0; }
 
-/* atelier */
-html[data-type="atelier"] {
-  --serif: 'Instrument Serif', 'Times New Roman', serif;
-  --font: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-  --mono: 'DM Mono', ui-monospace, monospace;
-}
-html[data-type="atelier"] :is(.h1, .h2, .say, .card-h h3, .brand-word, .sp-lot h2, .faq-i h3, .ge-l h3, .pl-st h3, .ge-tab span, .ge-p h3) { font-weight: 400; }
-html[data-type="atelier"] .h1 { letter-spacing: -.02em; line-height: .95; }
-html[data-type="atelier"] :is(.h2, .say) { letter-spacing: -.015em; line-height: 1; }
-html[data-type="atelier"] :is(.card-h h3, .pl-st h3, .ge-p h3, .faq-i h3, .ge-tab span) { letter-spacing: -.005em; }
-
-/* signal */
-html[data-type="signal"] {
-  --serif: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --font: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --mono: 'Space Mono', ui-monospace, monospace;
-}
-
-html[data-type="signal"] :is(.h1, .h2, .say) { font-weight: 600; }
-html[data-type="signal"] .h1 { letter-spacing: -.02em; line-height: .98; }
-html[data-type="signal"] :is(.h2, .say) { letter-spacing: -.018em; line-height: 1.04; }
-html[data-type="signal"] :is(.card-h h3, .pl-st h3, .ge-p h3, .faq-i h3) { font-weight: 600; letter-spacing: -.02em; }
-html[data-type="signal"] body { letter-spacing: -.005em; }
-html[data-type="signal"] :is(.sp-k, .pl-dur, .lang button) { font-size: .92em; }
-
-/* Simplified Chinese (2026-12-06): Latin and figures stay in the brand faces, Chinese falls to the system's Simplified face.
+/* Simplified Chinese: Latin and figures stay in the brand faces, Chinese falls to the system's Simplified face.
    Tightened tracking is for Latin; on Chinese it makes the characters touch. Lines may break between any two characters,
-   but not before closing punctuation. */
-/* schibsted (2026-12-11, TEST, Richard: "one font family, away from the AI defaults"): Schibsted Grotesk, a newspaper grotesk
-   (sturdy, plain, a little warm), for everything: headings, text and the former mono labels. ?type=signal shows the old set */
-html[data-type="schibsted"] {
-  --serif: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --mono: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
-}
-html[data-type="schibsted"] :is(.h1, .h2, .say) { font-weight: 600; }
-html[data-type="schibsted"] .h1 { letter-spacing: -.025em; line-height: 1; }
-html[data-type="schibsted"] :is(.h2, .say) { letter-spacing: -.02em; line-height: 1.05; }
-html[data-type="schibsted"] :is(.card-h h3, .pl-st h3, .ge-p h3, .faq-i h3) { font-weight: 600; letter-spacing: -.012em; }
-html[data-type="schibsted"] body { letter-spacing: -.003em; }
-/* Schibsted's tabular figures give the comma and the point a full digit's width ("2 , 4 Mio . €"): proportional figures everywhere */
-html[data-type="schibsted"] body * { font-variant-numeric: lining-nums proportional-nums !important; }
-
-html:lang(zh)[data-type] {
-  --serif: 'Bricolage Grotesque', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
-  --font: 'Bricolage Grotesque', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
-  --mono: 'Space Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', monospace;
+   but not before closing punctuation. Pen notes are set in the text face (the guide: no handwriting font for Chinese). */
+html:lang(zh) {
+  --serif: "Bricolage Grotesque", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font: "Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --mono: "Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --dm-font-pen: "Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 html:lang(zh) :is(h1, h2, h3, .h1, .h2, .h3) { letter-spacing: 0; line-height: 1.2; }
 html:lang(zh) body { line-break: strict; }

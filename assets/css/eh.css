@@ -11,7 +11,7 @@
    Bordeaux, on the main page. Navy (Inbound) becomes ink, racing green (the match) becomes the accent; Inbound and Outbound now
    differ by their arrow and word only. The grey bands go white: one calm background. The product itself (the app in its window)
    keeps its own colours, it sets them on its own root. */
-html body.home-eh { --navy: var(--ink); --navy-ink: var(--ink); --racing: var(--bordeaux); --racing-ink: var(--bordeaux-ink); --band: #fff; }
+html body.home-eh { --band: #fff; }
 
 /* ---------------------------------------------------------------- 1. the hero */
 html main > section.eh { padding-top: clamp(72px, 15svh, 168px); padding-bottom: clamp(40px, 8svh, 96px); text-align: center; }
@@ -21,10 +21,10 @@ html .eh .cta-row { justify-content: center; margin-top: clamp(24px, 4svh, 40px)
 
 /* ---------------------------------------------------------------- 0. the header: "Calculate your ROI" next to the fit check
    (2026-12-11, Richard, after platoapp.ai: "Calculate ROI" beside "Book a demo"); paper with an ink edge, so the fit check stays first */
-html .top-roi { gap: 8px; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+html .top-roi { gap: 8px; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); box-shadow: none; }
 html .top-roi i { font-size: 15px; transition: transform 160ms ease; }
 @media (hover: hover) and (pointer: fine) {
-  html .top-roi:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  html .top-roi:hover { transform: translate(2px, 2px); box-shadow: none; }
   html .top-roi:hover i { transform: translateX(2px); }
 }
 html .top-roi:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
@@ -63,25 +63,25 @@ html main > section.em { position: relative; overflow: hidden; padding: 0; }
 .em-core.hit::after { opacity: 1; transition-duration: 140ms; }
 .em-name { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; margin: 0; text-align: center; }
 .em-name b { font-size: calc(var(--ring, 300px) * .078); margin-top: 18px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
-.em-name span { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.em-name span { font: 500 11px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 
 /* the work: a progress circle inside the ring (it does not turn with the arcs) and the step under the name */
 .em-core .em-proc { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; transform: rotate(-90deg); transition: none; }
 .em-proc circle { fill: none; stroke: var(--racing); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
-.em-step { display: block; min-height: 1em; margin-top: 4px; font: 500 min(11px, calc(var(--ring, 300px) * .038))/1 var(--mono); white-space: nowrap; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--racing); }
+.em-step { display: block; min-height: 1em; margin-top: 4px; font: 500 min(11px, calc(var(--ring, 300px) * .038))/1 var(--mono); white-space: nowrap; font-style: normal; letter-spacing: 0; text-transform: none; color: var(--racing); }
 .em-lanes path.d.pull { stroke: var(--navy); stroke-dasharray: none; stroke-width: 1.75; }
 .em-lanes path { transition: stroke 300ms ease, stroke-width 300ms ease; }
 
 /* the matches that leave below, newest on top, and the count */
 .em-out { position: absolute; z-index: 2; left: 50%; top: calc(40% + var(--ring, 300px) / 2 + 34px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.em-out-k { order: 2; margin-top: 6px !important; display: flex; align-items: baseline; gap: 10px; margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.em-out-k { order: 2; margin-top: 6px !important; display: flex; align-items: baseline; gap: 10px; margin: 0; font: 500 12px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 .em-n { font: 600 18px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 .em-done { display: grid; justify-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
 
 /* an item: one word on a small label, the colour of its side */
 .em-fly { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .em-i { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px 10px 12px; white-space: nowrap;
-  background: #fff; border: 1.5px solid var(--c); border-radius: 2px; box-shadow: 3px 3px 0 var(--c);
+  background: #fff; border: 1.5px solid var(--c); border-radius: 6px; box-shadow: none;
   font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: -.01em; will-change: transform, opacity; }
 .em-i::before { content: ''; width: 8px; height: 8px; background: var(--c); }
 .em-i.d { --c: var(--navy); }
@@ -100,9 +100,9 @@ html main > section.em { position: relative; overflow: hidden; padding: 0; }
 .em-out-k { order: 0; margin-top: 0 !important; }
 .em-done { display: grid; }
 .em-done li { grid-area: 1 / 1; display: grid; justify-items: center; gap: 12px; min-width: 380px; max-width: 520px; padding: 18px 26px 18px; border: 2px solid var(--racing);
-  box-shadow: 5px 5px 0 var(--racing); background: #fff; font-size: inherit; }
+  box-shadow: none; background: #fff; font-size: inherit; }
 .em-done li.gone { opacity: 0; transform: translateY(14px); transition: opacity 160ms ease, transform 200ms ease; }
-.mc-k { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--racing); }
+.mc-k { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1.2 var(--mono); letter-spacing: 0; text-transform: none; color: var(--racing); }
 .mc-k i { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--racing); color: #fff; font: 700 12px/1 var(--mono); font-style: normal; }
 .mc-w { font-size: clamp(24px, 2.1vw, 32px); font-weight: 650; line-height: 1.1; letter-spacing: -.015em; color: var(--ink); text-align: center; text-wrap: balance; }
 .mc-d { display: inline-flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1.5px solid color-mix(in srgb, var(--racing) 30%, transparent); align-self: stretch; justify-content: center;
@@ -116,15 +116,15 @@ html main > section.em { position: relative; overflow: hidden; padding: 0; }
 .em-i.d::before { display: none; }
 .em-i.d { gap: 11px; padding: 9px 16px 10px 11px; }
 .em-i.d > span { display: grid; gap: 5px; }
-.em-i.d small { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+.em-i.d small { font: 500 11px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 .em-i.d .em-src { width: 28px; height: 28px; margin: 0; border-radius: 6px; }
 
 /* the sources on the right: fixed, they light up when the engine reaches into them */
 .em-srcs { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .em-t { position: absolute; right: max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); display: flex; align-items: center; gap: 14px; width: 270px; padding: 12px 16px;
-  background: #fff; border: 1.5px solid color-mix(in srgb, var(--bordeaux) 45%, transparent); border-radius: 2px; box-shadow: 3px 3px 0 color-mix(in srgb, var(--bordeaux) 25%, transparent);
+  background: #fff; border: 1.5px solid color-mix(in srgb, var(--bordeaux) 45%, transparent); border-radius: 6px; box-shadow: none;
   transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms var(--ease-out); }
-.em-t.on { border-color: var(--bordeaux); box-shadow: 5px 5px 0 var(--bordeaux); transform: translateX(-4px); }
+.em-t.on { border-color: var(--bordeaux); box-shadow: none; transform: translateX(-4px); }
 .em-ti { display: block; flex: none; width: 38px; height: 38px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgb(20 20 20 / .1); }
 .em-t > span { display: grid; gap: 5px; }
 .em-t b { font-size: 17px; font-weight: 600; line-height: 1; letter-spacing: -.01em; }
@@ -149,25 +149,25 @@ html main > section.em { position: relative; overflow: hidden; padding: 0; }
 /* ---------------------------------------------------------------- 4. the product on black, as on the sales page
    (2026-12-11, Richard: "take the Try our product animation from the sales page"); copied from sales-flow.css with the
    page's own class (eh-grow.js sets --g by time) */
-html body.home-eh main > section#product#product { overflow: clip; /* the window's shadow stays on the black, no grey band on the use cases below */ --g: 1; --black: #0b0c0e;
-  background: color-mix(in srgb, var(--black) calc(var(--g) * 100%), #f4f4f6); color: #fff; }
+html body.home-eh main > section#product#product { overflow: clip; /* the window's shadow stays on the black, no grey band on the use cases below */ --g: 1; --black: #f6f6f4; /* brand guide: no dark sections; the name stays, the value is mist */
+  background: color-mix(in srgb, var(--black) calc(var(--g) * 100%), #f6f6f4); color: var(--ink); }
 /* no white strip between "Everything on one list" and the product (Richard 2026-12-08: "remove this gap, make it the same
    colour as below"): the product starts right where the systems' grey ends */
 /* on the main page it follows the video (Richard 2026-12-11), so it keeps the room the other sections have */
-html body.home-eh #product .p-h { color: color-mix(in srgb, #fff calc(var(--g) * 100%), var(--ink)); }
-html body.home-eh #product .pt-note { color: color-mix(in srgb, rgb(255 255 255 / .62) calc(var(--g) * 100%), var(--ink-2)); }
+html body.home-eh #product .p-h { color: var(--ink); }
+html body.home-eh #product .pt-note { color: var(--ink-2); }
 @media (min-width: 1100px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   html body.home-eh #product .pt-head { display: block; text-align: center; opacity: calc(var(--g) * 1.6 - .3); transform: translateY(calc((1 - var(--g)) * 18px)); }
   html body.home-eh #product .pt .p-h { text-align: center; font-size: clamp(40px, 4.4vw, 72px); }
   html body.home-eh #product .pt-note { margin-top: 10px; }
   /* the window: from the laptop's screen (about 56 % wide) to the full width, its corners and the light round it following */
   html body.home-eh #product .win.s-app { transform: scale(calc(.56 + var(--g) * .44)); transform-origin: 50% 0;
-    border-radius: calc(14px + (1 - var(--g)) * 10px); box-shadow: 0 40px 120px -40px rgb(0 0 0 / calc(var(--g) * .9)), 0 0 0 1px rgb(255 255 255 / calc(var(--g) * .08)); }
+    border-radius: calc(14px + (1 - var(--g)) * 10px); box-shadow: 0 0 0 2px var(--ink); }
   /* "Click to try it": in the middle of the grown window, big, a white label on a light veil, so it reads as the one thing to do */
-  html body.home-eh #product .win.s-app .win-try { align-items: center; padding: 0; background: rgb(11 12 14 / .32); opacity: clamp(0, calc(var(--g) * 3 - 2), 1);
+  html body.home-eh #product .win.s-app .win-try { align-items: center; padding: 0; background: rgb(246 246 244 / .55); opacity: clamp(0, calc(var(--g) * 3 - 2), 1);
     transition: background-color 200ms ease; }
   html body.home-eh #product .win.s-app .win-try span { gap: 12px; height: 68px; padding: 0 30px 0 24px; background: #fff; color: var(--ink); border: 2px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--bordeaux); font-size: 21px; transform: scale(calc(.9 + var(--g) * .1)); transition: transform 240ms cubic-bezier(.16, 1, .3, 1); }
+    box-shadow: none; font-size: 21px; transform: scale(calc(.9 + var(--g) * .1)); transition: transform 240ms cubic-bezier(.16, 1, .3, 1); }
   html body.home-eh #product .win.s-app .win-try span .ph-light { font-size: 24px; }
   @media (hover: hover) and (pointer: fine) { html body.home-eh #product .win.s-app .win-try:hover { background: rgb(11 12 14 / .2); } html body.home-eh #product .win.s-app .win-try:hover span { transform: translateY(-3px); } }
 }
@@ -182,7 +182,7 @@ html body.home-eh #product .pt-note { color: color-mix(in srgb, rgb(255 255 255 
    but still showing things"): each card's steps in a row, joined by arrows; the one playing filled in its colour */
 .s-uc-steps { grid-area: g; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: st; }
 .s-uc-steps li { counter-increment: st; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1.5px solid color-mix(in srgb, var(--c) 30%, transparent);
-  border-radius: 2px; background: #fff; font: 500 14px/1 var(--font); color: var(--ink-2); white-space: nowrap; transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease; }
+  border-radius: 6px; background: #fff; font: 500 14px/1 var(--font); color: var(--ink-2); white-space: nowrap; transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease; }
 .s-uc-steps li::before { content: counter(st); font: 500 11px/1 var(--mono); color: color-mix(in srgb, var(--c) 70%, transparent); }
 .s-uc-steps li + li { position: relative; margin-left: 22px; }
 .s-uc-steps li + li::after { content: "→"; position: absolute; left: -24px; top: 50%; transform: translateY(-50%); font: 400 15px/1 var(--font); color: var(--ink-3); }
@@ -196,9 +196,9 @@ html body.home-eh #product .pt-note { color: color-mix(in srgb, rgb(255 255 255 
    keine Bilder"): two plain cards side by side, inputs with an ink shadow, the memo with a bordeaux one; no painting; tighter */
 @media (min-width: 1001px) {
   html body.home-eh #roi .roi-sheet { gap: 28px; margin-top: clamp(28px, 3.4vw, 44px); align-items: start; }
-  html body.home-eh #roi .roi-in { padding: clamp(22px, 2.2vw, 30px); border: 1.5px solid var(--ink); border-radius: 2px; background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  html body.home-eh #roi .roi-in { padding: clamp(22px, 2.2vw, 30px); border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; box-shadow: none; }
   html body.home-eh #roi .roi-out { padding: 0; overflow: visible; background: none; border: 0; box-shadow: none; }
-  html body.home-eh #roi .roi-memo { padding: clamp(22px, 2.2vw, 30px); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--bordeaux); }
+  html body.home-eh #roi .roi-memo { padding: clamp(22px, 2.2vw, 30px); border: 1.5px solid var(--ink); box-shadow: none; }
   html body.home-eh #roi .roi-ledger { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-2); }
   html body.home-eh #roi .roi-grp { margin-top: 6px; }
 }
@@ -222,7 +222,7 @@ html body.home-eh #product .pt-note { color: color-mix(in srgb, rgb(255 255 255 
    den Hero", demand and supply more distinct, "das Grüne beim Matching war schon geil"). The engine keeps the site's three meanings
    even when the rest of the page runs on three colours: the demand side navy, the supply side Bordeaux, on white (the tinted
    halves are off, Richard: "sieht scheiße aus"); a request arriving lights the ring navy, the match answers in green, with one ring of green going out */
-html body.home-eh #engine { --navy: #1d3461; --navy-ink: #16284b; --racing: #2c5a3f; --racing-ink: #234a33; }
+html body.home-eh #engine { --navy: var(--dm-ink); }
 .em-k-d b { color: var(--navy); }
 .em-k-s b { color: var(--bordeaux); }
 .em-k b::before { display: none; }   /* no squares before Demand and after Supply (Richard 2026-12-11): the colour says it */
@@ -266,7 +266,7 @@ html body.home-eh #engine { --navy: #1d3461; --navy-ink: #16284b; --racing: #2c5
    everything that comes in, --sup (navy blue) for everything the company already has, --ok (green) for the match. One stroke
    weight for every card (2px), one hard shadow (4px, the side's colour), lanes as round dots that turn solid when they carry
    something. No channel logos under Demand. */
-html body.home-eh #engine { --dem: #8b1e2d; --sup: #1d3461; --ok: #2c5a3f; }
+html body.home-eh #engine { --dem: var(--dm-ink); --sup: var(--dm-ink); --ok: var(--dm-ink); }
 .em-k b { font-size: clamp(32px, 3vw, 48px); font-weight: 650; letter-spacing: -.025em; }
 .em-k span { font-size: clamp(15px, 1.15vw, 17px); }
 .em-k-d b { color: var(--dem); }
@@ -282,11 +282,11 @@ html body.home-eh #engine { --dem: #8b1e2d; --sup: #1d3461; --ok: #2c5a3f; }
 .em-dot { fill: var(--sup); }
 .em-dot.back { fill: var(--ok); }
 /* a request: 2px in red, its hard shadow red */
-.em-i.d { --c: var(--dem); border-width: 2px; box-shadow: 4px 4px 0 var(--dem); }
+.em-i.d { --c: var(--dem); border-width: 2px; box-shadow: none; }
 .em-i.d small { color: var(--dem); font-weight: 600; }
 /* a source: 2px in blue, a pale shadow at rest, the full one when the engine reaches into it */
-.em-t { border: 2px solid var(--sup); box-shadow: 4px 4px 0 color-mix(in srgb, var(--sup) 22%, transparent); }
-.em-t.on { border-color: var(--sup); box-shadow: 4px 4px 0 var(--sup); transform: translateX(-4px); }
+.em-t { border: 2px solid var(--sup); box-shadow: none; }
+.em-t.on { border-color: var(--sup); box-shadow: none; transform: translateX(-4px); }
 .em-t b { font-size: 18px; }
 /* the engine: a request arriving lights it red, the work in progress is a green line, the match goes out green */
 .em-core.hit::after { background: radial-gradient(circle, color-mix(in srgb, var(--dem) 18%, transparent), transparent 70%); }
@@ -294,7 +294,7 @@ html body.home-eh #engine { --dem: #8b1e2d; --sup: #1d3461; --ok: #2c5a3f; }
 .em-step { color: var(--sup); }   /* the sources it is reading, in their own colour */
 .em-rip { border-color: var(--ok); }
 /* the match: the same 2px card language, green, the shadow a touch larger as the one result that counts */
-.em-done li { --c: var(--ok); border: 2px solid var(--ok); box-shadow: 6px 6px 0 var(--ok); }
+.em-done li { --c: var(--ok); border: 2px solid var(--ok); box-shadow: none; }
 .mc-k { color: var(--ok); }
 .mc-k i { background: var(--ok); }
 .mc-d { border-top-color: color-mix(in srgb, var(--ok) 30%, transparent); }
@@ -334,8 +334,8 @@ html body.home-eh #roi .roi-verdict { font-size: clamp(20px, 1.7vw, 24px); }
    dieses Video sich aufklappt"): no big poster any more, one white button "How to use the calculator 0:50" next to the steps
    fold; a press opens the film under them (roi.js puts it in the button's place), the close button folds it back. */
 html body.home-eh #roi .roi-film:not(.roi-film-off) { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(20px, 2.4vw, 30px); }
-html body.home-eh #roi .roi-film-b { width: auto; height: 44px; aspect-ratio: auto; overflow: visible; border: 2px solid var(--ink); border-radius: 2px;
-  background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+html body.home-eh #roi .roi-film-b { width: auto; height: 44px; aspect-ratio: auto; overflow: visible; border: 2px solid var(--ink); border-radius: 6px;
+  background: #fff; box-shadow: none; }
 html body.home-eh #roi .roi-film-b picture { display: none; }
 html body.home-eh #roi .roi-film-b .roi-film-p { position: static; transform: none; min-height: 0; height: 100%; padding: 0 16px 0 12px; gap: 10px;
   background: none; color: var(--ink); box-shadow: none; font-size: 15px; }
@@ -360,15 +360,15 @@ html body.home-eh .btn-ink::after { content: ''; width: 0; height: 14px; margin-
   transform: translateX(-6px); transition: width 200ms var(--lift), margin 200ms var(--lift), opacity 160ms ease, transform 200ms var(--lift); }
 html body.home-eh .btn .ph-light, html body.home-eh .btn .btn-ic { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
 @media (hover: hover) and (pointer: fine) {
-  html body.home-eh .btn-ink:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--bordeaux); background: var(--ink); }
-  html body.home-eh .btn-soft:hover, html body.home-eh .btn.top-roi:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
-  html body.home-eh .btn-sm.btn-ink:hover { box-shadow: 5px 5px 0 var(--bordeaux); }
-  html body.home-eh .btn-sm.top-roi:hover { box-shadow: 5px 5px 0 var(--ink); }
+  html body.home-eh .btn-ink:hover { transform: translate(-2px, -2px); box-shadow: none; background: var(--ink); }
+  html body.home-eh .btn-soft:hover, html body.home-eh .btn.top-roi:hover { transform: translate(-2px, -2px); box-shadow: none; background: #fff; }
+  html body.home-eh .btn-sm.btn-ink:hover { box-shadow: none; }
+  html body.home-eh .btn-sm.top-roi:hover { box-shadow: none; }
   html body.home-eh .btn-ink:hover::after { width: 14px; margin-left: 0; opacity: 1; transform: none; }
   html body.home-eh .btn:hover .ph-arrow-right { transform: translateX(3px); }
   html body.home-eh .btn:hover .ph-arrow-down { transform: translateY(3px); }
   html body.home-eh .btn-soft:hover .btn-ic { transform: none; }
-  html body.home-eh #roi .roi-film-b:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  html body.home-eh #roi .roi-film-b:hover { transform: translate(-2px, -2px); box-shadow: none; }
   html body.home-eh #roi .roi-film-b:hover .roi-film-p { transform: none; box-shadow: none; }
   html body.home-eh #roi .roi-film-b:hover .roi-film-p i { transform: scale(1.12); }
   html body.home-eh .more > summary:hover::after, html body.home-eh #roi .roi-ledger-w > summary:hover::after { background: var(--ink); color: #fff; }
@@ -393,17 +393,17 @@ html body.home-eh :is(.btn, .roi-film-b):focus-visible { outline: 2px solid var(
    Colour: no tinted fills; Bordeaux only on the main call to action and on the demand side; the engine keeps its three colours. */
 html body.home-eh { --line-b: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent); }
 /* A */
-html body.home-eh :is(#roi .roi-in, #roi .roi-memo, #germany .ge-p, #intro .in-frame) { border: 2px solid var(--ink); border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); }
-html body.home-eh #pilot .pl-st { border-width: 2px; border-radius: 2px; box-shadow: 4px 4px 0 var(--ink); }
+html body.home-eh :is(#roi .roi-in, #roi .roi-memo, #germany .ge-p, #intro .in-frame) { border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; }
+html body.home-eh #pilot .pl-st { border-width: 2px; border-radius: 6px; box-shadow: none; }
 html body.home-eh #pilot .pl-st li { border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
-html body.home-eh #intro .in-play { box-shadow: 4px 4px 0 var(--ink); }
-html body.home-eh #engine .em-done li { border-radius: 2px; box-shadow: 4px 4px 0 var(--ok); }
-html body.home-eh #product .win.s-app .win-try span { box-shadow: 4px 4px 0 var(--bordeaux); }
-html body.home-eh #contact .cta-row a[data-mail] { box-shadow: 4px 4px 0 var(--bordeaux); }
+html body.home-eh #intro .in-play { box-shadow: none; }
+html body.home-eh #engine .em-done li { border-radius: 6px; box-shadow: none; }
+html body.home-eh #product .win.s-app .win-try span { box-shadow: none; }
+html body.home-eh #contact .cta-row a[data-mail] { box-shadow: none; }
 html body.home-eh #roi .roi-in .roi-more { border: var(--line-b); }
 /* B */
-html body.home-eh #cases .s-uc-card { background: #fff; border: var(--line-b); border-radius: 2px; }
-html body.home-eh #cases .s-uc-shot { border: var(--line-b); border-bottom: 0; border-radius: 2px 2px 0 0; box-shadow: none; }
+html body.home-eh #cases .s-uc-card { background: #fff; border: var(--line-b); border-radius: 6px; }
+html body.home-eh #cases .s-uc-shot { border: var(--line-b); border-bottom: 0; border-radius: 6px 2px 0 0; box-shadow: none; }
 html body.home-eh #roi .roi-all { border: var(--line-b); box-shadow: none; }
 /* C */
 html body.home-eh #cases .s-uc-t:not([aria-selected="true"]) { background: #fff; border: var(--line-b); }
@@ -419,18 +419,18 @@ html body.home-eh #cases .s-uc-steps li.on { background: var(--ink); border-colo
    - (numbered sheets removed) */
 html[data-type="werk"] body.home-eh :is(.h1, .h2) { font-weight: 600; }
 html[data-type="werk"] body.home-eh .h1 { letter-spacing: -.04em; }
-html[data-type="werk"] body.home-eh :is(.em-k b, .s-uc-card h3, .mc-w, .em-name b) { font-stretch: 112%; letter-spacing: -.03em; }
+html[data-type="werk"] body.home-eh :is(.em-k b, .s-uc-card h3, .mc-w, .em-name b) { letter-spacing: -.03em; }
 @media (min-width: 1100px) {
-  html[data-type="werk"] body.home-eh .top-in { border-radius: 2px; background: #fff; box-shadow: none; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-  html[data-type="werk"] body.home-eh .top.scrolled .top-in { box-shadow: 4px 4px 0 var(--ink); }
+  html[data-type="werk"] body.home-eh .top-in { border-radius: 6px; background: #fff; box-shadow: none; border: 2px solid var(--ink); box-shadow: none; }
+  html[data-type="werk"] body.home-eh .top.scrolled .top-in { box-shadow: none; }
 }
-@media (max-width: 760px) { html[data-type="werk"] body.home-eh :is(.eh .h1, .h2) { font-stretch: 108%; overflow-wrap: break-word; hyphens: auto; } html[data-type="werk"] body.home-eh .eh .h1 { font-size: clamp(26px, 8vw, 40px); } }
+@media (max-width: 760px) { html[data-type="werk"] body.home-eh :is(.eh .h1, .h2) { overflow-wrap: break-word; hyphens: auto; } html[data-type="werk"] body.home-eh .eh .h1 { font-size: clamp(26px, 8vw, 40px); } }
 /* the numbered sheets ("01 / 07" over a rule) were removed 2026-12-11 (Richard: "mach diese Dinger überall weg") */
 
 /* ---------------------------------------------------------------- 18. TEST: our own signs instead of brand logos (html.dm-own-ic, eh.js).
    The tile is a small data-sheet box: white, 1.5px in the colour of its side, square; the sign is drawn in that colour.
    A request (demand) is Bordeaux, a source and what the match used (inventory) are navy. */
-html.dm-own-ic :is(.em-src, .em-ti, .mc-d i) { display: grid; place-items: center; background: #fff; border-radius: 2px; box-shadow: none; overflow: visible; }
+html.dm-own-ic :is(.em-src, .em-ti, .mc-d i) { display: grid; place-items: center; background: #fff; border-radius: 6px; box-shadow: none; overflow: visible; }
 html.dm-own-ic .em-i.d .em-src { width: 30px; height: 30px; border: 1.5px solid var(--dem); color: var(--dem); }
 html.dm-own-ic .em-ti { width: 40px; height: 40px; border: 1.5px solid var(--sup); color: var(--sup); }
 html.dm-own-ic .mc-d i { width: 24px; height: 24px; border: 1.5px solid var(--sup); color: var(--sup); }
@@ -442,10 +442,10 @@ html.dm-own-ic .em-t.on .em-ti { background: var(--sup); color: #fff; }
 /* ---------------------------------------------------------------- 19. TEST test/two-way: the engine also works the other way round (eh.js).
    Each way keeps its own colour all along its path (round two, Richard: the switch was hard to see): a request red, left to
    right; a stock item out of the ERP tile and the customers it finds, blue, right to left; the match stays green. */
-.em-i.s { --c: var(--sup); gap: 11px; padding: 9px 16px 10px 11px; border-width: 2px; box-shadow: 4px 4px 0 var(--sup); }
+.em-i.s { --c: var(--sup); gap: 11px; padding: 9px 16px 10px 11px; border-width: 2px; box-shadow: none; }
 .em-i.s::before, .em-i.c::before { display: none; }
 .em-i.s > span { display: grid; gap: 5px; }
-.em-i.s small { font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sup); }
+.em-i.s small { font: 600 11px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--sup); }
 .em-i.s .em-src { width: 28px; height: 28px; margin: 0; border-radius: 6px; }
 html.dm-own-ic .em-i.s .em-src { width: 30px; height: 30px; border: 1.5px solid var(--sup); color: var(--sup); }
 .em-i.c small { text-transform: none; letter-spacing: 0; font: 500 12.5px/1 var(--font); color: var(--ink-3); }
@@ -472,7 +472,7 @@ html.dm-own-ic .em-i.s .em-src { width: 30px; height: 30px; border: 1.5px solid 
 .em-dir path { fill: none; stroke-width: 3.5; stroke-linecap: butt; stroke-linejoin: miter; }
 .em-dir .tr { opacity: .22; }
 .em-dir .run { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
-.em-dir b { font: 600 16px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.em-dir b { font: 600 16px/1 var(--mono); letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .em-dir [data-m="d"] path { stroke: var(--dem); }
 .em-dir [data-m="d"] b { color: var(--dem); }
 .em-dir [data-m="s"] path { stroke: var(--sup); }

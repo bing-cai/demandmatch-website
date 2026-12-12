@@ -17,7 +17,7 @@
   .menu-b:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   /* two lines that turn into a cross */
   .menu-ic { position: relative; width: 20px; height: 12px; }
-  .menu-ic i { position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 380ms var(--ease-out), top 380ms var(--ease-out); }
+  .menu-ic i { position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 6px; background: currentColor; transition: transform 380ms var(--ease-out), top 380ms var(--ease-out); }
   .menu-ic i:first-child { top: 2.5px; }
   .menu-ic i:last-child { top: 8px; }
   .menu-b[aria-expanded="true"] .menu-ic i { top: 5.25px; }

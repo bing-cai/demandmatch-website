@@ -1,0 +1,66 @@
+/* DemandMatch brand tokens, version 1.1 (2026-12-12). The rules are in BRAND.md; read it first.
+   The same file lives in the website repository (assets/brand/) and the product repository
+   (console/src/brand/). Change both together. tokens.json carries the same values for checks. */
+
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-stretch: 100%; font-display: swap;
+  src: url("fonts/BricolageGrotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-stretch: 100%; font-display: swap;
+  src: url("fonts/BricolageGrotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-stretch: 100%; font-display: swap;
+  src: url("fonts/InstrumentSans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-stretch: 100%; font-display: swap;
+  src: url("fonts/InstrumentSans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("fonts/Caveat-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("fonts/Caveat-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  /* colour */
+  --dm-ink: #111111;
+  --dm-paper: #ffffff;
+  --dm-mist: #f6f6f4;
+  --dm-grey: #6b6b6b;
+  --dm-line: rgb(17 17 17 / .12);
+  --dm-line-2: rgb(17 17 17 / .22);
+  --dm-pen: #e5352b;
+  --dm-pen-ink: #c4281f;
+  --dm-marker: #ffe24a;
+  /* status, product only */
+  --dm-ok: #1c8752;
+  --dm-warn: #946200;
+  --dm-bad: #c4281f;
+  --dm-info: #2e6c95;
+  /* type */
+  --dm-font-head: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dm-font-text: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dm-font-pen: "Caveat", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  /* shape */
+  --dm-r-drawn: 6px;
+  --dm-r-ctl: 8px;
+  --dm-r-card: 12px;
+  --dm-stroke: 2.4px;
+  --dm-stroke-lg: 2.6px;
+  --dm-stroke-sm: 1.8px;
+}
+
+/* The highlighter: one per view, under ink text only. */
+.dm-mark { background: linear-gradient(transparent 52%, var(--dm-marker) 52%, var(--dm-marker) 92%, transparent 92%); padding: 0 .12em; margin: 0 -.12em; color: var(--dm-ink); }
+
+/* A pen note: short, red, never data or status. Needs 18px or more. */
+.dm-note { font-family: var(--dm-font-pen); font-weight: 700; font-size: 22px; line-height: 1.1; color: var(--dm-pen); letter-spacing: 0; text-transform: none; }
+
+/* A drawn box (marketing only): the outline wobbles, the text stays sharp.
+   Needs the three filters from BRAND.md section 4 once in the page. */
+.dm-drawn { position: relative; z-index: 0; border: 0; background: none; }
+.dm-drawn::before { content: ""; position: absolute; inset: 0; z-index: -1; border: var(--dm-stroke) solid var(--dm-ink); border-radius: var(--dm-r-drawn); background: var(--dm-paper); filter: url(#dm-wobble-s); }
+.dm-drawn.dm-solid { color: var(--dm-paper); }
+.dm-drawn.dm-solid::before { background: var(--dm-ink); }
+
+@media (prefers-reduced-motion: reduce) { .dm-mark, .dm-note, .dm-drawn { animation: none !important; transition: none !important; } }

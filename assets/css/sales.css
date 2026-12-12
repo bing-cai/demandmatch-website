@@ -31,7 +31,7 @@
    freight style: white, ink edge, printed shadow, the number set large in the step colour. */
 /* the step tag above each section, as a divider: the number in an ink square, the name in a white label, and an ink
    rule running on to the right edge, so every step starts visibly (Richard: "klar voneinander getrennt") */
-.s-ch { display: flex; align-items: center; width: 100%; margin: 0 0 clamp(26px, 3vw, 40px); font: 400 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.s-ch { display: flex; align-items: center; width: 100%; margin: 0 0 clamp(26px, 3vw, 40px); font: 400 12.5px/1 var(--mono); letter-spacing: 0; text-transform: none; }
 .s-ch b { display: grid; place-items: center; align-self: stretch; padding: 8px 11px 7px; background: var(--ink); color: #fff; font-weight: 500; border: 2px solid var(--ink); }
 .s-ch span { padding: 8px 14px 7px; background: #fff; border: 2px solid var(--ink); border-left: 0; }
 .s-ch::after { content: ''; flex: 1; height: 2px; background: var(--ink); }
@@ -88,7 +88,7 @@ html .s-systems .sy-scene { padding-top: clamp(56px, 7vw, 110px); }
 .s-why-not { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: var(--bordeaux-ink); }
 .s-break-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 12px; padding: 8px 8px 8px 18px;
   /* a label strip like the rest of the freight edition: white, ink edge, printed shadow */
-  border-radius: 2px; background: #fff; border: 1.5px solid var(--ink); box-shadow: var(--print-s); }
+  border-radius: 6px; background: #fff; border: 1.5px solid var(--ink); box-shadow: var(--print-s); }
 .s-break-row p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
 .s-break { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 13px; border: 0; cursor: pointer; flex: none;
   background: var(--bordeaux); color: #fff; font: 500 13.5px/1 var(--font); -webkit-tap-highlight-color: transparent; transition: transform 140ms var(--ease-out), background-color 250ms ease, color 250ms ease; }
@@ -107,17 +107,17 @@ html .s-systems .sy-scene { padding-top: clamp(56px, 7vw, 110px); }
 /* ------------------------------------------------------------------ 06 what it brings: head of sales and sales rep side by side
    (Richard 2026-12-02: one screen, "Testperson Head of Sales oder Vertriebsmitarbeiter"), two label cards, no painting */
 .s-roles2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); margin-top: clamp(18px, 2.6svh, 32px); }
-.s-rc { --c: var(--navy); --c-ink: var(--navy-ink, var(--navy)); display: flex; flex-direction: column; padding: 0 0 clamp(16px, 2vw, 22px); background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: var(--print); }
+.s-rc { --c: var(--navy); --c-ink: var(--navy-ink, var(--navy)); display: flex; flex-direction: column; padding: 0 0 clamp(16px, 2vw, 22px); background: #fff; border: 2px solid var(--ink); border-radius: 6px; box-shadow: var(--print); }
 .s-rc + .s-rc { --c: var(--racing); --c-ink: var(--racing-ink); }
 .s-rc.s-rc-2 { --c: var(--bordeaux); --c-ink: var(--bordeaux); } /* the customer */
 /* the customer's piece reads as a short exchange: who and when above, the message under it; the time it took at the end */
 .s-rc-ui.s-ui-2 div { display: grid; justify-content: stretch; gap: 3px; }
-.s-rc-ui.s-ui-2 div span { font: 500 11px/1.2 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.s-rc-ui.s-ui-2 div span { font: 500 11px/1.2 var(--mono); letter-spacing: 0; text-transform: none; }
 .s-rc-ui.s-ui-2 div b { text-align: left; color: var(--ink); }
 .s-rc-ui.s-ui-2 div:nth-child(2) b { color: var(--c-ink); }
 .s-rc-ui.s-ui-2 div:nth-child(3) { display: flex; justify-content: space-between; }
 .s-rc-ui.s-ui-2 div:nth-child(3) b { font-family: var(--mono); color: var(--c-ink); }
-.s-rc-n { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px clamp(16px, 2vw, 24px) 9px; background: var(--c); color: #fff; font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.s-rc-n { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px clamp(16px, 2vw, 24px) 9px; background: var(--c); color: #fff; font: 500 12.5px/1 var(--mono); letter-spacing: 0; text-transform: none; }
 .s-rc-n i { font-size: 18px; }
 .s-rc h3 { margin: clamp(14px, 2svh, 20px) clamp(16px, 2vw, 24px) 0; font: 500 clamp(21px, 1.9vw, 27px)/1.15 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
 .s-rc ul { margin: 12px clamp(16px, 2vw, 24px) 0; padding: 0; list-style: none; }
@@ -189,7 +189,7 @@ body.sales-page { overflow-x: clip; }
 
 /* 05 NO WRONG PRICE: the offer screen without its painting (paintings live only on the floor strips now) */
 html .s-offer-wrap { padding: 0; background: none; overflow: visible; }
-html .s-offer { border: 2px solid var(--ink); border-radius: 2px; box-shadow: var(--print); gap: 0; }
+html .s-offer { border: 2px solid var(--ink); border-radius: 6px; box-shadow: var(--print); gap: 0; }
 html .s-of + .s-of { border-left: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
 @media (min-width: 1100px) and (min-height: 620px) {
   .s-trust { margin-top: clamp(18px, 2.6svh, 32px); }
@@ -241,7 +241,7 @@ html .s-of + .s-of { border-left: 1px solid color-mix(in srgb, var(--ink) 12%, t
   .s-desk-in { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; width: min(100% - 2 * clamp(56px, 7vw, 120px), 1240px); height: 100%; padding-block: 6svh; transform-origin: 50% 0; }
   .s-desk-in .pt-head { display: none; }
   html body .s-play .s-desk .pt .win.p-app { height: calc(100svh - 64px - 12svh - 42px); }
-  .s-desk .pt-frame { box-shadow: 0 30px 60px -30px rgb(20 20 20 / .45), 8px 8px 0 var(--ink); }
+  .s-desk .pt-frame { box-shadow: 0 30px 60px -30px rgb(20 20 20 / .45); }
   /* as on vesence.com: the painting shows faintly beyond the window, the window first holds only the painting and the
      mark, the program slides in while it grows, and the painting's foot fades into the page */
   .s-desk::before { content: ""; position: absolute; inset: 0; z-index: 0; background: url("../art/desk-1280.webp") 50% 55% / cover no-repeat; opacity: calc(.42 * (1 - var(--p)));
@@ -308,29 +308,29 @@ html .sales-page #systems .sy-bg { display: none; }
    of freight tags between heavy ink rules, and one open label beside them with what DemandMatch prepares */
 .s-req-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 32px; }
 .s-req-h .s-ch { flex-basis: 100%; }
-html .s-req-h .s-req-hint { display: flex; align-items: center; gap: 8px; max-width: 30ch; margin: 0 0 6px; font: 400 12px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+html .s-req-h .s-req-hint { display: flex; align-items: center; gap: 8px; max-width: 30ch; margin: 0 0 6px; font: 400 12px/1.4 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
 .s-rack { display: grid; grid-template-columns: minmax(0, 8fr) minmax(280px, 4fr); gap: clamp(16px, 2.2vw, 32px); align-items: start; margin-top: clamp(16px, 2.4svh, 30px); }
 .s-rack-rows { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
 .s-rr { display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 14px; align-items: center; padding: clamp(7px, 1.1svh, 12px) 0; }
 .s-rr + .s-rr { border-top: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
-.s-rr-t { display: grid; gap: 4px; align-self: stretch; align-content: center; margin: 0; padding: 10px 12px; background: var(--c); color: #fff; font: 500 12px/1.25 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.s-rr-t { display: grid; gap: 4px; align-self: stretch; align-content: center; margin: 0; padding: 10px 12px; background: var(--c); color: #fff; font: 500 12px/1.25 var(--mono); letter-spacing: 0; text-transform: none; }
 .s-rr-t b { font-weight: 500; opacity: 1; }
 .s-rr-c { display: flex; flex-wrap: wrap; gap: 9px; }
-.s-tag2 { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 7px 12px; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 var(--ink);
+.s-tag2 { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 7px 12px; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: none;
   font: 500 14px/1.2 var(--font); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
 .s-tag2 i { flex: none; width: 8px; height: 8px; background: var(--c); }
-@media (hover: hover) and (pointer: fine) { .s-tag2:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); } }
+@media (hover: hover) and (pointer: fine) { .s-tag2:hover { transform: translate(1px, 1px); box-shadow: none; } }
 .s-tag2:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
 .s-tag2[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .s-tag2[aria-pressed="true"] i { background: #fff; }
 .s-tag2:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.s-rd { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: clamp(16px, 2svh, 22px) clamp(16px, 1.8vw, 24px); background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: var(--print); }
-.s-rd-tab { margin: 0; padding: 6px 10px 5px; background: var(--c); color: #fff; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; transition: background-color 250ms ease; }
+.s-rd { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: clamp(16px, 2svh, 22px) clamp(16px, 1.8vw, 24px); background: #fff; border: 2px solid var(--ink); border-radius: 6px; box-shadow: var(--print); }
+.s-rd-tab { margin: 0; padding: 6px 10px 5px; background: var(--c); color: #fff; font: 500 12px/1 var(--mono); letter-spacing: 0; text-transform: none; transition: background-color 250ms ease; }
 .s-rd h3 { margin: 14px 0 0; font: 500 clamp(22px, 2vw, 28px)/1.12 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
-.s-rd-k { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font: 500 11.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.s-rd-k { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font: 500 11.5px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
 .s-rd-k i { width: 8px; height: 8px; background: var(--c); }
 .s-rd-p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
-.s-rd-att { display: flex; align-items: center; gap: 10px; max-width: 100%; margin: 14px 0 0; padding: 9px 12px; border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 var(--c); font: 400 13px/1.3 var(--mono); transition: box-shadow 250ms ease; }
+.s-rd-att { display: flex; align-items: center; gap: 10px; max-width: 100%; margin: 14px 0 0; padding: 9px 12px; border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: none; font: 400 13px/1.3 var(--mono); transition: box-shadow 250ms ease; }
 .s-rd-att i { flex: none; font-size: 20px; }
 .s-rd-att span { min-width: 0; overflow-wrap: anywhere; }
 .s-rd-note { margin: 0; padding-top: 16px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
@@ -344,7 +344,7 @@ html .s-req-h .s-req-hint { display: flex; align-items: center; gap: 8px; max-wi
   .s-rd { scroll-margin: 90px 0 120px; }
 }
 @media (max-width: 1000px) { .s-rack-rows > .s-rd { margin: 4px 0 16px; box-shadow: var(--print-s); } }
-@media (max-width: 600px) { .s-tag2 { font-size: 13px; min-height: 34px; padding: 5px 9px; box-shadow: 2px 2px 0 var(--ink); } .s-rr-c { gap: 7px; } }
+@media (max-width: 600px) { .s-tag2 { font-size: 13px; min-height: 34px; padding: 5px 9px; box-shadow: none; } .s-rr-c { gap: 7px; } }
 @media (prefers-reduced-motion: reduce) { .s-rd.swap :is(h3, .s-rd-p) { animation: none; } }
 /* 06 (Codex comp 06): three points per role, the role's tab standing out above its label, the two actions under them */
 .s-rc li:nth-child(n+4) { display: none; }
@@ -369,13 +369,13 @@ html body.sales-page #systems .sy-title .sub { max-width: 58ch; margin-top: 12px
 html body.sales-page #systems .sy-rocker { display: grid; grid-template-columns: auto 64px 64px; align-items: stretch; width: auto; margin: 0 0 4px; padding: 0; background: none; border: 0; box-shadow: none; transform: none; }
 html body.sales-page #systems .sy-rocker:active { transform: none; box-shadow: none; }
 @media (hover: hover) and (pointer: fine) { html body.sales-page #systems .sy-rocker:hover { background: none; transform: none; box-shadow: none; } html body.sales-page #systems .sy-rocker:hover .sy-rk-on { background: var(--surface, #f5f5f7); } html body.sales-page #systems.is-on .sy-rocker:hover .sy-rk-on { background: none; } }
-html body.sales-page #systems .sy-rk-tag { position: static; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 0; background: none; color: var(--ink); font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+html body.sales-page #systems .sy-rk-tag { position: static; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 0; background: none; color: var(--ink); font: 500 12.5px/1 var(--mono); letter-spacing: 0; text-transform: none; }
 html body.sales-page #systems .sy-rk { display: grid; place-items: center; place-content: center; gap: 0; min-height: 44px; padding: 0; border: 2px solid var(--ink); }
 html body.sales-page #systems .sy-rk + .sy-rk { border-left: 0; }
 html body.sales-page #systems .sy-rk b { gap: 7px; font: 500 14px/1 var(--mono); letter-spacing: .06em; }
 html body.sales-page #systems .sy-rk b i { width: 8px; height: 8px; }
 html body.sales-page #systems .sy-rk small { display: none; }
-html body.sales-page #systems .sy-rk-fill { left: auto; right: 64px; width: 64px; box-shadow: 3px 3px 0 var(--ink); }
+html body.sales-page #systems .sy-rk-fill { left: auto; right: 64px; width: 64px; box-shadow: none; }
 html body.sales-page #systems.is-on .sy-rk-fill { transform: translateX(100%); }
 @media (max-width: 900px) {
   html body.sales-page #systems .sy-head2 { gap: 18px; }
@@ -399,15 +399,15 @@ html body.sales-page #systems.is-on .sy-rk-fill { transform: translateX(100%); }
    sales.js picks the language and, on phones, the 4:5 cut (.tall). One screen on desktop: the stage is as wide as the
    height left over after the bar, the heading, the summary and the floor strip allows. */
 .s-dayv { --dv-ar: 16 / 9; position: relative; width: 100%; max-width: 1120px; margin: clamp(18px, 2.4vw, 30px) auto 0; }
-.s-dayv-f { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; }
+.s-dayv-f { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; overflow: hidden; }
 .s-dayv-v { display: block; width: 100%; height: auto; aspect-ratio: var(--dv-ar); object-fit: cover; background: #fff; }
 .s-dayv.tall { --dv-ar: 4 / 5; }
 .s-dayv-b { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; background: #fff; color: var(--ink);
-  border: 2px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 var(--ink); font-size: 20px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; font-size: 20px; cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: transform 140ms var(--ease-out, ease-out), box-shadow 140ms var(--ease-out, ease-out); }
 .s-dayv-b:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
 .s-dayv-b:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) { .s-dayv-b:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); } }
+@media (hover: hover) and (pointer: fine) { .s-dayv-b:hover { transform: translate(2px, 2px); box-shadow: none; } }
 .s-dayv-sum { margin: 16px 0 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink); }
 .s-dayv-sum::before { content: ''; display: inline-block; width: 9px; height: 9px; margin: 0 10px 1px 0; background: var(--racing); vertical-align: middle; }
 @media (min-width: 1100px) and (min-height: 620px) {
@@ -415,7 +415,7 @@ html body.sales-page #systems.is-on .sy-rk-fill { transform: translateX(100%); }
   html .sales-page #day .s-dayv { max-width: min(100%, calc((100svh - 424px) * 16 / 9)); }
 }
 @media (max-width: 720px) {
-  .s-dayv-f { box-shadow: 4px 4px 0 var(--ink); }
+  .s-dayv-f { box-shadow: none; }
   .s-dayv-b { right: 10px; bottom: 10px; width: 40px; height: 40px; }
   .s-dayv-sum { margin-top: 14px; font-size: 14px; }
 }
@@ -431,7 +431,7 @@ html body.sales-page #systems.is-on .sy-rk-fill { transform: translateX(100%); }
    the systems logos sit flat in their group (no card inside a card) */
 .s-rd-k i, .s-rd-att { transition: background-color 250ms ease, box-shadow 250ms ease; }
 .s-rd h3 { margin-top: 0; }
-html body.sales-page #systems .sy-ic { border-radius: 2px; box-shadow: none; }
+html body.sales-page #systems .sy-ic { border-radius: 6px; box-shadow: none; }
 @media (hover: hover) and (pointer: fine) { html body.sales-page #systems .sy-ic:hover { box-shadow: none; } }
 /* short laptop screens (768 px and less): the two tallest chapters drop their small print so each still fits one screen */
 @media (min-width: 1100px) and (max-height: 800px) {
@@ -512,7 +512,7 @@ body.sales-page { --fl: clamp(96px, 17svh, 190px); }
 .s-rc { transition: opacity 1000ms var(--ease-out), transform 1100ms var(--ease-out), filter 900ms var(--ease-out), box-shadow 300ms var(--ease-out); }
 .s-rc-n { transition: transform 300ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .s-rc.in:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); transition-delay: 0ms; }
+  .s-rc.in:hover { transform: translate(-3px, -3px); box-shadow: none; transition-delay: 0ms; }
 }
 .s-rc li:nth-child(2) { --i: 1; } .s-rc li:nth-child(3) { --i: 2; }
 .s-rc-ui div:nth-child(1) { --i: 3; } .s-rc-ui div:nth-child(2) { --i: 4; } .s-rc-ui div:nth-child(3) { --i: 5; } .s-rc-ui div:nth-child(4) { --i: 6; }
@@ -560,7 +560,7 @@ html body.sales-page #systems[data-meadow].is-on::after { opacity: 1; transform:
   [data-slide] > * { flex: 0 0 84%; scroll-snap-align: start; }
   /* 05 */
   html .sales-page .s-rack-rows { border: 0; }
-  html .sales-page .s-rr { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 0 0 12px; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  html .sales-page .s-rr { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 0 0 12px; border: 2px solid var(--ink); background: #fff; box-shadow: none; }
   html .sales-page .s-rr + .s-rr { border-top: 2px solid var(--ink); }
   html .sales-page .s-rr-c { padding: 0 12px; }
   html .sales-page .s-rd { margin-top: 12px; padding: 14px 16px; box-shadow: var(--print-s); }
@@ -570,7 +570,7 @@ html body.sales-page #systems[data-meadow].is-on::after { opacity: 1; transform:
   html .sales-page .s-req-h .s-req-hint { margin: 4px 0 0; }
   /* 06 */
   html .sales-page .s-trust-l { margin-bottom: 0; }
-  html .sales-page .s-trust-l li { display: flex; align-items: center; min-height: 96px; padding: 14px 16px; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  html .sales-page .s-trust-l li { display: flex; align-items: center; min-height: 96px; padding: 14px 16px; border: 2px solid var(--ink); background: #fff; box-shadow: none; }
   html .sales-page .s-trust-l li:last-child { border-bottom: 2px solid var(--ink); }
   html .sales-page .s-trust-l h3 { font-size: 19px; }
 }
@@ -586,7 +586,7 @@ html body.sales-page #systems[data-meadow].is-on::after { opacity: 1; transform:
   html .sales-page .s-offer-wrap { margin-top: 12px; padding: 0; overflow: visible; }
   html .sales-page .s-offer-art { display: none; }
   html .sales-page .s-offer { display: flex; gap: 12px; background: none; border: 0; box-shadow: none; overflow-x: auto; }
-  html .sales-page .s-of { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 14px 14px 16px; }
+  html .sales-page .s-of { border: 2px solid var(--ink); box-shadow: none; padding: 14px 14px 16px; }
   html .sales-page .s-break-row { margin-top: 8px; padding: 0; }
 }
 @media (max-width: 720px) {

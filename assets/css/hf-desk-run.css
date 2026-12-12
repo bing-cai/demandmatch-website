@@ -65,7 +65,7 @@
 
   /* the count of checked requests, on the screen's corner */
   html body #systems.sy-run .sy-count { display: flex; position: absolute; right: 10px; bottom: 16px; z-index: 3; align-items: center; gap: 6px; margin: 0; padding: 5px 8px 4px;
-    background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 2px 2px 0 var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: none; font: 500 11px/1 var(--mono); letter-spacing: 0; text-transform: none;
     opacity: 0; transform: translateY(8px); transition: opacity 200ms ease, transform 400ms cubic-bezier(.16, 1, .3, 1); }
   html body #systems.sy-run .sy-count b { min-width: 3ch; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
   html body #systems.sy-run .sy-count::before { content: ""; width: 7px; height: 7px; background: var(--racing); }
@@ -73,8 +73,8 @@
   /* the results, once the count is done: three labels under the laptop, one after the other, in the three paints */
   html body #systems.sy-run .sy-lap { position: relative; }
   html body #systems.sy-run .sy-out { display: flex; position: relative; margin-top: clamp(18px, 3.2svh, 30px); flex-direction: column; align-items: center; gap: clamp(6px, 1.2svh, 10px); margin-bottom: 0; padding: 0; list-style: none; }
-  #systems .sy-out li { display: flex; align-items: center; gap: 9px; padding: 7px 12px 6px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 var(--ink);
-    font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translateY(12px) scale(.96); transition: opacity 160ms ease, transform 160ms ease; }
+  #systems .sy-out li { display: flex; align-items: center; gap: 9px; padding: 7px 12px 6px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; box-shadow: none;
+    font: 500 12px/1 var(--mono); letter-spacing: 0; text-transform: none; white-space: nowrap; opacity: 0; transform: translateY(12px) scale(.96); transition: opacity 160ms ease, transform 160ms ease; }
   #systems .sy-out li::before { content: ""; width: 8px; height: 8px; background: var(--c); }
   #systems .sy-out li b { font: 700 17px/1 var(--font); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
   #systems.sy-run.is-on .sy-out li { opacity: 1; transform: none; transition: opacity 300ms ease, transform 600ms cubic-bezier(.16, 1, .3, 1); transition-delay: calc(3700ms + var(--i) * 320ms); }
@@ -106,7 +106,7 @@
   html body #systems.sy-run .sy-orbit .sy-fly > * { border-radius: inherit; overflow: hidden; }
   html body #systems.sy-run.is-on .sy-orbit .sy-fly { pointer-events: none; }
   #systems.sy-run .sy-fly::after { content: attr(data-n); position: absolute; left: 50%; top: calc(100% + 8px); padding: 5px 8px 4px; background: var(--c); color: #fff; font: 500 11.5px/1 var(--mono);
-    letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translate(-50%, -4px); transition: opacity 160ms ease, transform 220ms cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
+    letter-spacing: 0; text-transform: none; white-space: nowrap; opacity: 0; transform: translate(-50%, -4px); transition: opacity 160ms ease, transform 220ms cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
   #systems.sy-run .sy-fly.hot { box-shadow: 0 0 0 2px var(--c), 0 16px 26px -12px rgb(20 30 40 / .5); }
   #systems.sy-run .sy-fly.hot::after { opacity: 1; transform: translate(-50%, 0); }
 
@@ -122,7 +122,7 @@
   @keyframes sy-up { from { transform: translateY(10px) scale(.985); box-shadow: 0 6px 14px -8px rgb(20 35 50 / .4), 0 0 0 1px rgb(0 0 0 / .08); } }
   #systems.sy-run .sy-pings { gap: 6px; z-index: 100000; }
   /* the file names on the desktop: a solid label, so they read on the wallpaper (AA) */
-  #systems.sy-run .sy-files b { background: #142332; color: #fff; }
+  #systems.sy-run .sy-files b { background: #111111; color: #fff; }
 
   /* the count: on the screen's corner, a little larger */
   html body #systems.sy-run .sy-count { right: 14px; bottom: 20px; padding: 6px 10px 5px; font-size: 12px; }

@@ -19,7 +19,7 @@ html .who .team > p { margin-bottom: 26px; }
    cascade, the rows of the calculator, the steps) */
 .more > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 .more > summary::-webkit-details-marker { display: none; }
-.more > summary::after { content: "+"; display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 2px; font: 400 15px/1 var(--mono); }
+.more > summary::after { content: "+"; display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 6px; font: 400 15px/1 var(--mono); }
 .more[open] > summary::after { content: "−"; }
 .more > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .more > summary:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
