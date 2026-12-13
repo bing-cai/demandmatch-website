@@ -158,3 +158,22 @@ html .team-l a { border: 0 !important; }
 html :is(.ge.js, .ge .ge-tabs) { border-color: var(--dm-line) !important; }
 html .ge.js .ge-stage { border: 0 !important; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel) !important; }
 html body :is(ol.steps, .never ul, .never ol) > li { border-top-color: var(--dm-line-2) !important; }
+
+/* the calculator's folding groups: DotGothic16 name and total, a pixel arrow; the open group sits on a pale wash */
+html .vt-gh { font-family: var(--dm-font-text); color: var(--dm-ink); clip-path: var(--dm-corner-s); padding: 8px 12px; }
+html .vt-gh-k b { font-family: var(--dm-font-head); font-weight: 700; }
+html .vt-gh-k small { color: var(--dm-grey); }
+html .vt-gh-v { font-family: var(--dm-font-head); font-weight: 700; font-size: 22px; }
+html .vt-gh-c { border-color: var(--dm-ground); transition-timing-function: steps(3); }
+html .vt-grp:not(.shut) > .vt-gh { background: var(--dm-sky-far); box-shadow: var(--dm-bevel-in); }
+@media (hover: hover) and (pointer: fine) { html .vt-grp.shut > .vt-gh:hover { background: var(--dm-sky-far); } }
+html .vt-grp:not(.shut) > .vt-r { animation-timing-function: steps(4); }
+/* the calculator's last dark lines become quiet rules inside the shapes */
+html #roi :is(.vt-heads) { border-bottom: 2px solid var(--dm-line-2); }
+html #roi .vt-grp + .vt-grp { border-top: 2px solid var(--dm-line-2); }
+html #roi :is(.vt-co-p) { border: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
+html #roi :is(.vt-sort, .vt-case) { border: 0 !important; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-in) !important; background: var(--dm-sky-far); }
+html #roi :is(.vt-sort, .vt-case) button[aria-checked="true"] { background: var(--dm-ground); color: var(--dm-on-ground); box-shadow: var(--dm-bevel-on); }
+html #roi .vt-sw span { border: 0; border-radius: 0; box-shadow: var(--dm-bevel-in); background: var(--dm-sky-far); }
+html #roi .vt-sw input:checked + span { background: var(--dm-ground); }
+html #roi .vt-yrs i { background: var(--dm-ground); }

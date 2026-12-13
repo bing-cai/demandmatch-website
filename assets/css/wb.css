@@ -4,8 +4,8 @@
 .wb-sec { padding: clamp(72px, 10vw, 120px) 0; }
 .wb-grey { background: #f5f5f7; }
 .wb-sec .h2 { max-width: 900px; }
-.wb-ey { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #6e6e73; }
-.wb-lead { margin: 14px 0 48px; max-width: 720px; font-size: 20px; line-height: 1.45; color: #6e6e73; }
+.wb-ey { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--dm-grey); }
+.wb-lead { margin: 14px 0 48px; max-width: 720px; font-size: 20px; line-height: 1.45; color: var(--dm-grey); }
 .wb-k { margin: 0; font-size: 15px; font-weight: 700; }
 .wb-card { background: #fff; border-radius: 18px; padding: 24px; }
 .wb-tl { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; flex: none; }
@@ -19,7 +19,7 @@
 .wb-sup { grid-column: 3; grid-row: 2; } .wb-mk { grid-column: 2; grid-row: 3; }
 .wb-in { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
 .wb-in b, .wb-ph b { display: block; font-size: 16px; }
-.wb-in small, .wb-ph small { display: block; font-size: 14px; line-height: 1.35; color: #6e6e73; }
+.wb-in small, .wb-ph small { display: block; font-size: 14px; line-height: 1.35; color: var(--dm-grey); }
 .wb-side { display: flex; flex-direction: column; gap: 14px; }
 .wb-dem .wb-k { color: #0060c7; } .wb-sup .wb-k { color: #8a2fc0; }
 .wb-brain { position: relative; background: #1d1d1f; color: #fff; border-radius: 22px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
@@ -34,7 +34,7 @@
 .wb-h3 { margin: 64px 0 16px; font-size: 22px; font-weight: 700; }
 .wb-qs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .wb-qs li { background: #fff; border-radius: 18px; padding: 20px; font-size: 16px; line-height: 1.35; }
-.wb-qs b { display: block; margin-bottom: 6px; font-size: 13px; color: #6e6e73; }
+.wb-qs b { display: block; margin-bottom: 6px; font-size: 13px; color: var(--dm-grey); }
 .wb-rules { margin-top: 12px; border: 1.5px dashed var(--dm-accent, #5e5ce6); border-radius: 18px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .wb-rules > b { font-size: 16px; margin-right: 8px; }
 .wb-rules > span { background: rgb(94 92 230 / .1); color: #3f37b8; border-radius: 980px; padding: 6px 12px; font-size: 14px; }
@@ -43,7 +43,7 @@
 /* #silo: alone, then one brain */
 .wb-two { display: flex; flex-wrap: wrap; gap: 20px; }
 .wb-panel { flex: 1 1 440px; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
-.wb-before { background: #f5f5f7; } .wb-before .wb-k { color: #6e6e73; }
+.wb-before { background: #f5f5f7; } .wb-before .wb-k { color: var(--dm-grey); }
 .wb-after { border: 1px solid rgb(0 0 0 / .08); align-items: center; gap: 12px; } .wb-after .wb-k { align-self: flex-start; color: #5149d6; margin-bottom: 8px; }
 #custom .wb-panel { background: #f5f5f7; }
 .wb-aes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -56,28 +56,28 @@
 .wb-stem { width: 2px; height: 22px; background: #c7c7cc; }
 .wb-pill-eng { margin: 0; background: #1d1d1f; color: #fff; border-radius: 980px; padding: 10px 20px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
 .wb-pill-eng svg { width: 36px; height: 24px; }
-.wb-foot { margin: 4px 0 0; font-size: 14px; color: #6e6e73; text-align: center; }
+.wb-foot { margin: 4px 0 0; font-size: 14px; color: var(--dm-grey); text-align: center; }
 
 /* #board: board -> the thinking engine -> each salesperson -> back */
 .wb-flow { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
 .wb-chev { width: 24px; align-self: center; fill: none; stroke: #8e8e93; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .wb-bd { flex: 1 1 200px; display: flex; flex-direction: column; gap: 14px; }
-.wb-bd .wb-k, .wb-team .wb-k { font-size: 13px; font-weight: 600; color: #6e6e73; display: flex; gap: 8px; align-items: center; }
+.wb-bd .wb-k, .wb-team .wb-k { font-size: 13px; font-weight: 600; color: var(--dm-grey); display: flex; gap: 8px; align-items: center; }
 .wb-bd .wb-k em { font-style: normal; font-size: 12px; background: #f5f5f7; border-radius: 980px; padding: 2px 8px; }
-.wb-bd p { margin: 0; } .wb-bd b { display: block; font-size: 20px; } .wb-bd p span { font-size: 15px; color: #6e6e73; }
+.wb-bd p { margin: 0; } .wb-bd b { display: block; font-size: 20px; } .wb-bd p span { font-size: 15px; color: var(--dm-grey); }
 .wb-think { flex: 2 1 360px; background: #1d1d1f; color: #fff; border-radius: 22px; padding: 28px; }
 .wb-think-h { margin: 0 0 20px; display: flex; align-items: center; gap: 12px; }
 .wb-think-h svg { width: 54px; height: 36px; } .wb-think-h b { display: block; font-size: 20px; } .wb-think-h small { font-size: 14px; color: #a1a1a6; }
 .wb-think ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.35; }
 .wb-think li { display: flex; gap: 12px; } .wb-think li b { flex: none; width: 18px; color: #8e8e93; }
 .wb-team { flex: 1.4 1 280px; display: flex; flex-direction: column; gap: 16px; }
-.wb-ae p { margin: 0 0 6px; display: flex; justify-content: space-between; font-size: 15px; } .wb-ae p > span { color: #6e6e73; }
+.wb-ae p { margin: 0 0 6px; display: flex; justify-content: space-between; font-size: 15px; } .wb-ae p > span { color: var(--dm-grey); }
 .wb-ae > i, .wb-bar { display: block; height: 8px; background: #f5f5f7; border-radius: 4px; overflow: hidden; }
 .wb-ae > i > i, .wb-bar > i { display: block; height: 100%; border-radius: inherit; background: #5e5ce6; transform-origin: left; }
-.wb-note { margin: 0; font-size: 13px; color: #6e6e73; }
+.wb-note { margin: 0; font-size: 13px; color: var(--dm-grey); }
 .wb-back { margin-top: 16px; background: #fff; border-radius: 18px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 .wb-back svg { width: 22px; height: 22px; fill: none; stroke: #5e5ce6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.wb-back > b { font-size: 16px; } .wb-back > span { font-size: 14px; color: #6e6e73; }
+.wb-back > b { font-size: 16px; } .wb-back > span { font-size: 14px; color: var(--dm-grey); }
 .wb-bar { flex: 1 1 260px; height: 14px; border-radius: 7px; } .wb-bar > i { background: var(--dm-match, linear-gradient(100deg, #0a84ff, #bf5af2 55%, #ff6482)); }
 /* plays by time while in view (wb.js sets .wb-on): the steps light up one by one, then the bars fill */
 @media (prefers-reduced-motion: no-preference) {
@@ -93,7 +93,7 @@
 .wb-steps { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .wb-steps li { background: #fff; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
 .wb-steps li > b { font-size: 32px; color: #5e5ce6; }
-.wb-steps strong { display: block; font-size: 18px; margin-bottom: 4px; } .wb-steps li > span > span { font-size: 15px; color: #6e6e73; }
+.wb-steps strong { display: block; font-size: 18px; margin-bottom: 4px; } .wb-steps li > span > span { font-size: 15px; color: var(--dm-grey); }
 
 /* #custom: the brain and the look */
 .wb-ph { margin: 0; display: flex; align-items: center; gap: 14px; } .wb-ph b { font-size: 22px; }
@@ -104,7 +104,7 @@
 .wb-rl div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 15px; } .wb-rl div + div { border-top: 1px solid rgb(0 0 0 / .08); }
 .wb-rl dd { margin: 0; font-weight: 700; color: #5149d6; white-space: nowrap; }
 .wb-sw { display: flex; flex-wrap: wrap; gap: 8px; }
-.wb-sw button { display: flex; align-items: center; gap: 8px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer; border-radius: 980px; padding: 8px 14px; background: #fff; border: 1px solid rgb(0 0 0 / .1); color: #6e6e73; }
+.wb-sw button { display: flex; align-items: center; gap: 8px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer; border-radius: 980px; padding: 8px 14px; background: #fff; border: 1px solid rgb(0 0 0 / .1); color: var(--dm-grey); }
 .wb-sw button[aria-pressed="true"] { border-color: #1d1d1f; color: #1d1d1f; }
 .wb-sw i { width: 14px; height: 14px; border-radius: 50%; }
 .wb-pv { --ac: #5e5ce6; --sd: #1d1d1f; --tn: rgb(94 92 230 / .08); --rd: 980px; background: #fff; border-radius: 14px; overflow: hidden; display: flex; min-height: 190px; box-shadow: 0 10px 30px -18px rgb(0 0 0 / .3); }
@@ -121,22 +121,22 @@
 
 /* #diff hover details (2026-12-13, Richard: "when the person hovers over, it should give the details ... just show enough"):
    each input card shows what it changes in the decision on hover or keyboard focus; nothing extra on the page itself */
-.wb-hint { margin: -32px 0 40px; font-size: 14px; color: #6e6e73; }
+.wb-hint { margin: -32px 0 40px; font-size: 14px; color: var(--dm-grey); }
 .wb-four { position: relative; z-index: 3; } /* the hover boxes sit above the questions below */
 .wb-tip:hover, .wb-tip:focus-within { z-index: 4; }
 .wb-tip { position: relative; cursor: help; transition: box-shadow .2s ease; }
 .wb-tip:hover, .wb-tip:focus-visible { box-shadow: 0 8px 28px -12px rgb(0 0 0 / .25); outline: none; }
 .wb-tip:focus-visible { box-shadow: 0 0 0 3px rgb(94 92 230 / .45); }
-.wb-i { position: absolute; top: 12px; right: 12px; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #c7c7cc; color: #6e6e73; font: 600 11px/16px var(--dm-font-text, system-ui); font-style: normal; text-align: center; }
+.wb-i { position: absolute; top: 12px; right: 12px; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #c7c7cc; color: var(--dm-grey); font: 600 11px/16px var(--dm-font-text, system-ui); font-style: normal; text-align: center; }
 .wb-pop { position: absolute; z-index: 20; top: calc(100% + 10px); left: 50%; width: 340px; transform: translate(-50%, 6px); opacity: 0; visibility: hidden; pointer-events: none;
   background: #fff; border: 1px solid rgb(0 0 0 / .08); border-radius: 18px; padding: 16px 18px; box-shadow: 0 24px 48px -20px rgb(0 0 0 / .3);
   transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; text-align: left; color: #1d1d1f; }
 .wb-tip:hover .wb-pop, .wb-tip:focus-visible .wb-pop, .wb-tip:focus-within .wb-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
 .wb-mk .wb-pop { top: auto; bottom: calc(100% + 10px); }
-.wb-pop > p { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #6e6e73; }
+.wb-pop > p { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--dm-grey); }
 .wb-pop ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .wb-pop li { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.35; }
-.wb-pop li b { font-weight: 600; } .wb-pop li span { color: #6e6e73; }
+.wb-pop li b { font-weight: 600; } .wb-pop li span { color: var(--dm-grey); }
 @media (prefers-reduced-motion: reduce) { .wb-pop { transition: none; } }
 
 /* narrow screens (desktop first; this keeps phones readable) */
@@ -152,90 +152,99 @@
 .wb-film-v { aspect-ratio: 9 / 16; background: #1d1d1f; border-radius: 18px; display: grid; place-items: center; color: #a1a1a6; font-size: 13px; }
 .wb-film figcaption { margin-top: 12px; }
 .wb-film figcaption b { display: block; font-size: 17px; font-weight: 600; color: #1d1d1f; }
-.wb-film figcaption span { display: block; margin-top: 2px; font-size: 14px; color: #6e6e73; }
+.wb-film figcaption span { display: block; margin-top: 2px; font-size: 14px; color: var(--dm-grey); }
 @media (max-width: 900px) {
   .wb-films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .wb-film { scroll-snap-align: start; }
 }
 
-/* ARCADE, MINT (brand 3.0, 2026-12-13): the whiteboard sections in the look the rest of the site wears.
-   Sky bands, cream panels with 4px ink outlines, square corners, hard ledges, pixel headings, no gradients.
-   One outline per level: a framed panel holds plain rows. The rules above stay as the layout. */
+/* ARCADE, MINT (brand 3.2, decision 258, 2026-12-13): pixel corners and the soft 16-bit bevel, no dark outlines.
+   Gradients (Richard, 2026-12-13, "okay for the color gradients on the mint page"): pale washes on the bands and the
+   demand/stock cards, and one dark teal fill for every match engine. One raised level: a bevelled panel holds plain rows. */
 html .wb-sec { background: transparent; }
-html .wb-grey { background: var(--dm-sky-far); }
+html .wb-grey { background: linear-gradient(180deg, var(--dm-sky-far) 0%, var(--dm-sky) 100%); }
+html #hero { position: relative; isolation: isolate; background: none; }
+html #hero::after { content: ""; position: absolute; inset: calc(-1 * var(--hdr, 88px)) calc(50% - 50vw) 0; z-index: -1; pointer-events: none; background: linear-gradient(160deg, var(--dm-sky) 0%, var(--dm-sky-far) 45%, color-mix(in srgb, var(--dm-gold) 28%, white) 100%); }
 html .wb-ey { font-family: var(--dm-font-head); font-size: 15px; color: var(--dm-demand-ink); }
 html :is(.wb-lead, .wb-in small, .wb-ph small, .wb-qs b, .wb-before .wb-k, .wb-foot, .wb-bd .wb-k, .wb-team .wb-k, .wb-bd p span,
   .wb-ae p > span, .wb-note, .wb-back > span, .wb-steps li > span > span, .wb-pop > p, .wb-pop li span, .wb-hint, .wb-film figcaption span) { color: var(--dm-grey); }
-html :is(.wb-h3, .wb-ph b, .wb-brain b, .wb-think-h b, .wb-steps strong, .wb-in b, .wb-k, .wb-film figcaption b) { font-family: var(--dm-font-head); letter-spacing: 0; color: var(--dm-ink); }
+html :is(.wb-h3, .wb-ph b, .wb-steps strong, .wb-in b, .wb-k, .wb-film figcaption b) { font-family: var(--dm-font-head); letter-spacing: 0; color: var(--dm-ink); }
 html .wb-lead { font-size: var(--dm-size-lead); }
 
-/* panels */
-html :is(.wb-card, .wb-qs li, .wb-steps li, .wb-back, .wb-panel, .wb-pop) {
+/* panels: cream, pixel corners, soft bevel */
+html :is(.wb-card, .wb-qs li, .wb-steps li, .wb-back, .wb-panel, .wb-after, .wb-before) {
   background: var(--dm-panel); border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
-/* a card with a hover detail lets it out while open (the corners would cut it) */
-html .wb-tip:is(:hover, :focus-within) { clip-path: none; }
-html .wb-before, html #custom .wb-panel { background: var(--dm-panel); }
-html .wb-after { border: 0; }
 html .wb-after .wb-k { color: var(--dm-link); }
 html .wb-dem .wb-k { color: var(--dm-demand-ink); } html .wb-sup .wb-k { color: var(--dm-stock-ink); }
+/* the two sides: a pale wash of their colour over the cream */
+html .wb-dem { background: linear-gradient(160deg, color-mix(in srgb, var(--dm-demand) 16%, var(--dm-panel)), color-mix(in srgb, var(--dm-demand) 4%, var(--dm-panel))); }
+html .wb-sup { background: linear-gradient(160deg, color-mix(in srgb, var(--dm-stock) 14%, var(--dm-panel)), color-mix(in srgb, var(--dm-stock) 3%, var(--dm-panel))); }
+/* cards with a hover detail keep their shape on a layer behind, so the detail can leave the card */
+html .wb-tip { clip-path: none; box-shadow: none; background: transparent !important; isolation: isolate; }
+html .wb-tip::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); background: var(--dm-panel); }
+html .wb-tip.wb-dem::before { background: linear-gradient(160deg, color-mix(in srgb, var(--dm-demand) 16%, var(--dm-panel)), color-mix(in srgb, var(--dm-demand) 4%, var(--dm-panel))); }
+html .wb-tip.wb-sup::before { background: linear-gradient(160deg, color-mix(in srgb, var(--dm-stock) 14%, var(--dm-panel)), color-mix(in srgb, var(--dm-stock) 3%, var(--dm-panel))); }
 
-/* the engine: a cream panel with pixel corners and the bevel, the same match mark as the hero (coral and blue rings, gold lens) */
-html :is(.wb-brain, .wb-think) { background: var(--dm-panel); color: var(--dm-ink); border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
-html :is(.wb-brain small, .wb-think-h small) { color: var(--dm-grey); }
-html .wb-think li b { color: var(--dm-ink); font-family: var(--dm-font-score); font-size: 12px; line-height: 1.6; width: 22px; }
+/* the match engine: always the same dark teal fill, white text, the gold lens */
+html :is(.wb-brain, .wb-think, .wb-pill-eng) { background: linear-gradient(140deg, var(--dm-ground) 0%, var(--dm-ink) 100%); color: var(--dm-on-ground); border: 0; border-radius: 0;
+  clip-path: var(--dm-corner); box-shadow: inset 2px 2px 0 0 rgb(255 255 255 / .22), inset -3px -3px 0 0 rgb(0 0 0 / .28); }
+html :is(.wb-brain b, .wb-think-h b) { font-family: var(--dm-font-head); letter-spacing: 0; color: var(--dm-on-ground); }
+html :is(.wb-brain small, .wb-think-h small) { color: var(--dm-sky); }
+html .wb-think li { color: var(--dm-on-ground); }
+html .wb-think li b { color: var(--dm-gold); font-family: var(--dm-font-score); font-size: 16px; line-height: 1.4; width: 22px; }
 @media (prefers-reduced-motion: no-preference) {
-  html [data-wb-play] .wb-think li { color: var(--dm-grey); }
-  html .wb-on .wb-think li { color: var(--dm-ink); }
+  html [data-wb-play] .wb-think li { color: color-mix(in srgb, var(--dm-on-ground) 78%, transparent); }
+  html .wb-on .wb-think li { color: var(--dm-on-ground); }
 }
+html .wb-pill-eng { font-family: var(--dm-font-head); clip-path: var(--dm-corner-s); }
 
-/* icon tiles: demand coral, stock blue, the company and market teal ground */
+/* icon tiles: solid demand coral, stock blue, the company and market teal ground */
 html .wb-tl { border-radius: 0; border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
 html .wb-b { background: var(--dm-demand); } html .wb-b svg { stroke: var(--dm-ink); }
 html .wb-v { background: var(--dm-stock); } html .wb-g { background: var(--dm-ground); }
 
-/* the arrows into the engine */
-html .wb-cn { --c: var(--dm-ink); height: 4px; } html .wb-cnT, html .wb-cnB { width: 4px; height: 44px; }
+/* the arrows into the engine: lines, not outlines */
+html .wb-cn { --c: var(--dm-ground); height: 4px; } html .wb-cnT, html .wb-cnB { width: 4px; height: 44px; }
 html .wb-cnL { --c: var(--dm-demand-ink); top: calc(50% - 2px); } html .wb-cnR { --c: var(--dm-stock-ink); top: calc(50% - 2px); }
 html .wb-cnL::after { top: -4px; } html .wb-cnR::after { top: -4px; } html .wb-cnT::after, html .wb-cnB::after { left: -4px; }
-html .wb-chev { stroke: var(--dm-ink); stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+html .wb-chev { stroke: var(--dm-ground); stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
 
-/* chips: small blocks with pixel corners and the bevel */
+/* chips: small bevelled blocks */
 html :is(.wb-rules > span, .wb-far span, .wb-pills span, .wb-sw button, .wb-bd .wb-k em) { border-radius: 0; border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel); background: var(--dm-panel); color: var(--dm-ink); }
-html .wb-rules { border: 2px dashed var(--dm-line-2); border-radius: 0; background: var(--dm-panel); }
-html .wb-rules > .wb-add { background: var(--dm-gold); color: var(--dm-on-gold); border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
-html .wb-pill-eng { border-radius: 0; background: var(--dm-panel); color: var(--dm-ink); border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel); font-family: var(--dm-font-head); }
-html .wb-stem { width: 4px; background: var(--dm-ink); }
+html .wb-rules { border: 0; border-radius: 0; clip-path: var(--dm-corner); background: var(--dm-sky-far); box-shadow: var(--dm-bevel-in); }
+html .wb-rules > .wb-add { background: var(--dm-gold); color: var(--dm-on-gold); box-shadow: var(--dm-bevel-on); }
+html .wb-stem { width: 4px; background: var(--dm-ground); }
 html .wb-alone svg { border: 2px dashed var(--dm-line-2); border-radius: 0; stroke: var(--dm-grey); }
 html .wb-joined svg { border-radius: 0; background: var(--dm-ground); border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
-html .wb-far { opacity: 1; } html .wb-far span { color: var(--dm-grey); box-shadow: none; outline: 2px dashed var(--dm-line-2); outline-offset: -2px; }
+html .wb-far { opacity: 1; } html .wb-far span { color: var(--dm-grey); box-shadow: none; background: var(--dm-sky-far); }
 
 /* bars: pressed-in troughs, teal for each salesperson, gold for the company's number */
-html :is(.wb-ae > i, .wb-bar) { border-radius: 0; background: var(--dm-sky-far); border: 0; box-shadow: var(--dm-bevel-in); box-sizing: content-box; }
+html :is(.wb-ae > i, .wb-bar) { border-radius: 0; background: var(--dm-sky-far); border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-in); box-sizing: content-box; }
 html :is(.wb-ae > i > i, .wb-bar > i) { border-radius: 0; background: var(--dm-ground); }
 html .wb-bar > i { background: var(--dm-gold); }
 html .wb-back svg { stroke: var(--dm-ink); }
 
 /* the setup steps: score numbers, ink on gold */
-html .wb-steps li > b { align-self: flex-start; font-family: var(--dm-font-score); font-size: 20px; line-height: 1; color: var(--dm-on-gold); background: var(--dm-gold); padding: 8px 10px; border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
+html .wb-steps li > b { align-self: flex-start; font-family: var(--dm-font-score); font-size: 24px; line-height: 1; color: var(--dm-on-gold); background: var(--dm-gold); padding: 8px 10px; border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
 
 /* we customize two things: plain rows inside the panel, the preview a small pressed-in screen */
 html .wb-rl { background: transparent; border-radius: 0; padding: 0; }
 html .wb-rl div + div { border-top: 2px solid var(--dm-line); }
 html .wb-rl dd { color: var(--dm-link); }
-html .wb-sw button[aria-pressed="true"] { background: var(--dm-gold); color: var(--dm-on-gold); }
-html .wb-sw i { border-radius: 0; border: 0; box-shadow: var(--dm-bevel-on); }
-html .wb-pv { border-radius: 0; border: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel-in); }
+html .wb-sw button[aria-pressed="true"] { background: var(--dm-gold); color: var(--dm-on-gold); box-shadow: var(--dm-bevel-on); }
+html .wb-sw i { border-radius: 0; border: 0; clip-path: var(--dm-corner-s); }
+html .wb-pv { border-radius: 0; border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-in); }
 html .wb-pv-main p { border-radius: 0; }
-html .wb-wheel { border-radius: 0; border: 0; background: conic-gradient(var(--dm-demand) 0 25%, var(--dm-stock) 0 50%, var(--dm-gold) 0 75%, var(--dm-ground) 0); }
+html .wb-wheel { border-radius: 0; border: 0; clip-path: var(--dm-corner-s); background: conic-gradient(var(--dm-demand) 0 25%, var(--dm-stock) 0 50%, var(--dm-gold) 0 75%, var(--dm-ground) 0); }
 
-/* hover details: a cream panel with the bevel */
-html .wb-tip:hover, html .wb-tip:focus-visible { box-shadow: var(--dm-bevel), inset 0 0 0 2px var(--dm-ground-top); }
-html .wb-tip:focus-visible { outline: 4px solid var(--dm-focus); outline-offset: 4px; }
-html .wb-i { border: 2px solid var(--dm-line-2); border-radius: 0; color: var(--dm-ink); font: 700 12px/14px var(--dm-font-text); }
-html .wb-pop { clip-path: var(--dm-corner); box-shadow: var(--dm-bevel), 0 0 0 0 transparent; color: var(--dm-ink); }
+/* hover details: a cream panel, bevelled */
+html .wb-tip:hover::before { background-color: color-mix(in srgb, var(--dm-panel) 88%, white); }
+html .wb-tip:focus-visible { outline: 3px solid var(--dm-focus); outline-offset: -3px; }
+html .wb-i { border: 0; border-radius: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel); background: var(--dm-sky-far); color: var(--dm-ink); font: 700 12px/14px var(--dm-font-text); }
+html .wb-pop { background: var(--dm-panel); border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); color: var(--dm-ink); }
 html .wb-pop li b { font-weight: 700; }
 
-/* the films: dark screens with pixel corners until the films exist */
-html .wb-film-v { background: var(--dm-ink); border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: none; color: var(--dm-sky); font-family: var(--dm-font-head); font-size: 16px; }
+/* the films: dark teal screens until the films exist */
+html .wb-film-v { background: linear-gradient(140deg, var(--dm-ground) 0%, var(--dm-ink) 100%); border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: inset 2px 2px 0 0 rgb(255 255 255 / .22), inset -3px -3px 0 0 rgb(0 0 0 / .28); color: var(--dm-sky); font-family: var(--dm-font-head); font-size: 16px; }
 /* the engine box holds the arrows that point into it, so its corners stay square (a cut would hide them) */
 html .wb-brain { clip-path: none; }

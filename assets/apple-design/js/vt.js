@@ -20,7 +20,7 @@
       co: 'Calculated for a wholesaler with {r} revenue, {m} gross margin and stock worth {s} of revenue.',
       co_b: 'Change', co_done: 'Done', co_more: 'More about your company', co_less: 'Less about your company',
       heads: ['What DemandMatch changes', 'What it moves', 'What it is worth'],
-      heads_s: 'The number is each driver’s rank by value. Drag the ones you know.',
+      heads_s: 'The number is each driver’s rank by value. Drag the ones you know.', grp_n: '{n} drivers',
       out: { B: ['More revenue', '+{p} revenue ({r} a year), counted as gross profit'], A: ['Better margin', '+{p} points of gross margin'],
              C: ['Less stock', '{c} of stock sold sooner'], D: ['Lower cost', 'Freight and hiring'] },
       drv: {
@@ -44,7 +44,7 @@
       co: 'Gerechnet für einen Großhändler mit {r} Umsatz, {m} Bruttomarge und einem Bestand von {s} des Umsatzes.',
       co_b: 'Ändern', co_done: 'Fertig', co_more: 'Mehr zu Ihrem Unternehmen', co_less: 'Weniger zu Ihrem Unternehmen',
       heads: ['Was DemandMatch verändert', 'Was es bewegt', 'Was es wert ist'],
-      heads_s: 'Die Zahl ist der Rang des Hebels nach Wert. Verschieben Sie, was Sie kennen.',
+      heads_s: 'Die Zahl ist der Rang des Hebels nach Wert. Verschieben Sie, was Sie kennen.', grp_n: '{n} Hebel',
       out: { B: ['Mehr Umsatz', '+{p} Umsatz ({r} pro Jahr), als Rohertrag gerechnet'], A: ['Bessere Marge', '+{p} Prozentpunkte Bruttomarge'],
              C: ['Weniger Bestand', '{c} Bestand früher verkauft'], D: ['Weniger Kosten', 'Fracht und Einstellungen'] },
       drv: {
@@ -68,7 +68,7 @@
       co: '按一家年营收 {r}、毛利率 {m}、库存占营收 {s} 的批发商计算。',
       co_b: '修改', co_done: '完成', co_more: '更多公司数据', co_less: '收起公司数据',
       heads: ['DemandMatch 改变什么', '影响什么', '每年价值'],
-      heads_s: '数字是各驱动因素按价值的排名。拖动您了解的那些。',
+      heads_s: '数字是各驱动因素按价值的排名。拖动您了解的那些。', grp_n: '{n} 个驱动因素',
       out: { B: ['更多营收', '营收 +{p}（每年 {r}），按毛利计'], A: ['更高毛利', '毛利率 +{p} 个百分点'],
              C: ['更少库存', '{c} 库存提前售出'], D: ['更低成本', '运费与招聘'] },
       drv: {
@@ -209,7 +209,7 @@
         <svg class="vt-lines" aria-hidden="true"></svg>
         <div class="vt-drv">
           <div class="vt-flat"></div>
-          ${OUTS.map(g => `<div class="vt-grp" data-g="${g}">${out(g).replace('vt-o"', 'vt-o vt-o-in"')}${DRIVERS.filter(l => l.grp === g).map(driver).join('')}</div>`).join('')}
+          ${OUTS.map((g, gi) => `<div class="vt-grp${gi ? ' shut' : ''}" data-g="${g}"><button type="button" class="vt-gh" aria-expanded="${!gi}" data-g="${g}"><span class="vt-gh-k"><b>${esc(X.out[g][0])}</b><small>${esc(fill(X.grp_n, { n: DRIVERS.filter(l => l.grp === g).length }))}</small></span><b class="vt-gh-v"></b><i class="vt-gh-c" aria-hidden="true"></i></button>${out(g).replace('vt-o"', 'vt-o vt-o-in"')}${DRIVERS.filter(l => l.grp === g).map(driver).join('')}</div>`).join('')}
         </div>
         <div class="vt-outs">${OUTS.map(out).join('')}</div>
         <div class="vt-tot">
@@ -383,7 +383,10 @@
     const P = [], tot = q('.vt-tot').getBoundingClientRect(), stack = q('.vt-stack').getBoundingClientRect();
     OUTS.forEach((g, gi) => {
       const card = q(`.vt-outs .vt-o[data-g="${g}"]`).getBoundingClientRect();
-      const rows = DRIVERS.filter(l => l.grp === g).map(l => rowOf[l.id]).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      const rows = DRIVERS.filter(l => l.grp === g).map(l => rowOf[l.id]).filter(r => r.offsetParent).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      const gh = q(`.vt-gh[data-g="${g}"]`), ghv = gh.querySelector('.vt-gh-v'); ghv.textContent = q(`.vt-outs .vt-o[data-g="${g}"] .vt-o-v`).textContent;
+      if (!rows.length) { const h = gh.getBoundingClientRect(), x2h = card.left - tb.left, cyh = (card.top + card.bottom) / 2 - tb.top, y1 = (h.top + h.bottom) / 2 - tb.top, x1 = h.right - tb.left, mxh = x1 + (x2h - x1) * .55;
+        P.push(`<path class="vt-l" data-g="${g}" d="M${x1},${y1} C${mxh},${y1} ${mxh},${cyh} ${x2h},${cyh}"/>`); }
       const x2 = card.left - tb.left, cy = (card.top + card.bottom) / 2 - tb.top;
       rows.forEach((r, i) => {
         const bar = r.querySelector('.vt-bar').getBoundingClientRect(), fillEl = r.querySelector('.vt-bar i').getBoundingClientRect();
@@ -526,5 +529,35 @@
   // first sight: the bars grow and the lines draw once, by time, when the tree comes into view (never by scroll)
   const vt = q('.vt');
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { vt.classList.add('in'); io.disconnect(); } }, { threshold: .15 }).observe(tree);
+
+  // the four groups fold (Richard, 2026-12-13: "vertically too long"). One is open at a time; while the tree is in
+  // view they open one after another by time (never by scroll), and stop for good once the visitor touches anything
+  const grps = qa('.vt-grp');
+  let openG = 0, cyc = 0, stopped = false;
+  const openOnly = i => {
+    openG = i;
+    grps.forEach((g, k) => { g.classList.toggle('shut', k !== i); g.querySelector('.vt-gh').setAttribute('aria-expanded', String(k === i)); });
+    requestAnimationFrame(draw);
+  };
+  // keep the height of the tallest group open, so nothing below moves while they cycle
+  const reserve = () => {
+    drv.style.minHeight = ''; if (mode === 'rank') return;
+    const keep = openG; let hi = 0;
+    grps.forEach((g, i) => { grps.forEach((h, k) => h.classList.toggle('shut', k !== i)); hi = Math.max(hi, drv.offsetHeight); });
+    openOnly(keep); drv.style.minHeight = `${hi}px`;
+  };
+  const stop = () => { stopped = true; clearInterval(cyc); cyc = 0; };
+  grps.forEach((g, i) => g.querySelector('.vt-gh').addEventListener('click', () => { stop(); openOnly(openG === i && !g.classList.contains('shut') ? -1 : i); }));
+  ['pointerdown', 'keydown', 'input'].forEach(ev => host.addEventListener(ev, e => { if (!e.target.closest('.vt-gh')) stop(); }, { passive: true }));
+  qa('[data-sort]').forEach(b => b.addEventListener('click', () => requestAnimationFrame(reserve)));
+  addEventListener('resize', () => requestAnimationFrame(reserve));
+  if (document.fonts) document.fonts.ready.then(reserve); else reserve();
+  new IntersectionObserver(([e]) => {
+    if (stopped || reduce.matches) return;
+    if (e.isIntersecting && !cyc) cyc = setInterval(() => openOnly((openG + 1) % grps.length), 2800);
+    else if (!e.isIntersecting && cyc) { clearInterval(cyc); cyc = 0; }
+  }, { threshold: .4 }).observe(tree);
+  addEventListener('beforeprint', () => grps.forEach(g => g.classList.remove('shut')));
+  addEventListener('afterprint', () => openOnly(openG));
   window.ROI = { model: M.model, get S() { return S; }, set S(v) { S = v; }, paint: setControls };
 })();

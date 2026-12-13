@@ -206,3 +206,18 @@
 }
 /* Chinese numbers carry the unit as two characters: a smaller value so it stays inside the card */
 html[lang="zh"] #roi .vt-t-v b { font-size: clamp(34px, 3vw, 44px); }
+
+/* folding groups (2026-12-13): a header with the group total; one group open at a time */
+.vt-gh { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; margin: 0 0 4px; padding: 8px 4px; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.vt-gh-k { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.vt-gh-k b { font-size: 18px; line-height: 1.2; }
+.vt-gh-k small { font-size: 13px; color: var(--ink-3); }
+.vt-gh-v { font: 600 20px/1 var(--mono); }
+.vt-gh-c { width: 10px; height: 10px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform 200ms ease; }
+.vt-gh[aria-expanded="true"] .vt-gh-c { transform: translateY(2px) rotate(-135deg); }
+@media screen { .vt-grp.shut > .vt-r, .vt-grp.shut > .vt-o-in { display: none; } }
+.vt-grp.shut { padding-bottom: 6px; }
+.vt-grp:not(.shut) > .vt-r { animation: vt-open 240ms ease both; }
+@keyframes vt-open { from { opacity: 0; transform: translateY(-6px); } }
+.vt.rank .vt-gh { display: none; }
+@media (prefers-reduced-motion: reduce) { .vt-grp:not(.shut) > .vt-r { animation: none; } .vt-gh-c { transition: none; } }
