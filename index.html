@@ -314,10 +314,10 @@
 <link rel="stylesheet" href="assets/css/hf-why.css?v=fc7d2aec"><!-- computers that snap: the why lines set word by word, the lost revenue struck -->
 <link rel="stylesheet" href="assets/css/hf-phone.css?v=7444d16b"><!-- phones only: the picture peeking into the first screen, the why lines set word by word -->
 <link rel="stylesheet" href="assets/css/product.css?v=f092feac"><!-- the product demo under #systems, as on the sales page -->
+<link rel="stylesheet" href="assets/css/cases.css?v=57de25aa"><!-- the use cases (#cases), as on the sales page -->
 <link rel="stylesheet" href="assets/css/eh.css?v=774db7c6"><!-- the hero engine (2026-12-11), loaded last -->
 <link rel="stylesheet" href="assets/css/vn.css?v=b33754cf"><!-- the hero picture: the match in the overlap (2026-12-12) -->
 <link rel="stylesheet" href="assets/css/vt.css?v=e3a133d0"><!-- the value tree (2026-12-12) -->
-<link rel="stylesheet" href="assets/css/wb.css?v=aa913198"><!-- the whiteboard page sections (2026-12-13) -->
 <link rel="stylesheet" href="assets/css/arcade.css?v=e484093e"><!-- DemandMatch Arcade, Mint (brand 3.0), loaded last -->
 </head>
 <body class="home-eh">
@@ -337,9 +337,10 @@
     <nav class="nav" aria-label="Seiten">
       <a href="#cases" data-t="nav_cases">Use Cases</a>
       <a href="#roi" data-t="nav_roi">Ihr Potenzial</a>
-      <a href="#diff" data-t="nav_how">So funktioniert es</a>
+      <a href="#engine" data-t="nav_how">So funktioniert es</a>
       <a href="#pilot" data-t="nav_pilot">Pilot</a>
       <a href="#faq" data-t="nav_faq">Fragen</a>
+      <a href="vertrieb/" data-t="s_nav">Für den Vertrieb</a>
     </nav>
     <div class="top-r">
       <div class="lang" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div>
@@ -353,9 +354,10 @@
     <nav class="menu-l" data-ta="menu_label" aria-label="Menü">
       <a href="#cases"><span data-t="nav_cases">Use Cases</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
       <a href="#roi"><span data-t="nav_roi">Ihr Potenzial</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
-      <a href="#diff"><span data-t="nav_how">So funktioniert es</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
+      <a href="#engine"><span data-t="nav_how">So funktioniert es</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
       <a href="#pilot"><span data-t="nav_pilot">Pilot</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
       <a href="#faq"><span data-t="nav_faq">Fragen</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></a>
+      <a href="vertrieb/"><span data-t="s_nav">Für den Vertrieb</span><i class="ph-light ph-arrow-up-right" aria-hidden="true"></i></a>
     </nav>
     <div class="menu-f">
       <div class="lang" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div>
@@ -409,46 +411,44 @@
     </div>
   </section>
 
-  <!-- (2026-12-13, Richard's whiteboard: the engine picture (#engine) and the intro film (#intro) are off the main page; both are in git history) -->
-  <!-- HOW IT'S DIFFERENT (2026-12-13, Richard's whiteboard, round 2 pick): four inputs into one brain. Company above, demand left,
-       supply right, market below; under it how the brain decides and the rules each company sets (wb.css). -->
-  <section class="wb-sec wb-grey" id="diff">
-    <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_diff_ey">Die Engine</p>
-      <h2 class="h2 rv" data-t="wb_diff_h">Was anders ist als bei Ihren heutigen Systemen</h2>
-      <p class="wb-lead rv" data-t="wb_diff_p">Vier Arten von Eingaben. Ein Gehirn. Ihre Systeme haben nur die ersten beiden.</p>
-      <p class="wb-hint rv" data-t="wb_hover">Zeigen Sie auf ein Feld, um zu sehen, was es an der Entscheidung ändert.</p>
-      <div class="wb-four rv">
-        <div class="wb-card wb-in wb-co wb-tip" tabindex="0" aria-describedby="wb-pop-co"><i class="wb-i" aria-hidden="true">i</i><span class="wb-tl wb-g"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2 3.5 2 3.5H6"/></svg></span><span><b data-t="wb_co_k">Unternehmen</b><small data-t="wb_co_s">Strategie, Fokusprodukte, Margen- und Cash-Ziele</small></span><div class="wb-pop" role="tooltip" id="wb-pop-co"><p data-t="wb_hx">Was es ändert</p><ul><li><b data-t="wb_hco1a">Rohertragsziel und Margenuntergrenze</b><span data-t="wb_hco1b">Die Reihenfolge und die Freigabestufen</span></li><li><b data-t="wb_hco2a">Cash-Ziel</b><span data-t="wb_hco2b">Altbestand wird stärker angeboten</span></li><li><b data-t="wb_hco3a">Produktlinien und Regionen im Fokus</b><span data-t="wb_hco3b">Mehr Gewicht für diese Matches</span></li><li><b data-t="wb_hco4a">Bonusschwellen bei Lieferanten</b><span data-t="wb_hco4b">Den Lieferanten stärken, bei dem Menge fehlt</span></li></ul></div></div>
-        <div class="wb-card wb-side wb-dem wb-tip" tabindex="0" aria-describedby="wb-pop-dm"><i class="wb-i" aria-hidden="true">i</i>
-          <p class="wb-k" data-t="wb_dem_k">Nachfrage</p>
-          <p class="wb-row"><span class="wb-tl wb-b"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 19c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span><span data-t="wb_crm">CRM</span></p>
-          <p class="wb-row"><span class="wb-tl wb-b"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></span><span data-t="wb_mail">E-Mail</span></p>
-          <p class="wb-row"><span class="wb-tl wb-b"><svg viewBox="0 0 24 24"><path d="M7 4h3l1.5 4-2 1.5a10 10 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 5 6a2 2 0 0 1 2-2z"/></svg></span><span data-t="wb_phone">Telefon</span></p>
-          <p class="wb-row"><span class="wb-tl wb-b"><svg viewBox="0 0 24 24"><path d="M5 6h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 17h-8l-4 3v-3H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 6z"/></svg></span><span data-t="wb_text">Textnachrichten</span></p>
-          <div class="wb-pop" role="tooltip" id="wb-pop-dm"><p data-t="wb_hx">Was es ändert</p><ul><li><b data-t="wb_hdm1a">Ihr Endmarkt</b><span data-t="wb_hdm1b">Erwartete Menge und Risiko</span></li><li><b data-t="wb_hdm2a">Ihr Zahlungsverhalten</b><span data-t="wb_hdm2b">Konditionen, und ob man überhaupt anbietet</span></li><li><b data-t="wb_hdm3a">Ihre Nachrichten: neues Werk, Übernahme</b><span data-t="wb_hdm3b">Ein Grund anzurufen</span></li><li><b data-t="wb_hdm4a">Quartalsende, Vertragsverlängerungen</b><span data-t="wb_hdm4b">Wann man sich meldet</span></li></ul></div>
-        </div>
-        <div class="wb-brain">
-          <span class="wb-cn wb-cnL" aria-hidden="true"></span><span class="wb-cn wb-cnR" aria-hidden="true"></span><span class="wb-cn wb-cnT" aria-hidden="true"></span><span class="wb-cn wb-cnB" aria-hidden="true"></span>
-          <svg class="wb-mark" viewBox="0 0 120 80" aria-hidden="true"><defs><clipPath id="wb-c1"><circle cx="46" cy="40" r="32"/></clipPath></defs><circle cx="74" cy="40" r="32" fill="#ffd04d" clip-path="url(#wb-c1)"/><circle cx="46" cy="40" r="32" fill="none" stroke="#a8392c" stroke-width="2.5"/><circle cx="74" cy="40" r="32" fill="none" stroke="#1d55a8" stroke-width="2.5"/></svg>
-          <b data-t="wb_eng_k">Matching Engine</b>
-          <small data-t="wb_eng_s">Wer fragt · was ist frei · was bringt am meisten · passt es · wer gibt frei</small>
-        </div>
-        <div class="wb-card wb-side wb-sup wb-tip" tabindex="0" aria-describedby="wb-pop-su"><i class="wb-i" aria-hidden="true">i</i>
-          <p class="wb-k" data-t="wb_sup_k">Bestand</p>
-          <p class="wb-row"><span class="wb-tl wb-v"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span data-t="wb_erp">Bestand im ERP</span></p>
-          <p class="wb-row"><span class="wb-tl wb-v"><svg viewBox="0 0 24 24"><path d="M3.5 10L12 5l8.5 5v9.5h-17z"/><path d="M8 19.5v-5h8v5"/></svg></span><span data-t="wb_wh">Lager</span></p>
-          <p class="wb-row"><span class="wb-tl wb-v"><svg viewBox="0 0 24 24"><path d="M4 12.5V5h7.5l8.5 8.5-7.5 7.5z"/><circle cx="8.5" cy="9" r="1.3"/></svg></span><span data-t="wb_price">Preislisten</span></p>
-          <p class="wb-row"><span class="wb-tl wb-v"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg></span><span data-t="wb_ship">Eingehende Lieferungen</span></p>
-          <div class="wb-pop" role="tooltip" id="wb-pop-su"><p data-t="wb_hx">Was es ändert</p><ul><li><b data-t="wb_hsu1a">Freier Bestand je Lager</b><span data-t="wb_hsu1b">Was Sie zusagen können, und bis wann</span></li><li><b data-t="wb_hsu2a">Wiederbeschaffungs- vs. Buchwert</b><span data-t="wb_hsu2b">Die echte Marge, wenn Preise sich bewegen</span></li><li><b data-t="wb_hsu3a">Altbestand</b><span data-t="wb_hsu3b">Was zuerst raus muss</span></li><li><b data-t="wb_hsu4a">Eingehende Lieferungen</b><span data-t="wb_hsu4b">Was Sie verkaufen können, bevor es ankommt</span></li></ul></div>
-        </div>
-        <div class="wb-card wb-in wb-mk wb-tip" tabindex="0" aria-describedby="wb-pop-mk"><i class="wb-i" aria-hidden="true">i</i><span class="wb-tl wb-g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></svg></span><span><b data-t="wb_mk_k">Markt</b><small data-t="wb_mk_s">Wettbewerber, Lieferantenpreise, Transportwege</small></span><div class="wb-pop" role="tooltip" id="wb-pop-mk"><p data-t="wb_hx">Was es ändert</p><ul><li><b data-t="wb_hmk1a">Preistrend je Produktfamilie</b><span data-t="wb_hmk1b">Fallend: jetzt verkaufen. Steigend: halten, kein Rabatt</span></li><li><b data-t="wb_hmk2a">Werksausfall, höhere Gewalt</b><span data-t="wb_hmk2b">Knappe Ware geht zuerst an die besten Kunden</span></li><li><b data-t="wb_hmk3a">Kanal gesperrt, Hafenstreik, Frachtraten</b><span data-t="wb_hmk3b">Lieferzeiten und Einstandskosten</span></li><li><b data-t="wb_hmk4a">Wettbewerber ohne Ware</b><span data-t="wb_hmk4b">Ein Fenster, um Anteile zu gewinnen</span></li></ul></div></div>
+  <!-- THE ENGINE (2026-12-11, Richard: "simple as possible, more room": requests keep coming in from the left, the demand; the supply
+       from the right; the matching engine in the middle matches them). Each item is one word; a request and the stock of the same
+       word meet in the ring and leave as one match (eh.css, eh.js). Plays by time while in view; never pinned, never scrubbed. -->
+  <section class="em" id="engine" aria-label="DemandMatch">
+    <div class="em-stage" id="em" role="img" data-ta="em_alt" aria-label="Links kommen laufend Anfragen Ihrer Kunden herein: Preise, Datenblätter, Liefertermine, Nachbestellungen. Rechts liegt, was Sie schon haben: Bestand im ERP, Datenblätter, Preislisten, Kundenhistorie im CRM. In der Mitte holt die Matching Engine von DemandMatch zu jeder Anfrage die Antwort aus den richtigen Quellen und legt den nächsten Schritt vor: Angebot senden, Datenblatt senden, Liefertermin bestätigen, nachfassen. Umgekehrt findet sie zu Überbestand und Ware im Zulauf die Kunden, die genau das kaufen, und zeigt dem Einkauf, was bald fehlt." data-src="[[&quot;erp&quot;,&quot;ERP&quot;,&quot;Bestand und Lieferzeit&quot;],[&quot;pdf&quot;,&quot;Datenblätter&quot;,&quot;Technische Dokumente&quot;],[&quot;price&quot;,&quot;Preislisten&quot;,&quot;Preise und Konditionen&quot;],[&quot;crm&quot;,&quot;CRM&quot;,&quot;Kunden und Historie&quot;]]" data-cases="[[&quot;Preisanfrage&quot;,&quot;Ventile DN50&quot;,[&quot;erp&quot;,&quot;price&quot;],&quot;Angebot an Kunden senden&quot;,&quot;200 Stk. · lagernd · Marge 24 %&quot;],[&quot;Datenblatt&quot;,&quot;Kugellager 6205&quot;,[&quot;pdf&quot;],&quot;Datenblatt an Kunden senden&quot;,&quot;Datenblatt_6205.pdf&quot;],[&quot;Verfügbarkeit&quot;,&quot;Elektromotor 4 kW&quot;,[&quot;erp&quot;],&quot;Liefertermin bestätigen&quot;,&quot;120 lagernd · Lieferung KW 3&quot;],[&quot;Nachbestellung&quot;,&quot;Hydrauliköl HLP 46&quot;,[&quot;crm&quot;,&quot;erp&quot;],&quot;Deal abgeschlossen&quot;,&quot;wie beim letzten Mal · 40 Fässer&quot;],[&quot;Preisanfrage&quot;,&quot;Edelstahlrohr 1.4301&quot;,[&quot;erp&quot;,&quot;price&quot;],&quot;Angebot an Kunden senden&quot;,&quot;600 m · Zulauf KW 2 · Marge 19 %&quot;],[&quot;Datenblatt&quot;,&quot;Zahnradpumpe ZP-40&quot;,[&quot;pdf&quot;],&quot;Datenblatt an Kunden senden&quot;,&quot;Datenblatt_ZP-40.pdf&quot;],[&quot;Verfügbarkeit&quot;,&quot;Getriebe G-90&quot;,[&quot;erp&quot;],&quot;Liefertermin bestätigen&quot;,&quot;8 lagernd · Lieferung morgen&quot;],[&quot;Nachfassen&quot;,&quot;Angebot AN-4690&quot;,[&quot;crm&quot;],&quot;Beim Kunden nachfassen&quot;,&quot;seit 9 Tagen keine Antwort&quot;]]" data-stock="[[&quot;Überbestand&quot;,&quot;Edelstahlrohr 1.4301&quot;,[&quot;crm&quot;,&quot;price&quot;],&quot;Angebote an 5 Kunden senden&quot;,&quot;2.400 m über Ziel · Preis je Kunde&quot;,[[&quot;Kessler Anlagenbau&quot;,&quot;kauft die Sorte&quot;],[&quot;Brandt Fördertechnik&quot;,&quot;hat angefragt&quot;],[&quot;Lindner Pumpen&quot;,&quot;bestellt alle 6 Wochen&quot;],[&quot;Weber Prozesstechnik&quot;,&quot;kaufte im Frühjahr 1.800 m&quot;],[&quot;Roth Lebensmitteltechnik&quot;,&quot;Projekt im März&quot;]]],[&quot;Zulauf&quot;,&quot;Elektromotor 4 kW&quot;,[&quot;crm&quot;,&quot;erp&quot;],&quot;Ware vor Eingang anbieten&quot;,&quot;300 Stk. kommen KW 3 · noch nicht verkauft&quot;,[[&quot;Otto Antriebe&quot;,&quot;bestellt quartalsweise&quot;],[&quot;Hagen Maschinenbau&quot;,&quot;hat angefragt&quot;],[&quot;Kessler Anlagenbau&quot;,&quot;braucht Ersatzmotoren&quot;],[&quot;Lindner Pumpen&quot;,&quot;baut ihn in Pumpen ein&quot;]]],[&quot;Einkauf&quot;,&quot;Hydrauliköl HLP 46&quot;,[&quot;crm&quot;,&quot;erp&quot;],&quot;Jetzt 60 Fässer nachbestellen&quot;,&quot;reicht noch 9 Tage · 4 Kunden bestellen monatlich&quot;,[]],[&quot;Unterbestand&quot;,&quot;Kugellager 6205&quot;,[&quot;crm&quot;,&quot;price&quot;],&quot;Rahmenverträge zuerst bedienen&quot;,&quot;120 Stk. für 400 Stk. Bedarf&quot;,[[&quot;Otto Antriebe&quot;,&quot;Rahmenvertrag&quot;],[&quot;Kessler Anlagenbau&quot;,&quot;A-Kunde&quot;]]],[&quot;Überbestand&quot;,&quot;Zahnradpumpe ZP-40&quot;,[&quot;crm&quot;,&quot;price&quot;],&quot;Angebote an 4 Kunden senden&quot;,&quot;38 Stk. · liegt seit 9 Monaten&quot;,[[&quot;Lindner Pumpen&quot;,&quot;hat 2025 gekauft&quot;],[&quot;Hagen Maschinenbau&quot;,&quot;kauft die Baureihe&quot;],[&quot;Brandt Fördertechnik&quot;,&quot;braucht Ersatzteile&quot;],[&quot;Weber Prozesstechnik&quot;,&quot;hat die Vorgängerpumpe&quot;]]],[&quot;Einkauf&quot;,&quot;Ventile DN50&quot;,[&quot;crm&quot;,&quot;price&quot;],&quot;Mengenrabatt nutzen&quot;,&quot;3 Kunden brauchen 600 Stk. · 8 % ab 500 Stk.&quot;,[]]]">
+      <svg class="em-lanes" aria-hidden="true"></svg>
+      <p class="em-k em-k-d" aria-hidden="true"><b data-t="em_dem_k">Nachfrage</b><span class="m-d" data-t="em_dem_s">Anfragen von Ihren Kunden</span><span class="m-s" data-t="em_dem_s2">Kunden, die genau das kaufen</span></p>
+      <!-- TEST test/two-way: the key between the headings, both ways; eh.js draws the one that runs -->
+      <p class="em-dir" aria-hidden="true" hidden>
+        <span data-m="d"><svg viewBox="0 0 160 20"><path class="tr" d="M2 10H154"/><path class="run" pathLength="1" d="M2 10H154"/><path class="hd" d="M144 2L155 10L144 18"/></svg><b data-t="em_mode_d">Anfrage findet Ware</b></span>
+        <span data-m="s"><svg viewBox="0 0 160 20"><path class="tr" d="M158 10H6"/><path class="run" pathLength="1" d="M158 10H6"/><path class="hd" d="M16 2L5 10L16 18"/></svg><b data-t="em_mode_s">Ware findet Kunden</b></span>
+      </p>
+      <p class="em-k em-k-s" aria-hidden="true"><b data-t="em_sup_k">Bestand</b><span data-t="em_sup_s">Was Sie schon haben</span></p>
+      <div class="em-core" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><defs><linearGradient id="em-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="vn-ga"/><stop offset=".55" class="vn-gb"/><stop offset="1" class="vn-gc"/></linearGradient></defs><path d="M8.083 30A24 24 0 0 1 55.917 30H51.397A19.5 19.5 0 0 0 12.603 30Z"/><path d="M55.917 34A24 24 0 0 1 8.083 34H12.603A19.5 19.5 0 0 0 51.397 34Z"/></svg>
+        <svg class="em-proc" viewBox="0 0 64 64"><circle cx="32" cy="32" r="18.2" pathLength="100"/></svg>
+        <p class="em-name"><b>DemandMatch</b><span data-t="em_core_k">Matching Engine</span><em class="em-step"></em></p>
       </div>
-      <h3 class="wb-h3 rv" data-t="wb_dec_h">So entscheidet das Gehirn</h3>
-      <ol class="wb-qs rv">
-        <li><b>1</b><span data-t="wb_q1">Wer fragt an, und was kauft der Kunde sonst?</span></li><li><b>2</b><span data-t="wb_q2">Was haben wir frei, wo, und bis wann?</span></li><li><b>3</b><span data-t="wb_q3">Welches Angebot bringt den höchsten Rohertrag?</span></li><li><b>4</b><span data-t="wb_q4">Passt es zu unseren Zielen, und was macht der Markt?</span></li><li><b>5</b><span data-t="wb_q5">Wer muss es freigeben?</span></li>
-      </ol>
-      <div class="wb-rules rv"><b data-t="wb_rules_h">Ihre Logik, nicht unsere. Jedes Unternehmen setzt eigene Regeln:</b><span data-t="wb_r1">Nie unter der Preisuntergrenze</span><span data-t="wb_r2">Schlüsselkunden zuerst</span><span data-t="wb_r3">Fokusprodukte nach vorne</span><span data-t="wb_r4">Langsamdreher zuerst abbauen</span><span data-t="wb_r5">Freigabe ab 25.000 €</span><span class="wb-add" data-t="wb_r6">+ Ihre eigene Regel</span></div>
+      <div class="em-srcs" aria-hidden="true"></div>
+      <div class="em-out" aria-hidden="true">
+        <p class="em-out-k"><span data-t="em_out_k">Heute erledigt</span><b class="em-n">37</b></p>
+        <ol class="em-done"></ol>
+      </div>
+      <div class="em-fly" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- INTRO: one minute per language (intro.js): Richard in German, Bing in English; the proof, the problem and how DemandMatch
+       solves it. {lang} in data-src / data-src-phone / data-vtt picks the film and captions of the page language. -->
+  <section class="intro wrap in-compact" id="intro">
+    <div class="in-frame rv" data-src="assets/video/intro.{lang}.v9.mp4" data-src-phone="assets/video/intro.{lang}.4x5.v9.mp4" data-vtt="assets/video/intro.{lang}.vtt">
+      <picture>
+        <source media="(max-width: 720px)" srcset="assets/video/poster-de-4x5-v9.webp" data-lang-src="assets/video/poster-{lang}-4x5-v9.webp" width="864" height="1080">
+        <img class="in-poster" src="assets/video/poster-de-v9.webp" data-lang-src="assets/video/poster-{lang}-v9.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
+      </picture>
+      <span class="in-len">1:19</span>
+      <button class="in-play" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></i><span data-t="in_play">Video abspielen</span></button>
+      <span class="in-soon" data-t="in_soon">Video folgt</span>
     </div>
   </section>
 
@@ -475,93 +475,23 @@
     </div>
   </section>
 
-  <!-- USE CASES (2026-12-13, Richard: the film placeholders replace the old use cases): five vertical films of the
-       founders working as salespeople; dark placeholders until the films exist -->
-  <section class="wb-sec wb-grey" id="cases">
-    <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_uc_ey">Use Cases</p>
-      <h2 class="h2 rv" data-t="wb_uc_h">Sehen Sie uns einen normalen Tag arbeiten</h2>
-      <p class="wb-lead rv" data-t="wb_uc_p">Kurze Hochformat-Filme. Wir arbeiten mit DemandMatch als Vertrieb und sagen laut, was wir denken.</p>
-      <div class="wb-films rv">
-        <figure class="wb-film"><div class="wb-film-v" data-n="1"><span data-t="wb_film1">Film 1</span></div>
-          <figcaption><b data-t="wb_f1t">Von der Anfrage zum Angebot</b><span data-t="wb_f1s">Aus einer E-Mail wird ein Angebotsentwurf</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v" data-n="2"><span data-t="wb_film2">Film 2</span></div>
-          <figcaption><b data-t="wb_f2t">Verkaufen, was liegt</b><span data-t="wb_f2s">Bestand findet seine Käufer</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v" data-n="3"><span data-t="wb_film3">Film 3</span></div>
-          <figcaption><b data-t="wb_f3t">Knapper Bestand</b><span data-t="wb_f3s">Wer die letzten Paletten bekommt</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v" data-n="4"><span data-t="wb_film4">Film 4</span></div>
-          <figcaption><b data-t="wb_f4t">Kein Kunde vergessen</b><span data-t="wb_f4s">Die Nachbestellung, nach der noch keiner gefragt hat</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v" data-n="5"><span data-t="wb_film5">Film 5</span></div>
-          <figcaption><b data-t="wb_f5t">Aufträge und Auskünfte</b><span data-t="wb_f5s">Datenblätter, Termine, Status</span></figcaption></figure>
+  <!-- USE CASES (2026-12-11, Richard: take the why lines and the gap picture out, put the sales page's use cases here, called
+       "Use Cases"): the same tabs and cards as on the sales page (build: S_UC_TABS, S_UC; cases.css, cases.js) -->
+  <section class="s-uc-sec wrap" id="cases">
+    <div class="s-uc-head">
+      <div class="sec-h"><h2 class="h2 rv" data-th="uc_home_h">Use Cases. <span class="mute">Jeder Schritt im Innendienst, in einem Produkt.</span></h2></div>
+      <div class="s-uc-tabs" role="tablist" aria-label="Im Produkt"><div class="s-uc-g in" style="--c:var(--navy)"><span class="s-uc-gk"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M7 9v8h8"/></svg>Inbound</span><div class="s-uc-gt"><button class="s-uc-t" type="button" role="tab" id="uct-c00" aria-controls="uc-c00" aria-selected="true" tabindex="0" data-k="0"><span>Anfrage → Angebot</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-c01" aria-controls="uc-c01" aria-selected="false" tabindex="-1" data-k="1"><span>Aufträge &amp; Infos</span><i aria-hidden="true"></i></button></div></div><div class="s-uc-g out" style="--c:var(--bordeaux)"><span class="s-uc-gk"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Outbound</span><div class="s-uc-gt"><button class="s-uc-t" type="button" role="tab" id="uct-c10" aria-controls="uc-c10" aria-selected="false" tabindex="-1" data-k="2"><span>Bestand verkaufen</span><i aria-hidden="true"></i></button><button class="s-uc-t" type="button" role="tab" id="uct-c11" aria-controls="uc-c11" aria-selected="false" tabindex="-1" data-k="3"><span>Kein Kunde vergessen</span><i aria-hidden="true"></i></button></div></div></div>
+    </div>
+    <div class="s-uc s-uc4" data-uc>
+      <div class="s-uc-view">
+        <div class="s-uc-track" data-uc-track><article class="s-uc-card in on" id="uc-c00" role="tabpanel" aria-labelledby="uct-c00" data-k="0" data-page="inbox" data-act="[data-act=&quot;msg&quot;]" data-nth="0" data-wait="1600" data-scenes="[[&quot;inbox&quot;,&quot;[data-act=\&quot;msg\&quot;]&quot;,0,1600],[&quot;pq-create&quot;,&quot;[data-act=\&quot;offer\&quot;]&quot;,0,1600]]" style="--c:var(--navy); --fx:100%"><div class="s-uc-txt"><p class="s-uc-n"><b>01</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M7 9v8h8"/></svg>Inbound</span></p><h3>Anfrage → Angebot</h3><p class="s-uc-p">Jede Kundenanfrage aus Outlook wird gelesen. Das Angebot steht mit Bestand, Preis und Marge bereit, Sie geben es frei.</p><ol class="s-uc-steps"><li class="on">Anfrage</li><li>Angebot</li></ol></div><figure class="s-uc-shot"><img src="assets/art/uc/inbox-de.webp" srcset="assets/art/uc/inbox-de-s.webp 800w, assets/art/uc/inbox-de.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="Bildschirm aus DemandMatch: Anfrage → Angebot" loading="lazy" decoding="async"></figure></article><article class="s-uc-card in" id="uc-c01" role="tabpanel" aria-labelledby="uct-c01" data-k="1" data-page="pq-order" data-act="[data-act=&quot;offer&quot;]" data-nth="0" data-wait="1600" data-scenes="[[&quot;pq-order&quot;,&quot;[data-act=\&quot;offer\&quot;]&quot;,0,1600],[&quot;service&quot;,&quot;[data-act=\&quot;ae-case\&quot;]&quot;,0,1600]]" style="--c:var(--navy); --fx:64%"><div class="s-uc-txt"><p class="s-uc-n"><b>02</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M7 9v8h8"/></svg>Inbound</span></p><h3>Aufträge &amp; Infos</h3><p class="s-uc-p">Aus der Bestellung wird der Auftrag, bestätigt mit Preisen und Terminen. Datenblätter, Zertifikate und Liefertermine gehen mit der Antwort raus.</p><ol class="s-uc-steps"><li class="on">Auftrag</li><li>Infos</li></ol></div><figure class="s-uc-shot"><img src="assets/art/uc/pq-order-de.webp" srcset="assets/art/uc/pq-order-de-s.webp 800w, assets/art/uc/pq-order-de.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="Bildschirm aus DemandMatch: Aufträge &amp; Infos" loading="lazy" decoding="async"></figure></article><article class="s-uc-card out" id="uc-c10" role="tabpanel" aria-labelledby="uct-c10" data-k="2" data-page="outbound" data-act="[data-act=&quot;ae-cmp&quot;]" data-nth="0" data-wait="1600" data-scenes="[[&quot;outbound&quot;,&quot;[data-act=\&quot;ae-cmp\&quot;]&quot;,0,1600],[&quot;push&quot;,&quot;[data-act=\&quot;ae-pp\&quot;]&quot;,0,1600],[&quot;scarce&quot;,&quot;[data-act=\&quot;ae-bulk\&quot;]&quot;,0,1600]]" style="--c:var(--bordeaux); --fx:100%"><div class="s-uc-txt"><p class="s-uc-n"><b>03</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Outbound</span></p><h3>Bestand verkaufen</h3><p class="s-uc-p">Überbestand findet die Kunden, die ihn brauchen. Knappe Ware geht an die Aufträge mit der besten Marge.</p><ol class="s-uc-steps"><li class="on">Demand Match</li><li>Push-Produkte</li><li>Knappe Ware</li></ol></div><figure class="s-uc-shot"><img src="assets/art/uc/outbound-de.webp" srcset="assets/art/uc/outbound-de-s.webp 800w, assets/art/uc/outbound-de.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="Bildschirm aus DemandMatch: Bestand verkaufen" loading="lazy" decoding="async"></figure></article><article class="s-uc-card out" id="uc-c11" role="tabpanel" aria-labelledby="uct-c11" data-k="3" data-page="pq-out" data-act="[data-act=&quot;offer&quot;]" data-nth="0" data-wait="1600" data-scenes="[[&quot;pq-out&quot;,&quot;[data-act=\&quot;offer\&quot;]&quot;,0,1600],[&quot;checkin&quot;,&quot;[data-act=\&quot;ae-cmp\&quot;][data-v=\&quot;email\&quot;]&quot;,0,1600]]" style="--c:var(--bordeaux); --fx:64%"><div class="s-uc-txt"><p class="s-uc-n"><b>04</b><span class="s-uc-dir"><svg class="s-uc-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Outbound</span></p><h3>Kein Kunde vergessen</h3><p class="s-uc-p">Offene Angebote werden nachgefasst. Ruhige Stammkunden hören von Ihnen, bevor sie woanders kaufen.</p><ol class="s-uc-steps"><li class="on">Nachfassen</li><li>Check-ins</li></ol></div><figure class="s-uc-shot"><img src="assets/art/uc/pq-out-de.webp" srcset="assets/art/uc/pq-out-de-s.webp 800w, assets/art/uc/pq-out-de.webp 1600w" sizes="(max-width: 760px) 86vw, 70vw" width="1600" height="1000" alt="Bildschirm aus DemandMatch: Kein Kunde vergessen" loading="lazy" decoding="async"></figure></article></div>
+        <button class="s-uc-arr s-uc-prev" type="button" data-uc-step="-1" aria-label="Vorherige Anwendung"><i class="ph-light ph-arrow-left" aria-hidden="true"></i></button>
+        <button class="s-uc-arr s-uc-next" type="button" data-uc-step="1" aria-label="Nächste Anwendung"><i class="ph-light ph-arrow-right" aria-hidden="true"></i></button>
       </div>
     </div>
   </section>
 
-  <!-- SILOED (2026-12-13, Richard's whiteboard): today every salesperson alone; with DemandMatch company data, strategy and market go into one brain -->
-  <section class="wb-sec" id="silo">
-    <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_silo_ey">Das eigentliche Problem</p>
-      <h2 class="h2 rv" data-t="wb_silo_h">Heute verkauft jeder im Vertrieb für sich allein</h2>
-      <p class="wb-lead rv" data-t="wb_silo_p">Jeder hat sein eigenes Postfach und seine eigene Tabelle. Unternehmensziele und Marktnachrichten kommen nie im Angebot an. DemandMatch bringt alles in ein Gehirn.</p>
-      <div class="wb-two rv">
-        <div class="wb-panel wb-before">
-          <p class="wb-k" data-t="wb_silo_a">Heute: jeder für sich</p>
-          <div class="wb-aes wb-alone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg></div>
-          <div class="wb-far"><span data-t="wb_s1">Strategiepapier, irgendwo</span><span data-t="wb_s2">Marktnachrichten, die keiner liest</span><span data-t="wb_s3">Unternehmensdaten im ERP</span></div>
-        </div>
-        <div class="wb-panel wb-after">
-          <p class="wb-k" data-t="wb_silo_b">Mit DemandMatch: ein Gehirn</p>
-          <div class="wb-pills"><span data-t="wb_c1">Unternehmensdaten</span><span data-t="wb_c2">Strategie</span><span data-t="wb_c3">Marktinfos</span></div>
-          <i class="wb-stem" aria-hidden="true"></i>
-          <p class="wb-pill-eng"><svg viewBox="0 0 120 80" aria-hidden="true"><defs><clipPath id="wb-c2"><circle cx="46" cy="40" r="32"/></clipPath></defs><circle cx="74" cy="40" r="32" fill="#ffd04d" clip-path="url(#wb-c2)"/><circle cx="46" cy="40" r="32" fill="none" stroke="#a8392c" stroke-width="5"/><circle cx="74" cy="40" r="32" fill="none" stroke="#1d55a8" stroke-width="5"/></svg><span data-t="wb_eng_k">Matching Engine</span></p>
-          <i class="wb-stem" aria-hidden="true"></i>
-          <div class="wb-aes wb-joined"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-4 3.8-6 7-6s5.7 2 7 6"/></svg></div>
-          <p class="wb-foot" data-t="wb_silo_foot">Jeder im Vertrieb verkauft mit dem Wissen des ganzen Unternehmens.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- OPERATIONALIZE (2026-12-13, Richard: the board's numbers go through the thinking engine; option A): board -> engine thinks it
-       through (six steps light up in turn while in view, wb.js) -> each salesperson's list -> every approved offer counts back. Example numbers. -->
-  <section class="wb-sec wb-grey" id="board">
-    <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_ops_ey">Für Vorstand und Aufsichtsrat</p>
-      <h2 class="h2 rv" data-t="wb_ops_h">Die Zahlen des Vorstands über den Vertrieb umsetzen</h2>
-      <p class="wb-lead rv" data-t="wb_ops_p">Der Vorstand setzt die Zahl. Die Engine übernimmt das Denken: Sie bricht die Zahl herunter, bringt jede Anfrage mit Bestand zusammen und schreibt die Liste für jeden im Vertrieb. Jedes freigegebene Angebot zählt zurück.</p>
-      <div class="wb-flow rv" data-wb-play>
-        <div class="wb-card wb-bd">
-          <p class="wb-k"><span data-t="wb_b_k">Der Vorstand setzt</span><em data-t="wb_ex">Beispiel</em></p>
-          <p><b data-t="wb_b1">Rohertrag</b><span data-t="wb_b1v">12 Mio. € in diesem Jahr</span></p>
-          <p><b data-t="wb_b2">Marge</b><span data-t="wb_b2v">mindestens 18 %</span></p>
-          <p><b data-t="wb_b3">Cash</b><span data-t="wb_b3v">2 Mio. € Langsamdreher abbauen</span></p>
-          <p><b data-t="wb_b4">Fokus</b><span data-t="wb_b4v">drei Produktgruppen, zehn Schlüsselkunden</span></p>
-        </div>
-        <svg class="wb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        <div class="wb-think">
-          <p class="wb-think-h"><svg viewBox="0 0 120 80" aria-hidden="true"><defs><clipPath id="wb-c3"><circle cx="46" cy="40" r="32"/></clipPath></defs><circle cx="74" cy="40" r="32" fill="#ffd04d" clip-path="url(#wb-c3)"/><circle cx="46" cy="40" r="32" fill="none" stroke="#a8392c" stroke-width="4"/><circle cx="74" cy="40" r="32" fill="none" stroke="#1d55a8" stroke-width="4"/></svg><span><b data-t="wb_eng_k">Matching Engine</b><small data-t="wb_e_s">denkt es durch, jede Nacht</small></span></p>
-          <ol>
-            <li style="--i:0"><b>1</b><span data-t="wb_e1">Bricht die Zahl des Vorstands auf Team, Kunde und Produkt herunter</span></li><li style="--i:1"><b>2</b><span data-t="wb_e2">Liest jede Anfrage, jede Palette, jedes offene Angebot</span></li><li style="--i:2"><b>3</b><span data-t="wb_e3">Bringt Nachfrage und Bestand zusammen</span></li>
-            <li style="--i:3"><b>4</b><span data-t="wb_e4">Ordnet jeden Match danach, was er zur Zahl beiträgt</span></li><li style="--i:4"><b>5</b><span data-t="wb_e5">Gewichtet Ihre Ziele und was der Markt macht</span></li><li style="--i:5"><b>6</b><span data-t="wb_e6">Schreibt für jeden im Vertrieb die Liste für den Morgen</span></li>
-          </ol>
-        </div>
-        <svg class="wb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        <div class="wb-card wb-team">
-          <p class="wb-k" data-t="wb_t_k">Jeder im Vertrieb, 07:00 Uhr</p>
-          <div class="wb-ae"><p><b>Anna</b><span>6 <span data-t="wb_t_ready">Angebote bereit</span></span></p><i><i style="width:72%"></i></i></div>
-          <div class="wb-ae"><p><b>Ben</b><span>4 <span data-t="wb_t_ready">Angebote bereit</span></span></p><i><i style="width:55%"></i></i></div>
-          <div class="wb-ae"><p><b>Clara</b><span>7 <span data-t="wb_t_ready">Angebote bereit</span></span></p><i><i style="width:81%"></i></i></div>
-          <div class="wb-ae"><p><b>Deniz</b><span>5 <span data-t="wb_t_ready">Angebote bereit</span></span></p><i><i style="width:63%"></i></i></div>
-          <p class="wb-note" data-t="wb_t_note">Balken: wie viel vom eigenen Teil der Zahl erreicht ist</p>
-        </div>
-      </div>
-      <div class="wb-back rv" data-wb-play>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><b data-t="wb_back">Jedes freigegebene Angebot zählt auf die Zahl des Vorstands</b>
-        <i class="wb-bar"><i style="width:64%"></i></i><span data-t="wb_back_s">bisher, von 12 Mio. €</span>
-      </div>
-    </div>
-  </section>
-
+  <!-- BOARD taken out 2026-12-11 (Richard: "das hier raus"); it is in git history before this change -->
 
   <!-- VALUE CALCULATOR (roi-model.js, vt.js, 2026-12-12): what is at stake for the visitor, with no price of ours in it.
        A driver tree: 14 drivers, each with one slider, flow into revenue, margin, stock and cost, and from there into the
@@ -576,62 +506,7 @@
     <details class="roi-how more"><summary data-t="roi_how">So rechnen wir</summary><ol><li>Aus Ihrem Profil abgeleitet: Tonnen = Umsatz ÷ Verkaufspreis pro Tonne. Aufträge = Umsatz ÷ Auftragswert. Rohertrag pro Auftrag = Auftragswert × Bruttomarge. Bestandswert = Umsatz × Lagerbestand in %. Tonnen im Bestand = Bestandswert ÷ (Verkaufspreis × (1 − Bruttomarge)). Angebote = Aufträge × Anteil mit Angebot ÷ Abschlussquote.</li><li>Personen im Vertrieb und aktive Kunden starten im Verhältnis zu Ihrem Umsatz (400 Personen und 6.000 Kunden bei 1,2 Mrd. €), bis Sie sie selbst setzen.</li><li>A Marge pro Tonne. Preisrunden = Tonnen pro Arbeitstag × Anteil in offenen Angeboten × gewonnene Tage × Erhöhung pro Tonne × Preiserhöhungen pro Jahr.</li><li>Abverkauf vor Preissenkungen = Tonnen im Bestand × vor der Senkung verkaufter Anteil × Preisrückgang pro Tonne × Preissenkungen pro Jahr.</li><li>Preisuntergrenzen = Tonnen × Anteil unter der Untergrenze × Abstand pro Tonne × zurückgeholter Anteil.</li><li>Sortenmix = Aufträge × Anteil mit gewechselter Sorte × Margenunterschied pro Auftrag.</li><li>B Mehr Aufträge. Schnellere Antworten = Angebote × Anteil, der wegen später Antwort verloren geht × davon zurückgeholt × Abschlussquote × Rohertrag pro Auftrag.</li><li>Nachfassen = Angebote × Anteil ohne Nachfassen × Plus bei der Abschlussquote in Prozentpunkten × Rohertrag pro Auftrag.</li><li>Ruhende Kunden = aktive Kunden × ruhender Anteil × Reaktivierungsquote × Rohertrag pro Kunde.</li><li>Zusatzgeschäft = aktive Kunden × Anteil mit Potenzial × Abschlussquote × Rohertrag pro neuer Produktlinie.</li><li>Kunden halten = aktive Kunden × gefährdeter Anteil × davon gehalten × Rohertrag pro Kunde. Standardmäßig aus.</li><li>Abschlag für Überschneidungen = 20 % auf die Summe aus A und B. Er steht als eigene Zeile da und lässt sich verstellen.</li><li>C Bestand. Vermiedene Abschreibungen = Bestandswert × Anteil älter als 180 Tage × jährliche Abschreibung × früher abverkaufter Anteil.</li><li>Geringere Lagerkosten = Bestandswert × früher verkaufter Anteil × Lagerkosten pro Jahr (nur Lager, Umschlag, Versicherung).</li><li>Frei werdende Liquidität = Bestandswert × früher verkaufter Anteil. Sie fällt einmal an. Zinsersparnis = frei werdende Liquidität × Finanzierungszins. Beide stehen neben dem Jahreswert, nie darin.</li><li>D Kosten. Frachtbündelung = Aufträge × Fracht pro Auftrag × Ersparnis. Vermiedene Neueinstellungen = vermiedene geplante Einstellungen × Vollkosten pro Person, standardmäßig null.</li><li>Wert pro Jahr = (A + B) abzüglich Abschlag + vermiedene Abschreibungen + Lagerkosten + Fracht + vermiedene Neueinstellungen. Es zählen nur harte Hebel.</li><li>Der Wert pro Jahr ist die Wirkung auf das Betriebsergebnis vor den Kosten für DemandMatch. Marge pro Tonne, mehr Aufträge und vermiedene Abschreibungen erhöhen den Rohertrag; Lager, Fracht und vermiedene Einstellungen senken Kosten. Zusätzliche Aufträge zählen mit ihrem Rohertrag; die Kosten, sie abzuwickeln, sind nicht abgezogen.</li><li>Hart, Liquidität und Weich werden nie vermischt. Liquidität und Zinsersparnis stehen daneben. Frei werdende Kapazität = Mitarbeitende × frei werdende Zeit × Kosten pro Person, abzüglich vermiedener Einstellungen. Wenn Sie sie einrechnen, gehen 25 % davon in den Wert ein.</li><li>Umfang: Rechnen Sie nur eine Pilot-Einheit, verkleinern sich Umsatz, Kunden und Mitarbeitende um diesen Anteil. Jeder Hebel steht dann im Pilotumfang.</li><li>Jahr 1 bringt 50 % des Werts (Anlauf), Jahr 2 und 3 je 100 %. Wert pro Monat, voll angelaufen = Wert pro Jahr ÷ 12; in Jahr 1 ist ein Monat halb so viel wert.</li><li>Zur Gegenprobe: zusätzlicher Umsatz in % = Rohertrag aus B nach Abschlag ÷ Bruttomarge ÷ Umsatz. Margenplus in Prozentpunkten = A nach Abschlag ÷ Umsatz.</li><li>Abschreibungen sind enthalten. Kundenbindung ist enthalten, aber standardmäßig aus, weil sie sich in 30 Tagen nicht messen lässt.</li></ol></details>
   </section>
 
-  <!-- EASY SETUP (2026-12-13, Richard's whiteboard): three steps and the way to /setup/ -->
-  <section class="wb-sec wb-grey" id="easy">
-    <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_easy_ey">Einrichtung</p>
-      <h2 class="h2 rv" data-t="wb_easy_h">Einfach eingerichtet</h2>
-      <p class="wb-lead rv" data-t="wb_easy_p">Kein neues System, das Ihr Team lernen muss, und nichts zu installieren.</p>
-      <ol class="wb-steps rv">
-        <li><b>1</b><span><strong data-t="wb_st1_k">Nur Lesezugriff</strong><span data-t="wb_st1">E-Mail, CRM und ERP. Wir lesen nur.</span></span></li>
-        <li><b>2</b><span><strong data-t="wb_st2_k">Ihre Regeln</strong><span data-t="wb_st2">Ein Termin mit der Vertriebsleitung.</span></span></li>
-        <li><b>3</b><span><strong data-t="wb_st3_k">Erste Liste</strong><span data-t="wb_st3">Ihr Team öffnet seine erste Liste in ein paar Wochen.</span></span></li>
-      </ol>
-      <p class="rv"><a class="btn btn-ink" href="setup/de/"><span data-t="wb_easy_btn">So läuft die Einrichtung</span></a></p>
-    </div>
-  </section>
-
-  <!-- WE CUSTOMIZE TWO THINGS (2026-12-13, Richard): the brain (the company's logic, e.g. pricing rules) and the look (the product in the
-       company's colours). The four colour buttons restyle the little product window (wb.js). -->
-  <section class="wb-sec" id="custom">
-    <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_cu_ey">Für Ihr Unternehmen gemacht</p>
-      <h2 class="h2 rv" data-t="wb_cu_h">Zwei Dinge passen wir an</h2>
-      <p class="wb-lead rv" data-t="wb_cu_p">Die Engine denkt, wie Ihr Unternehmen denkt. Das Produkt sieht aus, wie Ihr Unternehmen aussieht.</p>
-      <div class="wb-two rv">
-        <div class="wb-panel">
-          <p class="wb-ph"><svg class="wb-mk-s" viewBox="0 0 120 80" aria-hidden="true"><defs><clipPath id="wb-c4"><circle cx="46" cy="40" r="32"/></clipPath></defs><circle cx="74" cy="40" r="32" fill="#ffd04d" clip-path="url(#wb-c4)"/><circle cx="46" cy="40" r="32" fill="none" stroke="#a8392c" stroke-width="4"/><circle cx="74" cy="40" r="32" fill="none" stroke="#1d55a8" stroke-width="4"/></svg><span><b data-t="wb_cu1_k">1 · Das Gehirn</b><small data-t="wb_cu1_s">die Logik Ihres Unternehmens</small></span></p>
-          <p class="wb-pp" data-t="wb_cu1_p">Ihre Preisregeln, Ihre Prioritäten, Ihre Freigaben. Wir schreiben sie gemeinsam in die Engine, und Sie können sie jederzeit ändern.</p>
-          <dl class="wb-rl">
-            <div><dt data-t="wb_p1">Preisuntergrenze je Produktgruppe</dt><dd data-t="wb_p1v">18 %</dd></div>
-            <div><dt data-t="wb_p2">Mengenrabatt ab</dt><dd data-t="wb_p2v">500 Stück</dd></div>
-            <div><dt data-t="wb_p3">Schlüsselkunden bekommen Ware zuerst</dt><dd data-t="wb_p3v">An</dd></div>
-            <div><dt data-t="wb_p4">Freigabe durch die Leitung ab</dt><dd data-t="wb_p4v">25.000 €</dd></div>
-          </dl>
-        </div>
-        <div class="wb-panel" data-wb-look>
-          <p class="wb-ph"><span class="wb-wheel" aria-hidden="true"></span><span><b data-t="wb_cu2_k">2 · Der Look</b><small data-t="wb_cu2_s">Ihre Marke, Ihr Stil</small></span></p>
-          <p class="wb-pp" data-t="wb_cu2_p">Ihre Farben, Ihr Logo, Ihr Stil. Ihr Team öffnet ein Werkzeug, das sich wie das eigene anfühlt. Probieren Sie es aus:</p>
-          <div class="wb-sw" role="group" data-ta="wb_cu2_k" aria-label="2 · Der Look">
-            <button type="button" aria-pressed="true" data-th-i="0"><i style="background:#1b6468"></i><span data-t="wb_th1">DemandMatch</span></button>
-            <button type="button" aria-pressed="false" data-th-i="1"><i style="background:#d9480f"></i><span data-t="wb_th2">Marine und Orange</span></button>
-            <button type="button" aria-pressed="false" data-th-i="2"><i style="background:#2f7d32"></i><span data-t="wb_th3">Waldgrün</span></button>
-            <button type="button" aria-pressed="false" data-th-i="3"><i style="background:#c8102e"></i><span data-t="wb_th4">Graphit und Rot</span></button>
-          </div>
-          <div class="wb-pv" aria-hidden="true">
-            <div class="wb-pv-side"><b class="wb-pv-logo">DemandMatch</b><i></i><i></i><i></i></div>
-            <div class="wb-pv-main">
-              <b data-t="wb_pv_today">Heute</b>
-              <p class="on"><span data-t="wb_pv1">Preisanfrage · Kugellager</span><em data-t="wb_pv_ok">Freigeben</em></p>
-              <p><span data-t="wb_pv2">Nachbestellung fällig · Stahlrohr</span><em class="o" data-t="wb_pv_open">Öffnen</em></p>
-              <p><span data-t="wb_pv3">Langsamdreher · Hydrauliköl</span><em class="o" data-t="wb_pv_open">Öffnen</em></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <!-- (2026-12-11, Richard: the systems graphic "Your sales team loses time between many systems" is off the main page; "How it works" now points at the engine) -->
 
   <!-- PILOT (2026-12-11: four steps, no painting): every step from the fit check to the license, each ending with the customer's decision. Only the value
        assessment names a price (rendered by the build from T.st_rows) -->
@@ -747,7 +622,7 @@
       <p data-t="foot_tag">Bestand und Bedarf, automatisch abgeglichen. Für den B2B-Handel.</p>
       <a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20Fit-Check" class="btn btn-ink btn-sm" data-mail><span data-t="cta">Fit-Check anfragen</span></a>
     </div>
-    <div class="foot-c"><h3 data-t="f_product">Produkt</h3><a href="#cases" data-t="nav_cases">Use Cases</a><a href="#roi" data-t="nav_roi">Ihr Potenzial</a><a href="#diff" data-t="nav_how">So funktioniert es</a><a href="#pilot" data-t="nav_pilot">Pilot</a><a href="#faq" data-t="nav_faq">Fragen</a></div>
+    <div class="foot-c"><h3 data-t="f_product">Produkt</h3><a href="#cases" data-t="nav_cases">Use Cases</a><a href="#roi" data-t="nav_roi">Ihr Potenzial</a><a href="#engine" data-t="nav_how">So funktioniert es</a><a href="#pilot" data-t="nav_pilot">Pilot</a><a href="#faq" data-t="nav_faq">Fragen</a><a href="vertrieb/" data-t="s_nav">Für den Vertrieb</a></div>
     <div class="foot-c"><h3 data-t="f_company">Unternehmen</h3><a href="https://www.linkedin.com/in/bingcai/" target="_blank" rel="noopener">Bing Cai</a><a href="https://www.linkedin.com/in/richard-von-waldow/" target="_blank" rel="noopener">Richard von Waldow</a><a href="mailto:hello@demandmatch.io?subject=DemandMatch%3A%20Fit-Check" data-mail data-email>hello@demandmatch.io</a></div>
   </div>
   <div class="wrap foot-base"><span>© 2026 DemandMatch</span><span data-t="foot_note">Alle Daten in der Demo sind Beispieldaten.</span><div class="lang" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div></div>
@@ -760,7 +635,7 @@
 </div>
 
 <script>window.SHARED_BASE = 'assets/';</script>
-<script src="assets/js/site.js?v=70592508"></script>
+<script src="assets/js/site.js?v=a0f6056d"></script>
 <script src="assets/js/fitcheck.js?v=690865e3"></script>
 <script src="assets/js/intro.js?v=3a1db915"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="assets/js/systems.js?v=77c3bfd5"></script>
@@ -779,6 +654,6 @@
   return () => p || (p = Promise.all([css('app'), css('ae')]).then(() => ['engine', 'sample', 'gantt', 'ae', 'app'].reduce((q, n) => q.then(() => one(n)), Promise.resolve()))); })();</script>
 <script src="assets/js/product.js?v=8676d142"></script><!-- the product demo under #systems, as on the sales page -->
 <script src="assets/js/eh-grow.js?v=3d0c8010"></script><!-- the product on black: the window grows, as on the sales page -->
-<script src="assets/js/wb.js?v=bbe08cf7"></script><!-- the whiteboard page: operationalize plays in view, the look switcher -->
+<script src="assets/js/cases.js?v=eb7dec98"></script><!-- the use cases: tabs, cards, the live app in the card in front -->
 </body>
 </html>

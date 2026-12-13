@@ -24,6 +24,11 @@ A person in sales approves everything before it goes out. Companies start with a
 - [DemandMatch (Deutsch)](https://demandmatch.io/): the full product page in German (main language)
 - [English page as Markdown](https://demandmatch.io/en/index.md): the same content as plain Markdown
 - [German page as Markdown](https://demandmatch.io/index.md): the same content as plain Markdown
+- [For sales teams (English)](https://demandmatch.io/en/sales/): what DemandMatch does for heads of sales and account executives
+- [Für den Vertrieb (Deutsch)](https://demandmatch.io/vertrieb/): the same page in German
+- [The product (English)](https://demandmatch.io/en/sales/product/): the real interface with sample data, to click through
+- [Das Produkt (Deutsch)](https://demandmatch.io/vertrieb/produkt/): the same in German
+
 ## Optional
 
 - [Everything in one file](https://demandmatch.io/llms-full.txt): English and German page text, the FAQ, the team and contact details
