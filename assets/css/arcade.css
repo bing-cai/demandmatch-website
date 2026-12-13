@@ -228,3 +228,10 @@ html #roi .vt .vt-o-bar { background: color-mix(in srgb, var(--dm-ink) 8%, trans
 html #roi .vt .vt-o-k::before { width: 14px; height: 14px; }
 html #roi .vt .vt-l { stroke-opacity: .6; stroke-width: 2px; } html #roi .vt .vt-l.off { stroke-opacity: .35; } html #roi .vt .vt-l.hl { stroke-opacity: 1; }
 html #roi .vt :is(.vt-in.chg output, .vt-r.chg .vt-say b) { color: var(--dm-ground); } /* changed values: never in the gold */
+
+/* the hero's Match button on the lilac of the match overlap (Richard, 2026-12-13): the same colour wherever a match happens */
+html .vn-btn { background: var(--dm-overlap) !important; color: var(--dm-ink) !important; }
+@media (hover: hover) and (pointer: fine) { html .vn-btn:hover { background: color-mix(in srgb, var(--dm-overlap) 85%, white) !important; } }
+/* FAQ cards: the question and answer sit inside the card, never on its edge */
+html details.faq-i > summary { padding-inline: 24px; }
+html details.faq-i > p { padding: 0 24px 24px; }
