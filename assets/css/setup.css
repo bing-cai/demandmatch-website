@@ -193,3 +193,14 @@ td:nth-child(2) { font-variant-numeric: tabular-nums; }
   .card, .map, .steps li { break-inside: avoid; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* brand guide 3.2: no outlines and no rounded corners; pixel corners and the soft bevel (tokens from brand.css) */
+.facts, .node, .card, .sheet-r { border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
+.card { background: var(--dm-panel); }
+.card-opt { box-shadow: none; outline: 2px dashed var(--dm-line-2); outline-offset: -2px; clip-path: none; }
+.sheet-r { box-shadow: var(--dm-bevel-in); background: var(--dm-sky-far); }
+.lane { border-radius: 0; border: 0; clip-path: var(--dm-corner); background: var(--dm-panel); box-shadow: var(--dm-bevel); }
+.pill { border-radius: 0; border: 0; clip-path: var(--dm-corner-s); background: var(--dm-sky-far); box-shadow: var(--dm-bevel); }
+input, select { border: 0; border-radius: 0; clip-path: var(--dm-corner-s); background: var(--dm-sky-far); box-shadow: var(--dm-bevel-in); }
+input:focus-visible, select:focus-visible { outline: 3px solid var(--dm-focus); outline-offset: -3px; box-shadow: var(--dm-bevel-in); }
+input.bad { box-shadow: inset 0 0 0 3px var(--dm-bad); }

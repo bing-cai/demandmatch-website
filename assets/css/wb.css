@@ -171,14 +171,16 @@ html .wb-lead { font-size: var(--dm-size-lead); }
 
 /* panels */
 html :is(.wb-card, .wb-qs li, .wb-steps li, .wb-back, .wb-panel, .wb-pop) {
-  background: var(--dm-panel); border: 4px solid var(--dm-ink); border-radius: 0; box-shadow: var(--dm-ledge-l); }
+  background: var(--dm-panel); border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
+/* a card with a hover detail lets it out while open (the corners would cut it) */
+html .wb-tip:is(:hover, :focus-within) { clip-path: none; }
 html .wb-before, html #custom .wb-panel { background: var(--dm-panel); }
-html .wb-after { border: 4px solid var(--dm-ink); }
+html .wb-after { border: 0; }
 html .wb-after .wb-k { color: var(--dm-link); }
 html .wb-dem .wb-k { color: var(--dm-demand-ink); } html .wb-sup .wb-k { color: var(--dm-stock-ink); }
 
-/* the engine: a cream panel on a hard drop, the same match mark as the hero (coral and blue rings, gold lens) */
-html :is(.wb-brain, .wb-think) { background: var(--dm-panel); color: var(--dm-ink); border: 4px solid var(--dm-ink); border-radius: 0; box-shadow: var(--dm-drop); }
+/* the engine: a cream panel with pixel corners and the bevel, the same match mark as the hero (coral and blue rings, gold lens) */
+html :is(.wb-brain, .wb-think) { background: var(--dm-panel); color: var(--dm-ink); border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
 html :is(.wb-brain small, .wb-think-h small) { color: var(--dm-grey); }
 html .wb-think li b { color: var(--dm-ink); font-family: var(--dm-font-score); font-size: 12px; line-height: 1.6; width: 22px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -187,7 +189,7 @@ html .wb-think li b { color: var(--dm-ink); font-family: var(--dm-font-score); f
 }
 
 /* icon tiles: demand coral, stock blue, the company and market teal ground */
-html .wb-tl { border-radius: 0; border: 2px solid var(--dm-ink); }
+html .wb-tl { border-radius: 0; border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
 html .wb-b { background: var(--dm-demand); } html .wb-b svg { stroke: var(--dm-ink); }
 html .wb-v { background: var(--dm-stock); } html .wb-g { background: var(--dm-ground); }
 
@@ -197,41 +199,43 @@ html .wb-cnL { --c: var(--dm-demand-ink); top: calc(50% - 2px); } html .wb-cnR {
 html .wb-cnL::after { top: -4px; } html .wb-cnR::after { top: -4px; } html .wb-cnT::after, html .wb-cnB::after { left: -4px; }
 html .wb-chev { stroke: var(--dm-ink); stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
 
-/* chips: small blocks with a 2px ink line */
-html :is(.wb-rules > span, .wb-far span, .wb-pills span, .wb-sw button, .wb-bd .wb-k em) { border-radius: 0; border: 2px solid var(--dm-ink); background: var(--dm-panel); color: var(--dm-ink); }
-html .wb-rules { border: 4px dashed var(--dm-ink); border-radius: 0; background: var(--dm-panel); }
-html .wb-rules > .wb-add { background: var(--dm-gold); color: var(--dm-on-gold); border: 2px solid var(--dm-ink); }
-html .wb-pill-eng { border-radius: 0; background: var(--dm-panel); color: var(--dm-ink); border: 4px solid var(--dm-ink); box-shadow: var(--dm-ledge); font-family: var(--dm-font-head); }
+/* chips: small blocks with pixel corners and the bevel */
+html :is(.wb-rules > span, .wb-far span, .wb-pills span, .wb-sw button, .wb-bd .wb-k em) { border-radius: 0; border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel); background: var(--dm-panel); color: var(--dm-ink); }
+html .wb-rules { border: 2px dashed var(--dm-line-2); border-radius: 0; background: var(--dm-panel); }
+html .wb-rules > .wb-add { background: var(--dm-gold); color: var(--dm-on-gold); border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
+html .wb-pill-eng { border-radius: 0; background: var(--dm-panel); color: var(--dm-ink); border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel); font-family: var(--dm-font-head); }
 html .wb-stem { width: 4px; background: var(--dm-ink); }
 html .wb-alone svg { border: 2px dashed var(--dm-line-2); border-radius: 0; stroke: var(--dm-grey); }
-html .wb-joined svg { border-radius: 0; background: var(--dm-ground); border: 2px solid var(--dm-ink); }
-html .wb-far { opacity: 1; } html .wb-far span { color: var(--dm-grey); border-style: dashed; }
+html .wb-joined svg { border-radius: 0; background: var(--dm-ground); border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
+html .wb-far { opacity: 1; } html .wb-far span { color: var(--dm-grey); box-shadow: none; outline: 2px dashed var(--dm-line-2); outline-offset: -2px; }
 
-/* bars: ink troughs, teal for each salesperson, gold for the company's number */
-html :is(.wb-ae > i, .wb-bar) { border-radius: 0; background: var(--dm-sky-far); border: 2px solid var(--dm-ink); box-sizing: content-box; }
+/* bars: pressed-in troughs, teal for each salesperson, gold for the company's number */
+html :is(.wb-ae > i, .wb-bar) { border-radius: 0; background: var(--dm-sky-far); border: 0; box-shadow: var(--dm-bevel-in); box-sizing: content-box; }
 html :is(.wb-ae > i > i, .wb-bar > i) { border-radius: 0; background: var(--dm-ground); }
 html .wb-bar > i { background: var(--dm-gold); }
 html .wb-back svg { stroke: var(--dm-ink); }
 
 /* the setup steps: score numbers, ink on gold */
-html .wb-steps li > b { align-self: flex-start; font-family: var(--dm-font-score); font-size: 20px; line-height: 1; color: var(--dm-on-gold); background: var(--dm-gold); padding: 8px 10px; border: 2px solid var(--dm-ink); }
+html .wb-steps li > b { align-self: flex-start; font-family: var(--dm-font-score); font-size: 20px; line-height: 1; color: var(--dm-on-gold); background: var(--dm-gold); padding: 8px 10px; border: 0; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
 
-/* we customize two things: plain rows inside the panel, the preview a small screen with a 2px line */
+/* we customize two things: plain rows inside the panel, the preview a small pressed-in screen */
 html .wb-rl { background: transparent; border-radius: 0; padding: 0; }
-html .wb-rl div + div { border-top: 2px solid var(--dm-ink); }
+html .wb-rl div + div { border-top: 2px solid var(--dm-line); }
 html .wb-rl dd { color: var(--dm-link); }
 html .wb-sw button[aria-pressed="true"] { background: var(--dm-gold); color: var(--dm-on-gold); }
-html .wb-sw i { border-radius: 0; border: 2px solid var(--dm-ink); }
-html .wb-pv { border-radius: 0; border: 2px solid var(--dm-ink); box-shadow: none; }
+html .wb-sw i { border-radius: 0; border: 0; box-shadow: var(--dm-bevel-on); }
+html .wb-pv { border-radius: 0; border: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel-in); }
 html .wb-pv-main p { border-radius: 0; }
-html .wb-wheel { border-radius: 0; border: 2px solid var(--dm-ink); background: conic-gradient(var(--dm-demand) 0 25%, var(--dm-stock) 0 50%, var(--dm-gold) 0 75%, var(--dm-ground) 0); }
+html .wb-wheel { border-radius: 0; border: 0; background: conic-gradient(var(--dm-demand) 0 25%, var(--dm-stock) 0 50%, var(--dm-gold) 0 75%, var(--dm-ground) 0); }
 
-/* hover details: a cream panel on a hard drop */
-html .wb-tip:hover, html .wb-tip:focus-visible { box-shadow: var(--dm-drop); }
+/* hover details: a cream panel with the bevel */
+html .wb-tip:hover, html .wb-tip:focus-visible { box-shadow: var(--dm-bevel), inset 0 0 0 2px var(--dm-ground-top); }
 html .wb-tip:focus-visible { outline: 4px solid var(--dm-focus); outline-offset: 4px; }
-html .wb-i { border: 2px solid var(--dm-ink); border-radius: 0; color: var(--dm-ink); font: 700 12px/14px var(--dm-font-text); }
-html .wb-pop { box-shadow: var(--dm-drop); color: var(--dm-ink); }
+html .wb-i { border: 2px solid var(--dm-line-2); border-radius: 0; color: var(--dm-ink); font: 700 12px/14px var(--dm-font-text); }
+html .wb-pop { clip-path: var(--dm-corner); box-shadow: var(--dm-bevel), 0 0 0 0 transparent; color: var(--dm-ink); }
 html .wb-pop li b { font-weight: 700; }
 
-/* the films: dark screens on a hard ledge until the films exist */
-html .wb-film-v { background: var(--dm-ink); border: 4px solid var(--dm-ink); border-radius: 0; box-shadow: var(--dm-ledge-l); color: var(--dm-sky); font-family: var(--dm-font-head); font-size: 16px; }
+/* the films: dark screens with pixel corners until the films exist */
+html .wb-film-v { background: var(--dm-ink); border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: none; color: var(--dm-sky); font-family: var(--dm-font-head); font-size: 16px; }
+/* the engine box holds the arrows that point into it, so its corners stay square (a cut would hide them) */
+html .wb-brain { clip-path: none; }
