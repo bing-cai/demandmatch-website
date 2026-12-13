@@ -84,7 +84,7 @@ html .legal p { font-size: 16px; line-height: 1.55; }
 .vn-ga { stop-color: var(--dm-demand); }
 .vn-gb { stop-color: var(--dm-stock); }
 .vn-gc { stop-color: var(--dm-gold); }
-html .h1 mark.dm-mark { color: var(--dm-on-gold); background: var(--dm-gold); box-shadow: 0 0 0 .08em var(--dm-gold); -webkit-background-clip: border-box; background-clip: border-box; padding: 0 .04em; }
+html .h1 mark.dm-mark { color: var(--dm-ink); background: var(--dm-overlap); box-shadow: 0 0 0 .08em var(--dm-overlap); -webkit-background-clip: border-box; background-clip: border-box; padding: 0 .04em; } /* the word match in the same lilac as the overlap of the match circles (Richard, 2026-12-13) */
 html .vn-lens { fill: var(--dm-overlap); fill-opacity: 1; }
 html .vn-ring-d { stroke: var(--dm-demand); }
 html .vn-ring-s { stroke: var(--dm-stock); }
