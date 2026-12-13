@@ -36,9 +36,9 @@ html .btn, html .vn-btn { border-radius: 0 !important; border: 4px solid var(--d
   font-family: var(--dm-font-head); font-weight: 700; letter-spacing: 0; margin-bottom: 4px; }
 html :is(.btn-ink, .vn-btn) { background: var(--dm-demand) !important; color: var(--dm-on-demand) !important; }
 html .btn-soft { background: var(--dm-panel) !important; color: var(--dm-ink) !important; }
-html .vn-btn { font-size: 17px; height: 48px; min-width: 140px; }
+html .vn-btn { font-size: 17px; height: var(--dm-ctl-web); min-width: 140px; }
 @media (hover: hover) and (pointer: fine) {
-  html :is(.btn-ink, .vn-btn):hover { background: color-mix(in srgb, var(--dm-demand) 88%, #fff) !important; transform: none; }
+  html :is(.btn-ink, .vn-btn):hover { background: color-mix(in srgb, var(--dm-demand) 88%, white) !important; transform: none; }
   html .btn-soft:hover { background: var(--dm-sky-far) !important; transform: none; }
 }
 html :is(.btn, .vn-btn):active { transform: translateY(4px); box-shadow: none !important; transition: none; }
@@ -62,7 +62,7 @@ html :is(.vn-out, .vn-hint, .vn-sum > span) { font: 600 14px/1.4 var(--dm-font-t
 /* the header: a solid sky-far bar with a 4px ink line under it. No glass. */
 html .top { background: var(--dm-sky-far); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 4px solid var(--dm-ink); }
 html .top.scrolled { border-bottom-color: var(--dm-ink); }
-html .top .btn { height: 40px; padding: 0 16px; font-size: 15px; }
+html .top .btn { height: var(--dm-ctl); padding: 0 16px; font-size: 15px; }
 
 /* the last outlines: engine result card, FAQ, tabs, team, photos, price notes */
 html body #engine .em-done li, html .em-done li { border: 4px solid var(--dm-ink) !important; border-radius: 0 !important; box-shadow: var(--dm-ledge-l) !important; background: var(--dm-panel); }
@@ -134,8 +134,16 @@ html body .faq-l.faq-l { border: 0 !important; box-shadow: none !important; back
 html body :is(p.pl-pr, div.vt-case) { border: 0 !important; box-shadow: none !important; border-top: 2px solid var(--dm-ink) !important; }
 html body div.team-l { border: 0 !important; background: transparent; }
 html .sy-stage .sy-screen { border-width: 2px !important; }
-/* the pixel face runs wide: the sales hero steps down so the title fits half a screen */
-html .sales-page .hero .h1 { font-size: clamp(40px, 5.4vw, 76px); }
 html .setup-page p.warn, html p.warn { padding: 14px 16px; }
 /* no text under 12px: Nunito small labels at 12.5px */
 html :is(.pl-dur, .pl-k, .s-uc-gk, .team small) { font-size: 12.5px !important; }
+
+/* the type scale (guide 3.1, section 4): one page title, section headings a step below it, never larger */
+/* the :is() with an id that never exists lifts these above the older sheets' "#section .h2" sizes */
+html body :is(#dm-scale.x, h1, .h1) { font-size: var(--dm-size-display) !important; line-height: var(--dm-leading-display) !important; text-wrap: balance; }
+html body main :is(#dm-scale.x, h2.h2, h2.say, h2.p-h, .say) { font-size: var(--dm-size-h1) !important; line-height: var(--dm-leading-h1) !important; text-wrap: balance; }
+html .lead { font-size: var(--dm-size-lead); line-height: var(--dm-leading-lead); }
+html .legal h1 { font-size: var(--dm-size-h1) !important; }
+html .legal h2 { font-size: var(--dm-size-h2); }
+/* controls: 48px on the website, 44px in the header */
+html .btn:not(.top .btn) { min-height: var(--dm-ctl-web); }
