@@ -1,0 +1,141 @@
+/* DEMANDMATCH ARCADE, MINT (brand guide 3.0, 2026-12-13). Loaded last on every page.
+   Richard: "it should change the entire product ... the website, everything ... only keep this arcade look in mint".
+   Mint sky behind everything, cream panels with 4px ink outlines and hard ledges, square corners, coral main
+   action with ink text, Pixelify Sans headings, Nunito text, Press Start 2P for scores. No gradients, glass or blur.
+   The tokens are in assets/brand/brand.css. Older sheets stay untouched underneath; this one wins. */
+
+html { --ink: var(--dm-ink); --paper: var(--dm-panel); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html, body { background: var(--dm-sky); }
+body { font-family: var(--dm-font-text); color: var(--dm-ink); }
+
+/* the two sides keep their meaning: demand / inbound = coral, inventory / outbound = blue, the system = teal ground */
+html, html body.home-eh #engine, html body #engine {
+  --navy: var(--dm-demand-ink); --navy-ink: var(--dm-demand-ink);
+  --bordeaux: var(--dm-stock-ink); --bordeaux-ink: var(--dm-stock-ink);
+  --racing: var(--dm-ground); --racing-ink: var(--dm-ground);
+}
+
+/* type: pixel headings, Nunito for every sentence */
+html :is(.h1, h1) { font-family: var(--dm-font-head); font-weight: 700; letter-spacing: 0; line-height: 1.08; }
+html :is(.h2, .say, h2) { font-family: var(--dm-font-head); font-weight: 700; letter-spacing: 0; line-height: 1.12; }
+html :is(h3, .card-h h3, .pl-st h3, .ge-p h3, .faq-i h3) { font-family: var(--dm-font-head); font-weight: 600; letter-spacing: 0; }
+html .lead { color: var(--dm-grey); }
+html :is(p, li, td, th, label, input, textarea, select) { font-family: var(--dm-font-text); }
+
+/* nothing hand-drawn: every wobble outline and second pen pass goes */
+html :is(.btn-ink, .btn-soft, .vn-btn, .vn-chip, .vn-sum)::before,
+html :is(.em-t, .em-ti, .in-frame, .in-play, .in-unmute, .s-uc-t, .s-uc-card, .s-uc-arr, .vt-top, .vt-co-b, .vt-case, .vt-o, .vt-tot, .vt-sort, .pl-st, .pl-dur, .s-film-b, .s-rc, .top-roi)::before,
+html :is(.ge-p, .sy-count, .em-i)::after,
+html :is(.in-frame, .s-uc-card, .pl-st, .s-rc, .vt-tot)::after,
+html .vn-btn::after { content: none !important; display: none !important; }
+html :is(.em-lanes, .em-proc, .em-rip, .vn-ring, .vn-ring2, .vn-lens, .vn-pair, .vn-k svg) { filter: none !important; }
+html .vn-k svg, html .vn-hint svg { display: none; }
+
+/* buttons: blocks you press. Coral main action with ink text; the rest cream */
+html .btn, html .vn-btn { border-radius: 0 !important; border: 4px solid var(--dm-ink) !important; box-shadow: var(--dm-ledge) !important;
+  font-family: var(--dm-font-head); font-weight: 700; letter-spacing: 0; margin-bottom: 4px; }
+html :is(.btn-ink, .vn-btn) { background: var(--dm-demand) !important; color: var(--dm-on-demand) !important; }
+html .btn-soft { background: var(--dm-panel) !important; color: var(--dm-ink) !important; }
+html .vn-btn { font-size: 17px; height: 48px; min-width: 140px; }
+@media (hover: hover) and (pointer: fine) {
+  html :is(.btn-ink, .vn-btn):hover { background: color-mix(in srgb, var(--dm-demand) 88%, #fff) !important; transform: none; }
+  html .btn-soft:hover { background: var(--dm-sky-far) !important; transform: none; }
+}
+html :is(.btn, .vn-btn):active { transform: translateY(4px); box-shadow: none !important; transition: none; }
+html :focus-visible { outline: 4px solid var(--dm-focus); outline-offset: 4px; }
+
+/* cards and frames: cream panel, 4px ink outline, square corners, hard ledge */
+html :is(.em-t, .em-ti, .em-i, .in-frame, .s-uc-card, .vt-top, .vt-case, .vt-o, .vt-tot, .pl-st, .s-rc, .ge-p, .sy-count, .vn-sum, .vn-pair) {
+  border: 4px solid var(--dm-ink) !important; border-radius: 0 !important; box-shadow: var(--dm-ledge-l) !important; background-color: var(--dm-panel); }
+html :is(.in-frame, .s-uc-card, .pl-st, .s-rc) { overflow: hidden; }
+html :is(.em-ti, .vt-co-b, .vt-sort, .pl-dur, .s-uc-t, .s-film-b, .top-roi, .s-uc-arr, .in-play, .in-unmute) {
+  border: 2px solid var(--dm-ink) !important; border-radius: 0 !important; box-shadow: none !important; }
+html .s-uc-t[aria-selected="true"], html .s-uc-t.on { background: var(--dm-ink); color: var(--dm-panel); border-color: var(--dm-ink) !important; }
+html .vn-chip { border: 2px solid var(--dm-ink); border-radius: 0; padding-right: 10px; background: var(--dm-panel); }
+html .vn-chip.is-out { border-color: var(--dm-line-2); }
+html .vn-ring { stroke-width: 4; }
+html .vn-ring2 { display: none; }
+
+/* notes: quiet secondary text */
+html :is(.vn-out, .vn-hint, .vn-sum > span) { font: 600 14px/1.4 var(--dm-font-text) !important; color: var(--dm-grey) !important; transform: none !important; }
+
+/* the header: a solid sky-far bar with a 4px ink line under it. No glass. */
+html .top { background: var(--dm-sky-far); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 4px solid var(--dm-ink); }
+html .top.scrolled { border-bottom-color: var(--dm-ink); }
+html .top .btn { height: 40px; padding: 0 16px; font-size: 15px; }
+
+/* the last outlines: engine result card, FAQ, tabs, team, photos, price notes */
+html body #engine .em-done li, html .em-done li { border: 4px solid var(--dm-ink) !important; border-radius: 0 !important; box-shadow: var(--dm-ledge-l) !important; background: var(--dm-panel); }
+html :is(details.faq-i, .ge-tabs, .team-l, .pl-pr) { border: 4px solid var(--dm-ink) !important; border-radius: 0; background: var(--dm-panel); }
+html img.ph { border: 4px solid var(--dm-ink) !important; border-radius: 0; }
+html .win-full { border: 2px solid var(--dm-ink) !important; border-radius: 0 !important; }
+html .em-rip { border-width: 4px !important; }
+html :is(.s-dayv-f, .faq-l, .sy-stage, .win.in-hero, .s-dayv-b) { border: 4px solid var(--dm-ink) !important; border-radius: 0 !important; box-shadow: var(--dm-drop) !important; }
+html .s-dayv-b { box-shadow: var(--dm-ledge) !important; }
+html .setup-page p.warn, html p.warn { border: 4px solid var(--dm-ink) !important; border-radius: 0; background: var(--dm-panel); }
+
+/* legal pages */
+html .legal h1 { font-size: clamp(32px, 4vw, 44px); margin: 24px 0 28px; }
+html .legal h2 { font-size: 22px; margin: 32px 0 10px; }
+html .legal p { font-size: 16px; line-height: 1.55; }
+
+/* the hero picture: demand coral (round), inventory blue, the match a gold block */
+.vn-ga { stop-color: var(--dm-demand); }
+.vn-gb { stop-color: var(--dm-stock); }
+.vn-gc { stop-color: var(--dm-gold); }
+html .h1 mark.dm-mark { color: var(--dm-on-gold); background: var(--dm-gold); box-shadow: 0 0 0 .08em var(--dm-gold); -webkit-background-clip: border-box; background-clip: border-box; padding: 0 .04em; }
+html .vn-lens { fill: var(--dm-gold); fill-opacity: .55; }
+html .vn-ring-d { stroke: var(--dm-demand-ink); }
+html .vn-ring-s { stroke: var(--dm-stock-ink); }
+html .vn { --dem: var(--dm-demand-ink); }
+html .eh.eh-vn { background: none; }
+
+/* the big figures: score face in ink on a gold block */
+html :is(.vt-t-v b, .em-out-k b) { color: var(--dm-on-gold); background: var(--dm-gold); -webkit-background-clip: border-box; background-clip: border-box; padding: 0 .1em; box-shadow: 0 0 0 4px var(--dm-ink); }
+html .s-uc-t[aria-selected="true"], html .s-uc-t.on { background: var(--dm-demand); color: var(--dm-on-demand); border-color: var(--dm-ink) !important; }
+
+/* the engine's ring is solid teal ground with an ink outline */
+html .em-core svg:not(.em-proc) path { fill: var(--dm-ground); stroke: var(--dm-ink); stroke-width: 4px; }
+html .em-core .em-proc circle { stroke: var(--dm-demand-ink); }
+
+/* hero and closing moments: no glow; a ground strip closes the closing section */
+html :is(.sales-page .hero, #contact.close) { position: relative; isolation: isolate; }
+html #contact.close { border-bottom: 16px solid var(--dm-ground); box-shadow: inset 0 -4px 0 var(--dm-ground-top); }
+
+/* the product in its window: a panel on a hard drop */
+html .win.p-app { border: 4px solid var(--dm-ink) !important; box-shadow: var(--dm-drop) !important; border-radius: 0 !important; }
+
+/* the pilot's step numbers: score face, ink on gold */
+html :is(.pl-n, .pl-st li:nth-child(n+5) .pl-n, .pl-grp + .pl-grp .pl-n) { font-family: var(--dm-font-score); color: var(--dm-on-gold); background: var(--dm-gold); -webkit-background-clip: border-box; background-clip: border-box; }
+html .team .ph { border: 4px solid var(--dm-ink) !important; border-radius: 0 !important; box-shadow: var(--dm-ledge) !important; }
+html .team a:hover .ph { transform: none; }
+
+/* the footer stands on the ground */
+html footer, html .foot, html .site-foot { background: var(--dm-ground); color: var(--dm-on-ground); border-top: 4px solid var(--dm-ground-top); }
+html :is(footer, .foot, .site-foot) a { color: var(--dm-on-ground); }
+
+@media (prefers-reduced-motion: reduce) { html :is(.btn, .vn-btn):active { transform: none; } }
+
+/* bands: the old white and grey section bands become sky or sky-far; the panels stay cream */
+html .top, html .top-in { background: var(--dm-sky-far) !important; }
+html :is(#product.p-play, #systems.sec-systems) { background: var(--dm-sky-far) !important; }
+html #cases.s-uc-sec { background: transparent !important; }
+html :is(.pl-st, .pl-st > li, .pl-dur) { background-color: var(--dm-panel) !important; }
+
+/* everything written on the ground is white; only the coral button keeps ink text */
+html :is(footer, .foot, .site-foot) :is(p, span, small, li, a, b, strong):not(.btn):not(.btn *) { color: var(--dm-on-ground) !important; }
+html .foot-base .lang button { color: var(--dm-on-ground); background: transparent; }
+html .foot-base .lang button[aria-pressed="true"], html .foot-base .lang button.on { color: var(--dm-on-gold); background: var(--dm-gold); }
+/* the phone's thumb bar: a cream panel on a hard drop */
+html .m-cta { border-radius: 0; background: var(--dm-panel); border: 4px solid var(--dm-ink); box-shadow: var(--dm-ledge); }
+
+/* one outline per level: a framed group holds plain rows, never a card in a card */
+html body .faq-l.faq-l { border: 0 !important; box-shadow: none !important; background: transparent; display: grid; gap: 12px; }
+html body :is(p.pl-pr, div.vt-case) { border: 0 !important; box-shadow: none !important; border-top: 2px solid var(--dm-ink) !important; }
+html body div.team-l { border: 0 !important; background: transparent; }
+html .sy-stage .sy-screen { border-width: 2px !important; }
+/* the pixel face runs wide: the sales hero steps down so the title fits half a screen */
+html .sales-page .hero .h1 { font-size: clamp(40px, 5.4vw, 76px); }
+html .setup-page p.warn, html p.warn { padding: 14px 16px; }
+/* no text under 12px: Nunito small labels at 12.5px */
+html :is(.pl-dur, .pl-k, .s-uc-gk, .team small) { font-size: 12.5px !important; }
