@@ -251,7 +251,7 @@ html .wb-brain { clip-path: none; }
 
 /* #diff demand and supply: the real systems instead of drawn icons (Richard, 2026-12-13, option C "all the systems"). Logos from
    Simple Icons (CC0), each one plain white, never recoloured; the tile carries the website's gradient. The names sit under the label */
-.wb-lgs { display: flex; gap: 4px; flex: none; }
+.wb-lgs { display: flex; gap: 4px; flex: none; width: 104px; } /* room for three tiles, so every label starts at the same line */
 .wb-rt { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; min-width: 0; }
 .wb-sys { font-size: 13px; color: var(--dm-grey); }
 html .wb-tl.wb-logo { width: 32px; height: 32px; }
