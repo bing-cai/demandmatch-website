@@ -55,7 +55,7 @@ html :is(.em-ti, .vt-co-b, .vt-sort, .pl-dur, .s-uc-t, .s-film-b, .top-roi, .s-u
   border: 0 !important; border-radius: 0 !important; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel) !important; }
 html .vn-chip { border: 0; border-radius: 0; clip-path: var(--dm-corner-s); padding-right: 10px; background: var(--dm-panel); box-shadow: var(--dm-bevel); }
 html .vn-chip.is-out { box-shadow: none; background: var(--dm-sky-far); }
-html .vn-ring { stroke-width: 4; }
+html .vn-ring { stroke-width: 2; vector-effect: non-scaling-stroke; }
 html .vn-ring2 { display: none; }
 
 /* notes: quiet secondary text */
@@ -80,14 +80,14 @@ html .legal h1 { font-size: clamp(32px, 4vw, 44px); margin: 24px 0 28px; }
 html .legal h2 { font-size: 22px; margin: 32px 0 10px; }
 html .legal p { font-size: 16px; line-height: 1.55; }
 
-/* the hero picture: demand coral (round), inventory blue, the match a gold block */
+/* the hero picture: demand a coral outline, inventory a blue outline, the overlap solid lilac (decision 261) */
 .vn-ga { stop-color: var(--dm-demand); }
 .vn-gb { stop-color: var(--dm-stock); }
 .vn-gc { stop-color: var(--dm-gold); }
 html .h1 mark.dm-mark { color: var(--dm-on-gold); background: var(--dm-gold); box-shadow: 0 0 0 .08em var(--dm-gold); -webkit-background-clip: border-box; background-clip: border-box; padding: 0 .04em; }
-html .vn-lens { fill: var(--dm-gold); fill-opacity: .55; }
-html .vn-ring-d { stroke: var(--dm-demand-ink); }
-html .vn-ring-s { stroke: var(--dm-stock-ink); }
+html .vn-lens { fill: var(--dm-overlap); fill-opacity: 1; }
+html .vn-ring-d { stroke: var(--dm-demand); }
+html .vn-ring-s { stroke: var(--dm-stock); }
 html .vn { --dem: var(--dm-demand-ink); }
 html .eh.eh-vn { background: none; }
 
