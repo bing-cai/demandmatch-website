@@ -1,8 +1,7 @@
 # demandmatch.io
 
 The public DemandMatch website, served by GitHub Pages from `main` (custom domain in `CNAME`).
-
-The source is developed in the private repo `Richard-Waldow/edel`. To update this site, run there
-`node tools/build.mjs && sh tools/publish.sh <path to this checkout>`, then commit and push `main` here.
+This repository holds only the built site; it is written by a publish script, so please do not edit files here by hand.
 
 For agents: https://demandmatch.io/llms.txt
+Security contact: https://demandmatch.io/.well-known/security.txt
