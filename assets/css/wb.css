@@ -248,3 +248,13 @@ html .wb-pop li b { font-weight: 700; }
 html .wb-film-v { background: linear-gradient(140deg, var(--dm-ground) 0%, var(--dm-ink) 100%); border: 0; border-radius: 0; clip-path: var(--dm-corner); box-shadow: inset 2px 2px 0 0 rgb(255 255 255 / .22), inset -3px -3px 0 0 rgb(0 0 0 / .28); color: var(--dm-sky); font-family: var(--dm-font-head); font-size: 16px; }
 /* the engine box holds the arrows that point into it, so its corners stay square (a cut would hide them) */
 html .wb-brain { clip-path: none; }
+
+/* #diff demand and supply: the real systems instead of drawn icons (Richard, 2026-12-13, option C "all the systems"). Logos from
+   Simple Icons (CC0), each one plain white, never recoloured; the tile carries the website's gradient. The names sit under the label */
+.wb-lgs { display: flex; gap: 4px; flex: none; }
+.wb-rt { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; min-width: 0; }
+.wb-sys { font-size: 13px; color: var(--dm-grey); }
+html .wb-tl.wb-logo { width: 32px; height: 32px; }
+html .wb-tl.wb-logo svg { width: 17px; height: 17px; fill: #fff; stroke: none; }
+html .wb-b.wb-logo { background: linear-gradient(135deg, #ff8f84, #e5554a); }
+html .wb-v.wb-logo { background: linear-gradient(135deg, #3b82e0, #1d55a8); }
