@@ -1,0 +1,191 @@
+/* Second layer, from the Monet edition: what of its layout and type still applies under the freight-label edition
+   (freight.css, loaded last). Glass, soft lift shadows and large radii from that edition were removed where the freight
+   labels replace them; every declaration left here still decides a value. */
+
+:root {
+  --surface: var(--dm-mist); --band: var(--dm-mist);
+
+  --hair: 0 0 0 .5px rgb(0 0 0 / .1);
+  --lift: 0 0 0 .5px rgb(0 0 0 / .08), 0 2px 6px rgb(20 20 20 / .05), 0 24px 48px -24px rgb(20 20 20 / .28);
+}
+
+/* ------------------------------------------------------------------ type: one grotesk for everything that is said */
+
+.brand-word { font-weight: 600; font-size: 20px; letter-spacing: -.04em; }
+
+.sp-t b, .sp-out b, .ui-match-f b, .roi-f b, .pl-pr b { font-weight: 500; letter-spacing: -.035em; }
+.roi-verdict { letter-spacing: -.015em; }
+.roi-verdict b { font-weight: 500; }
+
+/* ------------------------------------------------------------------ cards: ONE surface, image flush to its edges */
+.card { padding: 0; background: var(--surface); overflow: hidden; isolation: isolate;
+  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+.band .card { background: #fff; }
+.card-core { background: none; }
+.card-h { padding: 34px 34px 26px; }
+.card-h p { color: var(--ink-2); }
+.card-art { margin: 0; min-height: 460px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgb(20 20 20 / .35); }
+  .card:hover .card-art > img { transform: scale(1.035); }
+}
+@media (max-width: 720px) { .card-h { padding: 24px 22px 20px; }  }
+
+/* the small product pieces on the paintings: white, half-pixel edge, one soft shadow */
+
+.ask-h i { background: var(--racing); }
+.card.play .ui-src li i { background: var(--racing); }
+.ui-src li { border-top-color: rgb(0 0 0 / .06); }
+.bar { height: 5px; background: rgb(0 0 0 / .06); }
+.bar i { background: var(--navy); }
+.mrow + .mrow .bar i { background: var(--slate); opacity: .55; }
+
+@media (hover: hover) and (pointer: fine) { .btn-soft:hover { background: rgb(0 0 0 / .085); } }
+.b-soft { background: rgb(0 0 0 / .05); }
+.chips span { background: var(--surface); }
+
+/* ------------------------------------------------------------------ hero: the painting brighter, the board in the same quiet glass */
+.ready .gallery-wallpaper img { opacity: 1; }
+.glass { -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+
+.sp-flow .pel { stroke-width: 1.4; }
+.sp-flow .pel.maybe { stroke: var(--brick); }
+.sp-lot .sp-k { color: var(--brick-ink); background: rgb(234 138 44 / .16); box-shadow: inset 0 0 0 .5px rgb(154 84 16 / .35); }
+.sp-lot .sp-k::before { background: var(--brick); box-shadow: 0 0 0 3px rgb(234 138 44 / .2); }
+
+/* ------------------------------------------------------------------ systems: the painting in its own colour, also while off */
+
+/* ------------------------------------------------------------------ business case: five clearly different paint colours, thicker bars */
+.roi-in { background: var(--surface); }
+
+.roi-bar { gap: 3px; height: 8px; border-radius: 0; background: none; overflow: visible; }
+.roi-bar i { min-width: 0; }
+.roi-bar i:nth-child(1), .roi-leg .c0, .roi-leg .s0 { background: var(--racing); }
+.roi-split .roi-bar i:nth-child(2), .roi-leg .s1 { background: var(--slate); }
+.roi-src i:nth-child(1), .roi-leg .c0 { background: var(--navy); }
+.roi-src i:nth-child(2), .roi-leg .c1 { background: var(--bordeaux); }
+.roi-src i:nth-child(3), .roi-leg .c2 { background: var(--brass); }
+.roi-leg i { width: 10px; height: 10px; border-radius: 3px; }
+.roi-leg li { grid-template-columns: 10px 1fr auto; }
+.roi-sw input:checked + span { background: var(--racing); }
+
+.roi-in .roi-seg { background: rgb(0 0 0 / .06); }
+.roi-r input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--navy) var(--p), rgb(0 0 0 / .1) var(--p)); }
+.roi-r input[type="range"]::-moz-range-progress { background: var(--navy); }
+.roi-r input[type="range"]::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -8px; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 2px 6px rgb(0 0 0 / .18); }
+.roi-r input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 2px 6px rgb(0 0 0 / .18); }
+
+/* ------------------------------------------------------------------ every step, every price
+   A painted band runs edge to edge behind the heading; the steps stand on it as cards. Two groups: getting started
+   (steps 1 to 4, cobalt) in four columns, running (license and expansion, viridian) as two wide cards below. */
+.pilot { position: relative; isolation: isolate; }
+.pl-art { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; margin-left: -50vw; height: clamp(520px, 52vw, 760px); overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / .5) 14%, #000 34%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / .5) 14%, #000 34%, #000 62%, transparent 100%);
+   }
+.pl-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.pilot-h .h2 { max-width: 16ch; }
+.pl-path { --g: 14px; display: grid; gap: clamp(28px, 3vw, 40px); margin-top: clamp(150px, 16vw, 260px); }
+.pl-grp { --c: var(--navy); --c-ink: var(--navy-ink); }
+.pl-grp + .pl-grp { --c: var(--racing); --c-ink: var(--racing-ink); }
+.pl-ph {
+   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+
+.pl-st { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; }
+.pl-st li { display: flex; flex-direction: column; grid-row: auto; padding: 26px 24px 24px;
+   -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+    transition: opacity 800ms var(--ease-out), transform 900ms var(--ease-out), box-shadow 400ms var(--ease-out);
+  transition-delay: calc(150ms + var(--i) * 90ms); }
+
+.pl-st li::before { content: none; }
+@media (hover: hover) and (pointer: fine) {
+  .pl-path.in .pl-st li:hover { transform: translateY(-4px); transition-delay: 0ms; box-shadow: 0 0 0 .5px rgb(0 0 0 / .08), 0 34px 60px -28px rgb(20 20 20 / .4); }
+}
+.pl-top { display: flex; justify-content: space-between; gap: 10px; }
+
+.pl-dur { margin: 0; white-space: nowrap; }
+.pl-dur i { color: var(--c-ink); font-size: 14px; }
+
+.pl-st h3 { font-size: clamp(22px, 1.8vw, 26px); hyphens: manual; }
+.pl-what { flex: 1; margin-top: 10px; }
+.pl-pr { margin-top: 22px; }
+.pl-pr b { font-size: clamp(22px, 1.9vw, 27px); }
+.pl-pr small { font-weight: 500; }
+/* running: two wide cards, the price to the right of the text */
+.pl-grp + .pl-grp .pl-st { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1101px) {
+  .pl-grp + .pl-grp .pl-st li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19ch); grid-template-rows: auto auto auto 1fr; column-gap: 28px; }
+  .pl-grp + .pl-grp .pl-st li > .pl-top { grid-area: 1 / 1; } .pl-grp + .pl-grp .pl-st li > .pl-k { grid-area: 2 / 1; }
+  .pl-grp + .pl-grp .pl-st li > h3 { grid-area: 3 / 1; } .pl-grp + .pl-grp .pl-st li > .pl-what { grid-area: 4 / 1; }
+  .pl-grp + .pl-grp .pl-st li > .pl-pr { grid-area: 1 / 2 / 5 / 3; align-self: end; margin: 0; padding: 0 0 2px 24px; }
+}
+.pl-note { margin-top: 4px; }
+@media (max-width: 1100px) {
+  .pl-st { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1000px) {
+  .pl-st li { grid-template-columns: none; }
+  .pl-st li > * { grid-column: auto; }
+  .pl-st li > .pl-n { grid-row: auto; }
+
+}
+@media (max-width: 640px) {
+  .pl-st, .pl-grp + .pl-grp .pl-st { grid-template-columns: minmax(0, 1fr); }
+  .pl-path { margin-top: clamp(110px, 30vw, 180px); }
+}
+@media (prefers-reduced-motion: reduce) { .pl-st li { opacity: 1; transform: none !important; transition: none !important; } }
+
+.team a:hover { background: rgb(0 0 0 / .05); }
+
+/* ------------------------------------------------------------------ germany: six points as one Apple-style feature viewer.
+   Left the six names (hover or click), right a large painting that pans to a new place for each point, with the
+   point's text on a glass card. Keyboard: arrow keys move between the names. Narrow screens: all six as cards. */
+.ge { display: grid; grid-template-columns: minmax(260px, 5fr) minmax(0, 8fr); gap: clamp(20px, 3vw, 48px); margin-top: clamp(40px, 5vw, 64px); align-items: stretch; }
+.ge-tabs { display: flex; flex-direction: column; justify-content: center; }
+.ge-tab { position: relative; width: 100%; border: 0;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+   }
+.ge-tab:active { transform: scale(.985); }
+.ge-tab i { place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; font-size: 21px; color: var(--ink-3);
+  background: rgb(0 0 0 / .04); transition: background-color 300ms ease, color 300ms ease; }
+.ge-tab span { font: 500 clamp(20px, 1.9vw, 26px)/1.15 var(--serif); letter-spacing: -.03em; }
+
+.ge-tab[aria-selected="true"] i { background: var(--c); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .ge-tab:not([aria-selected="true"]):hover { color: var(--ink); background: rgb(255 255 255 / .6); } }
+.ge-tab:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+
+.ge-stage { position: relative; min-height: clamp(520px, 44vw, 640px); overflow: hidden; isolation: isolate; }
+.ge-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
+  transform-origin: var(--pan, 20% 40%); transform: scale(var(--zoom, 1.18));
+  transition: transform-origin 1800ms var(--ease-out), transform 1800ms var(--ease-out); }
+.ge-p { position: absolute; max-width: 560px;
+  padding: 26px 28px 28px; -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+   opacity: 0; transform: translateY(14px); visibility: hidden;
+  transition: opacity 450ms var(--ease-out), transform 600ms var(--ease-out), visibility 0s linear 450ms; }
+.ge-p.on { opacity: 1; transform: none; visibility: visible; transition-delay: 120ms, 120ms, 0s; }
+.ge-p i { place-items: center; }
+.ge-p h3 { margin: 18px 0 0; font: 500 clamp(24px, 2.2vw, 32px)/1.1 var(--serif); }
+.ge-p p { margin: 10px 0 0; font-size: 15.5px; color: var(--ink-2); text-wrap: pretty; }
+/* no script: the viewer is not built, all six stay as cards */
+.ge:not(.js) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ge:not(.js) .ge-tabs { display: none; }
+.ge:not(.js) .ge-stage { display: contents; }
+.ge:not(.js) .ge-art { display: none; }
+.ge:not(.js) .ge-p { position: static; max-width: none; opacity: 1; transform: none; visibility: visible; background: #fff; }
+@media (max-width: 900px) {
+  .ge, .ge.js { grid-template-columns: minmax(0, 1fr); }
+  .ge.js .ge-tabs { display: none; }
+  .ge.js .ge-stage { display: grid; gap: 12px; min-height: 0; padding: 200px 12px 12px; }
+  .ge.js .ge-art { --pan: 30% 40% !important; --zoom: 1 !important; height: 260px; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .ge.js .ge-p { position: relative; max-width: none; opacity: 1; transform: none; visibility: visible; padding: 22px; background: rgb(255 255 255 / .94); }
+
+}
+@media (prefers-reduced-motion: reduce) { .ge-art, .ge-p { transition: opacity 200ms ease !important; } }
+
+/* ------------------------------------------------------------------ faq + footer: half-pixel hairlines */
+.faq-l, .faq-i { border-color: rgb(0 0 0 / .1); }
+.foot, .foot-base, .team { border-color: rgb(0 0 0 / .08); }
+
+/* the new paintings keep their subject in the upper part, so the product pieces sit low on the card */
+.card-c .card-art, .card-w .card-art { place-items: end center; padding-top: 140px; }
+.card-c .card-art > img { object-position: 70% 30%; }

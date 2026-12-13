@@ -1,0 +1,159 @@
+/* The whiteboard page (2026-12-13, Richard's two whiteboards, rounds 1 to 3 on the design canvas): how it's different (#diff),
+   siloed (#silo), operationalize (#board), easy setup (#easy), we customize two things (#custom). Brand 2.1: system font,
+   ink on white, #f5f5f7 bands, 18px cards, the match gradient only on the match mark. Loaded after apple.css. */
+.wb-sec { padding: clamp(72px, 10vw, 120px) 0; }
+.wb-grey { background: #f5f5f7; }
+.wb-sec .h2 { max-width: 900px; }
+.wb-ey { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #6e6e73; }
+.wb-lead { margin: 14px 0 48px; max-width: 720px; font-size: 20px; line-height: 1.45; color: #6e6e73; }
+.wb-k { margin: 0; font-size: 15px; font-weight: 700; }
+.wb-card { background: #fff; border-radius: 18px; padding: 24px; }
+.wb-tl { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+.wb-tl svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wb-b { background: #0a84ff; } .wb-v { background: #bf5af2; } .wb-g { background: #6e6e73; }
+.wb-row { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 16px; }
+
+/* #diff: the four inputs around the brain */
+.wb-four { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 56px; row-gap: 44px; align-items: center; }
+.wb-co { grid-column: 2; grid-row: 1; } .wb-dem { grid-column: 1; grid-row: 2; } .wb-brain { grid-column: 2; grid-row: 2; }
+.wb-sup { grid-column: 3; grid-row: 2; } .wb-mk { grid-column: 2; grid-row: 3; }
+.wb-in { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.wb-in b, .wb-ph b { display: block; font-size: 16px; }
+.wb-in small, .wb-ph small { display: block; font-size: 14px; line-height: 1.35; color: #6e6e73; }
+.wb-side { display: flex; flex-direction: column; gap: 14px; }
+.wb-dem .wb-k { color: #0060c7; } .wb-sup .wb-k { color: #8a2fc0; }
+.wb-brain { position: relative; background: #1d1d1f; color: #fff; border-radius: 22px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.wb-brain b { font-size: 22px; } .wb-brain small { font-size: 14px; line-height: 1.4; color: #a1a1a6; }
+.wb-mark { width: 108px; height: 72px; }
+.wb-cn { position: absolute; background: var(--c, #8e8e93); }
+.wb-cn::after { content: ""; position: absolute; border: 6px solid transparent; }
+.wb-cnL { --c: #0a84ff; right: 100%; top: 50%; width: 56px; height: 2px; } .wb-cnL::after { right: -1px; top: -5px; border-left-color: var(--c); }
+.wb-cnR { --c: #bf5af2; left: 100%; top: 50%; width: 56px; height: 2px; } .wb-cnR::after { left: -1px; top: -5px; border-right-color: var(--c); }
+.wb-cnT { bottom: 100%; left: 50%; width: 2px; height: 44px; } .wb-cnT::after { bottom: -1px; left: -5px; border-top-color: var(--c); }
+.wb-cnB { top: 100%; left: 50%; width: 2px; height: 44px; } .wb-cnB::after { top: -1px; left: -5px; border-bottom-color: var(--c); }
+.wb-h3 { margin: 64px 0 16px; font-size: 22px; font-weight: 700; }
+.wb-qs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.wb-qs li { background: #fff; border-radius: 18px; padding: 20px; font-size: 16px; line-height: 1.35; }
+.wb-qs b { display: block; margin-bottom: 6px; font-size: 13px; color: #6e6e73; }
+.wb-rules { margin-top: 12px; border: 1.5px dashed var(--dm-accent, #5e5ce6); border-radius: 18px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.wb-rules > b { font-size: 16px; margin-right: 8px; }
+.wb-rules > span { background: rgb(94 92 230 / .1); color: #3f37b8; border-radius: 980px; padding: 6px 12px; font-size: 14px; }
+.wb-rules > .wb-add { background: none; border: 1px solid #5e5ce6; padding: 5px 12px; }
+
+/* #silo: alone, then one brain */
+.wb-two { display: flex; flex-wrap: wrap; gap: 20px; }
+.wb-panel { flex: 1 1 440px; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.wb-before { background: #f5f5f7; } .wb-before .wb-k { color: #6e6e73; }
+.wb-after { border: 1px solid rgb(0 0 0 / .08); align-items: center; gap: 12px; } .wb-after .wb-k { align-self: flex-start; color: #5149d6; margin-bottom: 8px; }
+#custom .wb-panel { background: #f5f5f7; }
+.wb-aes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.wb-aes svg { box-sizing: border-box; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.wb-alone svg { width: 64px; height: 64px; padding: 16px; border: 1.5px dashed #a1a1a6; border-radius: 14px; stroke: #6e6e73; }
+.wb-joined svg { width: 52px; height: 52px; padding: 13px; border-radius: 50%; background: #5e5ce6; stroke: #fff; }
+.wb-far { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; opacity: .6; }
+.wb-far span, .wb-pills span { background: #fff; border-radius: 980px; padding: 6px 12px; font-size: 13px; }
+.wb-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .wb-pills span { background: #f5f5f7; }
+.wb-stem { width: 2px; height: 22px; background: #c7c7cc; }
+.wb-pill-eng { margin: 0; background: #1d1d1f; color: #fff; border-radius: 980px; padding: 10px 20px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.wb-pill-eng svg { width: 36px; height: 24px; }
+.wb-foot { margin: 4px 0 0; font-size: 14px; color: #6e6e73; text-align: center; }
+
+/* #board: board -> the thinking engine -> each salesperson -> back */
+.wb-flow { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+.wb-chev { width: 24px; align-self: center; fill: none; stroke: #8e8e93; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wb-bd { flex: 1 1 200px; display: flex; flex-direction: column; gap: 14px; }
+.wb-bd .wb-k, .wb-team .wb-k { font-size: 13px; font-weight: 600; color: #6e6e73; display: flex; gap: 8px; align-items: center; }
+.wb-bd .wb-k em { font-style: normal; font-size: 12px; background: #f5f5f7; border-radius: 980px; padding: 2px 8px; }
+.wb-bd p { margin: 0; } .wb-bd b { display: block; font-size: 20px; } .wb-bd p span { font-size: 15px; color: #6e6e73; }
+.wb-think { flex: 2 1 360px; background: #1d1d1f; color: #fff; border-radius: 22px; padding: 28px; }
+.wb-think-h { margin: 0 0 20px; display: flex; align-items: center; gap: 12px; }
+.wb-think-h svg { width: 54px; height: 36px; } .wb-think-h b { display: block; font-size: 20px; } .wb-think-h small { font-size: 14px; color: #a1a1a6; }
+.wb-think ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.35; }
+.wb-think li { display: flex; gap: 12px; } .wb-think li b { flex: none; width: 18px; color: #8e8e93; }
+.wb-team { flex: 1.4 1 280px; display: flex; flex-direction: column; gap: 16px; }
+.wb-ae p { margin: 0 0 6px; display: flex; justify-content: space-between; font-size: 15px; } .wb-ae p > span { color: #6e6e73; }
+.wb-ae > i, .wb-bar { display: block; height: 8px; background: #f5f5f7; border-radius: 4px; overflow: hidden; }
+.wb-ae > i > i, .wb-bar > i { display: block; height: 100%; border-radius: inherit; background: #5e5ce6; transform-origin: left; }
+.wb-note { margin: 0; font-size: 13px; color: #6e6e73; }
+.wb-back { margin-top: 16px; background: #fff; border-radius: 18px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.wb-back svg { width: 22px; height: 22px; fill: none; stroke: #5e5ce6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wb-back > b { font-size: 16px; } .wb-back > span { font-size: 14px; color: #6e6e73; }
+.wb-bar { flex: 1 1 260px; height: 14px; border-radius: 7px; } .wb-bar > i { background: var(--dm-match, linear-gradient(100deg, #0a84ff, #bf5af2 55%, #ff6482)); }
+/* plays by time while in view (wb.js sets .wb-on): the steps light up one by one, then the bars fill */
+@media (prefers-reduced-motion: no-preference) {
+  /* waiting steps are grey (#8e8e93, 5.4:1 on the dark card), lit steps white: dimmed by colour, never below contrast */
+  [data-wb-play] .wb-think li { color: #8e8e93; transition: color .5s ease; transition-delay: calc(var(--i) * .7s); }
+  .wb-on .wb-think li { color: #fff; }
+  [data-wb-play] .wb-ae > i > i, [data-wb-play] .wb-bar > i { transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2, .8, .2, 1) 4.4s; }
+  .wb-on .wb-ae > i > i, .wb-back.wb-on .wb-bar > i { transform: none; }
+  .wb-back .wb-bar > i { transition-delay: .6s; }
+}
+
+/* #easy */
+.wb-steps { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.wb-steps li { background: #fff; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.wb-steps li > b { font-size: 32px; color: #5e5ce6; }
+.wb-steps strong { display: block; font-size: 18px; margin-bottom: 4px; } .wb-steps li > span > span { font-size: 15px; color: #6e6e73; }
+
+/* #custom: the brain and the look */
+.wb-ph { margin: 0; display: flex; align-items: center; gap: 14px; } .wb-ph b { font-size: 22px; }
+.wb-mk-s { width: 54px; height: 36px; flex: none; }
+.wb-wheel { width: 54px; height: 36px; flex: none; border-radius: 10px; background: conic-gradient(#0a84ff, #bf5af2, #ff6482, #ff9f0a, #30d158, #0a84ff); }
+.wb-pp { margin: 0; font-size: 16px; line-height: 1.45; }
+.wb-rl { margin: 0; background: #fff; border-radius: 14px; padding: 6px 18px; }
+.wb-rl div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 15px; } .wb-rl div + div { border-top: 1px solid rgb(0 0 0 / .08); }
+.wb-rl dd { margin: 0; font-weight: 700; color: #5149d6; white-space: nowrap; }
+.wb-sw { display: flex; flex-wrap: wrap; gap: 8px; }
+.wb-sw button { display: flex; align-items: center; gap: 8px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer; border-radius: 980px; padding: 8px 14px; background: #fff; border: 1px solid rgb(0 0 0 / .1); color: #6e6e73; }
+.wb-sw button[aria-pressed="true"] { border-color: #1d1d1f; color: #1d1d1f; }
+.wb-sw i { width: 14px; height: 14px; border-radius: 50%; }
+.wb-pv { --ac: #5e5ce6; --sd: #1d1d1f; --tn: rgb(94 92 230 / .08); --rd: 980px; background: #fff; border-radius: 14px; overflow: hidden; display: flex; min-height: 190px; box-shadow: 0 10px 30px -18px rgb(0 0 0 / .3); }
+.wb-pv * { transition: background-color .3s ease, color .3s ease, border-color .3s ease, border-radius .3s ease; }
+.wb-pv-side { width: 112px; flex: none; background: var(--sd); padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+.wb-pv-logo { color: #fff; font-size: 13px; }
+.wb-pv-side i { height: 8px; border-radius: 4px; background: rgb(255 255 255 / .25); width: 70%; } .wb-pv-side i:first-of-type { background: rgb(255 255 255 / .5); width: 80%; }
+.wb-pv-main { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.wb-pv-main > b { font-size: 14px; color: var(--sd); margin-bottom: 4px; }
+.wb-pv-main p { margin: 0; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; } .wb-pv-main p.on { background: var(--tn); }
+.wb-pv-main p span { flex: 1; }
+.wb-pv-main em { font-style: normal; font-weight: 600; border-radius: var(--rd); padding: 4px 10px; background: var(--ac); color: #fff; }
+.wb-pv-main em.o { background: none; border: 1px solid var(--ac); color: var(--ac); padding: 3px 10px; }
+
+/* #diff hover details (2026-12-13, Richard: "when the person hovers over, it should give the details ... just show enough"):
+   each input card shows what it changes in the decision on hover or keyboard focus; nothing extra on the page itself */
+.wb-hint { margin: -32px 0 40px; font-size: 14px; color: #6e6e73; }
+.wb-four { position: relative; z-index: 3; } /* the hover boxes sit above the questions below */
+.wb-tip:hover, .wb-tip:focus-within { z-index: 4; }
+.wb-tip { position: relative; cursor: help; transition: box-shadow .2s ease; }
+.wb-tip:hover, .wb-tip:focus-visible { box-shadow: 0 8px 28px -12px rgb(0 0 0 / .25); outline: none; }
+.wb-tip:focus-visible { box-shadow: 0 0 0 3px rgb(94 92 230 / .45); }
+.wb-i { position: absolute; top: 12px; right: 12px; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #c7c7cc; color: #6e6e73; font: 600 11px/16px var(--dm-font-text, system-ui); font-style: normal; text-align: center; }
+.wb-pop { position: absolute; z-index: 20; top: calc(100% + 10px); left: 50%; width: 340px; transform: translate(-50%, 6px); opacity: 0; visibility: hidden; pointer-events: none;
+  background: #fff; border: 1px solid rgb(0 0 0 / .08); border-radius: 18px; padding: 16px 18px; box-shadow: 0 24px 48px -20px rgb(0 0 0 / .3);
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; text-align: left; color: #1d1d1f; }
+.wb-tip:hover .wb-pop, .wb-tip:focus-visible .wb-pop, .wb-tip:focus-within .wb-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.wb-mk .wb-pop { top: auto; bottom: calc(100% + 10px); }
+.wb-pop > p { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #6e6e73; }
+.wb-pop ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.wb-pop li { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.35; }
+.wb-pop li b { font-weight: 600; } .wb-pop li span { color: #6e6e73; }
+@media (prefers-reduced-motion: reduce) { .wb-pop { transition: none; } }
+
+/* narrow screens (desktop first; this keeps phones readable) */
+@media (max-width: 860px) {
+  .wb-four { grid-template-columns: 1fr; row-gap: 16px; }
+  .wb-co, .wb-dem, .wb-brain, .wb-sup, .wb-mk { grid-column: 1; grid-row: auto; }
+  .wb-cn, .wb-chev { display: none; }
+}
+
+/* Use cases (2026-12-13): five vertical film placeholders, the founders at work */
+.wb-films { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.wb-film { margin: 0; }
+.wb-film-v { aspect-ratio: 9 / 16; background: #1d1d1f; border-radius: 18px; display: grid; place-items: center; color: #a1a1a6; font-size: 13px; }
+.wb-film figcaption { margin-top: 12px; }
+.wb-film figcaption b { display: block; font-size: 17px; font-weight: 600; color: #1d1d1f; }
+.wb-film figcaption span { display: block; margin-top: 2px; font-size: 14px; color: #6e6e73; }
+@media (max-width: 900px) {
+  .wb-films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .wb-film { scroll-snap-align: start; }
+}

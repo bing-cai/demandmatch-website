@@ -1,0 +1,39 @@
+/* home feed, part: the gap picture (#why, screen two; 2026-12-03, Richard: "make this thing bigger, more animated and
+   better"). Loaded after hf-story.css, which lays #why out as two screens; this file only sizes screen two: the answer as
+   the screen's heading at the page's heading size and top, left in the content column, and the picture under it filling
+   the column's width and the rest of the screen, with type that grows with the screen's height. */
+
+/* computers that snap: one screen, the heading on top, the picture to the bottom */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html body main > section#why { --e: clamp(40px, 4.2vw, 64px); --gt: clamp(40px, 7svh, 88px); }
+  html body main > section#why .say .ln-end { margin-top: var(--gt); scroll-margin-top: var(--gt); font-size: var(--e); line-height: 1.02; letter-spacing: -.02em; }
+  html body main > section#why .gp { align-self: stretch; max-width: none; margin: calc(var(--gt) + 1.02 * var(--e) + clamp(22px, 4svh, 44px)) 0 clamp(30px, 6svh, 64px);
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 33%, 440px) minmax(0, 1fr);
+    padding: clamp(16px, 2.6svh, 30px) clamp(20px, 2.2vw, 34px) clamp(12px, 1.6svh, 18px); }
+  html body #why .gp-h { grid-template-columns: .8em auto minmax(0, 1fr); column-gap: .8em; margin-bottom: clamp(4px, 1svh, 12px); font-size: clamp(12px, 1.45svh, 14.5px); }
+  html body #why .gp-h i { width: .8em; height: .8em; }
+  html body #why .gp-c { margin: clamp(6px, 1.2svh, 12px) 0; padding: clamp(10px, 2svh, 24px) clamp(16px, 1.7vw, 28px); }
+  html body #why .gp-c b { font-size: clamp(19px, 3svh, 32px); line-height: 1.15; letter-spacing: -.012em; }
+  html body #why .gp-c span { margin-top: .2em; font-size: clamp(15px, 2.2svh, 22px); }
+  html body #why .gp-c em { margin-top: clamp(8px, 1.6svh, 18px); font-size: clamp(12px, 1.6svh, 15px); }
+  html body #why .gp-lost { inset: clamp(6px, 1.2svh, 12px) 0; font-size: clamp(12px, 1.45svh, 14.5px); }
+  html body #why .gp-hub { gap: .55em; padding: .6em .85em .6em .7em; font-size: clamp(16px, 2.2svh, 23px); }
+  html body #why .gp-mk { width: 1.5em; height: 1.5em; }
+  html body #why .gp-s { margin-top: clamp(6px, 1.2svh, 12px); font-size: clamp(11px, 1.3svh, 12.5px); }
+}
+
+/* phones: the same moment at the phone's size; a narrow middle with the mark only, the cards' names larger */
+@media (max-width: 760px) {
+  html body #why .gp { grid-template-columns: minmax(0, 1fr) 50px minmax(0, 1fr); }
+  html body #why .gp-c { padding: 9px 9px 10px; }
+  html body #why .gp-c b { font-size: 14.5px; line-height: 1.15; }
+  html body #why .gp-c span { font-size: 13px; }
+  html body #why .gp-hub { padding: 4px; }
+  html body #why .gp-mk { width: 18px; height: 18px; }
+}
+@media (max-width: 380px) {
+  html body #why .gp { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); padding-inline: 10px; }
+  html body #why .gp-c { padding-inline: 8px; }
+  html body #why .gp-c b { font-size: 13.5px; }
+  html body #why .gp-mk { width: 16px; height: 16px; }
+}

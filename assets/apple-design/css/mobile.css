@@ -1,0 +1,146 @@
+/* Phones and small tablets: the page is laid out for the thumb, not just narrowed.
+   1. The menu (below 1100px, where the header links go): a button in the header opens a full sheet under it with the
+      page's sections as large rows, the language and the two actions. site.js opens and closes it, locks the page
+      behind it and keeps the focus inside.
+   2. The action bar (phones): once the hero's buttons have scrolled away, "Book a demo" and "Try the product" float at
+      the bottom, within thumb reach; it steps aside for the menu and where the page's own closing buttons show. */
+
+.menu-b, .m-cta { display: none; }
+
+@media (max-width: 1099px) {
+  /* ---------------------------------------------------------------- 1. the menu (the header links need 1100px in German) */
+  .nav { display: none; }
+  .top-r { margin-left: auto; }
+  .menu-b { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: background-color 200ms ease; }
+  .menu-b:active { background: rgb(20 20 20 / .05); }
+  .menu-b:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  /* two lines that turn into a cross */
+  .menu-ic { position: relative; width: 20px; height: 12px; }
+  .menu-ic i { position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 6px; background: currentColor; transition: transform 380ms var(--ease-out), top 380ms var(--ease-out); }
+  .menu-ic i:first-child { top: 2.5px; }
+  .menu-ic i:last-child { top: 8px; }
+  .menu-b[aria-expanded="true"] .menu-ic i { top: 5.25px; }
+  .menu-b[aria-expanded="true"] .menu-ic i:first-child { transform: rotate(45deg); }
+  .menu-b[aria-expanded="true"] .menu-ic i:last-child { transform: rotate(-45deg); }
+
+  /* the header goes solid while the sheet is open, so the two read as one surface */
+  .top.menu-on { background: var(--paper); border-bottom-color: var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.menu-open { overflow: hidden; }
+
+  .menu { position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 64px); flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px var(--gut) max(20px, env(safe-area-inset-bottom)); background: var(--paper);
+    opacity: 0; transition: opacity 240ms var(--ease-out), transform 420ms var(--ease-out); }
+
+  .menu.open { opacity: 1; transform: none; }
+
+  .menu-l { display: flex; flex-direction: column; }
+  .menu-l a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; border-bottom: 1px solid var(--line);
+    font-weight: 600; font-size: clamp(24px, 6.6vw, 30px); line-height: 1.1; letter-spacing: -.022em; -webkit-tap-highlight-color: transparent;
+    opacity: 0; transition: opacity 360ms var(--ease-out), transform 520ms var(--ease-out), color 160ms ease; transition-delay: calc(var(--i, 0) * 35ms + 40ms); }
+  .menu-l a:nth-child(2) { --i: 1; } .menu-l a:nth-child(3) { --i: 2; } .menu-l a:nth-child(4) { --i: 3; } .menu-l a:nth-child(5) { --i: 4; } .menu-l a:nth-child(6) { --i: 5; }
+  .menu.open .menu-l a { opacity: 1; transform: none; }
+  .menu-l a:active { color: var(--ink-2); }
+  .menu-l a i { flex: none; font-size: 20px; color: var(--ink-3); }
+  .menu-l a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+
+  .menu-f { display: flex; flex-direction: column; gap: 16px; margin-top: auto; padding-top: 32px; }
+  /* the language as a small segmented control, larger to tap than the header's */
+  .top .menu .lang { display: inline-flex; align-self: flex-start; padding: 3px; border-radius: 12px; background: var(--paper-2); }
+  .menu .lang button { min-width: 52px; height: 36px; padding: 0 12px; }
+  .menu .lang button[aria-pressed="true"] { background: var(--paper); }
+  .menu-act { display: grid; gap: 10px; }
+  .menu-act .btn { width: 100%; height: 52px; justify-content: center; font-size: 16px; }
+}
+
+@media (max-width: 720px) {
+  /* the header keeps the logo and the menu; the actions move to the menu and the bar */
+  .top-cta { display: none; }
+
+  /* ---------------------------------------------------------------- 2. the action bar */
+  .m-cta { position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 35; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px;
+     -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+
+    opacity: 0; transform: translateY(calc(100% + 24px)); transition: transform 460ms var(--ease-out), opacity 240ms ease; }
+  .m-cta.on { opacity: 1; transform: none; }
+  .m-cta .btn { height: 48px; justify-content: center; padding-inline: 10px; font-size: 15px; }
+  .m-cta .btn-ic { display: none; }
+  /* room at the end of the page, so the bar never covers the last lines */
+  .foot { padding-bottom: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu, .menu-l a, .menu-ic i, .m-cta { transition: opacity 160ms ease; transform: none; }
+}
+
+/* ---------------------------------------------------------------- 3. a shorter page on phones */
+.s-more, .rail-dots { display: none; }
+@media (max-width: 720px) {
+  /* swipe rails: the pricing steps and the roles, one card at a time, the next one peeking in from the right */
+  [data-rail] { display: flex !important; gap: 10px; margin-inline: calc(-1 * var(--gut)); padding: 4px var(--gut) 6px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  [data-rail]::-webkit-scrollbar { display: none; }
+  [data-rail] > * { flex: 0 0 84%; scroll-snap-align: start; }
+  [data-rail]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+  .rail-dots { display: flex; justify-content: center; gap: 2px; margin-top: 10px; }
+  .rail-dots button { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .rail-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgb(20 20 20 / .2); transition: width 320ms var(--ease-out), background-color 200ms ease; }
+  .rail-dots .on i { width: 18px; background: var(--ink); }
+
+  /* the roles: the painting as a band on top, the three role cards as a rail under it */
+  html .s-roles.js .s-role-stage { padding: 180px 0 14px; }
+  html .s-roles.js .s-role-ps { margin: 0; padding-inline: 12px; scroll-padding-inline: 12px; }
+  html .s-roles.js .s-role-ps > .s-role-p { flex-basis: 86%; }
+  .s-roles .rail-dots { margin-top: 12px; }
+  /* "Built for German companies": the same, six cards */
+  html .ge.js .ge-stage { padding: 180px 0 14px; }
+  html .ge.js .ge-ps { margin: 0; padding-inline: 12px; scroll-padding-inline: 12px; }
+  html .ge.js .ge-ps > .ge-p { flex-basis: 86%; }
+  /* the pricing steps: a grid item may not grow to the width of its rail */
+  .pl-grp { min-width: 0; }
+
+  /* the list for today: three rows, then "Show all 5" */
+  html .s-board:not(.all) .s-row:nth-child(n+4) { display: none; }
+  .s-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 46px; margin-top: 6px;
+       font: 500 14.5px/1 var(--font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .s-more:active { transform: scale(.985); }
+
+  /* the value calculator: the inputs, then the result (which rows show first is set in roi.css, for every width) */
+  .roi-sheet { display: flex; flex-direction: column; }
+}
+
+/* ---------------------------------------------------------------- 4. less frame, more content on phones
+   The paintings stay, as a band above each piece of the product rather than a large field around a small card; the
+   statement lines are set smaller, so one reads in a glance instead of filling the screen. ("html" outranks sales.css,
+   which loads after this file.) */
+@media (max-width: 720px) {
+  html .card-art { min-height: 0; padding: 72px 12px 12px; place-items: end center; }
+  html :is(.card-c, .card-w) .card-art { padding-top: 72px; }
+  html .roi-out { padding-top: 76px; }
+  html .ge.js .ge-stage, html .s-roles.js .s-role-stage { padding-top: 112px; }
+  html .s-board-stage { padding-top: 72px; }
+  html .s-stop-art { min-height: 0; padding: 56px 12px 12px; }
+  html .s-auto { padding-top: 96px; }
+  html .s-offer-wrap { padding-top: 72px; }
+  html .close-art { height: 220px; }
+  html .say { font-size: 28px; }
+}
+
+/* ---------------------------------------------------------------- 5. checked at 320 to 430px: room for the thumb, nothing cut off */
+@media (max-width: 720px) {
+  /* small links grow to a comfortable tap height (about 40 to 44px) without changing how they look */
+  html .foot-c { gap: 0; }
+  html .foot-c a { display: flex; align-items: center; min-height: 40px; }
+  html .foot-base .lang button { min-width: 44px; height: 40px; }
+  html .roi-act { gap: 0 22px; }
+  html .roi-act button { min-height: 44px; }
+  html .roi-how summary { min-height: 44px; }
+  html .s-cfo { min-height: 44px; margin-top: 16px; }
+  /* "For sales teams: your day with DemandMatch" is longer than a small phone is wide: it wraps inside the button */
+  html .sy-try .sy-sales { max-width: 100%; height: auto; min-height: 48px; padding-block: 10px; white-space: normal; text-align: left; }
+}
+/* the smallest phones (iPhone SE, 320px): the action bar fits "Produkt ausprobieren" */
+@media (max-width: 360px) {
+  .m-cta { left: 8px; right: 8px; gap: 5px; padding: 5px; }
+  .m-cta .btn { padding-inline: 6px; font-size: 14px; }
+}

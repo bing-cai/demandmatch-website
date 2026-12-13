@@ -1,0 +1,90 @@
+/* THE MAIN PAGE AS A FEED OF SCREENS (2026-12-03). The sales page's phone feed (feed.css there) brought to the main page:
+   mobile first, one swipe = one screen, big short headings, the dash rail at the right edge. Loaded last on the main page.
+   Phones (up to 760px) first; computers (1100px and up, 620px high) snap screen by screen as the sales page does.
+   The paintings stay as they are for now (Richard: "die Bilder erstmal außen vor lassen").
+
+   Shared measures: --scr is one screen under the header, --bar the room the thumb bar (.m-cta) takes at the bottom. */
+
+:root { --hdr: 64px; --scr: calc(100svh - var(--hdr)); --bar: 0px; }
+
+/* ------------------------------------------------------------------------------------------------ the rail (all sizes)
+   One dash per screen at the left edge; the screen in view is the long dark one. It replaces the dot rail.
+   (Richard 2026-12-03: bigger, and on the left) */
+html body .rail { display: none !important; }
+.h-rail { position: fixed; z-index: 30; left: 14px; top: 50%; display: flex; flex-direction: column; gap: 8px; transform: translateY(-50%); pointer-events: none; transition: opacity 300ms ease; }
+.h-rail i { width: 4px; height: 16px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 20%, transparent); transition: height 360ms var(--ease-out), background-color 360ms ease; }
+.h-rail i.on { height: 40px; background: var(--ink); }
+html:has(.menu:not([hidden])) .h-rail, html:has(dialog[open]) .h-rail { opacity: 0; }
+@media (max-width: 760px) {
+  .h-rail { left: 5px; gap: 7px; }
+  .h-rail i { width: 4px; height: 14px; } .h-rail i.on { height: 34px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .h-rail { gap: 5px; } .h-rail i { height: 11px; } .h-rail i.on { height: 28px; }
+}
+
+/* ------------------------------------------------------------------------------------------------ phones: the snap rhythm */
+@media (max-width: 760px) {
+  :root { --bar: calc(78px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-top: var(--hdr); } /* no snap since 2026-12-07 (see the end of this file) */
+  main > .hero-gallery > .hero, main > .hero-gallery > #match, main > section, body > .foot { scroll-snap-align: start; }
+  /* every section is at least one screen, its content from the top down, room for the thumb bar at the bottom */
+  html body main > section { box-sizing: border-box; min-height: var(--scr); }
+  /* the close and the footer: no thumb bar (the close has its own big button) */
+  html.feed-end .m-cta { opacity: 0 !important; transform: translateY(12px); pointer-events: none; }
+}
+
+/* ------------------------------------------------------------------------------------------------ computers: the snap rhythm */
+@media (min-width: 1100px) and (min-height: 620px) {
+  html { scroll-padding-top: var(--hdr); } /* no snap since 2026-12-07 (see the end of this file) */
+  main > .hero-gallery, main > section, body > .foot { scroll-snap-align: start; }
+}
+
+/* the screen arriving: its parts lift in (sections opt in with .hf-in on the parts that should move) */
+@media (prefers-reduced-motion: no-preference) {
+  html main > section .hf-in { transition: opacity 520ms var(--ease-out), transform 620ms var(--ease-out); transition-delay: calc(var(--k, 0) * 90ms); }
+  html main > section:not(.here) .hf-in { opacity: 0; transform: translateY(18px); }
+}
+
+/* computers: the footer is shorter than a screen; it snaps to its end, so the close above stays whole (as on the sales page) */
+@media (min-width: 1100px) and (min-height: 620px) { body > .foot { scroll-snap-align: end; } }
+/* computers: one screen per gesture, as on the sales page; a trackpad flick stops at the next screen instead of running past
+   it (Richard 2026-12-03: "with the third scroll I'm already at the next thing without reading the finished one") */
+@media (min-width: 1100px) and (min-height: 620px) {
+  main > section, #why .say .ln-end, #roi > #roi-app, main .sy-run-snap { scroll-snap-stop: always; }
+}
+
+/* ---------------------------------------------------------------- 2026-12-06, Richard: no grey grounds on the main page.
+   The sections stay apart by a hairline above each former band and above the section after it. The same pass evens the
+   space above the headings: on phones the board and the calculator start as low as every other screen, and on computers
+   the two founders sit in the middle of their screen instead of leaving its lower half empty. */
+@media screen {
+  html body main > section.band { background: none; border-image: none; }
+}
+/* the ids are doubled to outrank the per-screen rules in hf-*.css */
+@media screen and (max-width: 760px) {
+  html body main > section#board#board { padding-top: 52px; }
+  html body main > section#roi#roi { padding-top: 34px; }
+}
+@media screen and (min-width: 1100px) {
+  html body main > section#board#board, html body main > section#roi#roi { padding-top: 86px; }
+  html body main > section#team#team { justify-content: center; padding-bottom: 12vh; }
+  html body main > section#team#team .team { flex: 0 0 auto; }
+}
+
+/* ---------------------------------------------------------------- 2026-12-07, Richard: no hairline between the sections,
+   the page does not snap ("do not make the sections sticky"), and the sections stand clearly apart by white space alone.
+   Main page only; the sales page keeps its feed. Every section is still at least one screen, so most pairs already have
+   room; this adds it where one ran into the next (the calculator into the systems run). */
+@media screen and (min-width: 1100px) {
+  html body main > section#roi#roi { padding-bottom: clamp(110px, 16vh, 170px); }
+}
+/* phones: the board and the calculator started right under the picture before them; a margin keeps their one-screen
+   layout as it is and sets them apart */
+@media screen and (max-width: 760px) {
+  html body main > section#board#board, html body main > section#roi#roi { margin-top: 64px; }
+}
+
+/* the product demo under #systems (2026-12-08, copied from the sales page): on white like the rest of the main page,
+   which has no grey bands (Richard 2026-12-06) */
+html #product.p-play { background: transparent; }

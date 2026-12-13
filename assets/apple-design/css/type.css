@@ -1,0 +1,29 @@
+/* Type, from the brand guide (BRAND.md section 3): Bricolage Grotesque for headings, Instrument Sans for text and
+   every label, Caveat for the pen. The faces come from assets/brand/brand.css (our own files, no font server).
+   The older names stay as variables because every stylesheet uses them: --serif = headings, --font = text,
+   --mono = labels (no typewriter face any more: labels are Instrument Sans 500). */
+html {
+  --serif: var(--dm-font-head);
+  --font: var(--dm-font-text);
+  --mono: var(--dm-font-text);
+}
+:is(.h1, .h2, .say) { font-weight: 700; }
+.h1 { font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+:is(.h2, .say) { letter-spacing: -.03em; line-height: 1.04; }
+:is(.card-h h3, .pl-st h3, .ge-p h3, .faq-i h3) { font-weight: 700; letter-spacing: -.02em; }
+body { letter-spacing: 0; }
+
+/* Simplified Chinese: Latin and figures stay in the brand faces, Chinese falls to the system's Simplified face.
+   Tightened tracking is for Latin; on Chinese it makes the characters touch. Lines may break between any two characters,
+   but not before closing punctuation. Pen notes are set in the text face (the guide: no handwriting font for Chinese). */
+html:lang(zh) {
+  --serif: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --mono: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --dm-font-pen: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+html:lang(zh) :is(h1, h2, h3, .h1, .h2, .h3) { letter-spacing: 0; line-height: 1.2; }
+html:lang(zh) body { line-break: strict; }
+.lang button[data-lang="zh"] { letter-spacing: 0; }
+/* phones: the three problem lines are single Chinese phrases; keep each on one line where it fits */
+@media (max-width: 760px) { html:lang(zh) body #why .say .ln { font-size: min(8.4vw, 36px); line-height: 1.25; } }
