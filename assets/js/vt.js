@@ -530,8 +530,9 @@
   const vt = q('.vt');
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { vt.classList.add('in'); io.disconnect(); } }, { threshold: .15 }).observe(tree);
 
-  // the four groups fold (Richard, 2026-12-13: "vertically too long"). One is open at a time; while the tree is in
-  // view they open one after another by time (never by scroll), and stop for good once the visitor touches anything
+  // the four groups fold (Richard, 2026-12-13: "vertically too long"). One is open at a time, the first to start with.
+  // They open on a click or tap only (Richard, 2026-12-13: no more opening by themselves); hover was ruled out because the
+  // rows move while groups open and close, so a hover would set off the next one. A click on an outcome card opens its group too
   const grps = qa('.vt-grp');
   let openG = 0, cyc = 0, stopped = false;
   const openOnly = i => {
@@ -552,11 +553,7 @@
   qa('[data-sort]').forEach(b => b.addEventListener('click', () => requestAnimationFrame(reserve)));
   addEventListener('resize', () => requestAnimationFrame(reserve));
   if (document.fonts) document.fonts.ready.then(reserve); else reserve();
-  new IntersectionObserver(([e]) => {
-    if (stopped || reduce.matches) return;
-    if (e.isIntersecting && !cyc) cyc = setInterval(() => openOnly((openG + 1) % grps.length), 2800);
-    else if (!e.isIntersecting && cyc) { clearInterval(cyc); cyc = 0; }
-  }, { threshold: .4 }).observe(tree);
+  qa('.vt-outs .vt-o').forEach(o => o.addEventListener('click', () => { const i = grps.findIndex(g => g.dataset.g === o.dataset.g); if (i > -1) { stop(); openOnly(i); } }));
   addEventListener('beforeprint', () => grps.forEach(g => g.classList.remove('shut')));
   addEventListener('afterprint', () => openOnly(openG));
   window.ROI = { model: M.model, get S() { return S; }, set S(v) { S = v; }, paint: setControls };

@@ -258,3 +258,4 @@ html .wb-tl.wb-logo { width: 32px; height: 32px; }
 html .wb-tl.wb-logo svg { width: 17px; height: 17px; fill: #fff; stroke: none; }
 html .wb-b.wb-logo { background: linear-gradient(135deg, #ff8f84, #e5554a); }
 html .wb-v.wb-logo { background: linear-gradient(135deg, #3b82e0, #1d55a8); }
+#roi .vt-outs .vt-o { cursor: pointer; } /* a click on an outcome card opens its group of drivers (vt.js) */

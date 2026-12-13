@@ -178,3 +178,4 @@ html #roi .vt .vt-o[data-g="D"] { background-color: #ffecf0; }
 html #roi .vt .vt-o-k::before { width: 12px; height: 12px; border-radius: 50%; }
 html #roi .vt .vt-o-bar { border-radius: 4px; overflow: hidden; }
 html #roi .vt .vt-l { stroke-opacity: .6; stroke-width: 2px; } html #roi .vt .vt-l.off { stroke-opacity: .35; } html #roi .vt .vt-l.hl { stroke-opacity: 1; }
+#roi .vt-outs .vt-o { cursor: pointer; } /* a click on an outcome card opens its group of drivers (vt.js) */
