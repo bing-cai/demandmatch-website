@@ -1,0 +1,35 @@
+/* Motion through the page, Apple look (2026-12-13, Richard; motion.js): each group glides in once when it comes into view, part after
+   part, on a soft spring-like curve. Only transform and opacity. Reduced motion: motion.js does not run, so nothing is hidden. */
+:root { --mo-ease: cubic-bezier(.22, 1, .36, 1); }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(28px) scale(.985); } }
+@keyframes mo-pop { from { opacity: 0; transform: scale(.85); } }
+@keyframes mo-left { from { opacity: 0; transform: translateX(-56px); } }
+@keyframes mo-right { from { opacity: 0; transform: translateX(56px); } }
+@keyframes mo-dx { from { transform: scaleX(0); } }
+@keyframes mo-dy { from { transform: scaleY(0); } }
+@keyframes mo-bump { 40% { transform: translateY(-6px) scale(1.08); } }
+@keyframes mo-glow { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: no-preference) {
+  html.mo .mo-g:not(.mo-in) > *, html.mo.ready :is(.h2, .wb-ey, .wb-lead, .wb-h3).rv:not(.in) { opacity: 0; }
+  html.mo.ready :is(.h2, .wb-ey, .wb-lead, .wb-h3).rv.in { animation: mo-rise 800ms var(--mo-ease) backwards; }
+  html.mo.ready .wb-lead.rv.in { animation-delay: 120ms; }
+  html.mo .mo-g.mo-in > * { animation: mo-rise 900ms var(--mo-ease) backwards; animation-delay: calc(var(--mi, 0) * 90ms); }
+  html.mo .wb-four.mo-in > .wb-brain { animation: mo-pop 900ms var(--mo-ease) backwards; animation-delay: 450ms; }
+  html.mo .wb-four.mo-in .wb-cn { animation: mo-dx 700ms var(--mo-ease) backwards; animation-delay: 900ms; }
+  html.mo .wb-four.mo-in :is(.wb-cnT, .wb-cnB) { animation-name: mo-dy; }
+  .wb-cnL { transform-origin: left center; } .wb-cnR { transform-origin: right center; }
+  .wb-cnT { transform-origin: center top; } .wb-cnB { transform-origin: center bottom; }
+  html.mo .wb-four.mo-in .wb-mark { animation: mo-glow 900ms var(--mo-ease) 2; animation-delay: 1500ms; }
+  html.mo :is(.wb-qs, .wb-steps).mo-in > li > b { display: inline-block; animation: mo-bump 700ms var(--mo-ease); animation-delay: calc(400ms + var(--mi, 0) * 90ms); }
+  html.mo :is(.wb-rules, .wb-sw).mo-in > *, html.mo .team-l.mo-in > * { animation-name: mo-pop; animation-duration: 700ms; animation-delay: calc(var(--mi, 0) * 60ms); }
+  html.mo .wb-two.mo-in > :first-child { animation-name: mo-left; }
+  html.mo .wb-two.mo-in > :last-child { animation-name: mo-right; }
+  html.mo .wb-after.mo-in > * { animation-delay: calc(300ms + var(--mi, 0) * 140ms); }
+  html.mo .wb-after.mo-in > .wb-stem { animation-name: mo-dy; transform-origin: top; }
+  html.mo .wb-after.mo-in > .wb-pill-eng { animation-name: mo-pop; }
+  html.mo .wb-aes.mo-in > * { animation-name: mo-pop; animation-duration: 600ms; animation-delay: calc(400ms + var(--mi, 0) * 70ms); }
+  html.mo .wb-after .wb-aes.mo-in > * { animation-delay: calc(1300ms + var(--mi, 0) * 70ms); }
+  html.mo .faq-l.mo-in > * { animation-delay: calc(var(--mi, 0) * 50ms); }
+}
+.mo-prog { position: fixed; z-index: 60; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #0a84ff, #bf5af2 55%, #ff6482); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .mo-prog { display: none; } }

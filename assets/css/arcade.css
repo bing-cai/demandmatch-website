@@ -177,3 +177,41 @@ html #roi :is(.vt-sort, .vt-case) button[aria-checked="true"] { background: var(
 html #roi .vt-sw span { border: 0; border-radius: 0; box-shadow: var(--dm-bevel-in); background: var(--dm-sky-far); }
 html #roi .vt-sw input:checked + span { background: var(--dm-ground); }
 html #roi .vt-yrs i { background: var(--dm-ground); }
+
+/* ---------------------------------------------------------------- motion through the page (2026-12-13, Richard; motion.js)
+   Each group plays once when it comes into view, part after part, in whole steps like an old cartridge. 600ms at most per move,
+   nothing loops forever, only transform and opacity. Reduced motion: motion.js does not run, so nothing is hidden. */
+@keyframes mo-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes mo-pop { from { opacity: 0; transform: scale(.5); } }
+@keyframes mo-left { from { opacity: 0; transform: translateX(-48px); } }
+@keyframes mo-right { from { opacity: 0; transform: translateX(48px); } }
+@keyframes mo-dx { from { transform: scaleX(0); } }
+@keyframes mo-dy { from { transform: scaleY(0); } }
+@keyframes mo-bump { 50% { transform: translateY(-8px); } }
+@keyframes mo-flash { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.mo .mo-g:not(.mo-in) > *, html.mo.ready :is(.h2, .wb-ey, .wb-lead, .wb-h3).rv:not(.in) { opacity: 0; }
+  html.mo.ready :is(.h2, .wb-ey, .wb-lead, .wb-h3).rv.in { animation: mo-rise 400ms steps(5) backwards; }
+  html.mo .mo-g.mo-in > * { animation: mo-rise 480ms steps(6) backwards; animation-delay: calc(var(--mi, 0) * 110ms); }
+  /* #diff: the four inputs, then the engine, then the lines run into it and it blinks like a hit */
+  html.mo .wb-four.mo-in > .wb-brain { animation: mo-pop 400ms steps(4) backwards; animation-delay: 560ms; }
+  html.mo .wb-four.mo-in .wb-cn { animation: mo-dx 360ms steps(6) backwards; animation-delay: 1000ms; }
+  html.mo .wb-four.mo-in :is(.wb-cnT, .wb-cnB) { animation-name: mo-dy; }
+  html .wb-cnL { transform-origin: left center; } html .wb-cnR { transform-origin: right center; }
+  html .wb-cnT { transform-origin: center top; } html .wb-cnB { transform-origin: center bottom; }
+  html.mo .wb-four.mo-in .wb-mark { animation: mo-flash 300ms steps(2) 3; animation-delay: 1400ms; }
+  html.mo :is(.wb-qs, .wb-steps).mo-in > li > b { animation: mo-bump 360ms steps(3); animation-delay: calc(300ms + var(--mi, 0) * 110ms); }
+  html.mo :is(.wb-rules, .wb-sw).mo-in > *, html.mo .team-l.mo-in > * { animation-name: mo-pop; animation-duration: 320ms; animation-timing-function: steps(4); animation-delay: calc(var(--mi, 0) * 70ms); }
+  /* #silo and #custom: before slides in from the left, after from the right; after builds top to bottom into the engine and the team */
+  html.mo .wb-two.mo-in > :first-child { animation-name: mo-left; }
+  html.mo .wb-two.mo-in > :last-child { animation-name: mo-right; }
+  html.mo .wb-after.mo-in > * { animation-delay: calc(300ms + var(--mi, 0) * 160ms); }
+  html.mo .wb-after.mo-in > .wb-stem { animation-name: mo-dy; transform-origin: top; }
+  html.mo .wb-after.mo-in > .wb-pill-eng { animation-name: mo-pop; }
+  html.mo .wb-aes.mo-in > * { animation-name: mo-pop; animation-duration: 280ms; animation-timing-function: steps(3); animation-delay: calc(400ms + var(--mi, 0) * 80ms); }
+  html.mo .wb-after .wb-aes.mo-in > * { animation-delay: calc(1400ms + var(--mi, 0) * 80ms); }
+  html.mo .faq-l.mo-in > * { animation-delay: calc(var(--mi, 0) * 60ms); }
+}
+/* how far down the page */
+.mo-prog { position: fixed; z-index: 60; inset: 0 0 auto; height: 4px; background: var(--dm-gold); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .mo-prog { display: none; } }
