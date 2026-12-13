@@ -33,3 +33,48 @@
 }
 .mo-prog { position: fixed; z-index: 60; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #0a84ff, #bf5af2 55%, #ff6482); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .mo-prog { display: none; } }
+
+/* ---------------------------------------------------------------- motion while the page is in use (2026-12-13, Richard: all six; motion.js) */
+@keyframes mo-wig { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@keyframes mo-runx { from { left: 0; opacity: 1; } to { left: calc(100% - 10px); opacity: 1; } }
+@keyframes mo-runxr { from { right: 0; opacity: 1; } to { right: calc(100% - 10px); opacity: 1; } }
+@keyframes mo-runy { from { top: 0; opacity: 1; } to { top: calc(100% - 10px); opacity: 1; } }
+@keyframes mo-runyb { from { bottom: 0; opacity: 1; } to { bottom: calc(100% - 10px); opacity: 1; } }
+@keyframes mo-hit { 40% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(191, 90, 242, .25); } }
+@keyframes mo-inl { from { transform: translateX(-60px); opacity: 0; } }
+@keyframes mo-inr { from { transform: translateX(60px); opacity: 0; } }
+@keyframes mo-float { 0% { transform: translate(-50%, 6px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(-50%, -54px); opacity: 0; } }
+@keyframes mo-bumpk { 40% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.wb-card, .wb-film, .wb-steps li, .vt-outs .vt-o, .pl-st, .team-l > a, .faq-i) { transition: transform 320ms var(--mo-ease), box-shadow 320ms var(--mo-ease); }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.wb-card, .wb-film, .wb-steps li, .vt-outs .vt-o, .pl-st, .team-l > a):hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, .1); }
+    .faq-i:hover { transform: translateY(-2px); }
+    .wb-card:hover .wb-tl { animation: mo-wig 500ms var(--mo-ease) 1; }
+  }
+  :is(.wb-card, .wb-film, .wb-steps li, .vt-outs .vt-o, .pl-st, .team-l > a):active { transform: translateY(1px) scale(.99); transition-duration: 120ms; }
+  .wb-cn::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #5e5ce6; opacity: 0; }
+  :is(.wb-cnL, .wb-cnR)::before { top: -4px; } :is(.wb-cnT, .wb-cnB)::before { left: -4px; }
+  .wb-four:has(.wb-dem:is(:hover, :focus-visible)) .wb-cnL::before { animation: mo-runx 600ms var(--mo-ease) 1 forwards; }
+  .wb-four:has(.wb-sup:is(:hover, :focus-visible)) .wb-cnR::before { animation: mo-runxr 600ms var(--mo-ease) 1 forwards; }
+  .wb-four:has(.wb-co:is(:hover, :focus-visible)) .wb-cnT::before { animation: mo-runy 600ms var(--mo-ease) 1 forwards; }
+  .wb-four:has(.wb-mk:is(:hover, :focus-visible)) .wb-cnB::before { animation: mo-runyb 600ms var(--mo-ease) 1 forwards; }
+  .wb-four:has(.wb-tip:is(:hover, :focus-visible)) > .wb-brain { animation: mo-hit 700ms var(--mo-ease) 1; animation-delay: 550ms; }
+  .mo-tick { display: grid; gap: 6px; justify-items: center; min-height: 58px; margin-top: 8px; width: 100%; }
+  .mo-tick span { font-size: 12px; font-weight: 600; line-height: 1.2; padding: 5px 10px; border-radius: 999px; opacity: 0; max-width: 100%; transition: background-color 400ms var(--mo-ease); }
+  .mo-ta { background: #0a84ff; color: #fff; } .mo-tb { background: #bf5af2; color: #fff; }
+  .mo-tick.go span { opacity: 1; } .mo-tick.go .mo-ta { animation: mo-inl 700ms var(--mo-ease) backwards; } .mo-tick.go .mo-tb { animation: mo-inr 700ms var(--mo-ease) backwards; }
+  .mo-tick.hit span { background: #5e5ce6; }
+  .mo-tn { min-height: 1.3em; font-size: 13px; color: rgba(255, 255, 255, .8); }
+  .vt-t-v { position: relative; }
+  .mo-coin { position: absolute; left: 50%; top: -4px; z-index: 70; pointer-events: none; white-space: nowrap; font-size: 18px; font-weight: 700; animation: mo-float 1000ms var(--mo-ease) forwards; }
+  .mo-coin.mo-fix { position: fixed; }
+  .mo-coin.up { color: #248a3d; } .mo-coin.down { color: #d70015; }
+  .mo-bump { animation: mo-bumpk 450ms var(--mo-ease) 1; }
+  .mo-score { position: absolute; right: 16px; bottom: 16px; z-index: 5; padding: 8px 14px; font-size: 14px; font-weight: 600; border-radius: 999px; background: rgba(255, 255, 255, .85); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #1d1d1f; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); pointer-events: none; }
+  .vn-rings :is(.vn-ring, .vn-lens) { transform-box: fill-box; transform-origin: center; transition: transform 400ms var(--mo-ease); }
+  .vn-rings .vn-ring-d { transform: translate(calc(var(--mx, 0px) + var(--mn, 0) * 12px), var(--my, 0px)); }
+  .vn-rings .vn-ring-s { transform: translate(calc(var(--mx, 0px) - var(--mn, 0) * 12px), var(--my, 0px)); }
+  .vn-rings .vn-lens { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(calc(1 + var(--mn, 0) * .12), calc(1 + var(--mn, 0) * .02)); }
+}
+@media (prefers-reduced-motion: reduce) { :is(.mo-tick, .mo-tn, .mo-coin, .mo-score) { display: none; } }

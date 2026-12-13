@@ -235,3 +235,54 @@ html .vn-btn { background: var(--dm-overlap) !important; color: var(--dm-ink) !i
 /* FAQ cards: the question and answer sit inside the card, never on its edge */
 html details.faq-i > summary { padding-inline: 24px; }
 html details.faq-i > p { padding: 0 24px 24px; }
+
+/* ---------------------------------------------------------------- motion while the page is in use (2026-12-13, Richard: all six; motion.js) */
+@keyframes mo-wig { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes mo-runx { from { left: 0; opacity: 1; } to { left: calc(100% - 10px); opacity: 1; } }
+@keyframes mo-runxr { from { right: 0; opacity: 1; } to { right: calc(100% - 10px); opacity: 1; } }
+@keyframes mo-runy { from { top: 0; opacity: 1; } to { top: calc(100% - 10px); opacity: 1; } }
+@keyframes mo-runyb { from { bottom: 0; opacity: 1; } to { bottom: calc(100% - 10px); opacity: 1; } }
+@keyframes mo-hit { 40% { transform: scale(1.04); } }
+@keyframes mo-inl { from { transform: translateX(-60px); opacity: 0; } }
+@keyframes mo-inr { from { transform: translateX(60px); opacity: 0; } }
+@keyframes mo-float { 0% { transform: translate(-50%, 6px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(-50%, -54px); opacity: 0; } }
+@keyframes mo-bumpk { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* 1 cards lift toward the cursor and sink when pressed; the icon tile gives a small wiggle */
+  html :is(.wb-card, .wb-film, .wb-steps li, .vt-outs .vt-o, .pl-st, .team-l > a, .faq-i) { transition: transform 160ms steps(2); }
+  @media (hover: hover) and (pointer: fine) {
+    html :is(.wb-card, .wb-film, .wb-steps li, .vt-outs .vt-o, .pl-st, .team-l > a):hover { transform: translateY(-4px); }
+    html .faq-i:hover { transform: translateY(-2px); }
+    html .wb-card:hover .wb-tl { animation: mo-wig 480ms steps(4) 1; }
+  }
+  html :is(.wb-card, .wb-film, .wb-steps li, .vt-outs .vt-o, .pl-st, .team-l > a):active { transform: translateY(2px); transition: none; }
+  /* 2 pointing at an input sends a signal down its line into the engine, which bumps when it lands */
+  html .wb-cn::before { content: ""; position: absolute; width: 10px; height: 10px; background: var(--dm-gold); opacity: 0; }
+  html :is(.wb-cnL, .wb-cnR)::before { top: -3px; } html :is(.wb-cnT, .wb-cnB)::before { left: -3px; }
+  html .wb-four:has(.wb-dem:is(:hover, :focus-visible)) .wb-cnL::before { animation: mo-runx 480ms steps(6) 1 forwards; }
+  html .wb-four:has(.wb-sup:is(:hover, :focus-visible)) .wb-cnR::before { animation: mo-runxr 480ms steps(6) 1 forwards; }
+  html .wb-four:has(.wb-co:is(:hover, :focus-visible)) .wb-cnT::before { animation: mo-runy 480ms steps(6) 1 forwards; }
+  html .wb-four:has(.wb-mk:is(:hover, :focus-visible)) .wb-cnB::before { animation: mo-runyb 480ms steps(6) 1 forwards; }
+  html .wb-four:has(.wb-tip:is(:hover, :focus-visible)) > .wb-brain { animation: mo-hit 400ms steps(4) 1; animation-delay: 480ms; }
+  html .wb-four:has(.wb-tip:is(:hover, :focus-visible)) .wb-mark { animation: mo-flash 300ms steps(2) 2; animation-delay: 480ms; }
+  /* 3 matches keep happening in the engine card */
+  html .mo-tick { display: grid; gap: 6px; justify-items: center; min-height: 58px; margin-top: 8px; width: 100%; }
+  html .mo-tick span { font: 700 12px/1.2 var(--dm-font-text); padding: 5px 9px; clip-path: var(--dm-corner-s); opacity: 0; max-width: 100%; }
+  html .mo-ta { background: var(--dm-demand); color: var(--dm-on-demand); } html .mo-tb { background: var(--dm-stock); color: var(--dm-on-stock); }
+  html .mo-tick.go span { opacity: 1; } html .mo-tick.go .mo-ta { animation: mo-inl 480ms steps(6) backwards; } html .mo-tick.go .mo-tb { animation: mo-inr 480ms steps(6) backwards; }
+  html .mo-tick.hit span { background: var(--dm-overlap); color: var(--dm-ink); }
+  html .mo-tn { min-height: 1.3em; font: 13px var(--dm-font-head); color: var(--dm-gold); }
+  /* 4 and 5: coins float off the score; the score bumps */
+  html .vt-t-v { position: relative; }
+  html .mo-coin { position: absolute; left: 50%; top: -4px; z-index: 70; pointer-events: none; white-space: nowrap; font: 700 18px var(--dm-font-score); animation: mo-float 600ms steps(6) forwards; }
+  html .mo-coin.mo-fix { position: fixed; }
+  html .mo-coin.up { color: var(--dm-ok); } html .mo-coin.down { color: var(--dm-bad); }
+  html .mo-bump { animation: mo-bumpk 300ms steps(3) 1; }
+  html .mo-score { position: absolute; right: 16px; bottom: 16px; z-index: 5; padding: 8px 12px; font: 14px var(--dm-font-head); background: var(--dm-gold); color: var(--dm-on-gold); clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel); pointer-events: none; }
+  /* 6 the match circles lean toward the cursor; the overlap grows near the middle */
+  html .vn-rings :is(.vn-ring, .vn-lens) { transform-box: fill-box; transform-origin: center; transition: transform 120ms linear; }
+  html .vn-rings .vn-ring-d { transform: translate(calc(var(--mx, 0px) + var(--mn, 0) * 12px), var(--my, 0px)); }
+  html .vn-rings .vn-ring-s { transform: translate(calc(var(--mx, 0px) - var(--mn, 0) * 12px), var(--my, 0px)); }
+  html .vn-rings .vn-lens { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(calc(1 + var(--mn, 0) * .12), calc(1 + var(--mn, 0) * .02)); }
+}
+@media (prefers-reduced-motion: reduce) { html :is(.mo-tick, .mo-tn, .mo-coin, .mo-score) { display: none; } }
