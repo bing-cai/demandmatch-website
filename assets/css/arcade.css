@@ -215,3 +215,16 @@ html #roi .vt-yrs i { background: var(--dm-ground); }
 /* how far down the page */
 .mo-prog { position: fixed; z-index: 60; inset: 0 0 auto; height: 4px; background: var(--dm-gold); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .mo-prog { display: none; } }
+
+/* the value tree: one colour per outcome (Richard, 2026-12-13, option C "tinted cards"): revenue coral, margin gold, stock blue, cost teal.
+   The colour runs through the card's light tint, its square and bar, and the tree's lines; text stays ink */
+html #roi .vt { --vt-B: var(--dm-demand); --vt-A: var(--dm-gold); --vt-C: var(--dm-stock); --vt-D: var(--dm-ground); }
+html #roi .vt [data-g="B"] { --tint: color-mix(in srgb, var(--dm-demand) 20%, var(--dm-panel)); }
+html #roi .vt [data-g="A"] { --tint: color-mix(in srgb, var(--dm-gold) 30%, var(--dm-panel)); }
+html #roi .vt [data-g="C"] { --tint: color-mix(in srgb, var(--dm-stock) 16%, var(--dm-panel)); }
+html #roi .vt [data-g="D"] { --tint: color-mix(in srgb, var(--dm-ground) 18%, var(--dm-panel)); }
+html #roi .vt .vt-o[data-g] { background-color: var(--tint); }
+html #roi .vt .vt-o-bar { background: color-mix(in srgb, var(--dm-ink) 8%, transparent); }
+html #roi .vt .vt-o-k::before { width: 14px; height: 14px; }
+html #roi .vt .vt-l { stroke-opacity: .6; stroke-width: 2px; } html #roi .vt .vt-l.off { stroke-opacity: .35; } html #roi .vt .vt-l.hl { stroke-opacity: 1; }
+html #roi .vt :is(.vt-in.chg output, .vt-r.chg .vt-say b) { color: var(--dm-ground); } /* changed values: never in the gold */
