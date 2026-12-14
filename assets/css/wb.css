@@ -427,3 +427,18 @@ button.wb-eqb:focus-visible { outline: 3px solid var(--dm-focus); outline-offset
   .wb-open .wb-eq { grid-template-columns: 1fr; } .wb-open .wb-eqs { font-size: 32px; text-align: center; }
   .wb-open .wb-x, .wb-open .wb-x-tl { left: 0; right: auto; width: 100%; }
 }
+/* the feed into the engine (wb.js): copies of the icons glide under the cards and the engine; faint lines show where each goes */
+.wb-flows { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; }
+.wb-flows svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wb-flows .wb-fly { position: absolute; left: 0; top: 0; margin: 0; opacity: 0; will-change: transform, opacity; }
+.wb-flows .wb-gh { position: absolute; left: 0; top: 0; width: 36px; height: 36px; opacity: 0; will-change: transform, opacity; }
+.wb-flows.wb-calm .wb-fly, .wb-flows.wb-calm .wb-gh { display: none; }
+@media (max-width: 900px) { .wb-flows { display: none; } }
+.wb-four { column-gap: 72px; row-gap: 52px; }
+.wb-dd .wb-cnL, .wb-dd .wb-cnR { display: none; } /* the faint lines of the feed replace the two arrows */
+
+/* (2026-12-14, Richard: "take this off") five lead lines are gone; the heading keeps its distance to what follows */
+#diff .h2, #cases .h2, #silo .h2 { margin-bottom: 44px; }
+/* (2026-12-14, Richard) the FAQ question and answer keep a space to the left edge of their box */
+html body #faq .faq-i.faq-i > summary { padding-inline: 24px; }
+html body #faq .faq-i.faq-i > p { padding-inline: 24px; }

@@ -475,7 +475,7 @@ Object.assign(window.T_ZH, {
 "wb_dec_h": "How the brain decides",
 "wb_bm_gp": "Gross profit",
 "wb_bm_r": "5 reasons",
-"wb_bm_tl": "Place on today's list",
+"wb_bm_tl": "Today's list priority",
 "wb_bmk1": "Time",
 "wb_bmk2": "Stock",
 "wb_bmk3": "Market",

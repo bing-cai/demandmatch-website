@@ -78,3 +78,72 @@
   if (window.ResizeObserver) new ResizeObserver(place).observe(dd);
   if (document.fonts) document.fonts.ready.then(place);
 })();
+
+/* THE FEED INTO THE ENGINE (2026-12-14, Richard picked "faint lines and trails"): the sources of Demand and Supply and the Company
+   and Market cards send copies of their icons along faint curves into the engine, several at once, each at its own rhythm. One
+   requestAnimationFrame loop, positions on cubic curves, eased, never stepped. The tiles slip out from behind their cards and
+   fall in under the engine, so nothing covers the hover boxes. Off on phones and with reduced motion (the faint lines stay). */
+(() => {
+  const dd = document.querySelector('.wb-dd'); if (!dd) return;
+  const four = dd.querySelector('.wb-four'), brain = dd.querySelector('.wb-brain');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layer = document.createElement('div'); layer.className = 'wb-flows'; layer.setAttribute('aria-hidden', 'true');
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); layer.appendChild(svg);
+  dd.insertBefore(layer, dd.firstChild);
+  const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0][0] + 3*u*u*t*p[1][0] + 3*u*t*t*p[2][0] + t*t*t*p[3][0], u*u*u*p[0][1] + 3*u*u*t*p[1][1] + 3*u*t*t*p[2][1] + t*t*t*p[3][1]]; };
+  let units = [], key = '', raf = 0, visible = false;
+  const GH = [1, 2, 3, 4, 5];
+  function build() {
+    const d = dd.getBoundingClientRect(), b = brain.getBoundingClientRect();
+    const k = [Math.round(d.width), Math.round(b.left - d.left), Math.round(b.top - d.top), Math.round(b.height), innerWidth > 900].join();
+    if (k === key) return; key = k;
+    layer.querySelectorAll('.wb-fly, .wb-gh').forEach(e => e.remove()); svg.innerHTML = ''; units = [];
+    if (innerWidth <= 900) return;
+    svg.setAttribute('viewBox', `0 0 ${d.width} ${d.height}`);
+    let defs = '', paths = '', i = 0;
+    const add = (tile, card, kind) => {
+      const r = tile.getBoundingClientRect(), c = card.getBoundingClientRect(), colour = getComputedStyle(tile).backgroundColor;
+      let P;
+      if (kind === 'top') {
+        const x0 = c.left + c.width / 2 - d.left, y0 = c.bottom - d.top - 22, ex = b.left - d.left + b.width * (card.classList.contains('wb-co') ? .36 : .64), ey = b.top - d.top + 26, dy = ey - y0;
+        P = [[x0, y0], [x0, y0 + dy * .5], [ex, ey - dy * .45], [ex, ey]];
+      } else {
+        const dem = kind === 'dem', x0 = dem ? c.right - d.left - 22 : c.left - d.left + 22, y0 = r.top - d.top + r.height / 2;
+        const ex = dem ? b.left - d.left + 10 : b.right - d.left - 10, mid = b.top - d.top + b.height / 2;
+        const ey = Math.max(b.top - d.top + 70, Math.min(b.bottom - d.top - 60, mid + (y0 - (c.top - d.top + c.height / 2)) * .4)), dx = ex - x0;
+        P = [[x0, y0], [x0 + dx * .45, y0], [x0 + dx * .6, ey], [ex, ey]];
+      }
+      const el = tile.cloneNode(true); el.classList.add('wb-fly'); el.removeAttribute('id'); layer.appendChild(el);
+      const ghosts = GH.map(g => { const e = document.createElement('i'); e.className = 'wb-gh'; e.style.background = colour; layer.appendChild(e); return { e, g }; });
+      const id = 'wbl' + i;
+      defs += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[3][0]}" y2="${P[3][1]}"><stop offset="0" stop-color="${colour}" stop-opacity=".04"/><stop offset="1" stop-color="${colour}" stop-opacity=".7"/></linearGradient>`;
+      paths += `<path d="M${P[0]} C${P[1]} ${P[2]} ${P[3]}" fill="none" stroke="url(#${id})" stroke-width="2" stroke-linecap="round" opacity=".6"/>`;
+      units.push({ P, el, ghosts, w: r.width, T: (kind === 'top' ? 3.9 : 3.2) + ((i * 0.53) % 1.6), ph: (i * 0.37) % 1 }); i++;
+    };
+    dd.querySelectorAll('.wb-dem .wb-logo').forEach(t => add(t, t.closest('.wb-card'), 'dem'));
+    dd.querySelectorAll('.wb-sup .wb-logo').forEach(t => add(t, t.closest('.wb-card'), 'sup'));
+    dd.querySelectorAll('.wb-co > .wb-tl, .wb-mk > .wb-tl').forEach(t => add(t, t.closest('.wb-card'), 'top'));
+    svg.innerHTML = `<defs>${defs}</defs>${paths}`;
+  }
+  function frame(now) {
+    const s = now / 1000;
+    for (const u of units) {
+      const ph = (s / u.T + u.ph) % 1, h = u.w / 2;
+      const q = x => x * x * (3 - 2 * x) * .75 + x * .25;
+      const [x, y] = bez(u.P, q(ph)), o = sm(0, .12, ph) * (1 - sm(.82, 1, ph)), sc = 1 - .55 * sm(.55, 1, ph);
+      u.el.style.opacity = o; u.el.style.transform = `translate3d(${x - h}px, ${y - h}px, 0) scale(${sc})`;
+      for (const { e, g } of u.ghosts) {
+        const pt = Math.max(0, ph - g * .034), [gx, gy] = bez(u.P, q(pt));
+        e.style.opacity = ph > g * .034 ? o * (.2 - g * .034) : 0; e.style.transform = `translate3d(${gx - h}px, ${gy - h}px, 0) scale(${sc * (1 - g * .05)})`;
+      }
+    }
+    raf = visible ? requestAnimationFrame(frame) : 0;
+  }
+  const tick = () => { build(); };
+  build(); addEventListener('resize', tick); addEventListener('load', tick); setInterval(tick, 1000);
+  if (document.fonts) document.fonts.ready.then(tick);
+  if (calm) { layer.classList.add('wb-calm'); return; }
+  const go = on => { visible = on; if (on && !raf) raf = requestAnimationFrame(frame); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => go(es[0].isIntersecting), { rootMargin: '100px' }).observe(dd); else go(true);
+})();
