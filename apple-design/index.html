@@ -314,7 +314,7 @@
 <link rel="stylesheet" href="../assets/apple-design/css/vn.css?v=b33754cf"><!-- the hero picture: the match in the overlap (2026-12-12) -->
 <link rel="stylesheet" href="../assets/apple-design/css/vt.css?v=e3a133d0"><!-- the value tree (2026-12-12) -->
 <link rel="stylesheet" href="../assets/apple-design/css/apple.css?v=723deb44"><!-- simple Apple design (brand 2.0), loaded last -->
-<link rel="stylesheet" href="../assets/apple-design/css/wb.css?v=c63fd401"><!-- the whiteboard page sections (2026-12-13), after apple.css -->
+<link rel="stylesheet" href="../assets/apple-design/css/wb.css?v=9f8b93b5"><!-- the whiteboard page sections (2026-12-13), after apple.css -->
 <link rel="stylesheet" href="../assets/apple-design/css/motion.css?v=738c7944"><!-- motion through the page (2026-12-13) -->
 </head>
 <body class="home-eh">
@@ -453,9 +453,37 @@
         <div class="wb-card wb-in wb-mk wb-tip" tabindex="0" aria-describedby="wb-pop-mk"><i class="wb-i" aria-hidden="true">i</i><span class="wb-tl wb-g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></svg></span><span><b data-t="wb_mk_k">Market</b><small data-t="wb_mk_s">competitors, supplier prices, shipping routes</small></span><div class="wb-pop" role="tooltip" id="wb-pop-mk"><p data-t="wb_hx">What it changes</p><ul><li><b data-t="wb_hmk1a">Price trend per product family</b><span data-t="wb_hmk1b">Falling: sell now. Rising: hold, no discounts</span></li><li><b data-t="wb_hmk2a">Plant outage, force majeure</b><span data-t="wb_hmk2b">Scarce stock goes to the best customers first</span></li><li><b data-t="wb_hmk3a">Canal closed, port strike, freight rates</b><span data-t="wb_hmk3b">Lead times and landed cost</span></li><li><b data-t="wb_hmk4a">Competitor out of stock</b><span data-t="wb_hmk4b">A window to win share</span></li></ul></div></div>
       </div>
       <h3 class="wb-h3 rv" data-t="wb_dec_h">How the brain decides</h3>
-      <ol class="wb-qs rv">
-        <li><b>1</b><span data-t="wb_q1">Who is asking, and what do they usually buy?</span></li><li><b>2</b><span data-t="wb_q2">What do we have free, where, and by when?</span></li><li><b>3</b><span data-t="wb_q3">Which offer earns the most gross profit?</span></li><li><b>4</b><span data-t="wb_q4">Does it fit our goals, and what is the market doing?</span></li><li><b>5</b><span data-t="wb_q5">Who has to approve it?</span></li>
-      </ol>
+      <!-- THE SCORE AS FIVE METERS (2026-12-14, Richard picked option B of the canvas "How the brain decides: visual options"):
+           gross profit x five reasons = the place on today's list. The two coloured blocks explain themselves when the
+           cursor is over them (or on a tap): where gross profit comes from, and that today's list is the product (wb.js).
+           The weights are the product's starting values (rules file, decisions 266 to 270). -->
+      <div class="wb-bm rv" data-wb-bm>
+        <div class="wb-eq">
+          <span class="wb-eqw"><button class="wb-eqb wb-eq-gp" type="button" aria-expanded="false" aria-controls="wb-x-gp"><span data-t="wb_bm_gp">Gross profit</span><i aria-hidden="true">?</i></button>
+            <div class="wb-x" id="wb-x-gp"><div class="wb-xi"><div class="wb-xc">
+              <p class="wb-x-h" data-t="wb_gx_h">Where does gross profit come from?</p><p class="wb-x-p" data-t="wb_gx_p">What the deal could bring in, minus what the goods cost you.</p>
+              <div class="wb-sum"><span class="wb-box"><small data-t="wb_gx_rev">Potential revenue</small><b data-t="wb_gx_revv">€21,000</b></span><i aria-hidden="true">−</i><span class="wb-box"><small data-t="wb_gx_cost">Cost of goods</small><b data-t="wb_gx_costv">€16,800</b></span><i aria-hidden="true">=</i><span class="wb-box wb-box-gp"><small data-t="wb_bm_gp">Gross profit</small><b data-t="wb_gx_gpv">€4,200</b></span></div>
+              <p class="wb-x-k" data-t="wb_gx_from">The potential revenue comes from</p>
+              <p class="wb-src wb-src-d"><b data-t="wb_gx_a">A request</b><span data-t="wb_gx_as">The quantity the customer asks for, at your price. Weber asks for 20 t at €1,050 per t.</span></p>
+              <p class="wb-src"><b data-t="wb_gx_b">A customer who is due to order</b><span data-t="wb_gx_bs">Nobody has asked yet. The brain takes their usual order from your SAP history.</span></p>
+              <p class="wb-x-n" data-t="wb_gx_n">Cost of goods is what the lot cost you, from SAP. Example figures.</p>
+            </div></div></div></span>
+          <span class="wb-eqs" aria-hidden="true">×</span>
+          <span class="wb-eqb wb-eq-r" data-t="wb_bm_r">5 reasons</span>
+          <span class="wb-eqs" aria-hidden="true">=</span>
+          <span class="wb-eqw"><button class="wb-eqb wb-eq-tl" type="button" aria-expanded="false" aria-controls="wb-x-tl"><span data-t="wb_bm_tl">Place on today's list</span><i aria-hidden="true">?</i></button>
+            <div class="wb-x wb-x-tl" id="wb-x-tl"><div class="wb-xi"><div class="wb-xc">
+              <p class="wb-x-h" data-t="wb_tx_h">Today's list is the product</p><p class="wb-x-p" data-t="wb_tx_p">The first screen every seller opens in DemandMatch. Sorted by gross profit first, then the reasons move each task.</p>
+              <div class="wb-win"><p class="wb-win-bar">DemandMatch</p>
+                <div class="wb-win-b"><p class="wb-win-nav"><span class="wb-on" data-t="wb_tx_today">Today</span><span data-t="wb_tx_inbox">Inbox</span><span data-t="wb_tx_stock">Offer stock</span></p>
+                  <div class="wb-win-m"><p class="wb-win-h"><b data-t="wb_tx_today">Today</b><small data-t="wb_bm_gp">Gross profit</small></p>
+                    <div class="wb-rk"><ol aria-hidden="true"><li>1</li><li>2</li><li>3</li></ol><div class="wb-rws"><p class="wb-rw wb-rw1"><span class="wb-rwt"><b>Kunststoff Weber</b><small class="wb-b4" data-t="wb_tx_r1a">Request</small><small class="wb-af" data-t="wb_tx_r1b">Request · waiting, lot near its date</small></span><span class="wb-rwn"><b data-t="wb_tx_g1">€4,200</b><small class="wb-af" data-t="wb_tx_s1">score 6,907</small></span></p><p class="wb-rw wb-rw2"><span class="wb-rwt"><b>Brandt Folien</b><small class="wb-b4" data-t="wb_tx_r2a">Follow-up</small><small class="wb-af" data-t="wb_tx_r2b">Follow-up · waiting</small></span><span class="wb-rwn"><b data-t="wb_tx_g2">€5,000</b><small class="wb-af" data-t="wb_tx_s2">score 5,750</small></span></p><p class="wb-rw wb-rw3"><span class="wb-rwt"><b>Hansa Pack</b><small class="wb-b4" data-t="wb_tx_r3">Due to order</small><small class="wb-af" data-t="wb_tx_r3">Due to order</small></span><span class="wb-rwn"><b data-t="wb_tx_g3">€4,900</b><small class="wb-af" data-t="wb_tx_s3">score 4,900</small></span></p></div></div>
+                  </div></div></div>
+              <a class="wb-x-go" href="#product" data-t="wb_tx_go">Try the product</a>
+            </div></div></div></span>
+        </div>
+        <ul class="wb-mt"><li style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg><b data-t="wb_bmk1">Time</b><span data-t="wb_bm1">Is someone waiting, or a hold about to end?</span><i class="wb-mb" aria-hidden="true" style="--l:45%;--w:54%;--o:left"></i><em data-t="wb_bmw1">× 1.15 to 1.69</em></li><li style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b data-t="wb_bmk2">Stock</b><span data-t="wb_bm2">Does this lot have to move?</span><i class="wb-mb" aria-hidden="true" style="--l:45%;--w:15%;--o:left"></i><em data-t="wb_bmw2">× 1.15 to 1.30</em></li><li style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><b data-t="wb_bmk3">Market</b><span data-t="wb_bm3">Are prices falling or rising?</span><i class="wb-mb" aria-hidden="true" style="--l:20%;--w:30%;--o:33.3%"></i><em data-t="wb_bmw3">× 0.90 to 1.20</em></li><li style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-3 4 3 4H5"/></svg><b data-t="wb_bmk4">Goals and customer</b><span data-t="wb_bm4">Is it a focus product or a key customer?</span><i class="wb-mb" aria-hidden="true" style="--l:40%;--w:15%;--o:left"></i><em data-t="wb_bmw4">× 1.10 to 1.25</em></li><li style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><b data-t="wb_bmk5">Win chance</b><span data-t="wb_bm5">Does this customer usually order?</span><i class="wb-mb" aria-hidden="true" style="--l:0%;--w:60%;--o:50%"></i><em data-t="wb_bmw5">× 0.70 to 1.30</em></li></ul>
+      </div>
       <div class="wb-rules rv"><b data-t="wb_rules_h">Your logic, not ours. Every company sets its own rules:</b><span data-t="wb_r1">Never below the price floor</span><span data-t="wb_r2">Key accounts first</span><span data-t="wb_r3">Push focus products</span><span data-t="wb_r4">Clear slow movers first</span><span data-t="wb_r5">Approval above €25,000</span><span class="wb-add" data-t="wb_r6">+ your own rule</span></div>
     </div>
   </section>
@@ -740,7 +768,7 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/apple-design/js/site.js?v=70592508"></script>
+<script src="../assets/apple-design/js/site.js?v=4303b8eb"></script>
 <script src="../assets/apple-design/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/apple-design/js/intro.js?v=3a1db915"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/apple-design/js/systems.js?v=77c3bfd5"></script>
@@ -759,7 +787,7 @@
   return () => p || (p = Promise.all([css('app'), css('ae')]).then(() => ['engine', 'sample', 'gantt', 'ae', 'app'].reduce((q, n) => q.then(() => one(n)), Promise.resolve()))); })();</script>
 <script src="../assets/apple-design/js/product.js?v=8676d142"></script><!-- the product demo under #systems, as on the sales page -->
 <script src="../assets/apple-design/js/eh-grow.js?v=3d0c8010"></script><!-- the product on black: the window grows, as on the sales page -->
-<script src="../assets/apple-design/js/wb.js?v=608ff830"></script><!-- the whiteboard page: operationalize plays in view, the look switcher -->
+<script src="../assets/apple-design/js/wb.js?v=d6bbbebe"></script><!-- the whiteboard page: operationalize plays in view, the look switcher -->
 <script src="../assets/apple-design/js/motion.js?v=5147bbba"></script><!-- motion through the page (2026-12-13) -->
 </body>
 </html>
