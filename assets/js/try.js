@@ -1,18 +1,49 @@
-/* "Try our product" (2026-12-14, Richard: "use the product from the demandmatch.io/play page"). The window holds the same
-   build and recording as /play (assets/try/, copied from the product's console/demo). It loads when the window comes near,
-   signed in as the demo's first account executive and in the page's language, and takes no clicks until "Click to try it".
-   The corner button makes it fullscreen. */
+/* "Try our product" (2026-12-14, Richard agreed: a public taste, the full product behind a personal link). The window plays a
+   40-second film of the real product with sample data (recorded from the /play build) while it is in view; people who prefer
+   less motion get the poster and the play button. Below it, a request for one's own demo link: until a form service is
+   set (ENDPOINT), it opens the visitor's email app with the request written out, like the fit check. */
 (() => {
-  const win = document.querySelector('[data-try]'); if (!win) return;
-  const frame = win.querySelector('.try-frame'), go = win.querySelector('.win-try'), full = win.querySelector('.win-full');
-  const load = () => {
-    if (frame.src) return;
-    try { sessionStorage.setItem('dm.token', 'dev-ae-01'); localStorage.setItem('dm.lang', document.documentElement.lang === 'de' ? 'de' : 'en'); } catch (e) {}
-    frame.src = frame.dataset.src;
-  };
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '100% 0px' });
-  io.observe(win);
-  go.addEventListener('click', () => { load(); win.classList.add('on'); frame.removeAttribute('tabindex'); frame.focus(); });
-  full.addEventListener('click', async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await win.requestFullscreen(); } catch (e) {} });
-  document.addEventListener('fullscreenchange', () => { full.innerHTML = `<i class="ph-light ph-corners-${document.fullscreenElement ? 'in' : 'out'}" aria-hidden="true"></i>`; if (document.fullscreenElement) { win.classList.add('on'); frame.removeAttribute('tabindex'); } });
+  const EMAIL = 'hello@demandmatch.io';
+  const ENDPOINT = '';
+  const lang = (document.documentElement.lang || 'en').slice(0, 2) === 'de' ? 'de' : 'en';
+
+  const v = document.querySelector('.try-film');
+  if (v) {
+    v.poster = v.dataset.langSrc.replace('{lang}', lang);
+    const src = v.dataset.src.replace('{lang}', lang);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let loaded = false;
+    const load = () => { if (!loaded) { loaded = true; v.src = src; } };
+    v.addEventListener('play', load, { once: true });
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (e.isIntersecting && !still) { load(); v.play().catch(() => {}); }
+        else if (!e.isIntersecting && !v.paused) v.pause();
+      }
+    }, { threshold: 0.4 });
+    io.observe(v);
+  }
+
+  const f = document.querySelector('[data-try-ask]');
+  if (!f) return;
+  const msg = f.querySelector('.try-msg');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    for (const k in d) d[k] = String(d[k]).trim();
+    const ok = d.name && d.company && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email);
+    f.querySelectorAll('input').forEach((i) => i.setAttribute('aria-invalid', String(!i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim())))));
+    if (!ok) { msg.textContent = msgFor('need'); f.querySelector('[aria-invalid="true"]')?.focus(); return; }
+    const subject = `${msgFor('subject')}: ${d.company}`;
+    const body = `${msgFor('body')}\n\n${d.name}\n${d.company}\n${d.email}\n`;
+    if (ENDPOINT) {
+      try {
+        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ subject, ...d }) });
+        if (r.ok) { msg.textContent = msgFor('sent'); f.reset(); return; }
+      } catch (err) { /* falls back to the email app */ }
+    }
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    msg.textContent = msgFor('sent');
+  });
+  function msgFor(k) { return f.querySelector(`[data-t="try_ask_${k}"]`)?.textContent || ''; }
 })();

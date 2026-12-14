@@ -145,3 +145,27 @@ html body #contact .cta-row { display: flex; justify-content: center; align-self
 /* the link between the engine and "How the brain decides": a still arrow pointing up into the engine (Richard 2026-12-14) */
 html body .wb-drop { overflow: visible; width: 8px; margin-left: -4px; }
 html body .wb-drop::after { content: ""; animation: none !important; transform: none !important; top: -2px; left: 50%; right: auto; width: 28px; height: 18px; margin-left: -14px; background: var(--dm-ground); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* "Try our product" as film + personal demo link (2026-12-14): the window holds the film, the panel under it asks for a link */
+html body #product .try-film-win { height: auto; aspect-ratio: 16 / 10; }
+html body #product .try-film { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--dm-sky); }
+html body #product .try-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px 40px; align-items: start; max-width: 1200px; margin: 24px auto 0; padding: 28px 32px;
+  background: var(--dm-panel); color: var(--dm-ink); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
+html body #product .try-ask h3 { margin: 0 0 8px; font-family: var(--dm-font-head); font-size: 24px; font-weight: 400; line-height: 1.2; }
+html body #product .try-ask p { margin: 0; color: var(--dm-grey); font-size: 16px; line-height: 1.5; }
+html body #product .try-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
+html body #product .try-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; color: var(--dm-ink); }
+html body #product .try-form input { height: 48px; padding: 0 14px; border: 0; border-radius: 0; clip-path: var(--dm-corner-s); background: var(--dm-sky-far);
+  box-shadow: var(--dm-bevel-in); color: var(--dm-ink); font: inherit; font-weight: 500; }
+html body #product .try-form input:focus-visible { outline: 3px solid var(--dm-focus); outline-offset: -3px; }
+html body #product .try-form input[aria-invalid="true"] { outline: 3px solid var(--dm-bad); outline-offset: -3px; }
+html body #product .try-go { height: 48px; padding: 0 22px; border: 0; clip-path: var(--dm-corner-s); background: var(--dm-demand); color: var(--dm-ink);
+  font-family: var(--dm-font-head); font-size: 17px; box-shadow: var(--dm-bevel-on); cursor: pointer; white-space: nowrap; }
+html body #product .try-go:hover { background: color-mix(in srgb, var(--dm-demand) 88%, white); }
+html body #product .try-go:active { transform: translateY(2px); box-shadow: var(--dm-bevel-in); }
+html body #product .try-go:focus-visible { outline: 3px solid var(--dm-focus); outline-offset: -3px; }
+html body #product .try-msg { grid-column: 1 / -1; min-height: 1.5em; font-size: 15px; font-weight: 700; color: var(--dm-ink); }
+@media (max-width: 960px) { html body #product .try-ask { grid-template-columns: 1fr; } html body #product .try-form { grid-template-columns: 1fr 1fr; } html body #product .try-go { grid-column: 1 / -1; } }
+@media (max-width: 760px) { html body #product .try-film-win { height: auto; } html body #product .try-form { grid-template-columns: 1fr; } html body #product .try-ask { padding: 24px 20px; } }
+@media (prefers-reduced-motion: reduce) { html body #product .try-go:active { transform: none; } }
+html body #product .try-msg:empty { display: none; }
