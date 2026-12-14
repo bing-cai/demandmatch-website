@@ -1,0 +1,143 @@
+/* The visual review (2026-12-14). Richard: "It looks amazing. Implement all of it." Canvas "demandmatch.io visual review".
+   Loaded last on the main page. Tokens only. Numbers refer to the canvas:
+   1 phone hero fits the screen, 2 phone engine stacks and the board section grows, 3 the lilac mark stays in its line,
+   4 "Try our product" = the /play product on a teal band, 5 use case posters, 6 film captions on a panel strip,
+   7 rhythm (teal bands, no dashed rail), 8 framed portraits, 9 one closing band, 11 the hero with depth (guide decision). */
+
+/* ---------------------------------------------------------------- 7 no dashed rail on the left edge */
+html body .h-rail { display: none !important; }
+
+/* ---------------------------------------------------------------- 3 the lilac mark: drawn inside its own line */
+html .h1 mark.dm-mark { box-shadow: none; padding: 0 .06em; background: linear-gradient(var(--dm-overlap), var(--dm-overlap)) 0 55% / 100% 86% no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------------------------------------------------------------- 1 phones: the whole match stage on the screen (vn.js scales it) */
+@media (max-width: 760px) {
+  html body .vn-box { margin-inline: 0; overflow: visible; }
+  html body .vn-chip.is-out, html body .vn-out { margin-left: 0; }
+  html body .vn-bx.is-free { margin-left: 0; }
+}
+
+/* ---------------------------------------------------------------- 2 phones: the engine top to bottom, sections as tall as their content */
+@media (max-width: 900px) {
+  html body .wb-four { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 16px; }
+  html body .wb-up { grid-column: 1; grid-row: auto; flex-direction: column; gap: 12px; }
+  html body .wb-up .wb-card { flex: none; }
+  html body .wb-four > :is(.wb-dem, .wb-brain, .wb-sup) { grid-column: 1; grid-row: auto; }
+  html body .wb-four > .wb-brain { order: 1; } html body .wb-four > .wb-dem { order: 2; } html body .wb-four > .wb-sup { order: 3; }
+  html body .wb-cn, html body .wb-chev { display: none; }
+  html body .wb-card { position: relative; }
+  html body .wb-card .wb-i { position: absolute; top: 10px; right: 10px; left: auto; margin: 0; }
+}
+@media (max-width: 760px) {
+  html body main > section#board, html body main > section#diff { height: auto; min-height: 0; padding-top: 48px; padding-bottom: 48px; }
+  html body main > section { min-height: 0; }
+}
+
+/* ---------------------------------------------------------------- 4 "Try our product": the /play product on a teal band */
+html body #product.p-play { --g: 1; background: linear-gradient(160deg, var(--dm-ground) 0%, var(--dm-ink) 100%) !important; box-shadow: inset 0 4px 0 0 var(--dm-ground-top);
+  padding: clamp(56px, 8vw, 96px) 0; color: var(--dm-on-ground); min-height: 0; height: auto; }
+html body #product :is(.p-h, .pt-note) { color: var(--dm-on-ground); }
+html body #product .pt-head { text-align: center; margin-bottom: 32px; }
+html body #product .try-win { position: relative; width: 100%; max-width: 1200px; height: min(760px, 82svh); margin: 0 auto; padding: 0; transform: none; opacity: 1;
+  background: var(--dm-panel); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); overflow: hidden; }
+html body #product .try-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--dm-sky); pointer-events: none; }
+html body #product .try-win.on .try-frame { pointer-events: auto; }
+html body #product .try-win .win-try { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border: 0; background: rgb(15 46 45 / .12); cursor: pointer; }
+html body #product .try-win .win-try > span { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; background: var(--dm-ink); color: var(--dm-on-dark);
+  font-family: var(--dm-font-head); font-size: 18px; clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
+html body #product .try-win .win-try b { font-weight: 400; }
+html body #product .try-win.on .win-try { display: none; }
+html body #product .try-win .win-full { position: absolute; right: 12px; bottom: 12px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border: 0;
+  background: var(--dm-panel); color: var(--dm-ink); clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel); cursor: pointer; }
+html body #product .try-win:fullscreen { max-width: none; height: 100vh; clip-path: none; }
+@media (max-width: 760px) { html body #product .try-win { height: 640px; } }
+
+/* ---------------------------------------------------------------- 5 use case posters: what comes in, what the engine hands back */
+html body #cases .wb-film-v { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0; padding: 18px 14px 18px;
+  border-radius: 0; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); color: var(--dm-grey); font-family: var(--dm-font-head); font-size: 15px; }
+html body #cases .wb-film-v.uc-in { background: color-mix(in srgb, var(--dm-demand) 14%, var(--dm-panel)); }
+html body #cases .wb-film-v.uc-out { background: color-mix(in srgb, var(--dm-stock) 12%, var(--dm-panel)); }
+.uc-p { position: absolute; inset: 0 0 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+.uc-p i { display: block; flex: none; }
+.uc-o { width: 44px; height: 44px; border-radius: 50%; background: var(--dm-demand); box-shadow: var(--dm-bevel-on); }
+.uc-s { width: 42px; height: 42px; background: var(--dm-stock); clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); }
+.uc-l { width: 4px; height: 36px; background: var(--dm-ground); }
+.uc-m { width: 104px; flex: none; height: 56px; background: linear-gradient(160deg, var(--dm-ground) 0%, var(--dm-ink) 100%); clip-path: var(--dm-corner-s); box-shadow: var(--dm-bevel-on); position: relative; }
+.uc-m::before, .uc-m::after { content: ""; position: absolute; left: 14px; height: 6px; background: var(--dm-sky); }
+.uc-m::before { top: 16px; width: 58%; } .uc-m::after { top: 30px; width: 36%; background: var(--dm-gold); }
+html body #cases .wb-film-v > span[data-t] { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+html body #cases .wb-film-v > span[data-t]::before { content: ""; width: 28px; height: 28px; background: var(--dm-ink); clip-path: polygon(30% 22%, 30% 78%, 78% 50%); flex: none; }
+
+/* ---------------------------------------------------------------- 6 film captions: ink on a panel strip (guide section 12) */
+html body #intro video::cue { background-color: var(--dm-panel); color: var(--dm-ink); font-family: var(--dm-font-text); font-weight: 800; font-size: 22px; line-height: 1.35; }
+
+/* ---------------------------------------------------------------- 7 the silo result side in teal */
+html body #silo .wb-after { background: linear-gradient(160deg, var(--dm-ground) 0%, var(--dm-ink) 100%); color: var(--dm-on-ground); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel-on); border: 0; }
+html body #silo .wb-after :is(.wb-k, .wb-foot) { color: var(--dm-on-ground); }
+html body #silo .wb-after .wb-stem { background: var(--dm-ground-top); }
+html body #silo .wb-after .wb-pill-eng { background: var(--dm-overlap); color: var(--dm-ink); }
+html body #silo .wb-after .wb-pill-eng span { color: var(--dm-ink); }
+
+/* ---------------------------------------------------------------- 8 the founders in framed portraits (guide section 11) */
+@media (min-width: 761px) {
+  html body #team .team-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; }
+  html body #team .team-l > a { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 28px; padding: 8px; background: var(--dm-panel);
+    clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
+  html body #team .team-l > a > span { padding: 16px 16px 16px 0; }
+  html body #team .team-l .ph { width: 220px; height: 220px; object-fit: cover; border-radius: 0; clip-path: var(--dm-corner); }
+  html body #team .team-l b { font-family: var(--dm-font-head); font-weight: 400; font-size: 26px; }
+  html body #team .team-l small { display: block; margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--dm-link); }
+  html body #team .team-l .bio { display: block; margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--dm-grey); }
+}
+@media (max-width: 760px) {
+  html body #team .team-l > a { background: var(--dm-panel); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); padding: 8px; }
+  html body #team .team-l .ph { width: 96px; height: 96px; border-radius: 0; clip-path: var(--dm-corner-s); }
+}
+
+/* ---------------------------------------------------------------- 9 one teal closing band, one footer edge */
+html body #contact.close { background: linear-gradient(160deg, var(--dm-ground) 0%, var(--dm-ink) 100%); box-shadow: inset 0 4px 0 0 var(--dm-ground-top); color: var(--dm-on-ground); }
+html body #contact .close-in { align-items: center; text-align: center; padding-top: clamp(72px, 10vw, 120px); padding-bottom: clamp(72px, 10vw, 120px); }
+html body #contact .h2 { color: var(--dm-on-ground); font-size: clamp(40px, 5vw, 68px); line-height: 1.1; max-width: 18ch; margin-inline: auto; }
+html body #contact .cta-row { justify-content: center; }
+html body > .foot { background: var(--dm-ground); border-top: 0; box-shadow: inset 0 2px 0 0 rgb(255 255 255 / .16); }
+html body > .foot::before, html body > .foot::after { display: none !important; }
+
+/* ---------------------------------------------------------------- 11 the hero with depth (brand guide decision, Richard 2026-12-14):
+   the promise on the left (the header stays the solid bar, Richard 2026-12-14), the match on a framed stage on the right, the main action with its arrow in its own square */
+html body .hero-act { display: none; }
+@media (min-width: 1100px) {
+
+  html body #hero.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 56px; align-items: center; text-align: left;
+    max-width: 1280px; margin: 0 auto; padding-top: clamp(40px, 6svh, 72px); padding-bottom: clamp(48px, 7svh, 88px); min-height: 0; }
+  html body #hero > .h1 { grid-column: 1; grid-row: 1; align-self: end; text-align: left; margin: 0; font-size: clamp(48px, 4.6vw, 72px); line-height: 1.08; text-wrap: balance; }
+  html body #hero > .lead { grid-column: 1; grid-row: 2; text-align: left; margin: 20px 0 0; max-width: 30ch; }
+  html body #hero > .hero-act { grid-column: 1; grid-row: 3; align-self: start; display: flex; margin-top: 28px; }
+  html body #hero > .vn { grid-column: 2; grid-row: 1 / span 3; margin: 0; padding: 10px; background: rgb(27 100 104 / .12); clip-path: var(--dm-corner); }
+  html body #hero > .vn { position: relative; isolation: isolate; padding: 34px 30px 26px; }
+  html body #hero > .vn::before { content: ""; position: absolute; z-index: -1; inset: 10px; background: var(--dm-panel); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel-in); }
+  html body #hero .vn-go { justify-content: center; }
+  html body #hero .vn-sum { border-top: 2px solid var(--dm-line); padding-top: 14px; margin-top: 8px; }
+
+  /* the main action: its arrow in a small square of its own */
+  html body .hero-cta { display: inline-flex; align-items: center; gap: 14px; height: 52px; padding: 0 6px 0 22px; font-size: 18px; }
+  html body .hero-cta .btn-ic { width: 40px; height: 40px; display: grid; place-items: center; background: rgb(15 46 45 / .12); clip-path: var(--dm-corner-s); }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  html body .hero-cta .btn-ic i { transition: transform 120ms steps(2); }
+  html body .hero-cta:hover .btn-ic i { transform: translate(2px, -2px); }
+}
+
+/* fixes after the first look (2026-12-14) */
+html body #product :is(.p-h, .pt-note) { color: var(--dm-on-ground) !important; }
+html body #contact .h2 .mute { color: var(--dm-sky) !important; opacity: 1 !important; }
+html body #contact .cta-row { display: flex; justify-content: center; align-self: center; width: max-content; max-width: 100%; margin-inline: auto; }
+@media (min-width: 1100px) {
+  html body #hero > .h1 { font-size: clamp(44px, 4.2vw, 64px) !important; }
+  html body #hero .vn-mid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 14px; }
+  html body #hero .vn-mid > .vn-k { position: static; transform: none; width: auto; max-width: none; }
+  html body #hero .vn-mid > .vn-k-s { justify-items: end; text-align: right; }
+  html body #hero .vn-mid > .vn-k svg { display: none; }
+  html body #hero .vn-box { grid-column: 1 / -1; margin-top: 10px; }
+}
+@media (min-width: 761px) and (max-width: 1199px) { html body #team .team-l { grid-template-columns: minmax(0, 1fr); } }

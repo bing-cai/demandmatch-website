@@ -9,7 +9,7 @@
   const fit = () => {
     const w = box.clientWidth; if (!w) return;
     let s;
-    if (innerWidth <= 760) s = Math.min(1, innerWidth * 1.3 / W);           // phones: the circles run off both edges
+    if (innerWidth <= 760) s = Math.min(1, (innerWidth - 16) / W);         // phones: the whole stage fits the screen (visual review 2026-12-14)
     else {
       const top = box.getBoundingClientRect().top + scrollY;                 // room left on the first screen
       const room = (innerHeight - top - sum.offsetHeight - 44) / H;

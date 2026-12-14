@@ -317,7 +317,8 @@
 <link rel="stylesheet" href="../assets/css/vn.css?v=b33754cf"><!-- the hero picture: the match in the overlap (2026-12-12) -->
 <link rel="stylesheet" href="../assets/css/vt.css?v=dc0a6347"><!-- the value tree (2026-12-12) -->
 <link rel="stylesheet" href="../assets/css/wb.css?v=dbba03bd"><!-- the whiteboard page sections (2026-12-13) -->
-<link rel="stylesheet" href="../assets/css/arcade.css?v=56b63d82"><!-- DemandMatch Arcade, Mint (brand 3.2), loaded last -->
+<link rel="stylesheet" href="../assets/css/arcade.css?v=56b63d82"><!-- DemandMatch Arcade, Mint (brand 3.2) -->
+<link rel="stylesheet" href="../assets/css/review.css?v=12c240ea"><!-- the visual review (2026-12-14, Richard: "implement all of it"), loaded last -->
 </head>
 <body class="home-eh">
 <svg class="dm-filters" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -374,6 +375,7 @@
   <section class="hero eh eh-vn wrap" id="hero">
     <h1 class="h1" data-split="h1">自动匹配库存与需求。</h1>
     <p class="lead in-hero" style="--d:5" data-t="lead">实现利润率与销售额的指数级增长。</p>
+    <div class="hero-act"><a href="mailto:hello@demandmatch.io?subject=DemandMatch%EF%BC%9A%E9%A2%84%E7%BA%A6%E5%88%9D%E8%B0%88" class="btn btn-ink hero-cta" data-mail><span data-t="cta">预约初谈</span><span class="btn-ic" aria-hidden="true"><i class="ph-light ph-arrow-right"></i></span></a></div>
     <div class="vn" id="vn">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="vn-bx" viewBox="0 0 48 44"><g stroke="#111111" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="#fff"><path d="M4 12 24 4l20 8-20 8Z"/><path d="M4 12l20 8v20L4 32Z"/><path d="M24 20l20-8v20l-20 8Z"/><path d="M13 8.4l20 8" fill="none"/><path d="M8 21.5l9 3.6v5.5L8 27Z" fill="none" stroke-width="1.4"/></g></symbol></svg>
       <div class="vn-go">
@@ -517,12 +519,13 @@
           <h2 class="p-h" data-t="p_h1">试用我们的产品。</h2>
           <p class="pt-note" data-t="s_try_note">示例数据。直接在浏览器中使用，无需注册。</p>
         </div>
-        <div class="win p-app s-app rv" data-inline-app data-autotour>
-          <div class="win-app"></div>
+        <!-- (2026-12-14, Richard: "use the product from the /play page"): the same build and recording as /play, unsealed,
+             in assets/try/; it loads when the window comes near and takes clicks after "Click to try it" (try.js) -->
+        <div class="win p-app try-win rv" data-try>
+          <iframe class="try-frame" data-src="../assets/try/index.html" title="DemandMatch" loading="lazy" tabindex="-1"></iframe>
           <button class="win-try" type="button"><span><i class="ph-light ph-cursor-click" aria-hidden="true"></i><b data-t="try">点击试用</b></span></button>
           <button class="win-full" type="button" data-ta="full" aria-label="全屏"><i class="ph-light ph-corners-out" aria-hidden="true"></i></button>
         </div>
-        <div class="s-feed" data-feed hidden></div><!-- phones: the feed of product clips (product.js mountFeed) -->
       </div>
     </div>
   </section>
@@ -534,15 +537,15 @@
       <p class="wb-ey rv" data-t="wb_uc_ey">Use cases</p>
       <h2 class="h2 rv" data-t="wb_uc_h">Watch us work a normal day</h2>
       <div class="wb-films rv">
-        <figure class="wb-film"><div class="wb-film-v" data-n="1"><span data-t="wb_film1">Film 1</span></div>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="1"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film1">Film 1</span></div>
           <figcaption><b data-t="wb_f1t">Request to quote</b><span data-t="wb_f1s">An email becomes a draft offer</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v" data-n="2"><span data-t="wb_film2">Film 2</span></div>
+        <figure class="wb-film"><div class="wb-film-v uc-out" data-n="2"><span class="uc-p uc-out" aria-hidden="true"><i class="uc-s"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film2">Film 2</span></div>
           <figcaption><b data-t="wb_f2t">Sell what is sitting</b><span data-t="wb_f2s">Stock finds its buyers</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v" data-n="3"><span data-t="wb_film3">Film 3</span></div>
+        <figure class="wb-film"><div class="wb-film-v uc-out" data-n="3"><span class="uc-p uc-out" aria-hidden="true"><i class="uc-s"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film3">Film 3</span></div>
           <figcaption><b data-t="wb_f3t">Scarce stock</b><span data-t="wb_f3s">Who gets the last pallets</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v" data-n="4"><span data-t="wb_film4">Film 4</span></div>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="4"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film4">Film 4</span></div>
           <figcaption><b data-t="wb_f4t">No customer forgotten</b><span data-t="wb_f4s">The reorder nobody asked for yet</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v" data-n="5"><span data-t="wb_film5">Film 5</span></div>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="5"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film5">Film 5</span></div>
           <figcaption><b data-t="wb_f5t">Orders and info</b><span data-t="wb_f5s">Datasheets, dates, status</span></figcaption></figure>
       </div>
     </div>
@@ -813,19 +816,14 @@
 <script src="../assets/js/roi-model.js?v=16f4d9e2"></script><!-- the calculator's inputs, levers and totals; roi.js draws them -->
 <script src="../assets/js/vt.js?v=d3f1664e"></script><!-- the value tree (2026-12-12): drivers -> revenue, margin, stock, cost -> value per year -->
 <script src="../assets/js/monet.js?v=47706ae0"></script>
-<script src="../assets/js/vn.js?v=479eb27e"></script><!-- the hero picture: the match in the overlap -->
+<script src="../assets/js/vn.js?v=5d3c4859"></script><!-- the hero picture: the match in the overlap -->
 <script src="../assets/js/eh.js?v=226b384d"></script><!-- the hero engine: demand and supply into the sales team, a match out -->
 <script src="../assets/js/home-feed.js?v=34a380b9"></script>
 <script src="../assets/js/hf-phone.js?v=f5a0f1c8"></script>
 <script src="../assets/js/hf-why.js?v=a04fd46d"></script>
-<!-- the real app (assets/app, about 430 KB) is not loaded with the page: product.js fetches it when the demo window comes near
-     on a computer, stage.js when someone opens it; phones see films instead (audit 2026-12-02) -->
-<script>window.DMLoadApp = (() => { let p; const one = n => new Promise((ok, no) => { const s = document.createElement('script'); s.src = window.SHARED_BASE + 'app/' + n + '.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
-  const css = n => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = window.SHARED_BASE + 'app/' + n + '.css'; l.onload = l.onerror = ok; document.head.append(l); });
-  return () => p || (p = Promise.all([css('app'), css('ae')]).then(() => ['engine', 'sample', 'gantt', 'ae', 'app'].reduce((q, n) => q.then(() => one(n)), Promise.resolve()))); })();</script>
-<script src="../assets/js/product.js?v=8676d142"></script><!-- the product demo under #systems, as on the sales page -->
-<script src="../assets/js/eh-grow.js?v=3d0c8010"></script><!-- the product on black: the window grows, as on the sales page -->
+<!-- (2026-12-14) the old inline app (assets/app, product.js, eh-grow.js) is off the main page: "Try our product" shows the /play product (try.js) -->
 <script src="../assets/js/wb.js?v=e7bcd13a"></script><!-- the whiteboard page: operationalize plays in view, the look switcher -->
+<script src="../assets/js/try.js?v=cf9b41ee"></script><!-- "Try our product": the /play product in the page (2026-12-14) -->
 <script src="../assets/js/motion.js?v=5147bbba"></script><!-- motion through the page (2026-12-13): each group plays once in view (arcade.css) -->
 </body>
 </html>
