@@ -65,3 +65,16 @@
   });
   document.addEventListener('click', e => { if (!e.target.closest('.wb-eqw')) all.forEach(x => x.close(true)); });
 })();
+
+/* The drop (2026-12-14): the line from the engine to the frame below it as long as the gap between them. */
+(() => {
+  const dd = document.querySelector('.wb-dd'); if (!dd) return;
+  const drop = dd.querySelector('.wb-drop'), brain = dd.querySelector('.wb-brain'), open = dd.querySelector('.wb-open'), four = dd.querySelector('.wb-four');
+  const place = () => {
+    const top = four.offsetTop + brain.offsetTop + brain.offsetHeight, len = open.offsetTop - top;
+    drop.style.top = top + 'px'; drop.style.height = Math.max(0, len) + 'px'; drop.style.setProperty('--len', (len + 60) + 'px');
+  };
+  place(); addEventListener('resize', place); addEventListener('load', place);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(dd);
+  if (document.fonts) document.fonts.ready.then(place);
+})();

@@ -285,3 +285,43 @@ button.wb-eqb:focus-visible { outline: 3px solid rgb(94 92 230 / .45); outline-o
 @keyframes wb-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes wb-xin { from { opacity: 0; transform: translateY(8px); } }
 @keyframes wb-xpop { from { opacity: 0; transform: scale(.9); } }
+
+/* THE BRAIN OPENED UP, Apple look (2026-12-14, Richard: "the drop", Company and Market above the engine, one big sum).
+   Company and Market side by side over the engine; a line falls from the engine onto a dark frame holding gross profit x the
+   five reasons = place on today's list, the five reasons inside the sum. The spark runs by time (wb.js sets --len). */
+.wb-dd { position: relative; }
+.wb-four { grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1fr); column-gap: 56px; row-gap: 28px; }
+.wb-up { grid-column: 1 / -1; grid-row: 1; display: flex; justify-content: center; gap: 24px; }
+.wb-up .wb-card { flex: 0 1 300px; }
+.wb-dem { grid-column: 1; grid-row: 2; } .wb-brain { grid-column: 2; grid-row: 2; } .wb-sup { grid-column: 3; grid-row: 2; }
+.wb-cnT, .wb-cnB { display: none; }
+.wb-mk .wb-pop { top: calc(100% + 10px); bottom: auto; }
+.wb-drop { position: absolute; z-index: 1; left: 50%; width: 4px; margin-left: -2px; top: 0; height: 44px; border-radius: 2px; background: linear-gradient(#1d1d1f, #1d1d1f); overflow: hidden; }
+.wb-drop::after { content: ""; position: absolute; left: 0; right: 0; top: -60px; height: 60px; background: linear-gradient(180deg, transparent, #bf5af2 55%, #ff6482); }
+@media (prefers-reduced-motion: no-preference) { .wb-drop::after { animation: wb-fall 2.2s cubic-bezier(.5, 0, .5, 1) infinite; } }
+@keyframes wb-fall { to { transform: translateY(var(--len, 120px)); } }
+.wb-open { position: relative; z-index: 6; margin-top: 44px; padding: 8px; background: #1d1d1f; border-radius: 28px; }
+.wb-open-h { display: flex; align-items: center; gap: 12px; padding: 8px 16px 12px; color: #fff; }
+.wb-open-h b { font-size: 21px; font-weight: 600; line-height: 1.2; color: #fff; }
+.wb-mark-s { width: 48px; height: 32px; }
+.wb-open-in { background: #fff; border-radius: 22px; padding: 28px; }
+.wb-open-in .wb-h3 { margin: 0 0 18px; }
+.wb-open .wb-bm { margin-top: 0; gap: 0; }
+.wb-open .wb-eq { display: grid; grid-template-columns: 160px auto minmax(0, 1fr) auto 170px; gap: 14px; align-items: stretch; }
+.wb-open .wb-eqs { align-self: center; font-size: 40px; line-height: 1; }
+.wb-open .wb-eqw { position: relative; display: flex; }
+.wb-open .wb-eqb { flex: 1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 20px 18px; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.01em; text-align: left; border-radius: 22px; }
+.wb-open .wb-x { left: 0; top: 100%; }
+.wb-open .wb-x-tl { left: auto; right: 0; width: min(620px, calc(100vw - 48px)); }
+.wb-mid { background: #f5f5f7; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.wb-mid > b { font-size: clamp(24px, 3vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -.015em; color: #1d1d1f; }
+.wb-mid .wb-mt { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+.wb-mid .wb-mt li { padding: 12px; gap: 6px; border-radius: 14px; }
+.wb-mid .wb-mt svg { display: none; }
+.wb-mid .wb-mt b { font-size: 16px; } .wb-mid .wb-mt span { font-size: 13px; line-height: 1.35; } .wb-mid .wb-mt em { font-size: 12px; }
+@media (max-width: 900px) {
+  .wb-up { flex-direction: column; } .wb-up .wb-card { flex: none; }
+  .wb-drop { display: none; } .wb-open { margin-top: 16px; } .wb-open-in { padding: 18px; }
+  .wb-open .wb-eq { grid-template-columns: 1fr; } .wb-open .wb-eqs { font-size: 30px; text-align: center; }
+  .wb-open .wb-x, .wb-open .wb-x-tl { left: 0; right: auto; width: 100%; }
+}
