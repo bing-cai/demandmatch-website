@@ -119,7 +119,7 @@
     "@id": "https://demandmatch.io/#product"
    },
    "primaryImageOfPage": "https://demandmatch.io/assets/art/unloading.jpg",
-   "dateModified": "2026-12-13"
+   "dateModified": "2026-12-14"
   },
   {
    "@type": "SoftwareApplication",
@@ -316,7 +316,7 @@
 <link rel="stylesheet" href="../assets/css/eh.css?v=774db7c6"><!-- the hero engine (2026-12-11), loaded last -->
 <link rel="stylesheet" href="../assets/css/vn.css?v=b33754cf"><!-- the hero picture: the match in the overlap (2026-12-12) -->
 <link rel="stylesheet" href="../assets/css/vt.css?v=dc0a6347"><!-- the value tree (2026-12-12) -->
-<link rel="stylesheet" href="../assets/css/wb.css?v=5c04d3e4"><!-- the whiteboard page sections (2026-12-13) -->
+<link rel="stylesheet" href="../assets/css/wb.css?v=81b81ff5"><!-- the whiteboard page sections (2026-12-13) -->
 <link rel="stylesheet" href="../assets/css/arcade.css?v=56b63d82"><!-- DemandMatch Arcade, Mint (brand 3.2), loaded last -->
 </head>
 <body class="home-eh">
@@ -460,6 +460,13 @@
       <ol class="wb-qs rv">
         <li><b>1</b><span data-t="wb_q1">Who is asking, and what do they usually buy?</span></li><li><b>2</b><span data-t="wb_q2">What do we have free, where, and by when?</span></li><li><b>3</b><span data-t="wb_q3">Which offer earns the most gross profit?</span></li><li><b>4</b><span data-t="wb_q4">Does it fit our goals, and what is the market doing?</span></li><li><b>5</b><span data-t="wb_q5">Who has to approve it?</span></li>
       </ol>
+      <!-- THE SCORE (2026-12-14, Richard: explain the whole weighting, outcomes and win chance, due to order, unsold stock;
+           concise). The numbers are the product's starting weights (rules file, decisions 266 to 270); each company sets its own. -->
+      <div class="wb-score rv">
+        <h4 class="wb-score-h"><b data-t="wb_sc_h">Every task gets one score</b><span class="wb-score-f" data-t="wb_sc_f">Gross profit × every reason that is true today</span></h4>
+        <ul class="wb-sc"><li><b data-t="wb_sc1k">Time</b><span data-t="wb_sc1s">Held stock about to be released, a customer waiting, an order overdue</span><em data-t="wb_sc1w">× 1.15 to 1.69</em></li><li><b data-t="wb_sc2k">Stock</b><span data-t="wb_sc2s">Lots near their date, old lots, overstock, stock unsold for 12 months</span><em data-t="wb_sc2w">× 1.15 to 1.30</em></li><li><b data-t="wb_sc3k">Market</b><span data-t="wb_sc3s">Falling prices: sell sooner. Rising: it can wait. Your signal first, then your costs, then public price indices, read every night</span><em data-t="wb_sc3w">× 0.90 to 1.20</em></li><li><b data-t="wb_sc4k">Goals and customer</b><span data-t="wb_sc4s">Focus products, strategic customers, contract customers</span><em data-t="wb_sc4w">× 1.10 to 1.25</em></li><li><b data-t="wb_sc5k">Win chance</b><span data-t="wb_sc5s">Learned from every offer won or lost: how often this customer orders what is offered</span><em data-t="wb_sc5w">× 0.70 to 1.30</em></li></ul>
+        <ul class="wb-scn"><li><b data-t="wb_scn1a">One list.</b><span data-t="wb_scn1b">Requests, follow-ups and customers due to order stand in the same ranking. A customer who is due counts with the gross profit of their usual order.</span></li><li><b data-t="wb_scn2a">It learns.</b><span data-t="wb_scn2b">Every night the engine records which offers became orders and works out each customer's win chance from it.</span></li><li><b data-t="wb_scn3a">Nothing is hidden.</b><span data-t="wb_scn3b">Every task shows its reasons and weights. Fixed rules do the maths, no AI guesses a number. All reasons together move a task by a factor of 3 at most. The weights are starting values, you set your own.</span></li></ul>
+      </div>
       <div class="wb-rules rv"><b data-t="wb_rules_h">Your logic, not ours. Every company sets its own rules:</b><span data-t="wb_r1">Never below the price floor</span><span data-t="wb_r2">Key accounts first</span><span data-t="wb_r3">Push focus products</span><span data-t="wb_r4">Clear slow movers first</span><span data-t="wb_r5">Approval above €25,000</span><span class="wb-add" data-t="wb_r6">+ your own rule</span></div>
     </div>
   </section>
@@ -744,8 +751,8 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/zh.js?v=c9a13361"></script>
-<script src="../assets/js/site.js?v=70592508"></script>
+<script src="../assets/js/zh.js?v=ba7a4d56"></script>
+<script src="../assets/js/site.js?v=65f3110a"></script>
 <script src="../assets/js/fitcheck.js?v=690865e3"></script>
 <script src="../assets/js/intro.js?v=3a1db915"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=77c3bfd5"></script>

@@ -259,3 +259,22 @@ html .wb-tl.wb-logo svg { width: 17px; height: 17px; fill: #fff; stroke: none; }
 html .wb-b.wb-logo { background: linear-gradient(135deg, #ff8f84, #e5554a); }
 html .wb-v.wb-logo { background: linear-gradient(135deg, #3b82e0, #1d55a8); }
 #roi .vt-outs .vt-o { cursor: pointer; } /* a click on an outcome card opens its group of drivers (vt.js) */
+
+/* the score under "how the brain decides" (2026-12-14): the formula, five groups of reasons with their starting weights, three notes */
+.wb-score { margin-top: 12px; background: var(--dm-panel); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); padding: 24px; }
+.wb-score-h { margin: 0 0 16px; font-weight: 400; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.wb-score-h b { font-family: var(--dm-font-head); font-size: var(--dm-size-score-s); color: var(--dm-ink); }
+.wb-score-f { font-family: var(--dm-font-score); font-size: var(--dm-size-score-s); color: var(--dm-on-ground); background: var(--dm-ground); padding: 4px 12px; clip-path: var(--dm-corner-s); }
+.wb-sc, .wb-scn { list-style: none; margin: 0; padding: 0; }
+.wb-sc li { display: grid; grid-template-columns: 200px 1fr auto; gap: 4px 24px; align-items: baseline; padding: 12px 0; border-top: var(--dm-stroke-hair) solid var(--dm-line); }
+.wb-sc b { font-family: var(--dm-font-head); font-size: var(--dm-size-body); color: var(--dm-ink); }
+.wb-sc span { font-size: var(--dm-size-body); line-height: var(--dm-leading-body); color: var(--dm-grey); }
+.wb-sc em { font-style: normal; font-family: var(--dm-font-score); font-size: var(--dm-size-ui); color: var(--dm-ink); white-space: nowrap; }
+.wb-scn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 16px; border-top: var(--dm-stroke-hair) solid var(--dm-line); }
+.wb-scn li { font-size: var(--dm-size-ui); line-height: var(--dm-leading-ui); color: var(--dm-grey); }
+.wb-scn b { display: block; margin-bottom: 4px; font-family: var(--dm-font-head); font-size: var(--dm-size-ui); color: var(--dm-ink); }
+@media (max-width: 820px) {
+  .wb-sc li { grid-template-columns: 1fr auto; }
+  .wb-sc span { grid-column: 1 / -1; grid-row: 2; }
+  .wb-scn { grid-template-columns: 1fr; gap: 16px; }
+}

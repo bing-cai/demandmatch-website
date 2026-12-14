@@ -120,7 +120,7 @@
     "@id": "https://demandmatch.io/#product"
    },
    "primaryImageOfPage": "https://demandmatch.io/assets/art/unloading.jpg",
-   "dateModified": "2026-12-13"
+   "dateModified": "2026-12-14"
   },
   {
    "@type": "SoftwareApplication",
@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="assets/css/eh.css?v=774db7c6"><!-- the hero engine (2026-12-11), loaded last -->
 <link rel="stylesheet" href="assets/css/vn.css?v=b33754cf"><!-- the hero picture: the match in the overlap (2026-12-12) -->
 <link rel="stylesheet" href="assets/css/vt.css?v=dc0a6347"><!-- the value tree (2026-12-12) -->
-<link rel="stylesheet" href="assets/css/wb.css?v=5c04d3e4"><!-- the whiteboard page sections (2026-12-13) -->
+<link rel="stylesheet" href="assets/css/wb.css?v=81b81ff5"><!-- the whiteboard page sections (2026-12-13) -->
 <link rel="stylesheet" href="assets/css/arcade.css?v=56b63d82"><!-- DemandMatch Arcade, Mint (brand 3.2), loaded last -->
 </head>
 <body class="home-eh">
@@ -461,6 +461,13 @@
       <ol class="wb-qs rv">
         <li><b>1</b><span data-t="wb_q1">Wer fragt an, und was kauft der Kunde sonst?</span></li><li><b>2</b><span data-t="wb_q2">Was haben wir frei, wo, und bis wann?</span></li><li><b>3</b><span data-t="wb_q3">Welches Angebot bringt den höchsten Rohertrag?</span></li><li><b>4</b><span data-t="wb_q4">Passt es zu unseren Zielen, und was macht der Markt?</span></li><li><b>5</b><span data-t="wb_q5">Wer muss es freigeben?</span></li>
       </ol>
+      <!-- THE SCORE (2026-12-14, Richard: explain the whole weighting, outcomes and win chance, due to order, unsold stock;
+           concise). The numbers are the product's starting weights (rules file, decisions 266 to 270); each company sets its own. -->
+      <div class="wb-score rv">
+        <h4 class="wb-score-h"><b data-t="wb_sc_h">Jede Aufgabe bekommt eine Punktzahl</b><span class="wb-score-f" data-t="wb_sc_f">Rohertrag × jeder Grund, der heute zutrifft</span></h4>
+        <ul class="wb-sc"><li><b data-t="wb_sc1k">Zeit</b><span data-t="wb_sc1s">Reservierter Bestand wird bald frei, ein Kunde wartet, eine Bestellung ist überfällig</span><em data-t="wb_sc1w">× 1,15 bis 1,69</em></li><li><b data-t="wb_sc2k">Bestand</b><span data-t="wb_sc2s">Chargen kurz vor Ablauf, alte Chargen, Überbestand, seit 12 Monaten Unverkauftes</span><em data-t="wb_sc2w">× 1,15 bis 1,30</em></li><li><b data-t="wb_sc3k">Markt</b><span data-t="wb_sc3s">Fallende Preise: früher verkaufen. Steigende: es kann warten. Erst Ihr Signal, dann Ihre Einstandspreise, dann öffentliche Preisindizes, jede Nacht gelesen</span><em data-t="wb_sc3w">× 0,90 bis 1,20</em></li><li><b data-t="wb_sc4k">Ziele und Kunde</b><span data-t="wb_sc4s">Fokusprodukte, strategische Kunden, Vertragskunden</span><em data-t="wb_sc4w">× 1,10 bis 1,25</em></li><li><b data-t="wb_sc5k">Chance auf den Auftrag</b><span data-t="wb_sc5s">Gelernt aus jedem gewonnenen und verlorenen Angebot: wie oft dieser Kunde bestellt, was er angeboten bekommt</span><em data-t="wb_sc5w">× 0,70 bis 1,30</em></li></ul>
+        <ul class="wb-scn"><li><b data-t="wb_scn1a">Eine Liste.</b><span data-t="wb_scn1b">Anfragen, Nachfassen und Kunden, deren Bestellung fällig ist, stehen in derselben Reihenfolge. Ein fälliger Kunde zählt mit dem Rohertrag seiner üblichen Bestellung.</span></li><li><b data-t="wb_scn2a">Sie lernt.</b><span data-t="wb_scn2b">Jede Nacht hält die Engine fest, aus welchen Angeboten Aufträge wurden, und rechnet daraus die Chance je Kunde.</span></li><li><b data-t="wb_scn3a">Nichts ist versteckt.</b><span data-t="wb_scn3b">Jede Aufgabe zeigt ihre Gründe und Gewichte. Gerechnet wird mit festen Regeln, keine KI schätzt eine Zahl. Alle Gründe zusammen bewegen eine Aufgabe höchstens um den Faktor 3. Die Gewichte sind Startwerte, Sie setzen Ihre eigenen.</span></li></ul>
+      </div>
       <div class="wb-rules rv"><b data-t="wb_rules_h">Ihre Logik, nicht unsere. Jedes Unternehmen setzt eigene Regeln:</b><span data-t="wb_r1">Nie unter der Preisuntergrenze</span><span data-t="wb_r2">Schlüsselkunden zuerst</span><span data-t="wb_r3">Fokusprodukte nach vorne</span><span data-t="wb_r4">Langsamdreher zuerst abbauen</span><span data-t="wb_r5">Freigabe ab 25.000 €</span><span class="wb-add" data-t="wb_r6">+ Ihre eigene Regel</span></div>
     </div>
   </section>
@@ -773,7 +780,7 @@
 </div>
 
 <script>window.SHARED_BASE = 'assets/';</script>
-<script src="assets/js/site.js?v=70592508"></script>
+<script src="assets/js/site.js?v=65f3110a"></script>
 <script src="assets/js/fitcheck.js?v=690865e3"></script>
 <script src="assets/js/intro.js?v=3a1db915"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="assets/js/systems.js?v=77c3bfd5"></script>
