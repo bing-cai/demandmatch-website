@@ -340,3 +340,33 @@ button.wb-eqb:focus-visible { outline: 3px solid rgb(94 92 230 / .45); outline-o
 /* (2026-12-14, Richard) the FAQ question and answer keep a space to the left edge of their box */
 html body #faq .faq-i.faq-i > summary { padding-inline: 24px; }
 html body #faq .faq-i.faq-i > p { padding-inline: 24px; }
+
+/* WHERE WE ARE TODAY, Apple look (2026-12-14, Richard picked option A "Timeline"): text left, three steps right, the quotes below
+   in one line that runs by itself and stops while pointed at or focused; with reduced motion it is a row to scroll by hand. */
+.td-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.td-txt .h2 { max-width: 18ch; }
+.td-p { margin: 18px 0 0; max-width: 56ch; font-size: 21px; line-height: 1.45; color: #6e6e73; }
+.td-p b { font-weight: 600; color: #1d1d1f; }
+.td-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.td-steps::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 2px; background: rgb(0 0 0 / .1); }
+.td-steps li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; }
+.td-dot { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; font-weight: 600; color: #1d1d1f; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .12); }
+.td-done .td-dot { background: #1d1d1f; color: #fff; box-shadow: none; }
+.td-now .td-dot { background: #5e5ce6; color: #fff; box-shadow: none; }
+.td-when { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 600; color: #5149d6; }
+.td-steps b { display: block; font-size: 19px; font-weight: 600; line-height: 1.3; color: #1d1d1f; }
+.td-s { color: #6e6e73; }
+.td-car { position: relative; overflow: hidden; margin-top: 56px; padding: 6px 0 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.td-car:focus-visible { outline: 3px solid rgb(94 92 230 / .45); outline-offset: 2px; border-radius: 18px; }
+.td-track { display: flex; gap: 16px; width: max-content; animation: td-run 48s linear infinite; }
+.td-car:hover .td-track, .td-car:focus-within .td-track { animation-play-state: paused; }
+@keyframes td-run { to { transform: translateX(calc(-50% - 8px)); } }
+.td-q { flex: 0 0 340px; margin: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #f5f5f7; border-radius: 18px; }
+.td-th { font-size: 13px; font-weight: 600; color: #5149d6; }
+.td-q blockquote { flex: 1; margin: 0; font-size: 19px; line-height: 1.4; letter-spacing: -.01em; color: #1d1d1f; }
+.td-q figcaption { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #6e6e73; }
+.td-q figcaption > i { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #1d1d1f; }
+.td-q figcaption svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; }
+.td-q figcaption b { display: block; font-size: 14px; font-weight: 600; color: #1d1d1f; }
+@media (prefers-reduced-motion: reduce) { .td-track { animation: none; } .td-car { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } }
+@media (max-width: 860px) { .td-grid { grid-template-columns: 1fr; gap: 32px; } .td-q { flex-basis: 280px; } .td-p { font-size: 19px; } }
