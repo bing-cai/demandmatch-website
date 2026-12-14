@@ -113,9 +113,9 @@ html body .hero-act { display: none; }
   html body #hero > .h1 { grid-column: 1; grid-row: 1; align-self: end; text-align: left; margin: 0; font-size: clamp(48px, 4.6vw, 72px); line-height: 1.08; text-wrap: balance; }
   html body #hero > .lead { grid-column: 1; grid-row: 2; text-align: left; margin: 20px 0 0; max-width: 30ch; }
   html body #hero > .hero-act { grid-column: 1; grid-row: 3; align-self: start; display: flex; margin-top: 28px; }
-  html body #hero > .vn { grid-column: 2; grid-row: 1 / span 3; margin: 0; padding: 10px; background: rgb(27 100 104 / .12); clip-path: var(--dm-corner); }
+  html body #hero > .vn { grid-column: 2; grid-row: 1 / span 3; margin: 0; padding: 10px; clip-path: var(--dm-corner); }
   html body #hero > .vn { position: relative; isolation: isolate; padding: 34px 30px 26px; }
-  html body #hero > .vn::before { content: ""; position: absolute; z-index: -1; inset: 10px; background: var(--dm-panel); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel-in); }
+  html body #hero > .vn::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--dm-panel); clip-path: var(--dm-corner); }
   html body #hero .vn-go { justify-content: center; }
   html body #hero .vn-sum { border-top: 2px solid var(--dm-line); padding-top: 14px; margin-top: 8px; }
 
