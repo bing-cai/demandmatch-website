@@ -141,3 +141,7 @@ html body #contact .cta-row { display: flex; justify-content: center; align-self
   html body #hero .vn-box { grid-column: 1 / -1; margin-top: 10px; }
 }
 @media (min-width: 761px) and (max-width: 1199px) { html body #team .team-l { grid-template-columns: minmax(0, 1fr); } }
+
+/* the link between the engine and "How the brain decides": a still arrow pointing up into the engine (Richard 2026-12-14) */
+html body .wb-drop { overflow: visible; width: 8px; margin-left: -4px; }
+html body .wb-drop::after { content: ""; animation: none !important; transform: none !important; top: -2px; left: 50%; right: auto; width: 28px; height: 18px; margin-left: -14px; background: var(--dm-ground); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
