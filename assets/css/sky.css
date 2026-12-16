@@ -81,3 +81,5 @@ html body .wb-bmx .wb-eqw.wb-open { margin: 0; padding: 0; background: none; box
 html body .wb-bmx .wb-eqb.wb-eng-btn { flex: none; flex-direction: row; align-items: center; justify-content: center; gap: 10px; padding: 10px 12px; font-size: 15px; text-align: center; white-space: normal; text-wrap: balance; }
 /* the brain stays still (Richard, 2026-12-16: static, not flashing); arcade.css flashes .wb-mark */
 html body .wb-four .wb-brain .wb-brainpx { animation: none !important; }
+/* simpler engine picture (Richard, 2026-12-16: the flying icons looked hectic): only the faint lines into the engine stay */
+html body .wb-flows :is(.wb-fly, .wb-gh) { display: none !important; }
