@@ -1240,3 +1240,20 @@
     if (e.target.closest('[data-open-offer]')) document.dispatchEvent(new CustomEvent('dm:open', { detail: 'offer' }));
   });
 })();
+
+/* Films are for watching on the page only (Richard, 2026-12-16: "do not make the videos downloadable, do not make them savable"):
+   no download button, no picture in picture, no right-click "Save video as", no dragging the file out. */
+(function () {
+  function lock(v) {
+    v.setAttribute("controlslist", "nodownload noplaybackrate noremoteplayback");
+    v.disablePictureInPicture = true;
+    v.setAttribute("disablepictureinpicture", "");
+    v.setAttribute("disableremoteplayback", "");
+    v.setAttribute("draggable", "false");
+  }
+  function all() { document.querySelectorAll("video").forEach(lock); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
+  ["contextmenu", "dragstart"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (e.target && e.target.closest && e.target.closest("video, .wb-film-v")) e.preventDefault(); }, true);
+  });
+})();
