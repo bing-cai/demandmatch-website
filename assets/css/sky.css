@@ -127,3 +127,16 @@ html body .top-r .lang button[aria-pressed="true"] { order: 0; }
 html body .top-r .lang button[aria-pressed="true"]::after { content: "▾"; margin-left: 4px; font-size: 10px; }
 html body .top-r .lang:not(:hover):not(:focus-within) button[aria-pressed="false"] { display: none; }
 html body .top-r .lang:is(:hover, :focus-within) button[aria-pressed="false"] { background: #fff; }
+
+/* THE BRAIN AS THE BRAND SIGN (Richard, 2026-12-16): the pixel brain with glasses is the logo, sits in the Match button and stands
+   next to every "match engine" in place of the two circles. One symbol (#dm-brain, 16x12 pixels), drawn at whole-pixel multiples. */
+html .dm-bi { display: inline-block; flex: none; width: 32px; height: 24px; image-rendering: pixelated; }
+html body .top .brand-mark, html body .brand-mark { height: 24px; width: 32px; }
+html body .brand-mark svg { width: 32px; height: 24px; }
+html body .vn-btn { gap: 10px; }
+html body .vn-btn .dm-bi { width: 32px; height: 24px; }
+html body .wb-pill-eng .dm-bi { width: 32px; height: 24px; }
+html body .wb-think-h .dm-bi, html body .wb-ph .dm-bi.wb-mk-s { width: 48px; height: 36px; }
+html body .dm-bw { display: inline-block; white-space: nowrap; }
+html body h2 .dm-bw .dm-bi { width: 48px; height: 36px; margin-right: .22em; vertical-align: -2px; }
+@media (max-width: 899px) { html body h2 .dm-bw .dm-bi { width: 32px; height: 24px; } }
