@@ -70,6 +70,7 @@
 (() => {
   const dd = document.querySelector('.wb-dd'); if (!dd) return;
   const drop = dd.querySelector('.wb-drop'), brain = dd.querySelector('.wb-brain'), open = dd.querySelector('.wb-open'), four = dd.querySelector('.wb-four');
+  if (!drop || !open) return; /* the frame below the engine is off the page since 2026-12-16 (Richard) */
   const place = () => {
     const top = four.offsetTop + brain.offsetTop + brain.offsetHeight, len = open.offsetTop - top;
     drop.style.top = top + 'px'; drop.style.height = Math.max(0, len) + 'px'; drop.style.setProperty('--len', (len + 40) + 'px');
