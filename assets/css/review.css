@@ -176,3 +176,7 @@ html body #cases .wb-film-v.wb-film-real { padding: 0; overflow: hidden; backgro
 html body #cases .wb-film-real video { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px) { html body #cases .wb-films { grid-template-columns: none; } }
 html body #cases .wb-film-v > span[data-t="wb_soon"]::before { display: none; } /* no play sign on a film that does not exist yet */
+/* film tiles: title only, the line under it is a popup on hover or focus (Richard, 2026-12-16) */
+html body #cases .wb-film figcaption { position: relative; }
+html body #cases .wb-film figcaption .wb-pop { display: block; margin: 0; top: calc(100% + 8px); bottom: auto; width: 260px; max-width: 80vw; left: 50%; font-size: 14px; line-height: 1.4; color: var(--dm-ink); }
+@media (hover: none) { html body #cases .wb-film figcaption .wb-pop { display: none; } }
