@@ -180,3 +180,5 @@ html body #cases .wb-film-v > span[data-t="wb_soon"]::before { display: none; } 
 html body #cases .wb-film figcaption { position: relative; }
 html body #cases .wb-film figcaption .wb-pop { display: block; margin: 0; top: calc(100% + 8px); bottom: auto; width: 260px; max-width: 80vw; left: 50%; font-size: 14px; line-height: 1.4; color: var(--dm-ink); }
 @media (hover: none) { html body #cases .wb-film figcaption .wb-pop { display: none; } }
+/* the popup opens from the tile itself; no card behind the title (Richard, 2026-12-16) */
+html body #cases .wb-film:hover figcaption .wb-pop, html body #cases .wb-film:focus-within figcaption .wb-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
