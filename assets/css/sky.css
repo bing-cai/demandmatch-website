@@ -106,7 +106,9 @@ html body #hero .hero-proof-d { flex: none; width: 9px; height: 9px; background:
    section on a soft white band over the sky, so one section clearly ends before the next begins (as apple.com alternates
    white and grey). The band runs the full width even where the section itself is a narrow .wrap */
 html body.home-eh main > section:is(#diff, #silo, #roi, #custom, #team, #faq) {
-  background: rgb(255 255 255 / .72) !important; box-shadow: 0 0 0 100vmax rgb(255 255 255 / .72) !important; clip-path: inset(0 -100vmax) !important; }
+  background: none !important; box-shadow: none !important; clip-path: none !important;
+  /* the band reaches the window's edges through border-image (ink overflow only), so nothing inside is clipped: the priority list may hang below (Richard, 2026-12-16) */
+  border-image: conic-gradient(rgb(255 255 255 / .72) 0 0) fill 0 / 0 / 0 100vmax !important; }
 @media (min-width: 900px) {
   html body.home-eh main > section:not(#hero):not(#contact) { margin-top: 0 !important; min-height: 0 !important; }
   html body.home-eh main > section:not(#hero):not(#product):not(#contact) { padding-top: 120px !important; padding-bottom: 120px !important; }
@@ -140,3 +142,5 @@ html body .wb-think-h .dm-bi, html body .wb-ph .dm-bi.wb-mk-s { width: 48px; hei
 html body .dm-bw { display: inline-block; white-space: nowrap; }
 html body h2 .dm-bw .dm-bi { width: 48px; height: 36px; margin-right: .22em; vertical-align: -2px; }
 @media (max-width: 899px) { html body h2 .dm-bw .dm-bi { width: 32px; height: 24px; } }
+/* the icon tiles flying into the brain (brain-feed.js): a copy of the tile above the cards, never in the way of the pointer */
+html body .wb-four .bf-fly { position: absolute; z-index: 30; margin: 0; pointer-events: none; display: grid; place-items: center; }
