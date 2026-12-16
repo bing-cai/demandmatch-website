@@ -85,3 +85,5 @@ html body .wb-four .wb-brain .wb-brainpx { animation: none !important; }
 html body .wb-flows :is(.wb-fly, .wb-gh) { display: none !important; }
 /* the fit check form is name, company, email only (Richard, 2026-12-16): room between the heading and the first field */
 html body .fc-form .fc-h { margin-bottom: 20px; }
+/* one arrow per button (Richard, 2026-12-16): buttons that already show an arrow icon get no second arrow on hover (eh.css .btn-ink::after) */
+html body.home-eh .btn-ink:has(.btn-ic)::after { display: none !important; }
