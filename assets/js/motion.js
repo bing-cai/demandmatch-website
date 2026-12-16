@@ -55,7 +55,7 @@
 
   // 3: in the engine card of "How it's different", a request and a stock line slide in and pair up, five times while in view
   const brain = document.querySelector('.wb-four .wb-brain');
-  if (brain && L.p.length) {
+  if (brain && L.p.length && !brain.hasAttribute('data-no-tick')) {
     const box = el('div', 'mo-tick'); box.setAttribute('aria-hidden', 'true');
     const a = el('span', 'mo-ta'), b = el('span', 'mo-tb'), cnt = el('small', 'mo-tn');
     box.append(a, b); brain.append(box, cnt);

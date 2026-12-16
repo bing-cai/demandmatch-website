@@ -73,3 +73,16 @@ html body :is(.hero > .h1, .hero > .lead, .wrap > .wb-ey, .wrap > .h2, .wrap > .
 /* a later block's glow must not cover the words above it: eyebrow over headline over lead */
 html body :is(.wrap > .wb-ey, .td-txt > .wb-ey) { z-index: 2; }
 html body :is(.hero > .h1, .wrap > .h2, .sec-h > .h2, .pilot-h > .h2, .who > .h2, .td-txt > .h2) { z-index: 1; }
+/* the engine as a brain (Richard, 2026-12-16): pixel brain, then "Today's priority list" opening the list window */
+html body .wb-four .wb-brain { position: relative; z-index: 6; gap: 12px; }
+html body .wb-four .wb-brain .wb-brainpx { width: 144px; height: 102px; image-rendering: pixelated; margin-bottom: 4px; }
+html body .wb-bmx { position: relative; margin-top: 6px; }
+html body .wb-bmx .wb-eqw { position: relative; display: inline-flex; }
+html body .wb-eng-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; border: 0; cursor: pointer; max-width: 100%;
+  background: var(--dm-overlap); color: var(--dm-ink); font-family: var(--dm-font-head); font-size: 15px; white-space: nowrap; box-shadow: var(--dm-bevel); }
+html body .wb-eng-btn > i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--dm-ink); color: #fff; font-style: normal; font-size: 13px; }
+html body .wb-eng-btn:focus-visible { outline: 3px solid var(--dm-focus); outline-offset: 3px; }
+html body .wb-bmx .wb-x { left: 50%; right: auto; top: 100%; transform: translateX(-50%); width: min(620px, calc(100vw - 32px)); text-align: left; z-index: 30; }
+/* the open state shares its class name with the old frame under the engine (wb.css .wb-open): keep the button as it is when the list is open */
+html body .wb-bmx .wb-eqw.wb-open { margin: 0; padding: 0; background: none; box-shadow: none; z-index: auto; display: inline-flex; }
+html body .wb-bmx .wb-eqb.wb-eng-btn { flex: none; flex-direction: row; align-items: center; justify-content: center; gap: 10px; padding: 10px 12px; font-size: 15px; text-align: center; white-space: normal; text-wrap: balance; }
