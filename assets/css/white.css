@@ -1,0 +1,9 @@
+/* White page (Richard, 2026-12-16: "revert back to the last website, but make the website background white").
+   Mint palette as before; the pixel sky + Meadow edition is frozen on /retro/. Loaded last. */
+html, body { background: #ffffff !important; }
+html body :is(.wb-sec, .wb-grey, .hero, .intro, .roi, .pilot, .who, .germany, .faq, .band, main) { background: #ffffff !important; }
+html body .hero::after, html body .hero::before { display: none !important; }
+/* kept from today's content changes */
+html body .fc-grid.fc-simple { grid-template-columns: 1fr; }   /* fit check: name, company, email */
+html body #tour { scroll-margin-top: 96px; }                     /* "See the product" lands on the tour film */
+html body .vt-co-b { min-height: 24px; }                         /* WCAG 2.5.8 */

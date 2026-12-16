@@ -52,7 +52,7 @@
   // the player; muted + autoplay as attributes from the start, which is what iOS needs to allow a muted start
   const make = muted => {
     stop();
-    const vtt = f.dataset.vtt ? (f.dataset.vtt.startsWith('../') ? '../' : '') + subs() : '';
+    const vtt = f.dataset.vtt ? f.dataset.vtt.slice(0, f.dataset.vtt.indexOf('assets/')) + subs() : ''; // keep the page's own path prefix (../, ../../)
     // English captions: on while it plays muted, a tap away otherwise. German and Chinese subtitles: always on.
     const track = vtt ? `<track kind="${translated() ? 'subtitles' : 'captions'}" srclang="${lang()}" label="${{ de: 'Deutsch', zh: '中文', en: 'English' }[lang()]}" src="${vtt}"${muted || translated() ? ' default' : ''}>` : '';
     const phone = matchMedia('(max-width: 720px)').matches && f.dataset.srcPhone;
