@@ -144,3 +144,7 @@ html body h2 .dm-bw .dm-bi { width: 48px; height: 36px; margin-right: .22em; ver
 @media (max-width: 899px) { html body h2 .dm-bw .dm-bi { width: 32px; height: 24px; } }
 /* the icon tiles flying into the brain (brain-feed.js): a copy of the tile above the cards, never in the way of the pointer */
 html body .wb-four .bf-fly { position: absolute; z-index: 30; margin: 0; pointer-events: none; display: grid; place-items: center; }
+/* popups always in front (Richard, 2026-12-16): the tile or card that opens a popup rises above its neighbours while hovered or focused */
+html body #cases .wb-film { position: relative; }
+html body :is(#cases .wb-film, .wb-tip):is(:hover, :focus-within, :focus-visible) { z-index: 60; }
+html body .wb-pop { z-index: 61; }
