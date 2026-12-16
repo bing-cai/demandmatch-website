@@ -1,4 +1,5 @@
-/* #intro: one film per page language: Bing in English (/en/), Richard in German (/). Captions in the film's language.
+/* #intro (2026-12-16, Richard): Bing's English film on every page; subtitles in the page's language (German on /, Chinese on /zh/),
+   always on where they are a translation. Before: one film per page language (Richard in German on /).
    Source project: ~/bing_richard/13_DemandMatch_Intro_Video (compositions Intro-16x9 / Intro-4x5, Intro-de-16x9 / Intro-de-4x5).
    On .in-frame (src/index.html), {lang} becomes de or en:
      data-src="assets/video/intro.{lang}.v9.mp4"             16:9, 1920x1080
@@ -13,19 +14,23 @@
    next visit tries again. After one autoplay it never starts by itself again. Never with reduced motion or blocked storage. */
 (() => {
   const f = document.querySelector('.in-frame'); if (!f) return;
-  const lang = () => (window.UI?.lang || document.documentElement.lang || 'en').slice(0, 2) === 'de' ? 'de' : 'en';
-  const fill = s => (s || '').replace(/\{lang\}/g, lang());
+  // the page's language (de, en, zh) picks the poster and the subtitles; the film itself is always Bing's English one
+  const lang = () => { const l = (window.UI?.lang || document.documentElement.lang || 'en').slice(0, 2); return l === 'de' || l === 'zh' ? l : 'en'; };
+  const fill = s => (s || '').replace(/\{lang\}/g, 'en');
+  const subs = () => lang() === 'en' ? 'assets/video/intro.en.vtt' : `assets/video/intro.en.${lang()}.vtt`;
+  const translated = () => lang() !== 'en';
   const has = !!f.dataset.src;
   f.classList.toggle('has-video', has);
   const play = f.querySelector('.in-play');
   // the poster is a title card per language (poster-de / poster-en, 4:5 on phones)
   // (the headline lives in the image now, so the image carries it as alt text)
-  const ALT = { de: 'Video: So funktioniert DemandMatch. Richard von Waldow in einer Minute über das Problem, die Lösung und die Ergebnisse.',
+  const ALT = { de: 'Video: So funktioniert DemandMatch. Bing Cai, CEO, in einer Minute über das Problem, die Lösung und die Ergebnisse. Mit deutschen Untertiteln.',
+                zh: '视频：了解 DemandMatch 如何运作。首席执行官 Bing Cai 用一分钟讲述问题、解决方案和成果。附中文字幕。',
                 en: 'Video: See how DemandMatch works. Bing Cai, CEO, in one minute on the problem, the fix and the results.' };
-  const LEN = { de: '1:19', en: '1:04' }; // length of each film
+  const LEN = { de: '1:04', en: '1:04', zh: '1:04' }; // length of each film
   const poster = () => {
     f.querySelectorAll('[data-lang-src]').forEach(el => {
-      el[el.tagName === 'SOURCE' ? 'srcset' : 'src'] = fill(el.dataset.langSrc);
+      el[el.tagName === 'SOURCE' ? 'srcset' : 'src'] = (el.dataset.langSrc || '').replace(/\{lang\}/g, lang());
       if (el.tagName === 'IMG') el.alt = ALT[lang()];
     });
     const len = f.querySelector('.in-len'); if (len) len.textContent = LEN[lang()];
@@ -33,7 +38,7 @@
   poster(); window.UI?.onLang?.(poster);
   if (!has) { play.disabled = true; return; }
 
-  const SOUND = { de: 'Ton an', en: document.documentElement.lang === 'zh' ? '开启声音' : 'Sound on' };
+  const SOUND = { de: 'Ton an', en: 'Sound on', zh: '开启声音' };
   const KEY = 'dm-intro-autoplay';
   let auto = null; // the pending or running autoplay: { timer, io }
   const endAuto = () => { if (!auto) return; clearTimeout(auto.timer); auto.io?.disconnect(); auto = null; };
@@ -47,9 +52,9 @@
   // the player; muted + autoplay as attributes from the start, which is what iOS needs to allow a muted start
   const make = muted => {
     stop();
-    const vtt = fill(f.dataset.vtt);
-    // captions in the film's own language: on while it plays muted, a tap away otherwise
-    const track = vtt ? `<track kind="captions" srclang="${lang()}" label="${lang() === 'de' ? 'Deutsch' : 'English'}" src="${vtt}"${muted ? ' default' : ''}>` : '';
+    const vtt = f.dataset.vtt ? (f.dataset.vtt.startsWith('../') ? '../' : '') + subs() : '';
+    // English captions: on while it plays muted, a tap away otherwise. German and Chinese subtitles: always on.
+    const track = vtt ? `<track kind="${translated() ? 'subtitles' : 'captions'}" srclang="${lang()}" label="${{ de: 'Deutsch', zh: '中文', en: 'English' }[lang()]}" src="${vtt}"${muted || translated() ? ' default' : ''}>` : '';
     const phone = matchMedia('(max-width: 720px)').matches && f.dataset.srcPhone;
     f.insertAdjacentHTML('beforeend', `<video class="in-video" src="${fill(phone ? f.dataset.srcPhone : f.dataset.src)}" controls playsinline preload="auto"${muted ? ' muted autoplay' : ''}>${track}</video>`);
     f.classList.add('playing');
@@ -89,7 +94,7 @@
       try { localStorage.setItem(KEY, '1'); } catch (err) {}
       (under || f).insertAdjacentHTML(under ? 'afterbegin' : 'beforeend', `<button class="in-unmute" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg></i><span>${SOUND[lang()]}</span></button>`);
       const btn = (under || f).querySelector('.in-unmute');
-      const sound = () => { btn.remove(); endAuto(); const t = v.textTracks[0]; if (t) t.mode = 'disabled'; cap(''); };
+      const sound = () => { btn.remove(); endAuto(); const t = v.textTracks[0]; if (t && !translated()) t.mode = 'disabled'; cap(''); };
       btn.addEventListener('click', e => { e.stopPropagation(); f.classList.add('big'); v.muted = false; v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); sound(); });
       v.addEventListener('volumechange', () => { if (!v.muted && btn.isConnected) sound(); });
       // while it runs muted, it pauses when scrolled away (it does not start again by itself)

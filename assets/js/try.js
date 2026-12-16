@@ -22,6 +22,8 @@
       }
     }, { threshold: 0.4 });
     io.observe(v);
+    // "See the product" (2026-12-16): the links to #tour start the film as they land on it
+    document.querySelectorAll('a[href="#tour"]').forEach((l) => l.addEventListener('click', () => { load(); v.play().catch(() => {}); }));
   }
 
   const f = document.querySelector('[data-try-ask]');

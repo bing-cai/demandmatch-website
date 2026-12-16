@@ -1,4 +1,4 @@
-/* The fit check request. Every "Book a fit check" button ([data-mail], not the plain address in the footer) opens this short form in a dialog instead of a
+/* The fit check request (2026-12-16, Richard: just name, company and email). Every "Book a fit check" button ([data-mail], not the plain address in the footer) opens this short form in a dialog instead of a
    bare email: name, work email and company (required), the role, then industry, revenue, ERP and sales team as one tap
    each, and an optional note. Without scripts the buttons stay plain mailto links.
    Sending: if ENDPOINT is set (a form service that accepts a JSON POST, e.g. Formspree or Web3Forms), the request is
@@ -28,9 +28,7 @@
         <p class="fc-tag"><i aria-hidden="true"></i>${esc(t('fc_tag'))}</p>
         <h2 class="fc-h" id="fc-h">${esc(t('fc_h'))}</h2>
         <p class="fc-lead">${esc(t('fc_lead'))}</p>
-        <div class="fc-grid">${field('name', 'text', true, 'name')}${field('email', 'email', true, 'email')}${field('company', 'text', true, 'organization')}${field('role', 'text', false, 'organization-title')}</div>
-        ${chips('ind')}${chips('rev')}${chips('erp')}${chips('team')}
-        <label class="fc-f"><span class="fc-l">${esc(t('fc_msg'))} <em>${esc(t('fc_opt'))}</em></span><textarea name="msg" rows="3" placeholder="${esc(t('fc_msg_ph'))}"></textarea></label>
+        <div class="fc-grid fc-simple">${field('name', 'text', true, 'name')}${field('company', 'text', true, 'organization')}${field('email', 'email', true, 'email')}</div>
         <div class="fc-foot"><button class="fc-send" type="submit"><span>${esc(t('fc_send'))}</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></button>
           <p class="fc-note">${esc(t('fc_privacy'))}</p></div>
       </form>
@@ -47,8 +45,7 @@
   // the details as plain lines, for the email body and the copy fallback
   function lines(form) {
     const d = new FormData(form), v = k => (d.get(k) || '').toString().trim();
-    const rows = [['name', v('name')], ['email', v('email')], ['company', v('company')], ['role', v('role')],
-      ['ind', v('ind')], ['rev', v('rev')], ['erp', v('erp')], ['team', v('team')]];
+    const rows = [['name', v('name')], ['company', v('company')], ['email', v('email')]];
     const out = [t('fc_body'), '', ...rows.filter(r => r[1]).map(([k, x]) => `${t('fc_' + k)}: ${x}`)];
     if (v('msg')) out.push('', v('msg'));
     out.push('', location.origin + location.pathname);
