@@ -25,12 +25,9 @@
     dlg.innerHTML = `<div class="fc">
       <button class="fc-x" type="button" aria-label="${esc(t('fc_close'))}"><i class="ph-light ph-x" aria-hidden="true"></i></button>
       <form class="fc-form" novalidate>
-        <p class="fc-tag"><i aria-hidden="true"></i>${esc(t('fc_tag'))}</p>
         <h2 class="fc-h" id="fc-h">${esc(t('fc_h'))}</h2>
-        <p class="fc-lead">${esc(t('fc_lead'))}</p>
         <div class="fc-grid fc-simple">${field('name', 'text', true, 'name')}${field('company', 'text', true, 'organization')}${field('email', 'email', true, 'email')}</div>
-        <div class="fc-foot"><button class="fc-send" type="submit"><span>${esc(t('fc_send'))}</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></button>
-          <p class="fc-note">${esc(t('fc_privacy'))}</p></div>
+        <div class="fc-foot"><button class="fc-send" type="submit"><span>${esc(t('fc_send'))}</span><i class="ph-light ph-arrow-right" aria-hidden="true"></i></button></div>
       </form>
       <div class="fc-done" hidden tabindex="-1"></div>
     </div>`;
