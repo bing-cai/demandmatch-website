@@ -318,7 +318,7 @@
 <link rel="stylesheet" href="../assets/css/vt.css?v=dc0a6347"><!-- the value tree (2026-12-12) -->
 <link rel="stylesheet" href="../assets/css/wb.css?v=dbba03bd"><!-- the whiteboard page sections (2026-12-13) -->
 <link rel="stylesheet" href="../assets/css/arcade.css?v=56b63d82"><!-- DemandMatch Arcade, Mint (brand 3.2) -->
-<link rel="stylesheet" href="../assets/css/review.css?v=b5c8659e"><!-- the visual review (2026-12-14, Richard: "implement all of it"), loaded last -->
+<link rel="stylesheet" href="../assets/css/review.css?v=7035c253"><!-- the visual review (2026-12-14, Richard: "implement all of it"), loaded last -->
 <link rel="stylesheet" href="../assets/css/sky.css?v=bc33ddd6"><!-- pixel cloud sky + Meadow palette (Richard, 2026-12-16) -->
 </head>
 <body class="home-eh">
@@ -509,19 +509,27 @@
       <p class="wb-ey rv" data-t="wb_uc_ey">应用场景</p>
       <h2 class="h2 rv" data-t="wb_uc_h" data-brain>匹配引擎在哪些环节为您赢得利润</h2>
       <div class="wb-films rv">
-        <!-- value film 1 (2026-12-16, Richard: "put it on the website"): Bing's cloned voice, English with captions burned in -->
-        <figure class="wb-film"><div class="wb-film-v wb-film-real"><video src="../assets/video/value-margin.en.mp4" poster="../assets/video/value-margin.webp" controls playsinline preload="none" width="1080" height="1920" data-ta="wb_fm_label" aria-label="观看影片：不白白让出利润"></video></div>
-          <figcaption><b data-t="wb_fm_t">不白白让出利润</b><span data-t="wb_fm_s">每份报价都按您的规则定价</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="1"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film1">短片 1</span></div>
-          <figcaption><b data-t="wb_f1t">从询价到报价</b><span data-t="wb_f1s">一封邮件变成一份报价草稿</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-out" data-n="2"><span class="uc-p uc-out" aria-hidden="true"><i class="uc-s"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film2">短片 2</span></div>
-          <figcaption><b data-t="wb_f2t">卖掉积压的货</b><span data-t="wb_f2s">库存找到买家</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-out" data-n="3"><span class="uc-p uc-out" aria-hidden="true"><i class="uc-s"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film3">短片 3</span></div>
-          <figcaption><b data-t="wb_f3t">紧俏库存</b><span data-t="wb_f3s">最后几个托盘给谁</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="4"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film4">短片 4</span></div>
-          <figcaption><b data-t="wb_f4t">不落下任何客户</b><span data-t="wb_f4s">还没人提出的补货</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="5"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film5">短片 5</span></div>
-          <figcaption><b data-t="wb_f5t">订单与信息</b><span data-t="wb_f5s">数据表、日期、状态</span></figcaption></figure>
+        <!-- the ten value films (2026-12-16, Richard): Bing's voice, English, captions in the picture; written by tools/value-films.py -->
+        <figure class="wb-film"><div class="wb-film-v wb-film-real"><video src="../assets/video/value-1.en.mp4" poster="../assets/video/value-1.webp" controls playsinline preload="none" width="1080" height="1920" data-ta="wb_v1_label" aria-label="观看影片：守住利润"></video></div>
+          <figcaption><b data-t="wb_v1t">守住利润</b><span data-t="wb_v1s">每份报价都按您的规则定价</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v wb-film-real"><video src="../assets/video/value-2.en.mp4" poster="../assets/video/value-2.webp" controls playsinline preload="none" width="1080" height="1920" data-ta="wb_v2_label" aria-label="观看影片：库存变现金"></video></div>
+          <figcaption><b data-t="wb_v2t">库存变现金</b><span data-t="wb_v2s">陈旧和过剩库存找到合适的买家</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="3"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">即将推出</span></div>
+          <figcaption><b data-t="wb_v3t">赢得更多订单</b><span data-t="wb_v3s">回复更快，引擎学习哪些报价能成交</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="4"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">即将推出</span></div>
+          <figcaption><b data-t="wb_v4t">老客户带来增长</b><span data-t="wb_v4s">挽回、交叉销售、追加销售。即将推出</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="5"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">即将推出</span></div>
+          <figcaption><b data-t="wb_v5t">战略落到清单上</b><span data-t="wb_v5s">您的目标和市场决定每天的工作</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="6"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">即将推出</span></div>
+          <figcaption><b data-t="wb_v6t">可控</b><span data-t="wb_v6s">每份报价都由人批准</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="7"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">即将推出</span></div>
+          <figcaption><b data-t="wb_v7t">几分钟内起草回复</b><span data-t="wb_v7s">库存、价格、运费和利润都已算好</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="8"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">即将推出</span></div>
+          <figcaption><b data-t="wb_v8t">一份排序清单</b><span data-t="wb_v8s">先做什么，为什么</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="9"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">即将推出</span></div>
+          <figcaption><b data-t="wb_v9t">销售机会送到手边</b><span data-t="wb_v9s">到期客户、待售库存、流失客户</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="10"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">即将推出</span></div>
+          <figcaption><b data-t="wb_v10t">值得信赖</b><span data-t="wb_v10s">不确定时，它会询问</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -784,8 +792,8 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/zh.js?v=b61680a6"></script>
-<script src="../assets/js/site.js?v=40fbb53a"></script>
+<script src="../assets/js/zh.js?v=fb3ea675"></script>
+<script src="../assets/js/site.js?v=401c5a11"></script>
 <script src="../assets/js/fitcheck.js?v=3290ea9b"></script>
 <script src="../assets/js/intro.js?v=e3661335"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=77c3bfd5"></script>

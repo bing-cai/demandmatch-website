@@ -319,7 +319,7 @@
 <link rel="stylesheet" href="assets/css/vt.css?v=dc0a6347"><!-- the value tree (2026-12-12) -->
 <link rel="stylesheet" href="assets/css/wb.css?v=dbba03bd"><!-- the whiteboard page sections (2026-12-13) -->
 <link rel="stylesheet" href="assets/css/arcade.css?v=56b63d82"><!-- DemandMatch Arcade, Mint (brand 3.2) -->
-<link rel="stylesheet" href="assets/css/review.css?v=b5c8659e"><!-- the visual review (2026-12-14, Richard: "implement all of it"), loaded last -->
+<link rel="stylesheet" href="assets/css/review.css?v=7035c253"><!-- the visual review (2026-12-14, Richard: "implement all of it"), loaded last -->
 <link rel="stylesheet" href="assets/css/sky.css?v=bc33ddd6"><!-- pixel cloud sky + Meadow palette (Richard, 2026-12-16) -->
 </head>
 <body class="home-eh">
@@ -510,19 +510,27 @@
       <p class="wb-ey rv" data-t="wb_uc_ey">Use Cases</p>
       <h2 class="h2 rv" data-t="wb_uc_h" data-brain>Wo die Matching Engine Ihnen Marge bringt</h2>
       <div class="wb-films rv">
-        <!-- value film 1 (2026-12-16, Richard: "put it on the website"): Bing's cloned voice, English with captions burned in -->
-        <figure class="wb-film"><div class="wb-film-v wb-film-real"><video src="assets/video/value-margin.en.mp4" poster="assets/video/value-margin.webp" controls playsinline preload="none" width="1080" height="1920" data-ta="wb_fm_label" aria-label="Film ansehen: Keine Marge verschenkt"></video></div>
-          <figcaption><b data-t="wb_fm_t">Keine Marge verschenkt</b><span data-t="wb_fm_s">Jedes Angebot nach Ihren Regeln kalkuliert</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="1"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film1">Film 1</span></div>
-          <figcaption><b data-t="wb_f1t">Von der Anfrage zum Angebot</b><span data-t="wb_f1s">Aus einer E-Mail wird ein Angebotsentwurf</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-out" data-n="2"><span class="uc-p uc-out" aria-hidden="true"><i class="uc-s"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film2">Film 2</span></div>
-          <figcaption><b data-t="wb_f2t">Verkaufen, was liegt</b><span data-t="wb_f2s">Bestand findet seine Käufer</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-out" data-n="3"><span class="uc-p uc-out" aria-hidden="true"><i class="uc-s"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film3">Film 3</span></div>
-          <figcaption><b data-t="wb_f3t">Knapper Bestand</b><span data-t="wb_f3s">Wer die letzten Paletten bekommt</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="4"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film4">Film 4</span></div>
-          <figcaption><b data-t="wb_f4t">Kein Kunde vergessen</b><span data-t="wb_f4s">Die Nachbestellung, nach der noch keiner gefragt hat</span></figcaption></figure>
-        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="5"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_film5">Film 5</span></div>
-          <figcaption><b data-t="wb_f5t">Aufträge und Auskünfte</b><span data-t="wb_f5s">Datenblätter, Termine, Status</span></figcaption></figure>
+        <!-- the ten value films (2026-12-16, Richard): Bing's voice, English, captions in the picture; written by tools/value-films.py -->
+        <figure class="wb-film"><div class="wb-film-v wb-film-real"><video src="assets/video/value-1.en.mp4" poster="assets/video/value-1.webp" controls playsinline preload="none" width="1080" height="1920" data-ta="wb_v1_label" aria-label="Film ansehen: Marge geschützt"></video></div>
+          <figcaption><b data-t="wb_v1t">Marge geschützt</b><span data-t="wb_v1s">Jedes Angebot nach Ihren Regeln kalkuliert</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v wb-film-real"><video src="assets/video/value-2.en.mp4" poster="assets/video/value-2.webp" controls playsinline preload="none" width="1080" height="1920" data-ta="wb_v2_label" aria-label="Film ansehen: Bestand wird zu Geld"></video></div>
+          <figcaption><b data-t="wb_v2t">Bestand wird zu Geld</b><span data-t="wb_v2s">Alter und überzähliger Bestand findet die richtigen Käufer</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="3"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">Bald verfügbar</span></div>
+          <figcaption><b data-t="wb_v3t">Mehr Aufträge gewonnen</b><span data-t="wb_v3s">Schneller antworten, und eine Engine, die lernt, was gewinnt</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="4"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">Bald verfügbar</span></div>
+          <figcaption><b data-t="wb_v4t">Wachstum mit Bestandskunden</b><span data-t="wb_v4s">Zurückgewinnen, Cross-Selling, Upselling. Bald verfügbar</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="5"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">Bald verfügbar</span></div>
+          <figcaption><b data-t="wb_v5t">Strategie, die in der Liste ankommt</b><span data-t="wb_v5s">Ihre Ziele und der Markt prägen jeden Arbeitstag</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="6"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">Bald verfügbar</span></div>
+          <figcaption><b data-t="wb_v6t">Kontrolle</b><span data-t="wb_v6s">Ein Mensch gibt jedes Angebot frei</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="7"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">Bald verfügbar</span></div>
+          <figcaption><b data-t="wb_v7t">Antworten in Minuten</b><span data-t="wb_v7s">Bestand, Preis, Fracht und Marge schon berechnet</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="8"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">Bald verfügbar</span></div>
+          <figcaption><b data-t="wb_v8t">Eine priorisierte Liste</b><span data-t="wb_v8s">Was zuerst kommt, und warum</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="9"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">Bald verfügbar</span></div>
+          <figcaption><b data-t="wb_v9t">Verkäufe auf dem Tisch</b><span data-t="wb_v9s">Fällige Kunden, Bestand zum Anbieten, abwandernde Kunden</span></figcaption></figure>
+        <figure class="wb-film"><div class="wb-film-v uc-in" data-n="10"><span class="uc-p uc-in" aria-hidden="true"><i class="uc-o"></i><i class="uc-l"></i><i class="uc-m"></i></span><span data-t="wb_soon">Bald verfügbar</span></div>
+          <figcaption><b data-t="wb_v10t">Verlässlich</b><span data-t="wb_v10s">Wenn es unsicher ist, fragt es nach</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -813,7 +821,7 @@
 </div>
 
 <script>window.SHARED_BASE = 'assets/';</script>
-<script src="assets/js/site.js?v=40fbb53a"></script>
+<script src="assets/js/site.js?v=401c5a11"></script>
 <script src="assets/js/fitcheck.js?v=3290ea9b"></script>
 <script src="assets/js/intro.js?v=e3661335"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="assets/js/systems.js?v=77c3bfd5"></script>

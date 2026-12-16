@@ -171,7 +171,8 @@ html body #product .try-msg { grid-column: 1 / -1; min-height: 1.5em; font-size:
 html body #product .try-msg:empty { display: none; }
 
 /* ---------------------------------------------------------------- the value films (2026-12-16): a real film in a use case tile */
-html body #cases .wb-films { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+html body #cases .wb-films { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 40px; }
 html body #cases .wb-film-v.wb-film-real { padding: 0; overflow: hidden; background: var(--dm-panel); }
 html body #cases .wb-film-real video { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px) { html body #cases .wb-films { grid-template-columns: none; } }
+html body #cases .wb-film-v > span[data-t="wb_soon"]::before { display: none; } /* no play sign on a film that does not exist yet */
