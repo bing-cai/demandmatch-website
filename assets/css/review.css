@@ -169,3 +169,9 @@ html body #product .try-msg { grid-column: 1 / -1; min-height: 1.5em; font-size:
 @media (max-width: 760px) { html body #product .try-film-win { height: auto; } html body #product .try-form { grid-template-columns: 1fr; } html body #product .try-ask { padding: 24px 20px; } }
 @media (prefers-reduced-motion: reduce) { html body #product .try-go:active { transform: none; } }
 html body #product .try-msg:empty { display: none; }
+
+/* ---------------------------------------------------------------- the value films (2026-12-16): a real film in a use case tile */
+html body #cases .wb-films { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+html body #cases .wb-film-v.wb-film-real { padding: 0; overflow: hidden; background: var(--dm-panel); }
+html body #cases .wb-film-real video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) { html body #cases .wb-films { grid-template-columns: none; } }
