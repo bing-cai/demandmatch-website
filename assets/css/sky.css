@@ -102,12 +102,18 @@ html body #hero .hero-proof b { font-weight: 700; }
 html body #hero .hero-proof-d { flex: none; width: 9px; height: 9px; background: var(--dm-act, #1f7a45); transform: translateY(-1px); }
 @media (max-width: 1099px) { html body #hero > .hero-proof { margin-inline: auto; justify-content: center; text-align: center; } html body #hero .hero-proof-d { display: none; } }
 
-/* 4 one rhythm: every section the same distance from the next, no screen of bare sky (was 250 to 350px in places) */
+/* 4 one rhythm, Apple spacing (Richard picked option C, 2026-12-16): 120px above and below every section, and every second
+   section on a soft white band over the sky, so one section clearly ends before the next begins (as apple.com alternates
+   white and grey). The band runs the full width even where the section itself is a narrow .wrap */
+html body.home-eh main > section:is(#diff, #silo, #roi, #custom, #team, #faq) {
+  background: rgb(255 255 255 / .72) !important; box-shadow: 0 0 0 100vmax rgb(255 255 255 / .72) !important; clip-path: inset(0 -100vmax) !important; }
 @media (min-width: 900px) {
   html body.home-eh main > section:not(#hero):not(#contact) { margin-top: 0 !important; min-height: 0 !important; }
-  html body.home-eh main > section:not(#hero):not(#product):not(#contact) { padding-top: 64px !important; padding-bottom: 64px !important; }
-  html body.home-eh main > section#product:not(#hero) { margin-block: 64px !important; }
-  html body.home-eh main > section#contact { margin-top: 64px !important; }
+  html body.home-eh main > section:not(#hero):not(#product):not(#contact) { padding-top: 120px !important; padding-bottom: 120px !important; }
+  html body.home-eh main > section#product:not(#hero) { margin-block: 0 !important; }
+}
+@media (max-width: 899px) {
+  html body.home-eh main > section:is(#diff, #silo, #roi, #custom, #team, #faq) { padding-top: 72px !important; padding-bottom: 72px !important; }
 }
 
 /* 6 quotes: who said them, once, above the strip; the cards carry only the words (the strip keeps running) */
