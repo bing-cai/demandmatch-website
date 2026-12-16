@@ -46,10 +46,48 @@ function frame(now){
     L.cs.forEach(function(c){
       var w=c.img.width,span=W+w,x=Math.round((((c.x+t*L.dr*8/PX)%span)+span)%span-w);
       var y=Math.round(((c.y-sy*L.sp/PX)%L.f+L.f)%L.f-c.img.height);
-      if(y<H&&y+c.img.height>0)cx.drawImage(c.img,x,y);
+      if(!(y<H&&y+c.img.height>0)){c.v=0;return}
+      var hit=covers(x*PX,y*PX,w*PX,c.img.height*PX);
+      if(c.v==null)c.v=hit?0:1;
+      c.v+=((hit?0:1)-c.v)*(still?1:.08); /* a cloud drifting towards words fades out, and back in once clear */
+      if(c.v>.02){cx.globalAlpha=L.a*c.v;cx.drawImage(c.img,x,y)}
     });
   });
   cx.globalAlpha=1;requestAnimationFrame(frame);
 }
+/* Clouds only where no words stand on the sky (Richard, 2026-12-16): every element with its own text whose ancestors are all
+   see-through (no background, no card) marks a zone; a cloud overlapping a zone is not drawn. Zones are measured in page
+   coordinates and re-measured on resize and every 1.5 s, as the page reveals and changes. */
+var zones=[],PAD=28;
+function clear(el){
+  for(var n=el;n&&n!==document.body;n=n.parentElement){
+    var c=getComputedStyle(n);
+    if(c.backgroundImage!=='none')return false;
+    var m=c.backgroundColor.match(/[\d.]+/g);
+    if(m&&(m.length<4||+m[3]>0))return false;
+    if(n.id==='dm-sky'||n.classList.contains('top'))return false;
+  }
+  return true;
+}
+function measure(){
+  var seen=new Set(),out=[],ok=new Map(),wk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),t;
+  while(t=wk.nextNode()){
+    if(!/\S/.test(t.nodeValue))continue;
+    var el=t.parentElement;if(!el||seen.has(el))continue;seen.add(el);
+    if(!el.offsetParent&&getComputedStyle(el).position!=='fixed')continue;
+    if(!ok.has(el))ok.set(el,clear(el));
+    if(!ok.get(el))continue;
+    var r=document.createRange();r.selectNodeContents(el);var b=r.getBoundingClientRect();
+    if(b.width<2||b.height<2)continue;
+    out.push([b.left-PAD,b.top+scrollY-PAD,b.right+PAD,b.bottom+scrollY+PAD]);
+  }
+  zones=out;
+}
+function covers(x,y,w,h){
+  var top=y+scrollY,bot=top+h,r=x+w;
+  for(var i=0;i<zones.length;i++){var z=zones[i];if(x<z[2]&&r>z[0]&&top<z[3]&&bot>z[1])return true}
+  return false;
+}
+addEventListener('load',measure);setTimeout(measure,300);setInterval(measure,1500);addEventListener('resize',function(){setTimeout(measure,100)});
 addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 })();

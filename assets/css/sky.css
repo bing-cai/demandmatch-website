@@ -65,14 +65,7 @@ html body .vt-co-b { min-height: 24px; }
    and a soft pale glow sits only behind text that stands on the sky (eyebrow, headline, lead). No lane, no box edges. */
 html, body { background: #eef7fc !important; }
 #dm-sky { opacity: .38; filter: saturate(1.15); }
-html body :is(.hero > .h1, .hero > .lead, .wrap > .wb-ey, .wrap > .h2, .wrap > .wb-lead, .sec-h > .h2, .pilot-h > .h2, .who > .h2, .td-txt > :is(.wb-ey, .h2, .td-p)) { position: relative; isolation: isolate; }
-html body :is(.hero > .h1, .hero > .lead, .wrap > .wb-ey, .wrap > .h2, .wrap > .wb-lead, .sec-h > .h2, .pilot-h > .h2, .who > .h2, .td-txt > :is(.wb-ey, .h2, .td-p))::before {
-  content: ""; position: absolute; inset: -28px -48px; z-index: -1; pointer-events: none;
-  background: rgb(238 247 252 / .9); filter: blur(24px); border-radius: 40px;
-}
-/* a later block's glow must not cover the words above it: eyebrow over headline over lead */
-html body :is(.wrap > .wb-ey, .td-txt > .wb-ey) { z-index: 2; }
-html body :is(.hero > .h1, .wrap > .h2, .sec-h > .h2, .pilot-h > .h2, .who > .h2, .td-txt > .h2) { z-index: 1; }
+/* (2026-12-16, Richard: no fluffy glow behind the words) the clouds keep clear of words instead: sky.js fades out any cloud that would sit behind text on the sky */
 /* the engine as a brain (Richard, 2026-12-16): pixel brain, then "Today's priority list" opening the list window */
 html body .wb-four .wb-brain { position: relative; z-index: 6; gap: 12px; }
 html body .wb-four .wb-brain .wb-brainpx { width: 144px; height: 102px; image-rendering: pixelated; margin-bottom: 4px; }
@@ -86,3 +79,5 @@ html body .wb-bmx .wb-x { left: 50%; right: auto; top: 100%; transform: translat
 /* the open state shares its class name with the old frame under the engine (wb.css .wb-open): keep the button as it is when the list is open */
 html body .wb-bmx .wb-eqw.wb-open { margin: 0; padding: 0; background: none; box-shadow: none; z-index: auto; display: inline-flex; }
 html body .wb-bmx .wb-eqb.wb-eng-btn { flex: none; flex-direction: row; align-items: center; justify-content: center; gap: 10px; padding: 10px 12px; font-size: 15px; text-align: center; white-space: normal; text-wrap: balance; }
+/* the brain stays still (Richard, 2026-12-16: static, not flashing); arcade.css flashes .wb-mark */
+html body .wb-four .wb-brain .wb-brainpx { animation: none !important; }
