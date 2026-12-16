@@ -2,7 +2,7 @@
 
 > Enable exponential sales and margin growth: DemandMatch matches your inventory with your customers' demand, automatically. Software for distributors of chemicals, plastics and industrial goods with $1bn+ in revenue.
 
-Enable exponential margin and sales growth.
+Every request, every pallet, every open offer. Ranked each morning by the gross profit at stake.
 For chemical, plastics and industrial distributors with $1bn+ revenue.
 
 Website: https://demandmatch.io/en/ · Deutsch: https://demandmatch.io/ · Contact: hello@demandmatch.io

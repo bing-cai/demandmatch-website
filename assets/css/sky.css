@@ -87,3 +87,37 @@ html body .wb-flows :is(.wb-fly, .wb-gh) { display: none !important; }
 html body .fc-form .fc-h { margin-bottom: 20px; }
 /* one arrow per button (Richard, 2026-12-16): buttons that already show an arrow icon get no second arrow on hover (eh.css .btn-ink::after) */
 html body.home-eh .btn-ink:has(.btn-ic)::after { display: none !important; }
+
+/* ---------------------------------------------------------------- audit fixes (Richard, 2026-12-16: boards 1, 4, 5, 6, 7) */
+/* 1 hero: a second way in (the product) and the live-customer fact under the actions */
+@media (min-width: 1100px) {
+  html body #hero > .hero-act { gap: 12px; flex-wrap: wrap; align-items: center; }
+  html body #hero .hero-try { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 6px 0 20px; font-size: 18px; }
+  html body #hero .hero-try .btn-ic { width: 40px; height: 40px; display: grid; place-items: center; }
+  html body #hero > .hero-proof { grid-column: 1; grid-row: 4; align-self: start; }
+  html body #hero > .vn { grid-row: 1 / span 4; }
+}
+html body #hero > .hero-proof { display: flex; gap: 10px; align-items: baseline; margin: 22px 0 0; max-width: 52ch; font-size: 15px; line-height: 1.45; color: var(--dm-ink); text-align: left; }
+html body #hero .hero-proof b { font-weight: 700; }
+html body #hero .hero-proof-d { flex: none; width: 9px; height: 9px; background: var(--dm-act, #1f7a45); transform: translateY(-1px); }
+@media (max-width: 1099px) { html body #hero > .hero-proof { margin-inline: auto; justify-content: center; text-align: center; } html body #hero .hero-proof-d { display: none; } }
+
+/* 4 one rhythm: every section the same distance from the next, no screen of bare sky (was 250 to 350px in places) */
+@media (min-width: 900px) {
+  html body.home-eh main > section:not(#hero):not(#contact) { margin-top: 0 !important; min-height: 0 !important; }
+  html body.home-eh main > section:not(#hero):not(#product):not(#contact) { padding-top: 64px !important; padding-bottom: 64px !important; }
+  html body.home-eh main > section#product:not(#hero) { margin-block: 64px !important; }
+  html body.home-eh main > section#contact { margin-top: 64px !important; }
+}
+
+/* 6 quotes: who said them, once, above the strip; the cards carry only the words (the strip keeps running) */
+html body #today .td-q-h { margin: 56px 0 16px; font-family: var(--dm-font-head); font-size: clamp(20px, 2vw, 26px); line-height: 1.25; color: var(--dm-ink); }
+html body #today .td-q figcaption { display: none; }
+
+/* 7 header: one action; the three languages fold into one small switch that opens on hover or focus */
+html body .top-r .lang { position: relative; display: flex; flex-direction: column; height: 32px; overflow: visible; z-index: 2; }
+html body .top-r .lang button { order: 1; }
+html body .top-r .lang button[aria-pressed="true"] { order: 0; }
+html body .top-r .lang button[aria-pressed="true"]::after { content: "▾"; margin-left: 4px; font-size: 10px; }
+html body .top-r .lang:not(:hover):not(:focus-within) button[aria-pressed="false"] { display: none; }
+html body .top-r .lang:is(:hover, :focus-within) button[aria-pressed="false"] { background: #fff; }

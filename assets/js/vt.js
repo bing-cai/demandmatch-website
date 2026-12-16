@@ -209,7 +209,7 @@
         <svg class="vt-lines" aria-hidden="true"></svg>
         <div class="vt-drv">
           <div class="vt-flat"></div>
-          ${OUTS.map((g, gi) => `<div class="vt-grp${gi ? ' shut' : ''}" data-g="${g}"><button type="button" class="vt-gh" aria-expanded="${!gi}" data-g="${g}"><span class="vt-gh-k"><b>${esc(X.out[g][0])}</b><small>${esc(fill(X.grp_n, { n: DRIVERS.filter(l => l.grp === g).length }))}</small></span><b class="vt-gh-v"></b><i class="vt-gh-c" aria-hidden="true"></i></button>${out(g).replace('vt-o"', 'vt-o vt-o-in"')}${DRIVERS.filter(l => l.grp === g).map(driver).join('')}</div>`).join('')}
+          ${OUTS.map((g, gi) => `<div class="vt-grp shut" data-g="${g}"><button type="button" class="vt-gh" aria-expanded="false" data-g="${g}"><span class="vt-gh-k"><b>${esc(X.out[g][0])}</b><small>${esc(fill(X.grp_n, { n: DRIVERS.filter(l => l.grp === g).length }))}</small></span><b class="vt-gh-v"></b><i class="vt-gh-c" aria-hidden="true"></i></button>${out(g).replace('vt-o"', 'vt-o vt-o-in"')}${DRIVERS.filter(l => l.grp === g).map(driver).join('')}</div>`).join('')}
         </div>
         <div class="vt-outs">${OUTS.map(out).join('')}</div>
         <div class="vt-tot">
@@ -534,7 +534,7 @@
   // They open on a click or tap only (Richard, 2026-12-13: no more opening by themselves); hover was ruled out because the
   // rows move while groups open and close, so a hover would set off the next one. A click on an outcome card opens its group too
   const grps = qa('.vt-grp');
-  let openG = 0, cyc = 0, stopped = false;
+  let openG = -1, cyc = 0, stopped = false; // all groups start shut: the total and the four groups first, drivers on a click (Richard, 2026-12-16)
   const openOnly = i => {
     openG = i;
     grps.forEach((g, k) => { g.classList.toggle('shut', k !== i); g.querySelector('.vt-gh').setAttribute('aria-expanded', String(k === i)); });
@@ -542,7 +542,7 @@
   };
   // keep the height of the tallest group open, so nothing below moves while they cycle
   const reserve = () => {
-    drv.style.minHeight = ''; if (mode === 'rank') return;
+    drv.style.minHeight = ''; if (mode === 'rank' || openG < 0) return;
     const keep = openG; let hi = 0;
     grps.forEach((g, i) => { grps.forEach((h, k) => h.classList.toggle('shut', k !== i)); hi = Math.max(hi, drv.offsetHeight); });
     openOnly(keep); drv.style.minHeight = `${hi}px`;
