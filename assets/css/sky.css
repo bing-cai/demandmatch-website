@@ -984,3 +984,31 @@ html body #board .wb-lead-s { display: none; }
   html body #silo .wb-after .wb-pills span { font-size: 11px !important; line-height: 1.1 !important; height: 70px !important; }
   html body #board .wb-think :is(ol li span, .wb-think-h small) { color: #ffffff !important; -webkit-text-fill-color: #ffffff; opacity: 1 !important; }
 }
+/* Computers (Richard, 2026-12-17): the button reads "Brain loading …" while the tiles fly in, then "Brain charged" shows on the
+   screen and the button switches to "Now see the priority list"; it glows until it is opened. */
+html body #diff :is(.bf-msg, .bf-st-load, .bf-st-go) { display: none; }
+@media (min-width: 761px) {
+  html body #diff .wb-brain.bf-loading .bf-st-tl, html body #diff .wb-brain.bf-full .bf-st-tl { display: none; }
+  html body #diff .wb-brain.bf-loading .bf-st-load { display: inline; }
+  html body #diff .wb-brain.bf-loading .wb-eng-btn { opacity: .6; }
+  html body #diff .wb-brain.bf-full .bf-st-go { display: inline; }
+  html body #diff .wb-brain.bf-full .bf-msg { display: block; position: absolute; left: 0; right: 0; top: 18%; text-align: center; font-family: var(--dm-font-head); font-size: 22px; color: #f9d967; letter-spacing: .04em; z-index: 2; }
+  html body #diff .wb-brain.bf-full .bf-msg::before { content: "\2713  "; }
+  html body #diff .wb-brain.bf-full .wb-eng-btn { box-shadow: 0 0 0 3px #d0021b; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  html body #diff .wb-brain.bf-full .wb-eng-btn { animation: ow-btnglow 1.2s steps(2) infinite; }
+  html body #diff .wb-brain.bf-full .bf-msg { animation: ow-blink 1s steps(2) 3; }
+}
+@keyframes ow-btnglow { 50% { box-shadow: 0 0 0 3px #f9d967; transform: scale(1.04); } }
+@keyframes ow-blink { 50% { opacity: 0; } }
+/* phones: a two-word tile label may wrap onto a second line instead of running over the tile edge */
+@media (max-width: 760px) { html body #silo .wb-after .wb-pills span { white-space: normal !important; overflow-wrap: anywhere; } }
+@media (min-width: 761px) {
+  html body #diff .wb-brain.bf-full .bf-msg { position: static !important; font-size: 20px !important; }
+  html body #diff .wb-brain.bf-full .bf-msg::before { content: "> " !important; }
+  html body #diff .wb-brain.bf-full .bf-msg::after { content: " \2713"; }
+  html body #diff .wb-brain.bf-full .ow-scr > b { display: none !important; }
+}
+/* audit 2026-12-17: the engine's steps and subline in full white on the blue on computers too */
+html body #board .wb-think :is(ol li span, .wb-think-h small) { color: #ffffff !important; -webkit-text-fill-color: #ffffff; opacity: 1 !important; }

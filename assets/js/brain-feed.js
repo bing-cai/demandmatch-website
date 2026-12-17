@@ -66,7 +66,7 @@
     const n = Math.max(dem.length, sup.length, co.length, mk.length);
     // Company and Market feed often too (Richard, 2026-12-17: "mehr von Market und Company"): their one tile flies on every turn
     for (let i = 0; i < n; i++) [dem[i], co[0], sup[i], mk[0]].forEach(t => t && tiles.push(t));
-    total = tiles.length; lv = 0; setMeter(total); grow();
+    total = tiles.length; lv = 0; setMeter(total); grow(); brain.classList.remove('bf-full'); brain.classList.add('bf-loading');
     const GAP = 140; // the whole feed in about 4 s (Richard, 2026-12-17)
     tiles.forEach((t, i) => setTimeout(() => {
       const r = t.getBoundingClientRect(), f = four.getBoundingClientRect();
@@ -88,9 +88,25 @@
       if (btn) btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'steps(4, end)' });
       meter.animate([{ opacity: 1 }, { opacity: .3 }, { opacity: 1 }, { opacity: .3 }, { opacity: 1 }], { duration: 640, easing: 'steps(4, end)' });
     }, end);
-    // then the priority list opens over the screen by itself, stays a while and closes; the next round follows (Richard, 2026-12-17)
-    const bm = brain.querySelector('[data-wb-bm]');
-    setTimeout(() => { if (bm && inView) bm.dispatchEvent(new Event('wb:auto-open')); }, end + 250);
+    // computers (Richard, 2026-12-17): when the bar is full the screen says "Brain charged" and the button switches to
+    // "Now see the priority list"; the list opens only when the visitor clicks or points at it. The brain stays charged
+    // until the list has been opened and closed again, then the next round starts.
+    const bm = brain.querySelector('[data-wb-bm]'), eqw = brain.querySelector('.wb-eqw');
+    if (wide()) {
+      setTimeout(() => {
+        brain.classList.remove('bf-loading'); brain.classList.add('bf-full');
+        let seen = false;
+        const mo = new MutationObserver(() => {
+          const open = eqw.classList.contains('wb-open');
+          if (open) seen = true;
+          else if (seen) { mo.disconnect(); setTimeout(() => { brain.classList.remove('bf-full'); lv = 0; grow(); busy = false; round(); }, 1200); }
+        });
+        if (eqw) mo.observe(eqw, { attributes: true, attributeFilter: ['class'] }); else busy = false;
+      }, end);
+      return;
+    }
+    // phones: the list pops up on the screen by itself, stays a while and closes; the next round follows
+    setTimeout(() => { brain.classList.remove('bf-loading'); if (bm && inView) bm.dispatchEvent(new Event('wb:auto-open')); }, end + 250);
     setTimeout(() => { if (bm) bm.dispatchEvent(new Event('wb:auto-close')); lv = 0; grow(); }, end + 7500);
     setTimeout(() => { busy = false; if (!brain.querySelector('.wb-eqw.wb-open')) round(); else setTimeout(() => { busy = false; round(); }, 4000); }, end + 9000);
   };
