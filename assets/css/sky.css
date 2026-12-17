@@ -108,7 +108,7 @@ html body #hero .hero-proof-d { flex: none; width: 9px; height: 9px; background:
 html body.home-eh main > section:is(#diff, #silo, #roi, #custom, #team, #faq) {
   background: none !important; box-shadow: none !important; clip-path: none !important;
   /* the band reaches the window's edges through border-image (ink overflow only), so nothing inside is clipped: the priority list may hang below (Richard, 2026-12-16) */
-  border-image: conic-gradient(#ffffff 0 0) fill 0 / 0 / 0 100vmax !important; }
+  border-image: conic-gradient(rgb(255 255 255 / .72) 0 0) fill 0 / 0 / 0 100vmax !important; }
 @media (min-width: 900px) {
   html body.home-eh main > section:not(#hero):not(#contact) { margin-top: 0 !important; min-height: 0 !important; }
   html body.home-eh main > section:not(#hero):not(#product):not(#contact) { padding-top: 120px !important; padding-bottom: 120px !important; }
@@ -155,10 +155,3 @@ html body .wb-four .wb-cn { animation: none !important; }
 html body #cases .wb-film { position: relative; }
 html body :is(#cases .wb-film, .wb-tip):is(:hover, :focus-within, :focus-visible) { z-index: 60; }
 html body .wb-pop { z-index: 61; }
-
-/* Option A (Richard, 2026-12-17, canvas JWfKVcL3KU7gfdJZPiNJYp): white surfaces were too close to the pale sky. Bands are solid white
-   and every card on the page lifts off the sky with a soft shadow, under its pixel bevel. Nothing else changes. */
-html:root { --dm-lift: 0 10px 30px rgb(23 50 58 / .14), 0 2px 6px rgb(23 50 58 / .08); --dm-lift-s: 0 4px 14px rgb(23 50 58 / .10), 0 1px 3px rgb(23 50 58 / .06); }
-html body main :is(.in-frame, .wb-film-v, .wb-panel, .wb-four .wb-card, .wb-card.wb-bd, .wb-card.wb-team, .vt-top, .vt-tot, .vn-sum) { box-shadow: var(--dm-bevel), var(--dm-lift) !important; clip-path: none !important; }
-html body main :is(.td-q, .faq-i) { box-shadow: var(--dm-bevel), var(--dm-lift-s) !important; clip-path: none !important; }
-/* the shadow needs the square corner (the pixel-corner clip would cut it off), as drawn in option A */
