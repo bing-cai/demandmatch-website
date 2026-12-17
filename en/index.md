@@ -1,6 +1,6 @@
 # DemandMatch: Automatically match inventory with demand.
 
-> Enable exponential sales and margin growth: DemandMatch matches your inventory with your customers' demand, automatically. Software for distributors of chemicals, plastics and industrial goods with $1bn+ in revenue.
+> Enable exponential sales and margin growth: DemandMatch matches your inventory with your customers' demand, automatically. Software for wholesalers, traders and distributors with €1bn+ in revenue.
 
 Every request, every pallet, every open offer. Ranked each morning by the gross profit at stake.
 For chemical, plastics and industrial distributors with $1bn+ revenue.
@@ -123,43 +123,55 @@ Example for a distributor with €1.2bn revenue, 12% gross margin, stock at 12% 
 
 ### What is DemandMatch?
 
-DemandMatch is software for B2B distribution. It matches your inventory with your customers' demand automatically: for every request from email, phone or CRM it finds the right material, warehouse and margin and prepares the offer. The other way round, it finds the customers who buy exactly what sits in overstock or arrives inbound. Your sales team reviews and approves.
+DemandMatch is software for wholesalers, traders and distributors. It matches what you have in stock and inbound with what your customers need, automatically. For every request from email, phone or CRM it finds the right product, warehouse and price and prepares the offer. The other way round, it finds the customers who buy what sits in overstock, ages in the warehouse or arrives inbound. Every morning each account executive gets one list, ranked by the gross profit at stake. Your team reviews and approves.
 
 ### Who is DemandMatch for?
 
-For distributors and wholesalers of chemicals, plastics and industrial goods with at least $1bn in annual revenue, above all for heads of sales, field sales and inside sales teams who have to bring many requests and a lot of stock together.
+For wholesalers, trading houses and distributors with more than €1bn in annual revenue that sell from stock to many business customers: chemicals and plastics, metals, electronic components, industrial and technical supplies, building materials, food ingredients and similar goods. It fits best where thousands of products and several warehouses meet a large sales team and many requests a day. It is built for heads of sales, account executives and inside sales, and for the CFO who wants to see it in margin and stock.
+
+### Why does a company of that size need it?
+
+Because at that size nobody sees everything. The ERP knows the stock, the CRM knows the customers, the inbox holds the requests, and your account executives connect the three by hand. Requests wait, offers go out below the price your rules allow, customers who are due to reorder are not called, and stock ages until it is written off. Each gap is small. Across a billion in revenue they add up to millions a year. DemandMatch connects the three and puts the most valuable next step at the top of each person's list.
 
 ### What does DemandMatch bring to a sales team?
 
-More sales, because no request is left waiting and no customer is forgotten. Better margin, because every offer accounts for freight, storage and your pricing rules, and stock that sits gets sold instead of written off. And less manual work: reading, matching and writing the offer run automatically.
-
-### How is the price set?
-
-On the value we measure together, not from a price list. Distributors differ too much in size, systems and scope for one price to be fair to all. In the value assessment both sides write down how things run today and how we calculate, on your data. The license is then set on that measured value, so it is always a small part of it, and it is fixed for a year. At every renewal we measure again.
+More sales, because no request is left waiting and customers who are due to reorder get a call in time. Better margin, because every offer accounts for your pricing rules, freight and storage, and stock gets sold before it ages instead of written off. Less cash tied up in stock. And less manual work: reading, matching and writing the offer run automatically, so your team spends its time with customers.
 
 ### What value can a distributor with €1.2bn revenue expect?
 
-At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.9m (upside) a year: from better margin per tonne, more orders, avoided write-downs, lower storage cost and freight. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: after a price round, prices are updated two days earlier, at an average order of €10,000 about 1.5 orders per person in sales per year are added, and 3.5% of stock finds a buyer earlier. A 20% overlap haircut is already taken off. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption.
+At €1.2bn revenue, 12% gross margin and stock at 12% of revenue we calculate €2.4m (conservative) to €6.9m (upside) a year: from better margin, more orders, avoided write-downs, lower storage cost and freight. On top comes €5m to €15m of cash released from stock, once. The conservative case assumes little: after a price round, prices are updated two days earlier, at an average order of €10,000 about 1.5 orders per person in sales per year are added, and 3.5% of stock finds a buyer earlier. A 20% overlap haircut is already taken off. Freed sales time is shown separately. The calculator on this page lets you adjust every assumption for your own business.
 
 ### How much does DemandMatch cost?
 
 The fit check and the value assessment cost you nothing. The three weeks of the value assessment are our investment; from you we need only a read-only data extract. The 30-day pilot gets a fixed offer that depends on its scope. The license is set after we have measured the value on your data, so you decide on numbers, not on a price list.
 
+### How is the price set?
+
+On the value we measure together, not from a price list. Wholesalers and distributors differ too much in size, systems and scope for one price to be fair to all. In the value assessment both sides write down how things run today and how we calculate, on your data. The license is then set on that measured value, so it is always a small part of it, and it is fixed for a year. At every renewal we measure again.
+
+### How does DemandMatch decide what comes first?
+
+By the gross profit at stake. Each task is then weighted by what makes it urgent: a customer waiting, a held offer about to lapse, stock that ages or is overstocked, a market price that moves, a product line your management wants to grow, a strategic customer. Every line says why it is where it is. The AI reads requests and writes text; it never sets a quantity, a price or a date. Those come from your data and your rules.
+
 ### Which systems does DemandMatch work with?
 
-DemandMatch reads from the systems you already run: ERP such as SAP, Oracle, Odoo or DATEV, CRM such as HubSpot, the inbox (Outlook, Gmail) and messengers such as WhatsApp or Slack. Nothing is replaced and there is no system change.
+DemandMatch reads from the systems you already run: SAP directly, or a data warehouse such as Snowflake; Microsoft 365 for the shared sales inbox; your CRM through a read-only export. Other ERPs and CRMs connect the same way, through an extract or your data warehouse. Nothing is replaced and there is no migration.
 
 ### Does DemandMatch send offers to customers by itself?
 
-No. DemandMatch prepares, a person decides. No offer and no email goes out before your sales team has seen and approved it.
+No. DemandMatch prepares, a person decides. No offer and no email goes out before your sales team has seen and approved it. When DemandMatch is unsure about a request, it does not guess: the request is marked for a look, with the reason in words.
 
 ### What happens to our data?
 
-No system change, no big project. DemandMatch has read-only access to ERP, CRM and inbox and changes nothing there. Your data stays where it is. We set up the connection and access rights together with your IT.
+No system change, no big project. DemandMatch reads from ERP, CRM and inbox. The only thing it puts back is drafts in your inbox, which your team sends itself. Anything more, such as entering an approved quotation in SAP, is switched on only if you want it. Your data stays where it is. We set up the connection and access rights together with your IT. Before the pilot you get a data processing agreement under Art. 28 GDPR and an information pack for your works council.
+
+### Does DemandMatch rate individual salespeople?
+
+No. There is no ranking of people, no handling times per person and no quotas per person. Reports show teams, not individuals. DemandMatch is there to help your people sell, not to watch them.
 
 ### How do we get started?
 
-With a free fit check: you send us a few facts first (industry, revenue, ERP, size of your sales team), so we only talk where it fits. Then a value assessment on one division's data and a 30-day pilot on your real data, for one product family and one team, with success criteria agreed in writing upfront. Week 1: connect read-only. Week 2: match your real requests against your real stock, with your rules on margin and customers. Weeks 3 and 4: your team works with it, and together we measure what it brings.
+With a free fit check: you send us your name, company and email, and we check whether it fits before anyone spends time. Then a value assessment on one division's data and a 30-day pilot on your real data, for one product line and one team, with success criteria agreed in writing upfront. Week 1: connect read-only. Week 2: match your real requests against your real stock, with your rules on margin and customers. Weeks 3 and 4: your team works with it, and together we measure what it brings.
 
 ### Who is behind DemandMatch?
 

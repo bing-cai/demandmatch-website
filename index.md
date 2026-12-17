@@ -1,6 +1,6 @@
 # DemandMatch: Bestand automatisch mit der Nachfrage zusammenbringen.
 
-> Exponentielles Wachstum bei Umsatz und Marge: DemandMatch gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab. Software für Distributoren von Chemie, Kunststoffen und Industriebedarf ab 1 Mrd. € Umsatz.
+> Exponentielles Wachstum bei Umsatz und Marge: DemandMatch gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab. Software für Großhändler, Handelshäuser und Distributoren ab 1 Mrd. € Umsatz.
 
 Jede Anfrage, jede Palette, jedes offene Angebot. Jeden Morgen sortiert nach dem Rohertrag, der auf dem Spiel steht.
 Für Chemie-, Kunststoff- und Industriedistributoren ab 1 Mrd. € Umsatz.
@@ -123,43 +123,55 @@ Beispiel für einen Distributor mit 1,2 Mrd. € Umsatz, 12 % Bruttomarge, 12 % 
 
 ### Was ist DemandMatch?
 
-DemandMatch ist Software für den B2B-Handel. Sie gleicht Ihren Bestand automatisch mit dem Bedarf Ihrer Kunden ab: Zu jeder Anfrage aus E-Mail, Telefon oder CRM findet sie das passende Material, das Lager und die Marge und bereitet das Angebot vor. Umgekehrt findet sie für Überbestand und Ware im Zulauf die Kunden, die genau das kaufen. Ihr Vertrieb prüft und gibt frei.
+DemandMatch ist Software für Großhändler, Handelshäuser und Distributoren. Sie gleicht automatisch ab, was Sie auf Lager und im Zulauf haben, mit dem, was Ihre Kunden brauchen. Zu jeder Anfrage aus E-Mail, Telefon oder CRM findet sie das passende Produkt, das Lager und den Preis und bereitet das Angebot vor. Umgekehrt findet sie die Kunden, die kaufen, was im Überbestand liegt, im Lager altert oder im Zulauf ist. Jeden Morgen bekommt jede Person im Vertrieb eine Liste, sortiert nach dem Rohertrag, um den es geht. Ihr Team prüft und gibt frei.
 
 ### Für wen ist DemandMatch gemacht?
 
-Für Distributoren und Großhändler von Chemie, Kunststoffen und Industriebedarf mit mindestens 1 Mrd. € Jahresumsatz, vor allem für Vertriebsleitung, Außendienst und Innendienst, die viele Anfragen und viel Bestand zusammenbringen müssen.
+Für Großhändler, Handelshäuser und Distributoren mit mehr als 1 Mrd. € Jahresumsatz, die ab Lager an viele Geschäftskunden verkaufen: Chemie und Kunststoffe, Metalle, Elektronikbauteile, Industrie- und Technikbedarf, Baustoffe, Lebensmittelrohstoffe und Vergleichbares. Am besten passt es, wo Tausende Artikel und mehrere Lager auf ein großes Vertriebsteam und viele Anfragen am Tag treffen. Gemacht ist es für Vertriebsleitung, Außendienst und Innendienst, und für die Finanzleitung, die es an Marge und Bestand sehen will.
+
+### Warum braucht ein Unternehmen dieser Größe das?
+
+Weil in dieser Größe niemand mehr alles sieht. Das ERP kennt den Bestand, das CRM die Kunden, im Postfach liegen die Anfragen, und Ihr Vertrieb verbindet die drei von Hand. Anfragen warten, Angebote gehen unter dem Preis raus, den Ihre Regeln erlauben, Kunden, die nachbestellen müssten, werden nicht angerufen, und Ware altert, bis sie abgeschrieben wird. Jede Lücke ist klein. Auf eine Milliarde Umsatz summieren sie sich zu Millionen im Jahr. DemandMatch verbindet die drei und setzt den wertvollsten nächsten Schritt oben auf die Liste jeder Person.
 
 ### Was bringt DemandMatch dem Vertrieb?
 
-Mehr Umsatz, weil keine Anfrage liegen bleibt und kein Kunde vergessen wird. Bessere Marge, weil jedes Angebot mit Fracht, Lager und Ihren Preisregeln rechnet und liegende Ware verkauft statt abgeschrieben wird. Und weniger Handarbeit: Lesen, Abgleichen und Angebot schreiben laufen automatisch.
-
-### Wie entsteht der Preis?
-
-Aus dem Wert, den wir gemeinsam messen, nicht aus einer Preisliste. Distributoren unterscheiden sich zu stark in Größe, Systemen und Umfang, als dass ein Preis für alle fair wäre. In der Potenzialanalyse halten beide Seiten schriftlich fest, wie es heute läuft und wie wir rechnen, mit Ihren Daten. Auf diesem gemessenen Wert legen wir die Lizenz fest. Sie ist deshalb immer nur ein kleiner Teil davon und steht für ein Jahr fest. Bei jeder Verlängerung messen wir neu.
+Mehr Umsatz, weil keine Anfrage liegen bleibt und Kunden, die nachbestellen müssten, rechtzeitig einen Anruf bekommen. Bessere Marge, weil jedes Angebot mit Ihren Preisregeln, Fracht und Lager rechnet und Ware verkauft wird, bevor sie altert, statt abgeschrieben zu werden. Weniger Kapital im Bestand. Und weniger Handarbeit: Lesen, Abgleichen und Angebot schreiben laufen automatisch, Ihr Team hat mehr Zeit für Kunden.
 
 ### Welchen Wert kann ein Distributor mit 1,2 Mrd. € Umsatz erwarten?
 
-Bei 1,2 Mrd. € Umsatz, 12 % Bruttomarge und 12 % Lagerbestand rechnen wir mit 2,4 Mio. € (vorsichtig) bis 6,9 Mio. € (ambitioniert) pro Jahr: aus besserer Marge pro Tonne, mehr Aufträgen, vermiedenen Abschreibungen, geringeren Lagerkosten und Fracht. Dazu kommen einmalig 5 bis 15 Mio. € frei werdende Liquidität aus Bestand. Der vorsichtige Fall setzt wenig voraus: Nach einer Preisrunde sind die Preise zwei Tage früher umgestellt, bei einem durchschnittlichen Auftrag von 10.000 € kommen etwa 1,5 Aufträge pro Person im Vertrieb und Jahr dazu, und 3,5 % des Bestands finden früher einen Käufer. 20 % Abschlag für Überschneidungen sind schon abgezogen. Frei werdende Vertriebszeit weisen wir getrennt aus. Im Rechner auf dieser Seite lässt sich jede Annahme anpassen.
+Bei 1,2 Mrd. € Umsatz, 12 % Bruttomarge und 12 % Lagerbestand rechnen wir mit 2,4 Mio. € (vorsichtig) bis 6,9 Mio. € (ambitioniert) pro Jahr: aus besserer Marge, mehr Aufträgen, vermiedenen Abschreibungen, geringeren Lagerkosten und Fracht. Dazu kommen einmalig 5 bis 15 Mio. € frei werdende Liquidität aus Bestand. Der vorsichtige Fall setzt wenig voraus: Nach einer Preisrunde sind die Preise zwei Tage früher umgestellt, bei einem durchschnittlichen Auftrag von 10.000 € kommen etwa 1,5 Aufträge pro Person im Vertrieb und Jahr dazu, und 3,5 % des Bestands finden früher einen Käufer. 20 % Abschlag für Überschneidungen sind schon abgezogen. Frei werdende Vertriebszeit weisen wir getrennt aus. Im Rechner auf dieser Seite lässt sich jede Annahme für Ihr eigenes Geschäft anpassen.
 
 ### Was kostet DemandMatch?
 
 Fit-Check und Potenzialanalyse kosten Sie nichts. Die drei Wochen der Potenzialanalyse sind unsere Investition; von Ihnen brauchen wir nur einen lesenden Datenauszug. Für den Pilot über 30 Tage bekommen Sie ein festes Angebot, das vom Umfang abhängt. Die Lizenz legen wir fest, nachdem wir den Wert mit Ihren Daten gemessen haben. Sie entscheiden also auf Zahlen, nicht auf einer Preisliste.
 
+### Wie entsteht der Preis?
+
+Aus dem Wert, den wir gemeinsam messen, nicht aus einer Preisliste. Großhändler und Distributoren unterscheiden sich zu stark in Größe, Systemen und Umfang, als dass ein Preis für alle fair wäre. In der Potenzialanalyse halten beide Seiten schriftlich fest, wie es heute läuft und wie wir rechnen, mit Ihren Daten. Auf diesem gemessenen Wert legen wir die Lizenz fest. Sie ist deshalb immer nur ein kleiner Teil davon und steht für ein Jahr fest. Bei jeder Verlängerung messen wir neu.
+
+### Wie entscheidet DemandMatch, was zuerst kommt?
+
+Nach dem Rohertrag, um den es geht. Dann wiegt jede Aufgabe mehr, je dringender sie ist: ein Kunde wartet, ein reserviertes Angebot läuft bald ab, Ware altert oder liegt über Bedarf, ein Marktpreis bewegt sich, Ihre Geschäftsleitung will eine Produktlinie wachsen sehen, ein strategischer Kunde. Jede Zeile sagt, warum sie dort steht. Die KI liest Anfragen und schreibt Text; sie legt nie eine Menge, einen Preis oder ein Datum fest. Die kommen aus Ihren Daten und Ihren Regeln.
+
 ### Mit welchen Systemen arbeitet DemandMatch?
 
-DemandMatch liest aus den Systemen, die Sie schon nutzen: ERP wie SAP, Oracle, Odoo oder DATEV, CRM wie HubSpot, das Postfach (Outlook, Gmail) und Messenger wie WhatsApp oder Slack. Nichts wird ersetzt, es gibt keinen Systemwechsel.
+DemandMatch liest aus den Systemen, die Sie schon nutzen: SAP direkt oder ein Data Warehouse wie Snowflake, Microsoft 365 für das gemeinsame Vertriebspostfach, Ihr CRM über einen lesenden Export. Andere ERP- und CRM-Systeme binden wir genauso an, über einen Auszug oder Ihr Data Warehouse. Nichts wird ersetzt, es gibt keine Migration.
 
 ### Schickt DemandMatch selbst Angebote an Kunden?
 
-Nein. DemandMatch bereitet vor, ein Mensch entscheidet. Kein Angebot und keine E-Mail geht raus, bevor Ihr Vertrieb es gesehen und freigegeben hat.
+Nein. DemandMatch bereitet vor, ein Mensch entscheidet. Kein Angebot und keine E-Mail geht raus, bevor Ihr Vertrieb es gesehen und freigegeben hat. Ist DemandMatch bei einer Anfrage unsicher, rät es nicht: Die Anfrage wird zum Ansehen markiert, mit dem Grund in Worten.
 
 ### Was passiert mit unseren Daten?
 
-Kein Systemwechsel, kein Großprojekt. DemandMatch greift nur lesend auf ERP, CRM und Postfach zu und ändert dort nichts. Ihre Daten bleiben, wo sie sind. Anbindung und Zugriffsrechte legen wir gemeinsam mit Ihrer IT fest.
+Kein Systemwechsel, kein Großprojekt. DemandMatch liest aus ERP, CRM und Postfach. Zurück legt es nur Entwürfe in Ihr Postfach, die Ihr Team selbst abschickt. Mehr, etwa ein freigegebenes Angebot direkt in SAP anlegen, schalten wir nur ein, wenn Sie es wollen. Ihre Daten bleiben, wo sie sind. Anbindung und Zugriffsrechte legen wir gemeinsam mit Ihrer IT fest. Vor dem Pilot bekommen Sie einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO und ein Informationspaket für Ihren Betriebsrat.
+
+### Bewertet DemandMatch einzelne Mitarbeitende?
+
+Nein. Es gibt keine Rangliste von Personen, keine Bearbeitungszeiten je Person und keine Quoten je Person. Berichte zeigen Teams, nicht Einzelne. DemandMatch soll Ihren Leuten beim Verkaufen helfen, nicht sie überwachen.
 
 ### Wie fängt man an?
 
-Mit einem kostenlosen Fit-Check: Sie schicken uns vorab ein paar Eckdaten (Branche, Umsatz, ERP, Größe des Vertriebsteams), damit wir nur sprechen, wo es passt. Dann eine Potenzialanalyse auf den Daten eines Bereichs und ein Pilot von 30 Tagen auf Ihren echten Daten, für eine Produktfamilie und ein Team, mit vorab schriftlich vereinbarten Erfolgskriterien. Woche 1: lesend verbinden. Woche 2: Ihre echten Anfragen gegen Ihren echten Bestand abgleichen, mit Ihren Regeln zu Marge und Kunden. Woche 3 und 4: Ihr Team arbeitet damit, und wir messen gemeinsam, was es bringt.
+Mit einem kostenlosen Fit-Check: Sie schicken uns Name, Unternehmen und E-Mail, und wir prüfen, ob es passt, bevor jemand Zeit investiert. Dann eine Potenzialanalyse auf den Daten eines Bereichs und ein Pilot von 30 Tagen auf Ihren echten Daten, für eine Produktlinie und ein Team, mit vorab schriftlich vereinbarten Erfolgskriterien. Woche 1: lesend verbinden. Woche 2: Ihre echten Anfragen gegen Ihren echten Bestand abgleichen, mit Ihren Regeln zu Marge und Kunden. Woche 3 und 4: Ihr Team arbeitet damit, und wir messen gemeinsam, was es bringt.
 
 ### Wer steht hinter DemandMatch?
 

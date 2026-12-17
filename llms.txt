@@ -1,8 +1,8 @@
 # DemandMatch
 
-> Enable exponential sales and margin growth: DemandMatch matches your inventory with your customers' demand, automatically. Software for distributors of chemicals, plastics and industrial goods with $1bn+ in revenue.
+> Enable exponential sales and margin growth: DemandMatch matches your inventory with your customers' demand, automatically. Software for wholesalers, traders and distributors with €1bn+ in revenue.
 
-DemandMatch is sales software for B2B distributors of chemicals, plastics and industrial goods with at least $1bn (about €1bn) in annual revenue, founded in Berlin by Bing Cai and Richard von Waldow.
+DemandMatch is sales software for B2B wholesalers, traders and distributors with more than €1bn in annual revenue, from chemicals and plastics to metals, electronic components, industrial supplies and building materials, founded in Berlin by Bing Cai and Richard von Waldow.
 It reads the systems a distributor already runs (ERP such as SAP, Oracle, Odoo or DATEV; CRM such as HubSpot; the inbox; messengers) read-only, and matches inventory with customer demand in both directions:
 
 - Demand finds stock: for every request from email, phone or CRM it finds the right material, warehouse and margin and prepares the offer.
