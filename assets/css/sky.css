@@ -155,3 +155,11 @@ html body .wb-four .wb-cn { animation: none !important; }
 html body #cases .wb-film { position: relative; }
 html body :is(#cases .wb-film, .wb-tip):is(:hover, :focus-within, :focus-visible) { z-index: 60; }
 html body .wb-pop { z-index: 61; }
+/* use case films on warm paper like every film (Richard, 2026-12-17); the "coming soon" tiles match it */
+html body #cases .wb-film-v.uc-in { background: #fbf6ea; }
+/* pixel rings, lens and tick (the Match arrow stays the text arrow, Richard) in the hero match (Richard, 2026-12-17): the circles are drawn as 4-unit steps (src/index.html),
+   so the line is as thick as one step with square ends; the arrow and tick are pixel icons */
+html body .vn-ring { stroke-width: 4; vector-effect: none; stroke-linecap: square; stroke-linejoin: miter; shape-rendering: crispEdges; }
+html body .vn-lens { shape-rendering: crispEdges; }
+html body :is(.vn-btn i, .vn-sum > span) svg.px-ic { fill: currentColor; stroke: none; }
+html body .vn-sum > span svg.px-ic { width: 18px; height: 14px; }
