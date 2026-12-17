@@ -1,19 +1,19 @@
 /* Twilight palette tokens only (Richard, 2026-12-17), for pages that do not load sky.css (setup, impressum, datenschutz). Keep in step with sky.css. */
 html:root {
-  --dm-ground: #1e1a3a; --dm-ground-top: #5a5675; --dm-on-ground: #ffffff; --dm-on-dark: #ffffff;
-  --dm-ink: #1e1a3a; --dm-grey: #47435f; --dm-pen: #47435f; --dm-pen-ink: #47435f; --dm-link: #5b4cf0;
-  --dm-panel: #ffffff; --dm-paper: #ffffff; --dm-sky: #ecebfb; --dm-sky-far: #f6f5fd; --dm-mist: #f3f1fb;
-  --dm-demand: #5b4cf0; --dm-on-demand: #ffffff; --dm-demand-ink: #3e30c4;
-  --dm-stock: #3a9ff0; --dm-on-stock: #1e1a3a; --dm-stock-ink: #155c96; --dm-info: #155c96; --dm-focus: #155c96;
-  --dm-gold: #f4a0b4; --dm-match: #f4a0b4; --dm-on-gold: #1e1a3a; --dm-overlap: #fbd3df;
-  --dm-accent: #5b4cf0; --dm-accent-ink: #1e1a3a;
-  --dm-nav: #f4f3fd; --dm-sprite-2: #3a9ff0; --dm-sprite-3: #b06fdc; --dm-mute: #a29fb5; --dm-mute-bg: #f0eff6;
-  --dm-line: rgb(30 26 58 / .14); --dm-line-2: rgb(30 26 58 / .28); --dm-marker: rgb(244 160 180 / .45);
+  --dm-ground: #2a74c9; --dm-ground-top: #6aa8ea; --dm-on-ground: #ffffff; --dm-on-dark: #ffffff;
+  --dm-ink: #0f1f3d; --dm-grey: #2b3a55; --dm-pen: #2b3a55; --dm-pen-ink: #2b3a55; --dm-link: #9a0a17;
+  --dm-panel: #ffffff; --dm-paper: #ffffff; --dm-sky: #e3f1fb; --dm-sky-far: #f1f8fd; --dm-mist: #eef6fb;
+  --dm-demand: #d0021b; --dm-on-demand: #ffffff; --dm-demand-ink: #9a0a17;
+  --dm-stock: #12852f; --dm-on-stock: #ffffff; --dm-stock-ink: #0b5a1f; --dm-info: #0b5a1f; --dm-focus: #13244a;
+  --dm-gold: #f9d967; --dm-match: #f9d967; --dm-on-gold: #0f1f3d; --dm-overlap: #f9d967;
+  --dm-accent: #d0021b; --dm-accent-ink: #0f1f3d;
+  --dm-nav: #d6ecfa; --dm-sprite-2: #12852f; --dm-sprite-3: #f08a00; --dm-mute: #8c9bb0; --dm-mute-bg: #edf3f8;
+  --dm-line: rgb(15 31 61 / .14); --dm-line-2: rgb(15 31 61 / .28); --dm-marker: rgb(249 217 103 / .6);
 }
 html:root {
-  --dm-bevel: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(30 26 58 / .22);
-  --dm-bevel-on: inset 2px 2px 0 0 rgb(255 255 255 / .55), inset -3px -3px 0 0 rgb(30 26 58 / .28);
-  --dm-bevel-in: inset 3px 3px 0 0 rgb(30 26 58 / .18), inset -2px -2px 0 0 #ffffff;
-  --dm-drop: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(30 26 58 / .22);
+  --dm-bevel: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(15 31 61 / .22);
+  --dm-bevel-on: inset 2px 2px 0 0 rgb(255 255 255 / .55), inset -3px -3px 0 0 rgb(15 31 61 / .28);
+  --dm-bevel-in: inset 3px 3px 0 0 rgb(15 31 61 / .18), inset -2px -2px 0 0 #ffffff;
+  --dm-drop: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(15 31 61 / .22);
 }
-html body { background: #f6f5fc; }
+html body { background: #f1f8fd; }

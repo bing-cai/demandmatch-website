@@ -2,7 +2,7 @@
    2026-12-17: "soft lines that also run from demand and supply, and each icon that goes in should go on one of these lines").
    Faint curves run into the match engine: one from every Demand and Supply row (from the card's edge into the brain's side) and one
    from Company and Market (into its top). The lines are always there. When #diff comes into view, the icon tiles take turns and
-   travel along their own row's line into the brain in pixel steps. One round each time the section comes into view, never a loop.
+   travel along their own row's line into the brain in pixel steps. Rounds repeat while the section is in view (Richard, 2026-12-17).
    The brain itself never moves or fades. Wide screens only (on phones the cards stack); nothing moves under reduced motion. */
 (() => {
   const four = document.querySelector('#diff .wb-four'); if (!four) return;
@@ -45,26 +45,54 @@
 
   if (!four.animate || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const pick = s => [...four.querySelectorAll(s + ' .wb-tl')].filter(t => t.offsetParent && !t.classList.contains('bf-fly'));
-  let busy = false;
+  /* (Richard, 2026-12-17: "das Brain wird gefüttert ... bum bum bum"): every tile that arrives makes the brain pop and grow a step,
+     and a pixel power meter in the engine box climbs one segment. When the meter is full the priority list button pops, the brain
+     settles back and the next round starts. Runs in rounds for as long as the section is in view. */
+  const px = brain.querySelector('.wb-brainpx'), btn = brain.querySelector('.wb-eng-btn');
+  const meter = document.createElement('span'); meter.className = 'bf-meter'; meter.setAttribute('aria-hidden', 'true'); brain.append(meter);
+  let lv = 0, total = 1, inView = false, busy = false;
+  const setMeter = n => { meter.innerHTML = '<i></i>'.repeat(n); };
+  // a small red loading bar at the top of the computer screen fills with every tile; full = the list opens (Richard, 2026-12-17)
+  const scr = brain.querySelector('.ow-scr'), load = document.createElement('span'); load.className = 'bf-load'; load.setAttribute('aria-hidden', 'true');
+  load.innerHTML = '<i></i>'; if (scr) scr.prepend(load);
+  const grow = () => { if (px) px.style.transform = `scale(${1 + .22 * lv / total})`; meter.querySelectorAll('i').forEach((e, i) => e.classList.toggle('on', i < lv)); load.firstChild.style.width = Math.round(100 * lv / total) + '%'; };
+  const hit = () => {
+    lv = Math.min(total, lv + 1); grow();
+    if (px) px.animate([{ translate: '0 0' }, { translate: '0 -8px' }, { translate: '0 0' }], { duration: 240, easing: 'steps(3, end)' });
+  };
   const round = () => {
-    if (busy || !wide()) return; busy = true; build();
+    if (busy || !wide() || !inView) return; busy = true; build();
     const tiles = [], dem = pick('.wb-dem'), sup = pick('.wb-sup'), co = pick('.wb-co'), mk = pick('.wb-mk');
     const n = Math.max(dem.length, sup.length, co.length, mk.length);
-    for (let i = 0; i < n; i++) [dem[i], sup[i], co[i], mk[i]].forEach(t => t && tiles.push(t)); // take turns: left, right, top, bottom
+    // Company and Market feed often too (Richard, 2026-12-17: "mehr von Market und Company"): their one tile flies on every turn
+    for (let i = 0; i < n; i++) [dem[i], co[0], sup[i], mk[0]].forEach(t => t && tiles.push(t));
+    total = tiles.length; lv = 0; setMeter(total); grow();
+    const GAP = 140; // the whole feed in about 4 s (Richard, 2026-12-17)
     tiles.forEach((t, i) => setTimeout(() => {
-      const P = lines.get(t.closest('.wb-row')) || lines.get(t.closest('.wb-card')); if (!P) return;
       const r = t.getBoundingClientRect(), f = four.getBoundingClientRect();
       const tx = r.left - f.left + r.width / 2, ty = r.top - f.top + r.height / 2;
+      // straight into the brain, no lines (Richard, 2026-12-17: "ohne diese Striche, direkt ins Gehirn")
+      const g = (px || brain).getBoundingClientRect(), gx = g.left - f.left + g.width / 2, gy = g.top - f.top + g.height / 2;
+      const P = [[tx, ty], [tx + (gx - tx) / 3, ty + (gy - ty) / 3 - 30], [tx + 2 * (gx - tx) / 3, ty + 2 * (gy - ty) / 3 - 30], [gx, gy]];
       const c = t.cloneNode(true); c.classList.add('bf-fly'); c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true');
       Object.assign(c.style, { left: (r.left - f.left) + 'px', top: (r.top - f.top) + 'px', width: r.width + 'px', height: r.height + 'px' });
       four.append(c);
       const at = (x, y, s, o) => ({ transform: `translate(${x - tx}px,${y - ty}px) scale(${s})`, opacity: o, easing: 'steps(1, end)' });
-      const N = 12, kf = [at(tx, ty, 1, 1), at(P[0][0], P[0][1], .9, 1)];
-      for (let j = 1; j <= N; j++) { const [x, y] = bez(P, j / N); kf.push(at(x, y, .9 - .5 * j / N, j === N ? 0 : 1)); }
-      const a = c.animate(kf, { duration: 1300, fill: 'forwards' });
-      a.onfinish = () => c.remove();
-    }, 400 + i * 520));
-    setTimeout(() => { busy = false; }, 400 + tiles.length * 520 + 1400);
+      const N = 10, kf = [at(tx, ty, 1, 1)];
+      for (let j = 1; j <= N; j++) { const [x, y] = bez(P, j / N); kf.push(at(x, y, 1.1 - .7 * j / N, j === N ? 0 : 1)); }
+      const a = c.animate(kf, { duration: 650, fill: 'forwards' });
+      a.onfinish = () => { c.remove(); hit(); };
+    }, 300 + i * GAP));
+    const end = 300 + tiles.length * GAP + 650;
+    setTimeout(() => {
+      if (btn) btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'steps(4, end)' });
+      meter.animate([{ opacity: 1 }, { opacity: .3 }, { opacity: 1 }, { opacity: .3 }, { opacity: 1 }], { duration: 640, easing: 'steps(4, end)' });
+    }, end);
+    // then the priority list opens over the screen by itself, stays a while and closes; the next round follows (Richard, 2026-12-17)
+    const bm = brain.querySelector('[data-wb-bm]');
+    setTimeout(() => { if (bm && inView) bm.dispatchEvent(new Event('wb:auto-open')); }, end + 250);
+    setTimeout(() => { if (bm) bm.dispatchEvent(new Event('wb:auto-close')); lv = 0; grow(); }, end + 7500);
+    setTimeout(() => { busy = false; if (!brain.querySelector('.wb-eqw.wb-open')) round(); else setTimeout(() => { busy = false; round(); }, 4000); }, end + 9000);
   };
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) round(); }, { threshold: .45 }).observe(four);
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) round(); }, { threshold: .35 }).observe(four);
 })();

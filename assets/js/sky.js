@@ -2,8 +2,8 @@
 (function(){
 var cv=document.createElement('canvas');cv.id='dm-sky';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
 var cx=cv.getContext('2d');
-var top=[158,192,246],bot=[224,220,252]; /* the pale blue sky of the palette mockup (Richard, 2026-12-16) */
-var tones=['#ffffff','#ffffff','#f6f9fc','#e6e4f5']; /* white pixel clouds, only a faint shade underneath (Richard, 2026-12-16) */
+var top=[134,204,244],bot=[196,232,252]; /* the pale blue sky of the palette mockup (Richard, 2026-12-16) */
+var tones=['#ffffff','#ffffff','#f6f9fc','#e3eef7']; /* white pixel clouds, only a faint shade underneath (Richard, 2026-12-16) */
 var PX=13,W=0,H=0,layers=[],seed=7;
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}

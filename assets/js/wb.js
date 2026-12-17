@@ -64,6 +64,9 @@
     return o;
   });
   document.addEventListener('click', e => { if (!e.target.closest('.wb-eqw')) all.forEach(x => x.close(true)); });
+  // brain-feed.js opens the list by itself once the brain is fed, and closes it again unless the visitor holds it (Richard, 2026-12-17)
+  bm.addEventListener('wb:auto-open', () => all[0] && all[0].open());
+  bm.addEventListener('wb:auto-close', () => { if (all[0] && !bm.querySelector('.wb-eqw:hover, .wb-eqw:focus-within')) all[0].close(); });
 })();
 
 /* The drop (2026-12-14): the line from the engine to the frame below it as long as the gap between them. */
