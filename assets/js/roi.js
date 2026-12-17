@@ -204,7 +204,6 @@
         </div>
       </aside></div>
     </div>
-    <p class="roi-note">${esc(t('roi_note'))}</p>
     <div class="roi-print" aria-hidden="true"></div>`;
 
   const q = s => host.querySelector(s), qa = s => [...host.querySelectorAll(s)];

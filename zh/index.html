@@ -455,7 +455,6 @@
        supply right, market below; under it how the brain decides and the rules each company sets (wb.css). -->
   <section class="wb-sec wb-grey" id="diff">
     <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_diff_ey">引擎</p>
       <h2 class="h2 rv" data-t="wb_diff_h">与您现有系统的不同之处</h2>
       <div class="wb-dd">
       <div class="wb-four rv">
@@ -530,7 +529,6 @@
        founders working as salespeople; dark placeholders until the films exist -->
   <section class="wb-sec wb-grey" id="cases">
     <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_uc_ey">应用场景</p>
       <h2 class="h2 rv" data-t="wb_uc_h" data-brain>匹配引擎在哪些环节为您赢得利润</h2>
       <div class="wb-films rv">
         <!-- the ten value films (2026-12-16, Richard): Bing's voice, English, captions in the picture; written by tools/value-films.py -->
@@ -561,7 +559,6 @@
   <!-- SILOED (2026-12-13, Richard's whiteboard): today every salesperson alone; with DemandMatch company data, strategy and market go into one brain -->
   <section class="wb-sec" id="silo">
     <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_silo_ey">信息多到无人能全知</p>
       <h2 class="h2 rv" data-t="wb_silo_h">一个好决策所需的信息，远超任何人所能掌握</h2>
       <div class="wb-two rv">
         <div class="wb-panel wb-before">
@@ -586,7 +583,6 @@
        through (six steps light up in turn while in view, wb.js) -> each salesperson's list -> every approved offer counts back. Example numbers. -->
   <section class="wb-sec wb-grey" id="board">
     <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_ops_ey">致董事会</p>
       <h2 class="h2 rv" data-t="wb_ops_h">通过销售团队落实董事会的数字</h2>
       <p class="wb-lead rv" data-t="wb_ops_p">董事会定数字，引擎负责思考：它把数字分解，把每份询价与库存匹配，并为每位销售写好清单。每一份批准的报价都会计回总数。</p>
       <div class="wb-flow rv" data-wb-play>
@@ -633,13 +629,11 @@
     </div>
     <!-- (2026-12-12) the explainer film and its steps are off: they were recorded from the old ledger UI (calc.en.v6). The value tree explains itself; a new take would follow it -->
     <div id="roi-app"><p class="roi-static" data-t="roi_static">示例：一家分销商，营业额 12 亿欧元，毛利率 12%，库存占营业额 12%，销售人员 400 人，活跃客户 6,000 个，平均订单 1 万欧元，每吨售价 1,800 欧元。保守：每年 240 万欧元，仅来自硬性杠杆。每吨利润 78.6 万欧元，更多订单 92.4 万欧元，减去 20% 的重叠扣减（34.2 万欧元），再加库存 68.4 万欧元和运费 30 万欧元。这大约相当于营业额增加 0.5%、利润率提高 0.05 个百分点，或每位销售人员每年多 1.5 个订单。乐观：每年 690 万欧元（大约相当于营业额增加 1.2%、利润率提高 0.25 个百分点）。另行列示，从不相加：从库存一次性释放 500 万至 1,510 万欧元现金，每年节省利息 22.7 万至 68 万欧元，以及相当于 40 至 80 名全职人员的销售时间。</p></div>
-    <details class="roi-how more"><summary data-t="roi_how">计算方法</summary><ol><li>由您的公司概况推导：吨数 = 营业额 ÷ 每吨售价。订单数 = 营业额 ÷ 订单金额。每单毛利 = 订单金额 × 毛利率。库存价值 = 营业额 × 库存占比。库存吨数 = 库存价值 ÷（售价 ×（1 − 毛利率））。报价数 = 订单数 × 有报价的占比 ÷ 成交率。</li><li>销售人数和活跃客户数起初按营业额同比例设定（营业额 12 亿欧元时为 400 人和 6,000 个客户），直到您自行设定。</li><li>A 每吨利润。调价 = 每个工作日吨数 × 未成交报价中的占比 × 提前的天数 × 每吨涨幅 × 每年涨价次数。</li><li>赶在降价前售出 = 库存吨数 × 降价前售出的占比 × 每吨降幅 × 每年降价次数。</li><li>价格底线 = 吨数 × 低于底线报价的占比 × 每吨差额 × 挽回的占比。</li><li>牌号组合 = 订单数 × 改用其他牌号的占比 × 每单利润差额。</li><li>B 更多订单。更快回复 = 报价数 × 因回复慢而丢失的占比 × 其中挽回的占比 × 成交率 × 每单毛利。</li><li>跟进 = 报价数 × 从未跟进的占比 × 成交率提升的百分点 × 每单毛利。</li><li>沉睡客户 = 活跃客户数 × 沉睡占比 × 唤回率 × 每个客户的毛利。</li><li>交叉销售 = 活跃客户数 × 符合条件的占比 × 转化率 × 每条新产品线的毛利。</li><li>留住客户 = 活跃客户数 × 有流失风险的占比 × 留住的占比 × 每个客户的毛利。默认关闭。</li><li>重叠扣减 = A 与 B 之和的 20%。它单独成行，可以调整。</li><li>C 库存。避免的减值 = 库存价值 × 库龄超过 180 天的占比 × 年减值率 × 提前清出的占比。</li><li>更低的仓储成本 = 库存价值 × 提前售出的占比 × 每年仓储成本（仅含仓库、装卸和保险）。</li><li>释放的现金 = 库存价值 × 提前售出的占比。只有一次。节省的利息 = 释放的现金 × 融资利率。两者都列在每年价值旁边，从不计入其中。</li><li>D 成本。运输整合 = 订单数 × 每单运费 × 节省比例。避免的招聘 = 避免的计划内招聘人数 × 每人全额成本，默认为零。</li><li>每年价值 =（A + B）减去扣减 + 避免的减值 + 仓储成本 + 运费 + 避免的招聘。只计硬性杠杆。</li><li>每年价值是扣除 DemandMatch 费用之前对营业利润的影响。每吨利润、更多订单和避免的减值提高毛利；仓储、运费和避免的招聘降低成本。新增订单按其毛利计入，未扣除履约成本。</li><li>硬性、现金和软性从不混在一起。释放的现金和节省的利息列在价值旁边。释放的产能 = 人数 × 释放的时间 × 每人成本，再减去避免的招聘。如果您选择计入，其中 25% 进入价值。</li><li>范围：如果只计算一个试点单元，营业额、客户数和人数按该比例缩小。每项杠杆随后都按试点范围显示。</li><li>第 1 年带来价值的 50%（上线爬坡），第 2、3 年各 100%。全面运行后的每月价值 = 每年价值 ÷ 12；第 1 年每月只有一半。</li><li>交叉验证：新增营业额百分比 = 扣减后的 B 组毛利 ÷ 毛利率 ÷ 营业额。利润率提升的百分点 = 扣减后的 A 组 ÷ 营业额。</li><li>减值已计入。客户留存已包含但默认关闭，因为 30 天内无法测量。</li></ol></details>
   </section>
 
   <!-- EASY SETUP (2026-12-13, Richard's whiteboard): three steps and the way to /setup/ -->
   <section class="wb-sec wb-grey" id="easy">
     <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_easy_ey">部署</p>
       <h2 class="h2 rv" data-t="wb_easy_h">部署简单</h2>
       <p class="wb-lead rv" data-t="wb_easy_p">团队无需学习新系统，电脑上也无需安装任何东西。</p>
       <ol class="wb-steps rv">
@@ -655,7 +649,6 @@
        company's colours). The four colour buttons restyle the little product window (wb.js). -->
   <section class="wb-sec" id="custom">
     <div class="wrap">
-      <p class="wb-ey rv" data-t="wb_cu_ey">为您的公司定制</p>
       <h2 class="h2 rv" data-t="wb_cu_h">我们定制两样东西</h2>
       <p class="wb-lead rv" data-t="wb_cu_p">引擎按您公司的方式思考，产品呈现您公司的样子。</p>
       <div class="wb-two rv">
@@ -729,7 +722,6 @@
   <section class="who wrap band" id="team">
     <h2 class="h2 rv" data-th="team_h">与您合作的人。</h2>
     <div class="team rv">
-      <p data-t="team">团队</p>
       <div class="team-l">
         <a href="https://www.linkedin.com/in/bingcai/" target="_blank" rel="noopener"><img class="ph" src="../assets/team/bing.webp" width="160" height="160" alt="Bing Cai" loading="lazy" decoding="async"><span><b>Bing Cai</b><small data-t="role_b">首席执行官，资深前线部署工程师</small><span class="bio" data-t="bio_b">在商业与代码两个领域有 20 多年经验。曾在消费品行业（Nike、Macy's、Quirky）负责八个业务单元和 5 亿美元的损益，之后在纽约的 BCG Digital Ventures 和 Policygenius 组建并带领工程团队。毕业于纽约大学斯特恩商学院。</span></span></a>
         <a href="https://www.linkedin.com/in/richard-von-waldow/" target="_blank" rel="noopener"><img class="ph" src="../assets/team/richard.webp" width="160" height="160" alt="Richard von Waldow" loading="lazy" decoding="async"><span><b>Richard von Waldow</b><small data-t="role_r">GTM，企业合作</small><span class="bio" data-t="bio_r">构建运行在真实销售系统上的 AI 销售流程，每一项商业决定都由人批准。曾从事数字战略（OMMAX）、财务咨询（安永）和数据科学（Le Wagon）。学士论文研究 AI 在德国中小企业的落地应用。毕业于 ESCP。</span></span></a>
@@ -745,7 +737,6 @@
     <div class="wrap">
       <div class="td-grid">
         <div class="td-txt rv">
-          <p class="wb-ey" data-t="td_ey">我们目前的进展</p>
           <h2 class="h2" data-t="td_h">我们正在寻找一家共同打造产品的企业合作伙伴</h2>
           <p class="td-p" data-th="td_p">一家根基稳固、希望<b>与我们一起塑造产品</b>而不只是购买产品的公司。我们正在与几家公司洽谈，希望在 2027 年初做出决定。</p>
         </div>
@@ -825,7 +816,7 @@
 <script src="../assets/js/intro.js?v=e3661335"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=77c3bfd5"></script>
 <script src="../assets/js/roi-model.js?v=16f4d9e2"></script><!-- the calculator's inputs, levers and totals; roi.js draws them -->
-<script src="../assets/js/vt.js?v=b1dae2e7"></script><!-- the value tree (2026-12-12): drivers -> revenue, margin, stock, cost -> value per year -->
+<script src="../assets/js/vt.js?v=6647daf0"></script><!-- the value tree (2026-12-12): drivers -> revenue, margin, stock, cost -> value per year -->
 <script src="../assets/js/monet.js?v=47706ae0"></script>
 <script src="../assets/js/vn.js?v=5d3c4859"></script><!-- the hero picture: the match in the overlap -->
 <script src="../assets/js/eh.js?v=226b384d"></script><!-- the hero engine: demand and supply into the sales team, a match out -->

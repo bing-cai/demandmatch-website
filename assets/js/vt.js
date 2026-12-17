@@ -236,7 +236,6 @@
           </div>
         </div>
       </div>
-      <p class="vt-note">${esc(t('roi_note'))}</p>
     </div>
     <div class="roi-print" aria-hidden="true"></div>`;
 
