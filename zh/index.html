@@ -343,7 +343,7 @@
 <link rel="stylesheet" href="../assets/css/wb.css?v=dbba03bd"><!-- the whiteboard page sections (2026-12-13) -->
 <link rel="stylesheet" href="../assets/css/arcade.css?v=56b63d82"><!-- DemandMatch Arcade, Mint (brand 3.2) -->
 <link rel="stylesheet" href="../assets/css/review.css?v=8e43a101"><!-- the visual review (2026-12-14, Richard: "implement all of it"), loaded last -->
-<link rel="stylesheet" href="../assets/css/sky.css?v=3282ce0d"><!-- pixel cloud sky + Meadow palette (Richard, 2026-12-16) -->
+<link rel="stylesheet" href="../assets/css/sky.css?v=33d2bbaa"><!-- pixel cloud sky + Meadow palette (Richard, 2026-12-16) -->
 </head>
 <body class="home-eh">
 <svg class="dm-filters" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -484,7 +484,7 @@
               <p class="wb-x-h" data-t="wb_tx_h">今日清单就是产品</p><p class="wb-x-p" data-t="wb_tx_p">每位客户经理打开 DemandMatch 看到的第一个页面。先按毛利排序，再由各项理由调整每项任务。</p>
               <div class="wb-win"><p class="wb-win-bar">DemandMatch</p>
                 <div class="wb-win-b"><p class="wb-win-nav"><span class="wb-on" data-t="wb_tx_today">今天</span><span data-t="wb_tx_inbox">收件箱</span><span data-t="wb_tx_stock">推荐库存</span></p>
-                  <div class="wb-win-m"><p class="wb-win-h"><b data-t="wb_tx_today">今天</b><small data-t="wb_bm_gp">毛利</small></p>
+                  <div class="wb-win-m"><p class="wb-win-rank" data-t="wb_tx_rank">您的客户待办清单，按毛利排序</p><p class="wb-win-h"><b data-t="wb_tx_today">今天</b><small data-t="wb_bm_gp">毛利</small></p>
                     <div class="wb-rk"><ol aria-hidden="true"><li><b>1</b></li><li><b>2</b></li><li><b>3</b></li></ol><div class="wb-rws"><p class="wb-rw wb-rw1"><span class="wb-rwt"><b>Kunststoff Weber</b><small class="wb-b4" data-t="wb_tx_r1a">询价</small><small class="wb-af" data-t="wb_tx_r1b">询价 · 等待中，批次临近到期</small></span><span class="wb-rwn"><b data-t="wb_tx_g1">€4,200</b><small class="wb-af" data-t="wb_tx_s1">评分 6,907</small></span></p><p class="wb-rw wb-rw2"><span class="wb-rwt"><b>Brandt Folien</b><small class="wb-b4" data-t="wb_tx_r2a">跟进</small><small class="wb-af" data-t="wb_tx_r2b">跟进 · 等待中</small></span><span class="wb-rwn"><b data-t="wb_tx_g2">€5,000</b><small class="wb-af" data-t="wb_tx_s2">评分 5,750</small></span></p><p class="wb-rw wb-rw3"><span class="wb-rwt"><b>Hansa Pack</b><small class="wb-b4" data-t="wb_tx_r3">该下单了</small><small class="wb-af" data-t="wb_tx_r3">该下单了</small></span><span class="wb-rwn"><b data-t="wb_tx_g3">€4,900</b><small class="wb-af" data-t="wb_tx_s3">评分 4,900</small></span></p></div></div>
                   </div></div></div>
               <a class="wb-x-go" href="#tour" data-t="wb_tx_go">观看产品</a>
@@ -590,7 +590,7 @@
   <section class="wb-sec wb-grey" id="board">
     <div class="wrap">
       <h2 class="h2 rv" data-t="wb_ops_h">通过销售团队落实董事会的数字</h2>
-      <p class="wb-lead rv" data-t="wb_ops_p">董事会定数字，引擎负责思考：它把数字分解，把每份询价与库存匹配，并为每位销售写好清单。每一份批准的报价都会计回总数。</p>
+      <p class="wb-lead rv" data-t="wb_ops_p">董事会定数字，引擎负责思考：它把数字分解，把每份询价与库存匹配，并为每位销售写好清单。每一份批准的报价都会计回总数。</p><p class="wb-lead wb-lead-s rv" data-t="wb_ops_ps">董事会定数字，引擎把它变成每位销售的清单。</p>
       <div class="wb-flow rv" data-wb-play>
         <div class="wb-card wb-bd">
           <p class="wb-k"><span data-t="wb_b_k">董事会设定</span><em data-t="wb_ex">示例</em></p>
@@ -821,8 +821,8 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/zh.js?v=9f0de8b0"></script>
-<script src="../assets/js/site.js?v=cb74e239"></script>
+<script src="../assets/js/zh.js?v=cd4f2749"></script>
+<script src="../assets/js/site.js?v=25cd0383"></script>
 <script src="../assets/js/fitcheck.js?v=3290ea9b"></script>
 <script src="../assets/js/intro.js?v=e3661335"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=77c3bfd5"></script>
@@ -837,7 +837,7 @@
 <!-- (2026-12-14) "Try our product" shows a film of the product and a request for a personal demo link (try.js) -->
 <script src="../assets/js/wb.js?v=83be1ef9"></script><!-- the whiteboard page: operationalize plays in view, the look switcher -->
 <script src="../assets/js/try.js?v=25e38dce"></script><!-- "Try our product": product film + demo link request (2026-12-14) -->
-<script src="../assets/js/motion.js?v=288dfc9c"></script><script src="../assets/js/brain-feed.js?v=c73c695b"></script><!-- the icons fly into the brain once each time #diff comes into view --><!-- motion through the page (2026-12-13): each group plays once in view (arcade.css) -->
-<script src="../assets/js/sky.js?v=af0c8800" defer></script><script src="../assets/js/birds.js?v=6a9ec2eb" defer></script><!-- pixel cloud sky (2026-12-16) -->
+<script src="../assets/js/motion.js?v=288dfc9c"></script><script src="../assets/js/brain-feed.js?v=3b5eaa22"></script><!-- the icons fly into the brain once each time #diff comes into view --><!-- motion through the page (2026-12-13): each group plays once in view (arcade.css) -->
+<script src="../assets/js/ow-swipe.js?v=66a8afb3" defer></script><script src="../assets/js/sky.js?v=af0c8800" defer></script><script src="../assets/js/birds.js?v=6a9ec2eb" defer></script><!-- pixel cloud sky (2026-12-16) -->
 </body>
 </html>

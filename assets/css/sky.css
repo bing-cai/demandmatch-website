@@ -809,3 +809,178 @@ html body #silo .wb-after p.wb-foot { background: #1f6e2c !important; color: #ff
   html body #silo .ow-fd:nth-of-type(4) { --x: 64px; } html body #silo .ow-fd:nth-of-type(5) { --x: 128px; }
   html body #silo .wb-before .wb-far span { scale: .62 !important; transform-origin: 50% 100%; }
 }
+/* Phones (Richard, 2026-12-17): #diff and #silo swipe left and right, one card at a time, moving on by themselves (ow-swipe.js) */
+@media (max-width: 760px) {
+  html body #silo .wb-two { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 12px !important;
+    overflow-x: auto; overflow-y: visible; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    margin-inline: -20px !important; padding: 4px 20px 8px !important; scroll-padding-inline: 20px; grid-template-columns: none !important; }
+  html body #silo .wb-two::-webkit-scrollbar { display: none; }
+  html body #silo .wb-two > * { flex: 0 0 86% !important; width: 86% !important; max-width: none !important; margin: 0 !important; scroll-snap-align: center; }
+  html body #silo .wb-two > * { min-height: 0; }
+  html body .ow-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  html body .ow-dots i { width: 10px; height: 10px; background: #a9c4de; cursor: pointer; }
+  html body .ow-dots i.on { background: #d0021b; }
+}
+@media (min-width: 761px) { html body .ow-dots { display: none; } }
+@media (max-width: 760px) {
+  html body #silo .wb-two { align-items: stretch !important; }
+  html body #silo .wb-after .ow-east { margin-top: -70px !important; position: relative; z-index: 0; }
+  html body #silo .wb-after > :not(svg):not(p:last-child) { position: relative; z-index: 1; }
+  html body #silo .wb-before { display: flex !important; flex-direction: column; justify-content: flex-end; background: linear-gradient(#f8cf8a, #f8cf8a) !important; }
+  html body #silo .wb-before .ow-west { margin-top: auto !important; }
+}
+/* Phones (Richard, 2026-12-17): the factory sits right under the closing buttons, no empty screen of sky in between */
+@media (max-width: 760px) { html body #contact { height: auto !important; min-height: 0 !important; padding-bottom: 8px !important; } html body .ow-scene { padding-top: 0 !important; } }
+/* Phones (Richard, 2026-12-17, "von oben nach unten"): #diff reads top to bottom like the computer version:
+   company and market side by side, then today's list open on a screen with its stand, then demand and supply side by side */
+@media (max-width: 760px) {
+  html body #diff .wb-four { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px !important; }
+  html body #diff .wb-up { grid-column: 1 / -1; order: 1; display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px !important; }
+  html body #diff .wb-brain { grid-column: 1 / -1; order: 2; padding: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; }
+  html body #diff .wb-dem { order: 3; } html body #diff .wb-sup { order: 4; }
+  html body #diff .wb-brain > .ow-scr, html body #diff .wb-brain .wb-cn, html body #diff .wb-brain .wb-eng-btn { display: none !important; }
+  html body #diff .wb-bmx, html body #diff .wb-bmx .wb-eqw { display: block !important; margin: 0 !important; }
+  html body #diff .wb-bmx .wb-x { position: static !important; visibility: visible !important; transform: none !important; width: 100% !important; padding: 0 !important; }
+  html body #diff .wb-bmx .wb-xi { border: 4px solid #3563b5; background: #ffffff; padding: 14px 12px; }
+  html body #diff .wb-bmx::after { content: ""; display: block; width: 40%; height: 26px; margin: 0 auto; background: linear-gradient(#c8bea6 0 14px, transparent 14px), linear-gradient(90deg, transparent 30%, #c8bea6 30% 70%, transparent 70%); }
+  html body #diff .wb-in { padding: 12px 10px !important; }
+  html body #diff .wb-in .wb-tl { display: none !important; }
+  html body #diff :is(.wb-dem, .wb-sup) { padding: 12px 10px !important; font-size: 12px; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-row { gap: 6px !important; font-size: 12px !important; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-lgs { transform: scale(.75); transform-origin: left center; }
+}
+@media (max-width: 760px) {
+  html body #diff .wb-bmx .wb-x, html body #diff .wb-bmx .wb-x :is(p, b, span, small, li, a) { color: var(--dm-ink, #0f1f3d); -webkit-text-fill-color: currentColor; }
+  html body #diff .wb-bmx .wb-x .wb-rwt small, html body #diff .wb-bmx .wb-x .wb-win-h small { color: var(--dm-grey, #5a6475); }
+  html body #diff .wb-bmx .wb-x .wb-win-bar { color: #ffffff; -webkit-text-fill-color: #ffffff; }
+  html body #diff .wb-bmx .wb-x .wb-x-go { color: var(--dm-demand, #d0021b); -webkit-text-fill-color: currentColor; }
+  html body #diff .wb-rws .wb-rw1 { transform: none !important; } html body #diff .wb-rws .wb-rw2 { transform: translateY(60px) !important; } html body #diff .wb-rws .wb-rw3 { transform: translateY(120px) !important; }
+  html body #diff .wb-dd, html body #diff .wb-four { width: 100% !important; max-width: none !important; }
+  html body #diff .wb-up { width: 100% !important; }
+  html body #diff .wb-up > * { width: auto !important; max-width: none !important; margin: 0 !important; }
+}
+@media (max-width: 760px) {
+  html body #diff .wb-up > :nth-child(1) { grid-column: 1 !important; grid-row: 1 !important; }
+  html body #diff .wb-up > :nth-child(2) { grid-column: 2 !important; grid-row: 1 !important; }
+  html body #diff .wb-bmx .wb-xc { padding: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; }
+  html body #diff .wb-bmx .wb-xi { padding: 14px !important; }
+}
+@media (max-width: 760px) {
+  html body #diff .wb-up { grid-row: 1 !important; } html body #diff .wb-brain { grid-row: 2 !important; }
+  html body #diff .wb-dem { grid-column: 1 !important; grid-row: 3 !important; width: auto !important; margin: 0 !important; }
+  html body #diff .wb-sup { grid-column: 2 !important; grid-row: 3 !important; width: auto !important; margin: 0 !important; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-row { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; margin: 0 0 8px !important; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-row > :not(.wb-lgs) { padding: 0 !important; margin: 0 !important; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-lgs { transform: none; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-lgs .wb-tl { width: 24px !important; height: 24px !important; }
+}
+/* Phones, take 2 (Richard, 2026-12-17): the same message as the computer, in portrait: company and market above, demand and
+   supply below, and their icons fly into the brain on its green screen in the middle, which fills up. No priority list here. */
+@media (max-width: 760px) {
+  html body #diff .wb-bmx { display: none !important; }
+  html body #diff .wb-brain { display: block !important; margin: 6px 0 !important; }
+  html body #diff .wb-brain > .ow-scr { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    height: 230px; width: 100%; box-sizing: border-box; background: #0b4a1c; border: 10px solid #e9e1cf; box-shadow: 0 6px 0 #c8bea6; }
+  html body #diff .wb-brain > .ow-scr .wb-brainpx { width: 132px !important; height: 94px !important; transition: transform .2s steps(2); }
+  html body #diff .wb-brain > .ow-scr b { color: #f9d967 !important; -webkit-text-fill-color: #f9d967; font-size: 18px !important; }
+  html body #diff .wb-brain > .ow-scr b::before { content: "> "; } html body #diff .wb-brain > .ow-scr b::after { content: "_"; }
+  html body #diff .bf-load { display: block !important; left: 14px; right: 14px; top: 12px; }
+  html body #diff .wb-in .wb-tl { display: grid !important; width: 30px !important; height: 30px !important; }
+  html body #diff .wb-in { display: flex !important; flex-direction: column; align-items: flex-start; gap: 6px; }
+  html body #diff .wb-in::after, html body #diff .wb-dem::after, html body #diff .wb-sup::after { content: ""; position: absolute; left: 50%; width: 4px; height: 12px; margin-left: -2px; background: repeating-linear-gradient(#a9c4de 0 4px, transparent 4px 8px); }
+  html body #diff .wb-in::after { bottom: -14px; } html body #diff :is(.wb-dem, .wb-sup)::after { top: -14px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) { html body #diff .wb-brain > .ow-scr b::after { animation: ow-blink 1s steps(1) infinite; } }
+@media (max-width: 760px) { html body #diff :is(.wb-dem, .wb-sup) .wb-row { margin: 0 0 2px !important; min-height: 0 !important; padding: 2px 0 !important; } html body #diff :is(.wb-dem, .wb-sup) { min-height: 0 !important; } }
+/* Phones: demand and supply compact (Richard, 2026-12-17): small logos and the name on one line, tight rows */
+@media (max-width: 760px) {
+  html body #diff :is(.wb-dem, .wb-sup) { gap: 6px !important; padding: 12px 10px !important; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-k { margin: 0 0 2px !important; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-row { flex-direction: row !important; align-items: center !important; gap: 6px !important; margin: 0 !important; padding: 0 !important; font-size: 12px !important; line-height: 1.2 !important; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-lgs { flex: none !important; width: auto !important; min-width: 0 !important; gap: 2px !important; display: inline-flex !important; }
+  html body #diff :is(.wb-dem, .wb-sup) .wb-lgs .wb-tl { width: 20px !important; height: 20px !important; }
+}
+/* Phones (Richard, 2026-12-17): when the loading bar is full, today's list pops up on the green screen itself, like an old monitor window */
+@media (max-width: 760px) {
+  html body #diff .wb-brain { position: relative !important; }
+  html body #diff .wb-brain > .ow-scr { height: 250px !important; }
+  html body #diff .wb-bmx { display: block !important; position: absolute !important; left: 10px; right: 10px; top: 10px; height: 250px; margin: 0 !important; pointer-events: none; z-index: 5; }
+  html body #diff .wb-bmx .wb-eqw { display: block !important; position: absolute !important; inset: 0; }
+  html body #diff .wb-bmx .wb-eng-btn { display: none !important; }
+  html body #diff .wb-bmx .wb-x { position: absolute !important; inset: 0 !important; width: auto !important; visibility: hidden !important; padding: 0 !important; overflow: hidden; }
+  html body #diff .wb-bmx .wb-eqw.wb-open .wb-x { visibility: visible !important; pointer-events: auto; }
+  html body #diff .wb-bmx .wb-xi { height: 100%; box-sizing: border-box; border: 0 !important; padding: 8px !important; background: #0b4a1c !important; }
+  html body #diff .wb-bmx .wb-xc { height: 100%; }
+  html body #diff .wb-bmx :is(.wb-x-h, .wb-x-p, .wb-x-go) { display: none !important; }
+  html body #diff .wb-bmx .wb-win { height: 100%; margin: 0 !important; background: #ffffff; box-shadow: 0 0 0 3px #f9d967; }
+  html body #diff .wb-bmx .wb-win-bar { padding: 6px 10px !important; font-size: 14px !important; }
+  html body #diff .wb-bmx .wb-win-h { margin: 6px 10px 2px !important; }
+  html body #diff .wb-bmx .wb-win-m { padding: 0 8px !important; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html body #diff .wb-bmx .wb-eqw.wb-open .wb-win { animation: ow-crtpop .45s steps(5) both; }
+}
+@keyframes ow-crtpop { 0% { transform: scale(.1, .02); } 40% { transform: scale(1, .02); } 100% { transform: none; } }
+@media (max-width: 760px) { html body #diff .wb-brain > .ow-scr { height: 300px !important; } html body #diff .wb-bmx { height: 280px !important; } html body #diff .wb-bmx .wb-win-h { margin-top: 4px !important; } }
+/* Phones: the old monitor stand drawn on .wb-bmx sat on top of the screen since the list moved into it; the stand goes under the screen */
+@media (max-width: 760px) {
+  html body #diff .wb-bmx::after { display: none !important; content: none !important; }
+  html body #diff .wb-brain::after { content: ""; display: block; width: 40%; height: 22px; margin: 6px auto 0; background: linear-gradient(90deg, transparent 30%, #c8bea6 30% 70%, transparent 70%) top / 100% 12px no-repeat, #c8bea6 bottom / 100% 10px no-repeat; background-color: transparent; }
+}
+/* Phones: the popped-up list keeps every line on one line so nothing crowds the screen edge (Richard, 2026-12-17) */
+@media (max-width: 760px) {
+  html body #diff .wb-bmx .wb-rwt, html body #diff .wb-bmx .wb-rwt :is(b, small) { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  html body #diff .wb-bmx .wb-rw { align-items: center; }
+}
+/* the popped-up list on phones (Richard, 2026-12-17): a line above it, "Your customer to-do list, ranked by gross profit",
+   and the rows in gross profit order: Brandt Folien 5,000, Hansa Pack 4,900, Kunststoff Weber 4,200 */
+html body .wb-win-rank { display: none; }
+@media (max-width: 760px) {
+  html body #diff .wb-bmx .wb-win-rank { display: block; margin: 8px 10px 4px !important; font-family: var(--dm-font-head); font-size: 15px; line-height: 1.25; color: var(--dm-ink, #0f1f3d); -webkit-text-fill-color: currentColor; }
+  html body #diff .wb-bmx .wb-win-h { display: none !important; }
+  html body #diff .wb-rws .wb-rw2 { transform: none !important; } html body #diff .wb-rws .wb-rw3 { transform: translateY(60px) !important; } html body #diff .wb-rws .wb-rw1 { transform: translateY(120px) !important; background: none !important; }
+  html body #diff .wb-rws .wb-rw2 { background: var(--dm-sky-far, #eef5fc) !important; }
+}
+@media (max-width: 760px) { html body #diff .wb-bmx .wb-rwt small:not(:first-of-type) { display: none !important; } }
+/* Phones (Richard, 2026-12-17): #board says it short and as a chain: a short lead, the board (with a crown) sets the number,
+   a bouncing arrow into the engine, and arrows between the engine's steps, each one leading to the next. The salesperson bars
+   and the count-back bar stay on the computer only. */
+html body #board .wb-lead-s { display: none; }
+@media (max-width: 760px) {
+  html body #board .wb-lead:not(.wb-lead-s) { display: none !important; }
+  html body #board .wb-lead-s { display: block !important; }
+  html body #board .wb-flow { display: flex !important; flex-direction: column !important; align-items: stretch; gap: 0 !important; }
+  html body #board :is(.wb-team, .wb-back), html body #board .wb-flow > .wb-chev ~ .wb-chev { display: none !important; }
+  html body #board .wb-bd .wb-k { display: flex; align-items: center; gap: 10px; font-size: 18px !important; }
+  html body #board .wb-bd .wb-k::before { content: ""; width: 44px; height: 24px; flex: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2011%206%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%228%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%228%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23d0021b%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232563b8%22/%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f9d967%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c99a2e%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c99a2e%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c99a2e%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c99a2e%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c99a2e%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c99a2e%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c99a2e%22/%3E%3Crect%20x%3D%228%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c99a2e%22/%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c99a2e%22/%3E%3C/svg%3E") center / contain no-repeat; image-rendering: pixelated; }
+  html body #board .wb-flow > .wb-chev { display: block !important; width: 44px !important; height: 44px !important; margin: 6px auto !important; transform: rotate(90deg); stroke: #d0021b !important; stroke-width: 3.5 !important; fill: none; }
+  html body #board .wb-think ol { gap: 0 !important; }
+  html body #board .wb-think ol li { position: relative; margin-bottom: 26px !important; }
+  html body #board .wb-think ol li:last-child { margin-bottom: 0 !important; }
+  html body #board .wb-think ol li:not(:last-child)::after { content: ""; position: absolute; left: 17px; bottom: -22px; width: 10px; height: 18px;
+    background: linear-gradient(#f9d967, #f9d967) center top / 4px 10px no-repeat, conic-gradient(from 135deg at 50% 100%, #f9d967 90deg, transparent 0) center bottom / 10px 8px no-repeat; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html body #board .wb-flow > .wb-chev { animation: ow-arrowdrop 1s steps(4) infinite; }
+  html body #board .wb-think ol li:not(:last-child)::after { animation: ow-arrowstep 1.8s steps(3) infinite; animation-delay: calc(var(--i, 0) * .3s); }
+  html body #board .wb-bd .wb-k::before { animation: ow-crown 2.4s steps(2) infinite; }
+}
+@keyframes ow-arrowdrop { 0%, 100% { transform: rotate(90deg) translateX(0); } 50% { transform: rotate(90deg) translateX(8px); } }
+@keyframes ow-arrowstep { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(4px); opacity: 1; } }
+@keyframes ow-crown { 0%, 80%, 100% { transform: translateY(0); } 90% { transform: translateY(-3px); } }
+@media (max-width: 760px) {
+  html body #board .wb-bd { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px 14px !important; }
+  html body #board .wb-bd .wb-k { grid-column: 1 / -1; margin: 0 !important; }
+  html body #board .wb-bd > p:not(.wb-k) { margin: 0 !important; display: flex; flex-direction: column; }
+  html body #board .wb-bd > p:not(.wb-k) b { font-size: 16px !important; }
+  html body #board .wb-bd > p:not(.wb-k) span { font-size: 13px !important; line-height: 1.3; }
+}
+@media (max-width: 760px) {
+  html body #board .wb-think ol li:not(:last-child)::after { left: 15px !important; bottom: -23px !important; width: 14px !important; height: 20px !important; background: #f9d967 !important;
+    clip-path: polygon(36% 0, 64% 0, 64% 55%, 100% 55%, 50% 100%, 0 55%, 36% 55%); }
+}
+/* audit 2026-12-17, phones: source labels at least 11px; the engine's steps and subline in full white on the blue */
+@media (max-width: 760px) {
+  html body #silo .wb-after .wb-pills span { font-size: 11px !important; line-height: 1.1 !important; height: 70px !important; }
+  html body #board .wb-think :is(ol li span, .wb-think-h small) { color: #ffffff !important; -webkit-text-fill-color: #ffffff; opacity: 1 !important; }
+}

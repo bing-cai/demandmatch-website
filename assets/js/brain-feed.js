@@ -61,7 +61,7 @@
     if (px) px.animate([{ translate: '0 0' }, { translate: '0 -8px' }, { translate: '0 0' }], { duration: 240, easing: 'steps(3, end)' });
   };
   const round = () => {
-    if (busy || !wide() || !inView) return; busy = true; build();
+    if (busy || !inView) return; // phones too since 2026-12-17: the brain is fed from the cards above and below busy = true; build();
     const tiles = [], dem = pick('.wb-dem'), sup = pick('.wb-sup'), co = pick('.wb-co'), mk = pick('.wb-mk');
     const n = Math.max(dem.length, sup.length, co.length, mk.length);
     // Company and Market feed often too (Richard, 2026-12-17: "mehr von Market und Company"): their one tile flies on every turn
