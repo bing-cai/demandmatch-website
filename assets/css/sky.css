@@ -1,6 +1,6 @@
 /* Pixel clouds mockup (2026-12-16, Richard: today's demandmatch.io, just add the clouds). Local only, loaded last.
    The site keeps its Mint colours; the canvas paints the site's own sky (sky-far to sky) and pale pixel clouds behind the content. */
-html, body { background: rgb(178 224 250) !important; }
+html, body { background: rgb(222 218 252) !important; }
 html body { background: transparent !important; }
 #dm-sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; }
 html body .wb-sec, html body .wb-grey, html body .hero, html body .intro, html body .roi, html body .pilot,
@@ -10,24 +10,24 @@ html body .hero::after, html body .hero::before { display: none !important; }
 /* Palette Meadow (Richard, 2026-12-16, canvas EbRTHA93rtNidagZjbmtvU): sky over a green field. Ink teal-navy, grass-green button/demand,
    sky-blue stock, sunny yellow highlight, white cards. Override of the Mint tokens. Text tones darkened (audit 2026-12-16) so they pass 4.5:1 on the deepest sky blue. */
 html:root {
-  --dm-ground: #17323a; --dm-ground-top: #4f7a6a; --dm-on-ground: #ffffff; --dm-on-dark: #ffffff;
-  --dm-ink: #17323a; --dm-grey: #2e474e; --dm-pen: #2e474e; --dm-pen-ink: #2e474e; --dm-link: #1f7a4d;
-  --dm-panel: #ffffff; --dm-paper: #ffffff; --dm-sky: #e3f1f8; --dm-sky-far: #f1f7fa; --dm-mist: #eef5f1;
-  --dm-demand: #1f7a4d; --dm-on-demand: #ffffff; --dm-demand-ink: #12502f;
-  --dm-stock: #3a9bdc; --dm-on-stock: #17323a; --dm-stock-ink: #144a73; --dm-info: #144a73; --dm-focus: #144a73;
-  --dm-gold: #f2c14e; --dm-match: #f2c14e; --dm-on-gold: #17323a; --dm-overlap: #b9e07a;
-  --dm-accent: #1f7a4d; --dm-accent-ink: #17323a;
-  --dm-nav: #d2e8f8; --dm-sprite-2: #3a9bdc; --dm-sprite-3: #e07a3a; --dm-mute: #9aa7ab; --dm-mute-bg: #eef2f3;
-  --dm-line: rgb(23 50 58 / .14); --dm-line-2: rgb(23 50 58 / .28); --dm-marker: rgb(242 193 78 / .55);
+  --dm-ground: #1e1a3a; --dm-ground-top: #5a5675; --dm-on-ground: #ffffff; --dm-on-dark: #ffffff;
+  --dm-ink: #1e1a3a; --dm-grey: #47435f; --dm-pen: #47435f; --dm-pen-ink: #47435f; --dm-link: #5b4cf0;
+  --dm-panel: #ffffff; --dm-paper: #ffffff; --dm-sky: #ecebfb; --dm-sky-far: #f6f5fd; --dm-mist: #f3f1fb;
+  --dm-demand: #5b4cf0; --dm-on-demand: #ffffff; --dm-demand-ink: #3e30c4;
+  --dm-stock: #3a9ff0; --dm-on-stock: #1e1a3a; --dm-stock-ink: #155c96; --dm-info: #155c96; --dm-focus: #155c96;
+  --dm-gold: #f4a0b4; --dm-match: #f4a0b4; --dm-on-gold: #1e1a3a; --dm-overlap: #fbd3df;
+  --dm-accent: #5b4cf0; --dm-accent-ink: #1e1a3a;
+  --dm-nav: #f4f3fd; --dm-sprite-2: #3a9ff0; --dm-sprite-3: #b06fdc; --dm-mute: #a29fb5; --dm-mute-bg: #f0eff6;
+  --dm-line: rgb(30 26 58 / .14); --dm-line-2: rgb(30 26 58 / .28); --dm-marker: rgb(244 160 180 / .45);
 }
 html body .top { background: var(--dm-nav) !important; backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
 
 /* Meadow, second pass (Richard, 2026-12-16: "make everything on the page this meadow palette"): leftovers that were hard-coded Mint/violet. */
 html:root {
-  --dm-bevel: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(23 50 58 / .22);
-  --dm-bevel-on: inset 2px 2px 0 0 rgb(255 255 255 / .55), inset -3px -3px 0 0 rgb(23 50 58 / .28);
-  --dm-bevel-in: inset 3px 3px 0 0 rgb(23 50 58 / .18), inset -2px -2px 0 0 #ffffff;
-  --dm-drop: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(23 50 58 / .22);
+  --dm-bevel: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(30 26 58 / .22);
+  --dm-bevel-on: inset 2px 2px 0 0 rgb(255 255 255 / .55), inset -3px -3px 0 0 rgb(30 26 58 / .28);
+  --dm-bevel-in: inset 3px 3px 0 0 rgb(30 26 58 / .18), inset -2px -2px 0 0 #ffffff;
+  --dm-drop: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(30 26 58 / .22);
 }
 html body svg circle[fill="#cdbcf3"] { fill: var(--dm-overlap); }
 html body svg circle[stroke="#ff7466"] { stroke: var(--dm-demand); }
@@ -41,7 +41,7 @@ html body .wb-rules > .wb-add { border-color: var(--dm-demand); }
 html body .wb-joined svg { background: var(--dm-demand); }
 html body :is(.wb-ae > i > i, .wb-bar > i) { background: var(--dm-demand); }
 html body .wb-back svg { stroke: var(--dm-demand); }
-html body .wb-steps li > b { color: var(--dm-demand); }
+html body .wb-steps li > b { color: var(--dm-on-gold); }
 html body .wb-pv { --ac: var(--dm-demand); --tn: color-mix(in srgb, var(--dm-demand) 8%, transparent); }
 html body .wb-tip:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dm-demand) 45%, transparent); }
 /* the fit check form is just name, company, email (Richard, 2026-12-16): one column */
@@ -63,7 +63,7 @@ html body .vn-bx { image-rendering: pixelated; }
 html body .vt-co-b { min-height: 24px; }
 /* Readable on the sky (Richard, 2026-12-16, canvas P2P5D5QuQE59aWsL4Z5rmF, option D): the clouds paint at about 40 % over a pale blue,
    and a soft pale glow sits only behind text that stands on the sky (eyebrow, headline, lead). No lane, no box edges. */
-html, body { background: #eef7fc !important; }
+html, body { background: #f1effd !important; }
 #dm-sky { opacity: .38; filter: saturate(1.15); }
 /* (2026-12-16, Richard: no fluffy glow behind the words) the clouds keep clear of words instead: sky.js fades out any cloud that would sit behind text on the sky */
 /* the engine as a brain (Richard, 2026-12-16): pixel brain, then "Today's priority list" opening the list window */
@@ -99,7 +99,7 @@ html body.home-eh .btn-ink:has(.btn-ic)::after { display: none !important; }
 }
 html body #hero > .hero-proof { display: flex; gap: 10px; align-items: baseline; margin: 22px 0 0; max-width: 52ch; font-size: 15px; line-height: 1.45; color: var(--dm-ink); text-align: left; }
 html body #hero .hero-proof b { font-weight: 700; }
-html body #hero .hero-proof-d { flex: none; width: 9px; height: 9px; background: var(--dm-act, #1f7a45); transform: translateY(-1px); }
+html body #hero .hero-proof-d { flex: none; width: 9px; height: 9px; background: var(--dm-act, #5b4cf0); transform: translateY(-1px); }
 @media (max-width: 1099px) { html body #hero > .hero-proof { margin-inline: auto; justify-content: center; text-align: center; } html body #hero .hero-proof-d { display: none; } }
 
 /* 4 one rhythm, Apple spacing (Richard picked option C, 2026-12-16): 120px above and below every section, and every second
@@ -108,7 +108,7 @@ html body #hero .hero-proof-d { flex: none; width: 9px; height: 9px; background:
 html body.home-eh main > section:is(#diff, #silo, #roi, #custom, #team, #faq) {
   background: none !important; box-shadow: none !important; clip-path: none !important;
   /* the band reaches the window's edges through border-image (ink overflow only), so nothing inside is clipped: the priority list may hang below (Richard, 2026-12-16) */
-  border-image: conic-gradient(rgb(255 255 255 / .72) 0 0) fill 0 / 0 / 0 100vmax !important; }
+  border-image: conic-gradient(#f6f5fc 0 0) fill 0 / 0 / 0 100vmax !important; }
 @media (min-width: 900px) {
   html body.home-eh main > section:not(#hero):not(#contact) { margin-top: 0 !important; min-height: 0 !important; }
   html body.home-eh main > section:not(#hero):not(#product):not(#contact) { padding-top: 120px !important; padding-bottom: 120px !important; }
@@ -148,7 +148,7 @@ html body .wb-four .bf-fly { position: absolute; z-index: 30; margin: 0; pointer
    wb.js's feed lines here. Lines and brain are always on screen: no reveal, pop, flash or bump on them. */
 html body .wb-flows svg { display: none; }
 html body .wb-four > .bf-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; opacity: 1 !important; animation: none !important; }
-html body .wb-four > .bf-lines path { fill: none; stroke: rgb(23 50 58 / .2); stroke-width: 2; stroke-linecap: round; }
+html body .wb-four > .bf-lines path { fill: none; stroke: rgb(30 26 58 / .2); stroke-width: 2; stroke-linecap: round; }
 html.mo body .wb-four > .wb-brain, html.mo body .wb-four:not(.mo-in) > .wb-brain, html body .wb-four .wb-mark, html body .wb-four:has(.wb-tip:is(:hover, :focus-visible)) > .wb-brain { opacity: 1 !important; animation: none !important; }
 html body .wb-four .wb-cn { animation: none !important; }
 /* popups always in front (Richard, 2026-12-16): the tile or card that opens a popup rises above its neighbours while hovered or focused */
@@ -163,3 +163,10 @@ html body .vn-ring { stroke-width: 4; vector-effect: none; stroke-linecap: squar
 html body .vn-lens { shape-rendering: crispEdges; }
 html body :is(.vn-btn i, .vn-sum > span) svg.px-ic { fill: currentColor; stroke: none; }
 html body .vn-sum > span svg.px-ic { width: 18px; height: 14px; }
+
+/* Palette Twilight (Richard, 2026-12-17, artifact 5UDRyFnt8uBAX4hUtJKLiC): replaces Meadow. Colours walk from the sky's blue
+   through violet to the brain's pink: ink #1e1a3a, violet #5b4cf0 for actions and demand, blue #3a9ff0 for stock,
+   pink #fbd3df/#f4a0b4 for the match, lavender #e4defe for value highlights. Bands are solid (no see-through white). */
+/* labels and customer chips paint above the pixel rings svg (audit 2026-12-17: the rings layer sat on top of the words) */
+html body .vn-rings { z-index: 0; }
+html body :is(.vn-chip, .vn-out) { z-index: 1; }

@@ -1,0 +1,19 @@
+/* Twilight palette tokens only (Richard, 2026-12-17), for pages that do not load sky.css (setup, impressum, datenschutz). Keep in step with sky.css. */
+html:root {
+  --dm-ground: #1e1a3a; --dm-ground-top: #5a5675; --dm-on-ground: #ffffff; --dm-on-dark: #ffffff;
+  --dm-ink: #1e1a3a; --dm-grey: #47435f; --dm-pen: #47435f; --dm-pen-ink: #47435f; --dm-link: #5b4cf0;
+  --dm-panel: #ffffff; --dm-paper: #ffffff; --dm-sky: #ecebfb; --dm-sky-far: #f6f5fd; --dm-mist: #f3f1fb;
+  --dm-demand: #5b4cf0; --dm-on-demand: #ffffff; --dm-demand-ink: #3e30c4;
+  --dm-stock: #3a9ff0; --dm-on-stock: #1e1a3a; --dm-stock-ink: #155c96; --dm-info: #155c96; --dm-focus: #155c96;
+  --dm-gold: #f4a0b4; --dm-match: #f4a0b4; --dm-on-gold: #1e1a3a; --dm-overlap: #fbd3df;
+  --dm-accent: #5b4cf0; --dm-accent-ink: #1e1a3a;
+  --dm-nav: #f4f3fd; --dm-sprite-2: #3a9ff0; --dm-sprite-3: #b06fdc; --dm-mute: #a29fb5; --dm-mute-bg: #f0eff6;
+  --dm-line: rgb(30 26 58 / .14); --dm-line-2: rgb(30 26 58 / .28); --dm-marker: rgb(244 160 180 / .45);
+}
+html:root {
+  --dm-bevel: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(30 26 58 / .22);
+  --dm-bevel-on: inset 2px 2px 0 0 rgb(255 255 255 / .55), inset -3px -3px 0 0 rgb(30 26 58 / .28);
+  --dm-bevel-in: inset 3px 3px 0 0 rgb(30 26 58 / .18), inset -2px -2px 0 0 #ffffff;
+  --dm-drop: inset 2px 2px 0 0 #ffffff, inset -3px -3px 0 0 rgb(30 26 58 / .22);
+}
+html body { background: #f6f5fc; }
