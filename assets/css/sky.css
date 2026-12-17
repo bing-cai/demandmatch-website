@@ -108,7 +108,7 @@ html body #hero .hero-proof-d { flex: none; width: 9px; height: 9px; background:
 html body.home-eh main > section:is(#diff, #silo, #roi, #custom, #team, #faq) {
   background: none !important; box-shadow: none !important; clip-path: none !important;
   /* the band reaches the window's edges through border-image (ink overflow only), so nothing inside is clipped: the priority list may hang below (Richard, 2026-12-16) */
-  border-image: conic-gradient(rgb(255 255 255 / .72) 0 0) fill 0 / 0 / 0 100vmax !important; }
+  border-image: conic-gradient(#ffffff 0 0) fill 0 / 0 / 0 100vmax !important; }
 @media (min-width: 900px) {
   html body.home-eh main > section:not(#hero):not(#contact) { margin-top: 0 !important; min-height: 0 !important; }
   html body.home-eh main > section:not(#hero):not(#product):not(#contact) { padding-top: 120px !important; padding-bottom: 120px !important; }
@@ -143,8 +143,22 @@ html body .dm-bw { display: inline-block; white-space: nowrap; }
 html body h2 .dm-bw .dm-bi { width: 48px; height: 36px; margin-right: .22em; vertical-align: -2px; }
 @media (max-width: 899px) { html body h2 .dm-bw .dm-bi { width: 32px; height: 24px; } }
 /* the icon tiles flying into the brain (brain-feed.js): a copy of the tile above the cards, never in the way of the pointer */
-html body .wb-four .bf-fly { position: absolute; z-index: 30; margin: 0; pointer-events: none; display: grid; place-items: center; }
+html body .wb-four .bf-fly { position: absolute; z-index: 30; margin: 0; pointer-events: none; display: grid; place-items: center; animation: none !important; }
+/* soft lines from every Demand/Supply row and from Company/Market into the brain (brain-feed.js, Richard 2026-12-17); they replace
+   wb.js's feed lines here. Lines and brain are always on screen: no reveal, pop, flash or bump on them. */
+html body .wb-flows svg { display: none; }
+html body .wb-four > .bf-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; opacity: 1 !important; animation: none !important; }
+html body .wb-four > .bf-lines path { fill: none; stroke: rgb(23 50 58 / .2); stroke-width: 2; stroke-linecap: round; }
+html.mo body .wb-four > .wb-brain, html.mo body .wb-four:not(.mo-in) > .wb-brain, html body .wb-four .wb-mark, html body .wb-four:has(.wb-tip:is(:hover, :focus-visible)) > .wb-brain { opacity: 1 !important; animation: none !important; }
+html body .wb-four .wb-cn { animation: none !important; }
 /* popups always in front (Richard, 2026-12-16): the tile or card that opens a popup rises above its neighbours while hovered or focused */
 html body #cases .wb-film { position: relative; }
 html body :is(#cases .wb-film, .wb-tip):is(:hover, :focus-within, :focus-visible) { z-index: 60; }
 html body .wb-pop { z-index: 61; }
+
+/* Option A (Richard, 2026-12-17, canvas JWfKVcL3KU7gfdJZPiNJYp): white surfaces were too close to the pale sky. Bands are solid white
+   and every card on the page lifts off the sky with a soft shadow, under its pixel bevel. Nothing else changes. */
+html:root { --dm-lift: 0 10px 30px rgb(23 50 58 / .14), 0 2px 6px rgb(23 50 58 / .08); --dm-lift-s: 0 4px 14px rgb(23 50 58 / .10), 0 1px 3px rgb(23 50 58 / .06); }
+html body main :is(.in-frame, .wb-film-v, .wb-panel, .wb-four .wb-card, .wb-card.wb-bd, .wb-card.wb-team, .vt-top, .vt-tot, .vn-sum) { box-shadow: var(--dm-bevel), var(--dm-lift) !important; clip-path: none !important; }
+html body main :is(.td-q, .faq-i) { box-shadow: var(--dm-bevel), var(--dm-lift-s) !important; clip-path: none !important; }
+/* the shadow needs the square corner (the pixel-corner clip would cut it off), as drawn in option A */
