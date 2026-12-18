@@ -1,0 +1,82 @@
+/* #germany as a little scene (Richard, 2026-12-18, from mockups/germany-gate). Left: the six points as a list, each gets a
+   tick once seen. Right: a grass platform; the customer's person asks (left), our red salesperson answers (right).
+   Pixel corners + the soft bevel, no ink outlines, motion in steps() and under 600ms. The figures' colours live in gate.js
+   (play pictures); the platform's grass and earth are the same as the #today level. */
+html body #germany { --gg-grass: #3fae49; --gg-grass-2: #2f8f3a; --gg-earth: #8a4a1c; }
+html body #germany .gg { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.75fr); gap: clamp(28px, 3.4vw, 48px); align-items: start; margin-top: clamp(28px, 4vw, 48px); }
+html body #germany .gg-px { display: block; image-rendering: pixelated; shape-rendering: crispEdges; overflow: visible; }
+
+/* the list */
+html body #germany .gg-tabs { display: flex; flex-direction: column; padding: 6px; background: var(--dm-panel); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
+html body #germany .gg-tab { appearance: none; border: 0; margin: 0; background: none; cursor: pointer; text-align: left; width: 100%;
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) 26px; align-items: center; gap: 14px; padding: 17px 16px;
+  font: 400 clamp(19px, 1.7vw, 23px)/1.1 var(--dm-font-head); color: var(--dm-ink); }
+html body #germany .gg-tab + .gg-tab { box-shadow: 0 -2px 0 0 var(--dm-mute-bg); }
+html body #germany .gg-n { font: 700 14px/1 var(--dm-font-text); color: var(--dm-grey); }
+html body #germany .gg-tab[aria-selected="true"] { background: var(--dm-ink); color: var(--dm-on-dark); clip-path: var(--dm-corner-s); box-shadow: none; }
+html body #germany .gg-tab[aria-selected="true"] + .gg-tab { box-shadow: none; }
+html body #germany .gg-tab[aria-selected="true"] .gg-n { color: var(--dm-on-dark); }
+html body #germany .gg-tab:focus-visible { outline: 3px solid var(--dm-gold); outline-offset: -3px; }
+@media (hover: hover) { html body #germany .gg-tab:not([aria-selected="true"]):hover { background: var(--dm-mist); } }
+html body #germany .gg-tick { width: 26px; height: 26px; display: grid; place-items: center; background: var(--dm-mute-bg); box-shadow: var(--dm-bevel-in); }
+html body #germany .gg-tick svg { width: 16px; height: 14px; fill: var(--dm-on-stock); visibility: hidden; }
+html body #germany .gg-tab.done .gg-tick { background: var(--dm-stock); box-shadow: var(--dm-bevel-on); }
+html body #germany .gg-tab.done .gg-tick svg { visibility: visible; }
+html body #germany .gg-score { margin: 16px 4px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 400 17px/1.2 var(--dm-font-head); color: var(--dm-grey); }
+html body #germany .gg-score b { font-weight: 400; color: var(--dm-stock-ink); padding: 0 .3em; }
+html body #germany .gg-all { display: none; padding: 6px 10px; background: var(--dm-gold); color: var(--dm-on-gold); clip-path: var(--dm-corner-s); }
+html body #germany .gg-score.full .gg-all { display: inline-block; }
+
+/* the scene */
+html body #germany .gg-scene { position: relative; height: 520px; }
+html body #germany .gg-p { display: none; position: absolute; inset: 0; }
+html body #germany .gg-p.on { display: block; }
+html body #germany .gg-cloud { position: absolute; left: 50%; top: 330px; width: 96px; height: auto; }
+html body #germany .gg-plat { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: var(--gg-earth); clip-path: var(--dm-corner);
+  box-shadow: inset 0 14px 0 0 var(--gg-grass), inset 0 20px 0 0 var(--gg-grass-2), inset 0 -6px 0 0 rgb(0 0 0 / .18); }
+html body #germany .gg-plat::after { content: ""; position: absolute; inset: 28px 0 10px; background: repeating-linear-gradient(90deg, transparent 0 46px, rgb(0 0 0 / .14) 46px 50px); }
+html body #germany .gg-cast { position: absolute; left: 28px; bottom: 72px; display: flex; align-items: flex-end; gap: 10px; }
+html body #germany .gg-hero { position: absolute; right: 36px; bottom: 72px; }
+html body #germany .gg-b { position: absolute; background: var(--dm-panel); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
+html body #germany .gg-tail { position: absolute; line-height: 0; }
+html body #germany .gg-q { left: 8px; bottom: 268px; max-width: 40%; padding: 14px 18px 16px; }
+html body #germany .gg-q i { display: block; font: 700 13px/1.2 var(--dm-font-text); font-style: normal; color: var(--dm-grey); }
+html body #germany .gg-q p { margin: 8px 0 0; font: 400 21px/1.25 var(--dm-font-head); color: var(--dm-ink); }
+html body #germany .gg-qt { left: 70px; bottom: 252px; }
+html body #germany .gg-a { right: 8px; top: 0; width: 55%; padding: 22px 26px 24px; }
+html body #germany .gg-a h3 { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 400 26px/1.15 var(--dm-font-head); color: var(--dm-ink); }
+html body #germany .gg-chip { font: 700 13px/1 var(--dm-font-text); color: var(--dm-on-demand); background: var(--dm-demand); padding: 5px 8px; clip-path: var(--dm-corner-s); }
+html body #germany .gg-a p { margin: 0; text-wrap: pretty; font: 400 17.5px/1.55 var(--dm-font-text); color: var(--dm-grey); max-width: none; }
+html body #germany .gg-at { right: 70px; top: 0; }
+html body #germany .gg-stage { display: contents; }
+
+/* switching: the person pops in, the question pops, then the answer */
+@media (prefers-reduced-motion: no-preference) {
+  html body #germany .go .gg-p.on .gg-cast { animation: gg-pop .24s steps(3, end) both; }
+  html body #germany .go .gg-p.on :is(.gg-q, .gg-qt) { animation: gg-pop .2s steps(2, end) .18s both; }
+  html body #germany .go .gg-p.on :is(.gg-a, .gg-at) { animation: gg-pop .24s steps(3, end) .42s both; }
+  html body #germany .go .gg-p.on .gg-hero { animation: gg-hop .3s steps(2, end) .42s both; }
+  html body #germany .gg-tab.just .gg-tick { animation: gg-pop .24s steps(3, end) both; }
+}
+@keyframes gg-pop { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes gg-hop { 50% { transform: translateY(-14px); } }
+
+/* phones and narrow windows: the scene under the list, the bubbles in the flow, the figures smaller */
+@media (max-width: 860px) {
+  html body #germany .gg, html body #germany .gg.js { display: flex; flex-direction: column; gap: 24px; margin-top: 20px; }
+  html body #germany .gg-tab { padding: 13px 12px; font-size: 19px; }
+  html body #germany .gg-scene { height: auto; }
+  html body #germany .gg-p { position: relative; inset: auto; }
+  html body #germany .gg-p.on { display: flex; flex-direction: column; }
+  html body #germany .gg-cloud { display: none; }
+  html body #germany :is(.gg-q, .gg-a, .gg-qt, .gg-at) { position: relative; left: auto; right: auto; top: auto !important; bottom: auto; }
+  html body #germany .gg-q { order: 1; max-width: 86%; align-self: flex-start; }
+  html body #germany .gg-qt { order: 2; margin: -1px 0 0 52px; align-self: flex-start; }
+  html body #germany .gg-stage { order: 3; display: block; position: relative; height: 150px; margin-top: 4px; }
+  html body #germany .gg-stage .gg-cast { left: 12px; bottom: 48px; zoom: .7; }
+  html body #germany .gg-stage .gg-hero { right: 22px; bottom: 48px; zoom: .7; }
+  html body #germany .gg-stage .gg-plat { height: 48px; }
+  html body #germany .gg-at { order: 4; align-self: flex-end; margin: 6px 46px -1px 0; transform: scaleY(-1); }
+  html body #germany .gg-a { order: 5; width: auto; padding: 18px 20px 20px; }
+  html body #germany .go .gg-p.on .gg-at { animation: none; }
+}
