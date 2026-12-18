@@ -1,0 +1,87 @@
+/* The tile frames (ink line + hard shadow) belong to the pictures: play pictures may have dark lines (rules.json). Words use tokens. */
+/* #board as three pixel pictures (Richard, 2026-12-18, from mockups/board-pixel): the board slams the number on the table,
+   the brain eats it and spits out the lists, Anna's offers are ready. One 9 s clock for all three (bp.js draws the pictures,
+   the words are in the page). */
+html body #board .bp-lead { display: block !important; max-width: 36em; }
+html body #board .bp { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: start; margin-top: 44px; }
+html body #board .bp-t { margin: 0; position: relative; }
+html body #board .bp-s { display: block; width: 100%; height: auto; shape-rendering: crispEdges; background: #fff;
+  box-shadow: 0 0 0 3px var(--dm-ink), 6px 6px 0 3px var(--dm-ink); }
+html body #board .bp-arrow { align-self: center; justify-self: center; width: 22px; height: 26px; margin-top: -70px; }
+html body #board .bp-t figcaption { margin-top: 26px; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+html body #board .bp-t figcaption > i { font: 400 18px/34px var(--dm-font-head); font-style: normal; text-align: center; color: var(--dm-on-gold);
+  background: var(--dm-gold); box-shadow: var(--dm-bevel-on); }
+html body #board .bp-t figcaption b { display: block; font: 400 22px/var(--dm-leading-h3) var(--dm-font-head); color: var(--dm-ink); }
+html body #board .bp-t figcaption span { display: block; font-size: var(--dm-size-ui); line-height: var(--dm-leading-ui); color: var(--dm-grey); margin-top: 4px; }
+html body #board .bp-chip { position: absolute; right: 4%; top: 5%; font: 400 15px/1 var(--dm-font-head); background: var(--dm-panel); color: var(--dm-ink);
+  padding: 8px 10px; clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); opacity: 0; white-space: nowrap; }
+html body #board .bp-chip b { color: var(--dm-ok); font-weight: 400; }
+
+/* the shared clock: everything waits until the pictures are in view */
+#board .bp .a { animation-duration: 9s; animation-iteration-count: infinite; animation-play-state: paused; transform-box: fill-box; }
+#board .bp.go .a { animation-play-state: running; }
+#board .bp .st { animation-timing-function: steps(1) !important; }
+
+/* 1 · the board */
+#board .bp .blk { transform-origin: 50% 100%; opacity: 0; }
+/* each number drops onto the table (squash, bounce), waits, then hops up and off to the right, towards the brain */
+#board .bp .b0 { animation-name: bp-b0; } #board .bp .b1 { animation-name: bp-b1; } #board .bp .b2 { animation-name: bp-b2; }
+@keyframes bp-b0 { 0%, 1.9% { opacity: 0; transform: translateY(-90px); } 2% { opacity: 1; transform: translateY(-90px); animation-timing-function: ease-in; }
+  5% { transform: scale(1.15, .8); } 6.5% { transform: translateY(-6px) scale(.95, 1.08); } 8%, 22% { opacity: 1; transform: none; }
+  23.5% { transform: scale(1.1, .85); } 26% { opacity: 1; transform: translate(30px, -46px); } 28.5% { opacity: 1; transform: translate(80px, -60px); } 31%, 100% { opacity: 0; transform: translate(130px, -20px); } }
+@keyframes bp-b1 { 0%, 5.9% { opacity: 0; transform: translateY(-90px); } 6% { opacity: 1; transform: translateY(-90px); animation-timing-function: ease-in; }
+  9% { transform: scale(1.15, .8); } 10.5% { transform: translateY(-6px) scale(.95, 1.08); } 12%, 25% { opacity: 1; transform: none; }
+  26.5% { transform: scale(1.1, .85); } 29% { opacity: 1; transform: translate(26px, -50px); } 31.5% { opacity: 1; transform: translate(60px, -64px); } 34%, 100% { opacity: 0; transform: translate(100px, -24px); } }
+@keyframes bp-b2 { 0%, 9.9% { opacity: 0; transform: translateY(-90px); } 10% { opacity: 1; transform: translateY(-90px); animation-timing-function: ease-in; }
+  13% { transform: scale(1.15, .8); } 14.5% { transform: translateY(-6px) scale(.95, 1.08); } 16%, 28% { opacity: 1; transform: none; }
+  29.5% { transform: scale(1.1, .85); } 32% { opacity: 1; transform: translate(20px, -54px); } 34.5% { opacity: 1; transform: translate(44px, -66px); } 37%, 100% { opacity: 0; transform: translate(72px, -26px); } }
+#board .bp .up { animation-name: bp-up; } @keyframes bp-up { 0%, 14.9% { opacity: 1; } 15%, 100% { opacity: 0; } }
+#board .bp .dn { animation-name: bp-dn; } @keyframes bp-dn { 0%, 14.9% { opacity: 0; } 15%, 100% { opacity: 1; } }
+#board .bp .shake { animation-name: bp-shake; } @keyframes bp-shake { 0%, 4.9%, 6.5%, 8.9%, 10.5%, 12.9%, 14.5%, 100% { transform: none; } 5%, 9%, 13% { transform: translateY(2px); } 5.7%, 9.7%, 13.7% { transform: translate(-1px, -1px); } }
+#board .bp .hop { animation-name: bp-hop; } @keyframes bp-hop { 0%, 4.9%, 7%, 8.9%, 11%, 12.9%, 16%, 100% { transform: none; } 5.5%, 9.5% { transform: translateY(-4px); } 13.5% { transform: translateY(-8px); } 14.8% { transform: translateY(-3px); } }
+#board .bp .bang { animation-name: bp-bang; opacity: 0; } @keyframes bp-bang { 0%, 13%, 21%, 100% { opacity: 0; } 13.5%, 20% { opacity: 1; } }
+#board .bp .dust { animation-name: bp-dust; opacity: 0; transform-origin: center; } @keyframes bp-dust { 0%, 4.9%, 8.9%, 12.9% { opacity: 0; transform: none; } 5%, 9%, 13% { opacity: 1; transform: none; } 8%, 12% { opacity: 0; transform: translate(var(--dx), -6px) scale(1.6); } 17% { opacity: 0; transform: translate(var(--dx), -6px) scale(1.6); } 100% { opacity: 0; } }
+
+/* 2 · the brain */
+#board .bp .fall { opacity: 0; transform-origin: center; }
+#board .bp .f0 { animation-name: bp-f0; } #board .bp .f1 { animation-name: bp-f1; } #board .bp .f2 { animation-name: bp-f2; }
+@keyframes bp-f0 { 0%, 29.9% { opacity: 0; transform: translateY(-70px); } 30% { opacity: 1; transform: translateY(-70px); animation-timing-function: ease-in; } 34% { opacity: 1; transform: rotate(30deg) scale(.7); } 35%, 100% { opacity: 0; transform: translateY(6px) scale(.2); } }
+@keyframes bp-f1 { 0%, 32.9% { opacity: 0; transform: translateY(-70px); } 33% { opacity: 1; transform: translateY(-70px); animation-timing-function: ease-in; } 37% { opacity: 1; transform: rotate(-30deg) scale(.7); } 38%, 100% { opacity: 0; transform: translateY(6px) scale(.2); } }
+@keyframes bp-f2 { 0%, 35.9% { opacity: 0; transform: translateY(-70px); } 36% { opacity: 1; transform: translateY(-70px); animation-timing-function: ease-in; } 40% { opacity: 1; transform: rotate(30deg) scale(.7); } 41%, 100% { opacity: 0; transform: translateY(6px) scale(.2); } }
+#board .bp .brain { animation-name: bp-brain; transform-origin: 50% 100%; }
+@keyframes bp-brain { 0%, 34% { transform: none; } 35% { transform: scale(1.1, .86); } 36%, 37% { transform: none; } 38% { transform: scale(1.1, .86); } 39%, 40% { transform: none; } 41% { transform: scale(1.14, .8); } 42.5% { transform: scale(.95, 1.06); }
+  42% { transform: rotate(-3deg); } 44% { transform: rotate(3deg); } 46% { transform: rotate(-3deg) scale(1.03); } 48% { transform: rotate(3deg); } 50% { transform: rotate(-2deg) scale(1.03); } 52% { transform: rotate(2deg); } 54% { transform: none; }
+  56% { transform: scale(1.08, .9); } 57.5% { transform: scale(.96, 1.06); } 59%, 100% { transform: none; } }
+#board .bp .steam { animation-name: bp-steam; opacity: 0; } @keyframes bp-steam { 0%, 40% { opacity: 0; transform: none; } 42% { opacity: 1; } 54% { opacity: 0; transform: translateY(-16px); } 100% { opacity: 0; } }
+#board .bp .bulb { animation-name: bp-bulb; opacity: 0; } @keyframes bp-bulb { 0%, 52% { opacity: 0; transform: translateY(4px); } 53%, 59% { opacity: 1; transform: none; } 56% { opacity: .6; } 60%, 100% { opacity: 0; } }
+#board .bp .spit { animation-name: bp-spit; opacity: 0; } @keyframes bp-spit { 0%, 56% { opacity: 0; transform: none; } 57% { opacity: 1; transform: none; } 58.5% { opacity: 1; transform: translate(0, -6px); } 64% { opacity: 1; transform: translate(var(--dx), 70px) rotate(var(--r)); } 64.1%, 100% { opacity: 0; } }
+#board .bp .zz { animation-name: bp-zz; } @keyframes bp-zz { 0%, 33.9% { opacity: 1; } 34%, 99% { opacity: 0; } 100% { opacity: 1; } }
+
+/* 3 · Anna */
+#board .bp .drop { animation-name: bp-drop; opacity: 0; } @keyframes bp-drop { 0%, 61% { opacity: 0; transform: translateY(-80px) rotate(var(--r)); } 62% { opacity: 1; transform: translateY(-80px) rotate(var(--r)); animation-timing-function: ease-in; } 66% { opacity: 1; transform: none; } 67% { transform: translateY(-2px); } 68%, 97% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+#board .bp .row { opacity: 0; }
+#board .bp .r0 { animation-name: bp-r0; } @keyframes bp-r0 { 0%, 67% { opacity: 0; } 67.1%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+#board .bp .r1 { animation-name: bp-r1; } @keyframes bp-r1 { 0%, 68.3% { opacity: 0; } 68.4%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+#board .bp .r2 { animation-name: bp-r2; } @keyframes bp-r2 { 0%, 69.6% { opacity: 0; } 69.7%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+#board .bp .r3 { animation-name: bp-r3; } @keyframes bp-r3 { 0%, 70.9% { opacity: 0; } 71%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+#board .bp .r4 { animation-name: bp-r4; } @keyframes bp-r4 { 0%, 72.2% { opacity: 0; } 72.3%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+#board .bp .r5 { animation-name: bp-r5; } @keyframes bp-r5 { 0%, 73.5% { opacity: 0; } 73.6%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+#board .bp .pa { animation-name: bp-pa; } @keyframes bp-pa { 0%, 75.9% { opacity: 1; } 76%, 96% { opacity: 0; } 96.1%, 100% { opacity: 1; } }
+#board .bp .pb { animation-name: bp-pb; opacity: 0; } @keyframes bp-pb { 0%, 75.9% { opacity: 0; } 76%, 96% { opacity: 1; } 96.1%, 100% { opacity: 0; } }
+#board .bp .heart { animation-name: bp-heart; opacity: 0; } @keyframes bp-heart { 0%, 77% { opacity: 0; transform: none; } 79% { opacity: 1; } 92% { opacity: 1; transform: translateY(-14px); } 94%, 100% { opacity: 0; transform: translateY(-16px); } }
+html body #board .bp-chip.a { animation-name: bp-chip; transform-origin: 100% 0; } @keyframes bp-chip { 0%, 73% { opacity: 0; transform: scale(.6); } 75% { opacity: 1; transform: scale(1.12); } 77%, 96% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+#board .bp .type { animation: bp-type .5s steps(1) infinite paused; } #board .bp.go .type { animation-play-state: running; } @keyframes bp-type { 50% { transform: translateY(-2px); } }
+#board .bp .tw { animation: bp-tw 1.6s steps(1) infinite; } @keyframes bp-tw { 50% { opacity: .2; } }
+
+@media (max-width: 860px) {
+  html body #board .bp { grid-template-columns: 1fr; gap: 8px; margin-top: 28px; }
+  html body #board .bp-arrow { transform: rotate(90deg); margin: 8px auto 12px; }
+  html body #board .bp-t figcaption { margin-top: 20px; }
+  html body #board .bp-t figcaption b { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #board .bp .a, #board .bp .type, #board .bp .tw { animation: none !important; }
+  #board .bp .blk { opacity: 1; } #board .bp .up { opacity: 0; } #board .bp .dn { opacity: 1; }
+  #board .bp .drop, #board .bp .row, html body #board .bp-chip { opacity: 1; } #board .bp .zz { opacity: 0; }
+}
+html body #board .bp-arrow { color: var(--dm-ink); }

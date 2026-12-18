@@ -346,6 +346,7 @@
 <link rel="stylesheet" href="../assets/css/review.css?v=8e43a101"><!-- the visual review (2026-12-14, Richard: "implement all of it"), loaded last -->
 <link rel="stylesheet" href="../assets/css/sky.css?v=df8a9d2b"><!-- pixel cloud sky + Meadow palette (Richard, 2026-12-16) -->
 <link rel="stylesheet" href="../assets/css/gate.css?v=49ff9bba"><!-- #germany as a little scene with the customer's people (2026-12-18) -->
+<link rel="stylesheet" href="../assets/css/bp.css?v=4c4638e4"><!-- #board as three pixel pictures (2026-12-18) -->
 </head>
 <body class="home-eh">
 <svg class="dm-filters" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -592,36 +593,17 @@
   <section class="wb-sec wb-grey" id="board">
     <div class="wrap">
       <h2 class="h2 rv" data-t="wb_ops_h">Operationalize the board's numbers through the sales team</h2>
-      <p class="wb-lead rv" data-t="wb_ops_p">The board sets the number. The engine does the thinking: it breaks the number down, matches every request with stock and writes each salesperson's list. Every approved offer counts back.</p><p class="wb-lead wb-lead-s rv" data-t="wb_ops_ps">The board sets the number. The engine turns it into each salesperson's list.</p>
-      <div class="wb-flow rv" data-wb-play>
-        <div class="wb-card wb-bd">
-          <p class="wb-k"><span data-t="wb_b_k">The board sets</span><em data-t="wb_ex">Example</em></p>
-          <p><b data-t="wb_b1">Gross profit</b><span data-t="wb_b1v">€12m this year</span></p>
-          <p><b data-t="wb_b2">Margin</b><span data-t="wb_b2v">at least 18 %</span></p>
-          <p><b data-t="wb_b3">Cash</b><span data-t="wb_b3v">clear €2m of slow stock</span></p>
-          <p><b data-t="wb_b4">Focus</b><span data-t="wb_b4v">three product groups, ten key accounts</span></p>
-        </div>
-        <svg class="wb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        <div class="wb-think">
-          <p class="wb-think-h"><svg class="dm-bi" viewBox="0 0 16 12" aria-hidden="true"><use href="#dm-brain"/></svg><span><b data-t="wb_eng_k">Match engine</b><small data-t="wb_e_s">thinks it through, every night</small></span></p>
-          <ol>
-            <li style="--i:0"><b>1</b><span data-t="wb_e1">Breaks the board's number down per team, account and product</span></li><li style="--i:1"><b>2</b><span data-t="wb_e2">Reads every request, every pallet, every open offer</span></li><li style="--i:2"><b>3</b><span data-t="wb_e3">Matches demand with stock</span></li>
-            <li style="--i:3"><b>4</b><span data-t="wb_e4">Ranks each match by what it adds to the number</span></li><li style="--i:4"><b>5</b><span data-t="wb_e5">Weighs your goals and what the market is doing</span></li><li style="--i:5"><b>6</b><span data-t="wb_e6">Writes each salesperson's list for the morning</span></li>
-          </ol>
-        </div>
-        <svg class="wb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        <div class="wb-card wb-team">
-          <p class="wb-k" data-t="wb_t_k">Each salesperson, 07:00</p>
-          <div class="wb-ae"><p><b>Anna</b><span>6 <span data-t="wb_t_ready">offers ready</span></span></p><i><i style="width:72%"></i></i></div>
-          <div class="wb-ae"><p><b>Ben</b><span>4 <span data-t="wb_t_ready">offers ready</span></span></p><i><i style="width:55%"></i></i></div>
-          <div class="wb-ae"><p><b>Clara</b><span>7 <span data-t="wb_t_ready">offers ready</span></span></p><i><i style="width:81%"></i></i></div>
-          <div class="wb-ae"><p><b>Deniz</b><span>5 <span data-t="wb_t_ready">offers ready</span></span></p><i><i style="width:63%"></i></i></div>
-          <p class="wb-note" data-t="wb_t_note">Bar: how much of their part of the number is done</p>
-        </div>
-      </div>
-      <div class="wb-back rv" data-wb-play>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
-        <i class="wb-bar"><i style="width:64%"></i></i><span data-t="wb_back_s">so far, of €12m</span>
+      <p class="wb-lead wb-lead-s bp-lead rv" data-t="wb_ops_ps">The board sets the number. The engine turns it into each salesperson's list.</p>
+      <!-- 2026-12-18 (Richard, mockup mockups/board-pixel): three pixel pictures on one clock, drawn by bp.js -->
+      <div class="bp rv" data-bp>
+        <figure class="bp-t"><svg class="bp-s" data-bp-s="1" viewBox="0 0 160 120" aria-hidden="true" focusable="false"></svg>
+          <figcaption><i aria-hidden="true">1</i><div><b data-t="bp_1">The board sets the numbers.</b><span data-t="bp_1s">€12m revenue, 5% margin, 8,000 t volume · Example</span></div></figcaption></figure>
+        <svg class="bp-arrow" viewBox="0 0 6 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h2v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-2z" fill="currentColor"/></svg>
+        <figure class="bp-t"><svg class="bp-s" data-bp-s="2" viewBox="0 0 160 120" aria-hidden="true" focusable="false"></svg>
+          <figcaption><i aria-hidden="true">2</i><div><b data-t="bp_2">The brain thinks it through.</b><span data-t="bp_2s">Every night it breaks the numbers down and matches every request with stock.</span></div></figcaption></figure>
+        <svg class="bp-arrow" viewBox="0 0 6 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h2v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-2z" fill="currentColor"/></svg>
+        <figure class="bp-t"><svg class="bp-s" data-bp-s="3" viewBox="0 0 160 120" aria-hidden="true" focusable="false"></svg><span class="bp-chip a" aria-hidden="true">Anna · <b data-t="bp_chip">6 offers ready</b></span>
+          <figcaption><i aria-hidden="true">3</i><div><b data-t="bp_3">Anna's offers are ready.</b><span data-t="bp_3s">07:00, her part of the number as offers to send. Every yes counts back.</span></div></figcaption></figure>
       </div>
     </div>
   </section>
@@ -823,7 +805,7 @@
 </div>
 
 <script>window.SHARED_BASE = '../assets/';</script>
-<script src="../assets/js/site.js?v=a6c6a628"></script>
+<script src="../assets/js/site.js?v=a6d06c65"></script>
 <script src="../assets/js/fitcheck.js?v=3290ea9b"></script>
 <script src="../assets/js/intro.js?v=e3661335"></script><!-- the fit check request form behind every "Book a fit check" -->
 <script src="../assets/js/systems.js?v=77c3bfd5"></script>
@@ -831,6 +813,7 @@
 <script src="../assets/js/vt.js?v=6647daf0"></script><!-- the value tree (2026-12-12): drivers -> revenue, margin, stock, cost -> value per year -->
 <script src="../assets/js/monet.js?v=47706ae0"></script>
 <script src="../assets/js/gate.js?v=1a58c048"></script><!-- #germany: the people who ask, our salesperson who answers -->
+<script src="../assets/js/bp.js?v=3e3dd314"></script><!-- #board: the board, the brain, Anna -->
 <script src="../assets/js/vn.js?v=5d3c4859"></script><!-- the hero picture: the match in the overlap -->
 <script src="../assets/js/eh.js?v=226b384d"></script><!-- the hero engine: demand and supply into the sales team, a match out -->
 <script src="../assets/js/home-feed.js?v=34a380b9"></script>
