@@ -39,10 +39,10 @@ html body #germany .gg-cast { position: absolute; left: 28px; bottom: 72px; disp
 html body #germany .gg-hero { position: absolute; right: 36px; bottom: 72px; }
 html body #germany .gg-b { position: absolute; background: var(--dm-panel); clip-path: var(--dm-corner); box-shadow: var(--dm-bevel); }
 html body #germany .gg-tail { position: absolute; line-height: 0; }
-html body #germany .gg-q { left: 8px; bottom: 268px; max-width: 40%; padding: 14px 18px 16px; }
+html body #germany .gg-q { left: 8px; bottom: 300px; max-width: 40%; padding: 14px 18px 16px; }
 html body #germany .gg-q i { display: block; font: 700 13px/1.2 var(--dm-font-text); font-style: normal; color: var(--dm-grey); }
 html body #germany .gg-q p { margin: 8px 0 0; font: 400 21px/1.25 var(--dm-font-head); color: var(--dm-ink); }
-html body #germany .gg-qt { left: 70px; bottom: 252px; }
+html body #germany .gg-qt { left: 70px; bottom: 284px; }
 html body #germany .gg-a { right: 8px; top: 0; width: 55%; padding: 22px 26px 24px; }
 html body #germany .gg-a h3 { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 400 26px/1.15 var(--dm-font-head); color: var(--dm-ink); }
 html body #germany .gg-chip { font: 700 13px/1 var(--dm-font-text); color: var(--dm-on-demand); background: var(--dm-demand); padding: 5px 8px; clip-path: var(--dm-corner-s); }
