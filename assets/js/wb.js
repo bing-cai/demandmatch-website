@@ -55,18 +55,61 @@
         if (rws && !calm) rws.classList.remove('wb-ranked');
       }
     };
-    w.addEventListener('mouseenter', o.open);
+    // computers (Richard, 2026-12-18): the list no longer pops on hover or focus; a click opens it large (bf-big below)
+    const big = () => innerWidth > 760 && w.querySelector('.wb-x-tl') && bm.closest('#diff');
+    w.addEventListener('mouseenter', () => { if (!big()) o.open(); });
     w.addEventListener('mouseleave', () => o.close());
-    w.addEventListener('focusin', o.open);
+    w.addEventListener('focusin', () => { if (!big()) o.open(); });
     w.addEventListener('focusout', e => { if (!w.contains(e.relatedTarget)) o.close(); });
     w.addEventListener('keydown', e => { if (e.key === 'Escape') { o.close(true); btn.blur(); } });
-    btn.addEventListener('click', () => { if (pin) { o.close(true); btn.blur(); } else { o.open(); pin = true; } });
+    btn.addEventListener('click', () => { if (big()) { bm.dispatchEvent(new Event('bf:open')); return; } if (pin) { o.close(true); btn.blur(); } else { o.open(); pin = true; } });
     return o;
   });
   document.addEventListener('click', e => { if (!e.target.closest('.wb-eqw')) all.forEach(x => x.close(true)); });
   // brain-feed.js opens the list by itself once the brain is fed, and closes it again unless the visitor holds it (Richard, 2026-12-17)
   bm.addEventListener('wb:auto-open', () => all[0] && all[0].open());
   bm.addEventListener('wb:auto-close', () => { if (all[0] && !bm.querySelector('.wb-eqw:hover, .wb-eqw:focus-within')) all[0].close(); });
+})();
+
+/* THE PRIORITY LIST, LARGE (Richard, 2026-12-18): on computers the list opens big over the page, as a window that grows out of the
+   computer's screen. It opens from the play button the loading bar turns into once the brain is charged, and from the button
+   under the screen. A click anywhere beside the window, the close button or Esc closes it; brain-feed.js then starts the next
+   round ('bf:closed'). The window is a copy of the small list, so every language and the ranking animation come along. */
+(() => {
+  const bm = document.querySelector('#diff [data-wb-bm]'), src = bm && bm.querySelector('.wb-x-tl .wb-xi');
+  if (!src || !window.HTMLDialogElement) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, lang = (document.documentElement.lang || 'en').slice(0, 2);
+  const shut = { de: 'Schließen', zh: '关闭' }[lang] || 'Close';
+  const dlg = document.createElement('dialog'); dlg.className = 'bf-dlg';
+  dlg.setAttribute('aria-label', (src.querySelector('.wb-x-h') || {}).textContent || 'Priority list');
+  bm.append(dlg);
+  let t = 0, from = null;
+  const open = (e) => {
+    if (dlg.open) return;
+    dlg.innerHTML = `<button class="bf-x" type="button" aria-label="${shut}">\u00d7</button><div class="wb-x wb-x-tl bf-big"></div>`;
+    const c = src.cloneNode(true); c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    dlg.querySelector('.bf-big').append(c);
+    const rws = c.querySelector('.wb-rws');
+    if (rws) { rws.classList.toggle('wb-ranked', calm); clearTimeout(t); if (!calm) t = setTimeout(() => rws.classList.add('wb-ranked'), 1300); }
+    dlg.showModal(); document.documentElement.classList.add('bf-lock');
+    from = (e && e.detail && e.detail.from) || bm.closest('.wb-brain') && bm.closest('.wb-brain').querySelector('.ow-scr');
+    if (!calm && from && dlg.animate) {
+      const a = from.getBoundingClientRect(), b = dlg.getBoundingClientRect();
+      const dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2);
+      dlg.animate([{ transform: `translate(${dx}px,${dy}px) scale(${a.width / b.width},${a.height / b.height})` }, { transform: 'none' }],
+        { duration: 420, easing: 'steps(6, end)' });
+    }
+    dlg.querySelector('.bf-x').focus();
+  };
+  bm.addEventListener('bf:open', open);
+  dlg.addEventListener('click', e => {
+    if (e.target.closest('.bf-x') || !e.target.closest('.wb-xi')) dlg.close();
+    else if (e.target.closest('a[href^="#"]')) dlg.close();
+  });
+  dlg.addEventListener('close', () => {
+    clearTimeout(t); document.documentElement.classList.remove('bf-lock');
+    bm.dispatchEvent(new Event('bf:closed'));
+  });
 })();
 
 /* The drop (2026-12-14): the line from the engine to the frame below it as long as the gap between them. */

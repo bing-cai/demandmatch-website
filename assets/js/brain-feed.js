@@ -50,18 +50,25 @@
      settles back and the next round starts. Runs in rounds for as long as the section is in view. */
   const px = brain.querySelector('.wb-brainpx'), btn = brain.querySelector('.wb-eng-btn');
   const meter = document.createElement('span'); meter.className = 'bf-meter'; meter.setAttribute('aria-hidden', 'true'); brain.append(meter);
-  let lv = 0, total = 1, inView = false, busy = false;
+  let lv = 0, total = 1, inView = false, busy = false, charged = false;
   const setMeter = n => { meter.innerHTML = '<i></i>'.repeat(n); };
   // a small red loading bar at the top of the computer screen fills with every tile; full = the list opens (Richard, 2026-12-17)
   const scr = brain.querySelector('.ow-scr'), load = document.createElement('span'); load.className = 'bf-load'; load.setAttribute('aria-hidden', 'true');
   load.innerHTML = '<i></i>'; if (scr) scr.prepend(load);
+  // the play button the full bar turns into (Richard, 2026-12-18); it opens the priority list large (wb.js)
+  const play = document.createElement('button'); play.type = 'button'; play.className = 'bf-play'; play.tabIndex = -1; play.setAttribute('aria-hidden', 'true');
+  play.setAttribute('aria-label', (btn && btn.querySelector('.bf-st-go') || {}).textContent || 'Now see the priority list');
+  play.innerHTML = '<svg viewBox="0 0 7 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h2v1h2v1h1v2h-1v1h-2v1h-2v1h-2z"/></svg>';
+  play.addEventListener('click', () => { const bm = brain.querySelector('[data-wb-bm]'); if (bm) bm.dispatchEvent(new CustomEvent('bf:open', { detail: { from: play } })); });
+  if (scr) scr.append(play);
   const grow = () => { if (px) px.style.transform = `scale(${1 + .22 * lv / total})`; meter.querySelectorAll('i').forEach((e, i) => e.classList.toggle('on', i < lv)); load.firstChild.style.width = Math.round(100 * lv / total) + '%'; };
   const hit = () => {
     lv = Math.min(total, lv + 1); grow();
     if (px) px.animate([{ translate: '0 0' }, { translate: '0 -8px' }, { translate: '0 0' }], { duration: 240, easing: 'steps(3, end)' });
   };
   const round = () => {
-    if (busy || !inView) return; // phones too since 2026-12-17: the brain is fed from the cards above and below busy = true; build();
+    if (busy || charged || !inView) return; // computers: the brain charges once per visit, no loop (Richard, 2026-12-18)
+    busy = true; build(); // phones too since 2026-12-17: the brain is fed from the cards above and below
     const tiles = [], dem = pick('.wb-dem'), sup = pick('.wb-sup'), co = pick('.wb-co'), mk = pick('.wb-mk');
     const n = Math.max(dem.length, sup.length, co.length, mk.length);
     // Company and Market feed often too (Richard, 2026-12-17: "mehr von Market und Company"): their one tile flies on every turn
@@ -91,18 +98,13 @@
     // computers (Richard, 2026-12-17): when the bar is full the screen says "Brain charged" and the button switches to
     // "Now see the priority list"; the list opens only when the visitor clicks or points at it. The brain stays charged
     // until the list has been opened and closed again, then the next round starts.
-    const bm = brain.querySelector('[data-wb-bm]'), eqw = brain.querySelector('.wb-eqw');
-    if (wide()) {
-      setTimeout(() => {
-        brain.classList.remove('bf-loading'); brain.classList.add('bf-full');
-        let seen = false;
-        const mo = new MutationObserver(() => {
-          const open = eqw.classList.contains('wb-open');
-          if (open) seen = true;
-          else if (seen) { mo.disconnect(); setTimeout(() => { brain.classList.remove('bf-full'); lv = 0; grow(); busy = false; round(); }, 1200); }
-        });
-        if (eqw) mo.observe(eqw, { attributes: true, attributeFilter: ['class'] }); else busy = false;
-      }, end);
+    const bm = brain.querySelector('[data-wb-bm]');
+    // 2026-12-18: the full bar turns into a play button on the screen; it, or the button under the screen, opens the list
+    // large over the page (wb.js). When that window is closed the next round starts.
+    // 2026-12-18 later (Richard): the list opens only on a click on the play button and stays until it is clicked away; the
+    // brain stays charged after that: it loads once per visit, no loop.
+    if (innerWidth > 760) {
+      setTimeout(() => { brain.classList.remove('bf-loading'); brain.classList.add('bf-full'); charged = true; }, end);
       return;
     }
     // phones: the list pops up on the screen by itself, stays a while and closes; the next round follows
@@ -110,5 +112,8 @@
     setTimeout(() => { if (bm) bm.dispatchEvent(new Event('wb:auto-close')); lv = 0; grow(); }, end + 7500);
     setTimeout(() => { busy = false; if (!brain.querySelector('.wb-eqw.wb-open')) round(); else setTimeout(() => { busy = false; round(); }, 4000); }, end + 9000);
   };
-  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) round(); }, { threshold: .35 }).observe(four);
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    if (inView) round();
+  }, { threshold: .35 }).observe(four);
 })();
