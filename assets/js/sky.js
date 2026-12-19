@@ -21,7 +21,9 @@ function cloud(w){
 }
 function build(){
   seed=7;var s=8/PX;
-  layers=[{sp:.04,dr:.6,a:.8,n:16,mn:14,mx:26},{sp:.08,dr:1,a:.92,n:12,mn:24,mx:42},{sp:.13,dr:1.6,a:1,n:8,mn:38,mx:64}].map(function(L){
+  /* more depth (local try, 2026-12-19): the far clouds paler and slower, the near ones faster; ?fx= without sky keeps the old values */
+  var deep=!window.dmFx||window.dmFx.indexOf('sky')>-1;
+  layers=(deep?[{sp:.03,dr:.4,a:.62,n:16,mn:12,mx:22},{sp:.09,dr:1,a:.88,n:12,mn:24,mx:42},{sp:.2,dr:1.9,a:1,n:7,mn:42,mx:70}]:[{sp:.04,dr:.6,a:.8,n:16,mn:14,mx:26},{sp:.08,dr:1,a:.92,n:12,mn:24,mx:42},{sp:.13,dr:1.6,a:1,n:8,mn:38,mx:64}]).map(function(L){
     var f=Math.max(H*2.2,60),cs=[];
     for(var i=0;i<L.n;i++){var w=Math.max(8,Math.round((L.mn+rnd()*(L.mx-L.mn))*s));cs.push({img:cloud(w),x:rnd()*(W+w),y:(i+rnd()*.7)/L.n*f})}
     L.f=f;L.cs=cs;return L;

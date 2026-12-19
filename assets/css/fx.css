@@ -1,0 +1,6 @@
+/* Extra motion, local try (Richard, 2026-12-19): only the key words of a heading type themselves, the rest of the heading stands as it always did.
+   The deeper sky is in sky.js. Switch: ?fx=off, or ?fx=type / ?fx=sky to see one alone. */
+.h2 .fx-c { visibility: hidden; }
+.h2 .fx-c.on { visibility: visible; }
+.fx-k { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: baseline; pointer-events: none; }
+.fx-k::after { content: ""; position: absolute; left: 4px; bottom: -.08em; width: .5em; height: .86em; background: var(--dm-action, currentColor); }
